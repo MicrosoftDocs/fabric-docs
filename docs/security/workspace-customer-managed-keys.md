@@ -169,6 +169,8 @@ Before you configure your Fabric workspace with a customer-managed key, consider
 
 * CMK can be enabled and disabled for the workspace while the tenant level encryption setting is on. Once the tenant setting is turned off, you can no longer enable CMK for workspaces in that tenant or disable CMK for workspaces that already have CMK turned on in that tenant. Data in workspaces that enabled CMK before the tenant setting was turned off remains encrypted with the customer managed key. Keep the associated key active to be able to unwrap data in that workspace. Disabling CMK setting on your workspace also limits the ability to add a new BYOK key to your tenant.
 
+* Policy set items are not protected by workspace CMK. When using Fabric policies, avoid entering sensitive information requiring customer-managed-key protection in the free text fields of the policy set-up, such as rule name, description, and condition or effect values. 
+
 ## Related content
 
 * [Security fundamentals](../security/security-fundamentals.md)
