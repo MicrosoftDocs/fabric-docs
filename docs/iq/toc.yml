@@ -460,7 +460,11 @@ items:
             - name: Identifiers
               href: plan/planning-reference-formulas/identifiers.md
             - name: Lookup functions
-              href: plan/planning-reference-formulas/lookup-functions.md
+              items:
+                - name: Lookup values from another planning sheet
+                  href: plan/planning-reference-formulas/lookup-functions/lookup.md
+                - name: Lookup values based on a condition
+                  href: plan/planning-reference-formulas/lookup-functions/xlookup.md
             - name: Other operators
               href: plan/planning-reference-formulas/planning-reference-other-operators.md
   - name: PowerTable sheets
@@ -699,6 +703,8 @@ items:
   items:
   - name: Fabric IQ MCP
     href: connectors/fabric-iq-mcp.md
+  - name: Agent Builder
+    href: connectors/agent-builder-overview.md
   - name: Copilot Chat
     href: connectors/microsoft-365-copilot-overview.md
   - name: Cowork
