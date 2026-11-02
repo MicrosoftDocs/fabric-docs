@@ -99,7 +99,7 @@ To troubleshoot this scenario:
 
 1. Sign in as the current dataflow owner. Confirm that you can refresh the dataflow on demand and have access to the workspace and the connections used by the dataflow.
 1. Open the failed scheduled run in the **Monitoring hub**. Compare **Submitted by** with the current dataflow owner and a successful on-demand run.
-1. If the schedule still submits runs as the previous user, record its settings, including the frequency, time zone, and start and end times. While signed in as the intended schedule owner, remove the affected schedule and create it again with those settings.
+1. If the schedule still submits runs as the previous user, record its settings, including the frequency, time zone, and start and end times. Sign in as the intended schedule owner and confirm that this user has the required workspace permissions and access to all connections used by the dataflow. Then remove the affected schedule and create it again with the settings you recorded.
 1. Check the next scheduled run to confirm that it succeeds and that **Submitted by** shows the intended user. An on-demand refresh alone doesn't verify the new schedule.
 
 If the schedule already submits runs as the intended user, or the failure continues after you recreate it, review the run's error details and connection permissions. If you need help, [contact support](/power-bi/support/service-support-options) with the failed run's timestamp, Activity ID, and Request ID.
