@@ -137,7 +137,6 @@ To audit OneLake data access and storage operations, use [OneLake diagnostics](.
 | Create virtual network data   gateway proxy | :::no-loc text="CreateVirtualNetworkDataGatewayProxy"::: | Create HTTP proxy for virtual network data gateway |
 | Created Artifact Definition | :::no-loc text="CreatedArtifactDefinition"::: | OneLake operation. Generated when a Fabric External Sources artifact definition is created (shared across item types such as MirroredStorage and AWS Databricks Catalog). |
 | Created AWS Databricks Catalog | :::no-loc text="CreatedAWSDatabricksCatalog"::: | OneLake operation. Generated when a Fabric AWS Databricks Catalog item is created, capturing the bound AWS Databricks workspace ConnectionId and the initial MirroredScope (catalogs/schemas/tables selected for mirroring). |
-| Created IQPlaybook section role assignment | :::no-loc text="CreateIQPlaybookSectionRoleAssignment"::: | POST roleAssignments: Create a principal's direct role assignment on a section. |
 | Created MirroredStorage | :::no-loc text="CreatedMirroredStorage"::: | OneLake operation. Generated when a user or service principal creates a Fabric MirroredStorage item, linking an external storage source to a workspace as OneLake shortcuts. |
 | Created Power BI app | :::no-loc text="CreateApp"::: |   |
 | Created Power BI dashboard | :::no-loc text="CreateDashboard"::: |   |
@@ -160,9 +159,6 @@ To audit OneLake data access and storage operations, use [OneLake diagnostics](.
 | Created deployment pipeline | :::no-loc text="CreateAlmPipeline"::: |   |
 | Created Fabric policy rule | :::no-loc text="CreatedFabricPolicyRule"::: |   |
 | Created a Digital Operations Ontology Agent conversation | :::no-loc text="DigitalOperationsOntologyAgentConversationCreated"::: | A user created a Digital Operations Ontology Agent conversation |
-| Created or replaced IQPlaybook context | :::no-loc text="UpsertIQPlaybookContext"::: | Public Context PUT: Create or replace a package, authored-reference or summary-only Context. |
-| Created or updated IQPlaybook group | :::no-loc text="UpsertIQPlaybookSectionGroup"::: | PUT: Create a directory Group or update its description. |
-| Created or updated IQPlaybook section | :::no-loc text="UpsertIQPlaybookSection"::: | PUT: Create a section or update its description. |
 | Created workload assignment using admin api | :::no-loc text="ExtensibilityCreatedWorkloadAssignmentAdminApi"::: |   |
 | Custom visual requested Azure AD access token | :::no-loc text="GenerateCustomVisualAADAccessToken"::: |   |
 | Custom visual requested Office Web Apps access token | :::no-loc text="CustomVisualWACAccessToken"::: | Not currently used  |
@@ -225,10 +221,6 @@ To audit OneLake data access and storage operations, use [OneLake diagnostics](.
 | Delete workload package | :::no-loc text="ExtensibilityDeletePackage"::: | Delete a workload package |
 | Delete workspace role | :::no-loc text="DeleteWorkspaceRoleViaAdminApi"::: | Delete workspace role |
 | Delete Workspace Delegation settings | :::no-loc text="DeleteWorkspaceTenantSettingDelegation"::: | Delete workspace delegation settings.  |
-| Deleted IQPlaybook context | :::no-loc text="DeleteIQPlaybookContext"::: | Public Context DELETE: Delete a Context and its associated stored artifacts and staged memory. |
-| Deleted IQPlaybook group | :::no-loc text="DeleteIQPlaybookSectionGroup"::: | DELETE: Delete a directory Group and its Contexts. |
-| Deleted IQPlaybook section | :::no-loc text="DeleteIQPlaybookSection"::: | DELETE: Delete a section, optionally including its subtree. |
-| Deleted IQPlaybook section role assignment | :::no-loc text="DeleteIQPlaybookSectionRoleAssignment"::: | DELETE roleAssignments: Remove a principal's direct role assignment from a section. |
 | Deleted Power BI comment | :::no-loc text="DeleteComment"::: |   |
 | Deleted Power BI dashboard | :::no-loc text="DeleteDashboard"::: |   |
 | Deleted Power BI dataflow | :::no-loc text="DeleteDataflow"::: |   |
@@ -271,7 +263,6 @@ To audit OneLake data access and storage operations, use [OneLake diagnostics](.
 | Download Environment Resource | :::no-loc text="DownloadEnvironmentResource"::: | Download resources in environment |
 | Download Notebook Resource | :::no-loc text="DownloadNotebookResource"::: | Delete resources in notebook.  |
 | Download Spark App Log | :::no-loc text="DownloadSparkAppLog"::: |   |
-| Downloaded IQPlaybook context | :::no-loc text="DownloadIQPlaybookContext"::: | Public content GET: Download a Context ZIP package; success is recorded after transfer and source cleanup complete. |
 | Downloaded Power BI report | :::no-loc text="DownloadReport"::: |   |
 | Downloaded Exported Power BI artifact file | :::no-loc text="ExportArtifactDownload"::: | An export of the .pptx or .pdf file is complete |
 | Drop Lakehouse File | :::no-loc text="DropLakehouseFile"::: |  |
@@ -484,10 +475,6 @@ To audit OneLake data access and storage operations, use [OneLake diagnostics](.
 | Read Environment Resource | :::no-loc text="ReadEnvironmentResource"::: | Read resources in environment |
 | Read Experiment Run | :::no-loc text="ReadExperimentRun"::: |   |
 | Read Fabric policy rules | :::no-loc text="ReadFabricPolicyRules"::: |   |
-| Read IQPlaybook context | :::no-loc text="ReadIQPlaybookContext"::: | Public Context GET: Read a Context, including optional content requested with include=content. |
-| Read IQPlaybook group | :::no-loc text="ReadIQPlaybookSectionGroup"::: | GET: Read a directory Group or list a section's directory Groups. |
-| Read IQPlaybook section | :::no-loc text="ReadIQPlaybookSection"::: | GET: Read a section description and visible direct children. |
-| Read IQPlaybook section role assignments | :::no-loc text="ReadIQPlaybookSectionRoleAssignments"::: | GET roleAssignments: List the direct Member and Curator role assignments on a section. |
 | ReadDataflow | :::no-loc text="ReadDataflow"::: | Read Dataflow  |
 | Rebind Report | :::no-loc text="RebindReport"::: |   |
 | Received Power BI dataflow secret from Key Vault | :::no-loc text="ReceiveDataflowSecretFromKeyVault"::: |   |
@@ -517,10 +504,7 @@ To audit OneLake data access and storage operations, use [OneLake diagnostics](.
 | Rename Lakehouse Table | :::no-loc text="RenameLakehouseTable"::: |   |
 | Rename Report | :::no-loc text="RenameReport"::: | Rename Report is a report activity, which is generated on renaming the name of a Power BI Report through its settings  |
 | Rename Warehouse | :::no-loc text="RenameWarehouse"::: |   |
-| Renamed IQPlaybook group | :::no-loc text="RenameIQPlaybookSectionGroup"::: | Header-selected PUT: Rename a directory Group within its owning section. |
-| Renamed IQPlaybook section | :::no-loc text="RenameIQPlaybookSection"::: | Header-selected PUT: Rename a section within the same parent. |
 | Renamed Power BI dashboard | :::no-loc text="RenameDashboard"::: |   |
-| Reordered IQPlaybook groups | :::no-loc text="ReorderIQPlaybookSectionGroups"::: | Private contextRoot PATCH: Restate the complete order of a section's directory Groups. |
 | Request Cognitive Service | :::no-loc text="RequestCognitiveService"::: | Request Cognitive Service in ML workload.  |
 | Request Copilot features in   Fabric | :::no-loc text="RequestCopilot"::: | Request Copilot features in Fabric |
 | Request OpenAI by Spark code   in Fabric | :::no-loc text="RequestSparkCodeFirst"::: | Request OpenAI by Spark code in Fabric |
@@ -722,8 +706,6 @@ To audit OneLake data access and storage operations, use [OneLake diagnostics](.
 | Update workspace role | :::no-loc text="UpdateWorkspaceRoleViaAdminApi"::: | Update workspace role |
 | Updated Artifact Definition | :::no-loc text="UpdatedArtifactDefinition"::: | OneLake operation. Generated when a Fabric External Sources artifact definition is updated via the update-item-definition API (shared across item types such as MirroredStorage and AWS Databricks Catalog). |
 | Updated AWS Databricks Catalog Definition | :::no-loc text="UpdatedAWSDatabricksCatalogDefinition"::: | OneLake operation. Generated when the item's Databricks workspace connection or mirrored scope (catalogs/schemas/tables) is updated via the update-item-definition API. |
-| Updated IQPlaybook context summary | :::no-loc text="UpdateIQPlaybookContextSummary"::: | Public Context PATCH: Update only a Context's summary. |
-| Updated IQPlaybook section role assignment | :::no-loc text="UpdateIQPlaybookSectionRoleAssignment"::: | PATCH roleAssignments: Change a principal's direct role assignment on a section. |
 | Updated MirroredStorage definition | :::no-loc text="UpdatedMirroredStorageDefinition"::: | OneLake operation. Generated when a user or service principal modifies the mirroring scope of an existing MirroredStorage item, changing which external paths are exposed in OneLake. |
 | Updated Power BI access request settings | :::no-loc text="UpdateAccessRequestSettings"::: |  |
 | Updated Power BI app | :::no-loc text="UpdateApp"::: |  |
@@ -757,7 +739,6 @@ To audit OneLake data access and storage operations, use [OneLake diagnostics](.
 | Upgrade Workspace | :::no-loc text="UpgradeWorkspace"::: |  |
 | Upgrade Workspaces As Admin | :::no-loc text="UpgradeWorkspacesAsAdmin"::: |  |
 | Upload workload package | :::no-loc text="ExtensibilityUploadPackage"::: | Upload a workload package in a tenant |
-| Uploaded IQPlaybook reference context | :::no-loc text="UploadIQPlaybookContext"::: | Private authored-reference POST: Publish a reference Context, including WorkIQ and FoundryIQ declarations; this is distinct from public Context PUT. |
 | Upsert Datamart Parameters | :::no-loc text="UpsertDatamartParameters"::: |  |
 | Upsert Goal Current Value Rollup | :::no-loc text="UpsertGoalCurrentValueRollup"::: |  |
 | Upsert Goal Status Rules | :::no-loc text="UpsertGoalStatusRules"::: |  |
@@ -817,6 +798,25 @@ To audit OneLake data access and storage operations, use [OneLake diagnostics](.
 | Read/list audited ontology resources; retrieve the definition, TMDL, or public ontology model |:::no-loc text="ReadArtifact"::: | |
 | Update a namespace, expression, or rule; replace/clear the ontology definition; apply a script; clear/detach entity-type data sources; replace the public ontology model |:::no-loc text="UpdateArtifact"::: | |
 | Delete a namespace, expression, or rule in Ontology |:::no-loc text="DeleteArtifact"::: | |
+| Read IQPlaybook section | :::no-loc text="ReadIQPlaybookSection"::: | GET: Read a section description and visible direct children. |
+| Read IQPlaybook group | :::no-loc text="ReadIQPlaybookSectionGroup"::: | GET: Read a directory Group or list a section's directory Groups. |
+| Created or updated IQPlaybook group | :::no-loc text="UpsertIQPlaybookSectionGroup"::: | PUT: Create a directory Group or update its description. |
+| Renamed IQPlaybook group | :::no-loc text="RenameIQPlaybookSectionGroup"::: | Header-selected PUT: Rename a directory Group within its owning section. |
+| Reordered IQPlaybook groups | :::no-loc text="ReorderIQPlaybookSectionGroups"::: | Private contextRoot PATCH: Restate the complete order of a section's directory Groups. |
+| Deleted IQPlaybook group | :::no-loc text="DeleteIQPlaybookSectionGroup"::: | DELETE: Delete a directory Group and its Contexts. |
+| Created or replaced IQPlaybook context | :::no-loc text="UpsertIQPlaybookContext"::: | Public Context PUT: Create or replace a package, authored-reference or summary-only Context. |
+| Read IQPlaybook context | :::no-loc text="ReadIQPlaybookContext"::: | Public Context GET: Read a Context, including optional content requested with include=content. |
+| Downloaded IQPlaybook context | :::no-loc text="DownloadIQPlaybookContext"::: | Public content GET: Download a Context ZIP package; success is recorded after transfer and source cleanup complete. |
+| Updated IQPlaybook context summary | :::no-loc text="UpdateIQPlaybookContextSummary"::: | Public Context PATCH: Update only a Context's summary. |
+| Deleted IQPlaybook context | :::no-loc text="DeleteIQPlaybookContext"::: | Public Context DELETE: Delete a Context and its associated stored artifacts and staged memory. |
+| Uploaded IQPlaybook reference context | :::no-loc text="UploadIQPlaybookContext"::: | Private authored-reference POST: Publish a reference Context, including WorkIQ and FoundryIQ declarations; this is distinct from public Context PUT. |
+| Read IQPlaybook section role assignments | :::no-loc text="ReadIQPlaybookSectionRoleAssignments"::: | GET roleAssignments: List the direct Member and Curator role assignments on a section. |
+| Created IQPlaybook section role assignment | :::no-loc text="CreateIQPlaybookSectionRoleAssignment"::: | POST roleAssignments: Create a principal's direct role assignment on a section. |
+| Updated IQPlaybook section role assignment | :::no-loc text="UpdateIQPlaybookSectionRoleAssignment"::: | PATCH roleAssignments: Change a principal's direct role assignment on a section. |
+| Deleted IQPlaybook section role assignment | :::no-loc text="DeleteIQPlaybookSectionRoleAssignment"::: | DELETE roleAssignments: Remove a principal's direct role assignment from a section. |
+| Created or updated IQPlaybook section | :::no-loc text="UpsertIQPlaybookSection"::: | PUT: Create a section or update its description. |
+| Renamed IQPlaybook section | :::no-loc text="RenameIQPlaybookSection"::: | Header-selected PUT: Rename a section within the same parent. |
+| Deleted IQPlaybook section | :::no-loc text="DeleteIQPlaybookSection"::: | DELETE: Delete a section, optionally including its subtree. |
 
 ## Considerations and limitations
 
