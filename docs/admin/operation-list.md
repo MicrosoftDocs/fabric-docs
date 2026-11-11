@@ -798,25 +798,25 @@ To audit OneLake data access and storage operations, use [OneLake diagnostics](.
 | Read/list audited ontology resources; retrieve the definition, TMDL, or public ontology model |:::no-loc text="ReadArtifact"::: | |
 | Update a namespace, expression, or rule; replace/clear the ontology definition; apply a script; clear/detach entity-type data sources; replace the public ontology model |:::no-loc text="UpdateArtifact"::: | |
 | Delete a namespace, expression, or rule in Ontology |:::no-loc text="DeleteArtifact"::: | |
-| Read IQPlaybook section | :::no-loc text="ReadIQPlaybookSection"::: | GET: Read a section description and visible direct children. |
-| Read IQPlaybook group | :::no-loc text="ReadIQPlaybookSectionGroup"::: | GET: Read a directory Group or list a section's directory Groups. |
-| Created or updated IQPlaybook group | :::no-loc text="UpsertIQPlaybookSectionGroup"::: | PUT: Create a directory Group or update its description. |
-| Renamed IQPlaybook group | :::no-loc text="RenameIQPlaybookSectionGroup"::: | Header-selected PUT: Rename a directory Group within its owning section. |
-| Reordered IQPlaybook groups | :::no-loc text="ReorderIQPlaybookSectionGroups"::: | Private contextRoot PATCH: Restate the complete order of a section's directory Groups. |
-| Deleted IQPlaybook group | :::no-loc text="DeleteIQPlaybookSectionGroup"::: | DELETE: Delete a directory Group and its Contexts. |
-| Created or replaced IQPlaybook context | :::no-loc text="UpsertIQPlaybookContext"::: | Public Context PUT: Create or replace a package, authored-reference or summary-only Context. |
-| Read IQPlaybook context | :::no-loc text="ReadIQPlaybookContext"::: | Public Context GET: Read a Context, including optional content requested with include=content. |
-| Downloaded IQPlaybook context | :::no-loc text="DownloadIQPlaybookContext"::: | Public content GET: Download a Context ZIP package; success is recorded after transfer and source cleanup complete. |
-| Updated IQPlaybook context summary | :::no-loc text="UpdateIQPlaybookContextSummary"::: | Public Context PATCH: Update only a Context's summary. |
-| Deleted IQPlaybook context | :::no-loc text="DeleteIQPlaybookContext"::: | Public Context DELETE: Delete a Context and its associated stored artifacts and staged memory. |
-| Uploaded IQPlaybook reference context | :::no-loc text="UploadIQPlaybookContext"::: | Private authored-reference POST: Publish a reference Context, including WorkIQ and FoundryIQ declarations; this is distinct from public Context PUT. |
-| Read IQPlaybook section role assignments | :::no-loc text="ReadIQPlaybookSectionRoleAssignments"::: | GET roleAssignments: List the direct Member and Curator role assignments on a section. |
-| Created IQPlaybook section role assignment | :::no-loc text="CreateIQPlaybookSectionRoleAssignment"::: | POST roleAssignments: Create a principal's direct role assignment on a section. |
-| Updated IQPlaybook section role assignment | :::no-loc text="UpdateIQPlaybookSectionRoleAssignment"::: | PATCH roleAssignments: Change a principal's direct role assignment on a section. |
-| Deleted IQPlaybook section role assignment | :::no-loc text="DeleteIQPlaybookSectionRoleAssignment"::: | DELETE roleAssignments: Remove a principal's direct role assignment from a section. |
+| Read IQPlaybook section | :::no-loc text="ReadIQPlaybookSection"::: | GET: Read a section's description and the visible items directly under it. |
+| Read IQPlaybook group | :::no-loc text="ReadIQPlaybookSectionGroup"::: | GET: Read a group, or list the groups in a section. |
+| Created or updated IQPlaybook group | :::no-loc text="UpsertIQPlaybookSectionGroup"::: | PUT: Create a group or update its description. |
+| Renamed IQPlaybook group | :::no-loc text="RenameIQPlaybookSectionGroup"::: | PUT: Rename a group within its section. |
+| Reordered IQPlaybook groups | :::no-loc text="ReorderIQPlaybookSectionGroups"::: | PATCH: Change the order of the groups in a section. |
+| Deleted IQPlaybook group | :::no-loc text="DeleteIQPlaybookSectionGroup"::: | DELETE: Delete a group and all the context in it. |
+| Created or replaced IQPlaybook context | :::no-loc text="UpsertIQPlaybookContext"::: | PUT: Add context or replace existing context. This can be an uploaded package or a reference. |
+| Read IQPlaybook context | :::no-loc text="ReadIQPlaybookContext"::: | GET: Read context, and its content if requested. |
+| Downloaded IQPlaybook context | :::no-loc text="DownloadIQPlaybookContext"::: | GET: Download context as a ZIP package. It's logged only after the download finishes. |
+| Updated IQPlaybook context summary | :::no-loc text="UpdateIQPlaybookContextSummary"::: | PATCH: Update only the summary of context. |
+| Deleted IQPlaybook context | :::no-loc text="DeleteIQPlaybookContext"::: | DELETE: Delete context and all related data stored for it. |
+| Uploaded IQPlaybook reference context | :::no-loc text="UploadIQPlaybookContext"::: | POST: Add a reference to a source, such as Work IQ or Foundry IQ, as context. |
+| Read IQPlaybook section role assignments | :::no-loc text="ReadIQPlaybookSectionRoleAssignments"::: | GET: List the User and Curator roles assigned directly on a section. |
+| Created IQPlaybook section role assignment | :::no-loc text="CreateIQPlaybookSectionRoleAssignment"::: | POST: Give a user or group a role on a section. |
+| Updated IQPlaybook section role assignment | :::no-loc text="UpdateIQPlaybookSectionRoleAssignment"::: | PATCH: Change a user's or group's role on a section. |
+| Deleted IQPlaybook section role assignment | :::no-loc text="DeleteIQPlaybookSectionRoleAssignment"::: | DELETE: Remove a user's or group's role from a section. |
 | Created or updated IQPlaybook section | :::no-loc text="UpsertIQPlaybookSection"::: | PUT: Create a section or update its description. |
-| Renamed IQPlaybook section | :::no-loc text="RenameIQPlaybookSection"::: | Header-selected PUT: Rename a section within the same parent. |
-| Deleted IQPlaybook section | :::no-loc text="DeleteIQPlaybookSection"::: | DELETE: Delete a section, optionally including its subtree. |
+| Renamed IQPlaybook section | :::no-loc text="RenameIQPlaybookSection"::: | PUT: Rename a section. |
+| Deleted IQPlaybook section | :::no-loc text="DeleteIQPlaybookSection"::: | DELETE: Delete a section, and optionally everything under it. |
 
 ## Considerations and limitations
 
