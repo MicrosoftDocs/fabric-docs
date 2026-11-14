@@ -137,14 +137,14 @@ items:
                     href: workspace-outbound-access-protection-data-agent.md
               - name: Mirrored databases
                 href: workspace-outbound-access-protection-mirrored-databases.md
+              - name: Mirrored catalogs and Snowflake database
+                href: workspace-outbound-access-protection-mirrored-catalogs-snowflake-database.md
               - name: OneLake
                 href: workspace-outbound-access-protection-onelake.md
               - name: Semantic models (preview)
                 href: workspace-outbound-access-protection-semantic-models.md
               - name: Power BI reports (preview)
                 href: workspace-outbound-access-protection-power-bi-reports.md
-              - name: Paginated reports
-                href: workspace-outbound-access-protection-paginated-reports.md
               - name: Real-Time Intelligence (preview)
                 items:
                   - name: Activator
@@ -159,7 +159,7 @@ items:
                     href: workspace-outbound-access-protection-queryset.md
                   - name: Real-Time Dashboard (preview)
                     href: workspace-outbound-access-protection-dashboard.md
-                  - name: Fabric Maps (preview)
+                  - name: Fabric Maps
                     href: workspace-outbound-access-protection-fabric-maps.md
       - name: Trusted workspace access
         href: security-trusted-workspace-access.md
