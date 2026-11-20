@@ -97,7 +97,7 @@ OneLake storage and the read/write operations to serve content consume CUs.
 
 ### Site hosting (static hosting)
 
-[Site hosting](hosting.md) serves your app's frontend files, such as HTML, CSS, and JavaScript. Hosting usage is measured by requests and data transferred.
+[Site hosting](hosting.md) serves your app's frontend files, such as HTML, CSS, and JavaScript. The service measures hosting usage by requests and data transferred.
 
 | Meter | How usage is measured |
 | --- | --- |
