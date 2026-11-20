@@ -1,9 +1,9 @@
 ---
 title: Pricing for Fabric apps on capacity
-description: Understand per-user Power BI Pro pricing and capacity usage for Fabric apps on F SKU, trial, or Premium P SKU capacity.
+description: Understand Fabric app pricing, capacity usage, and planned usage-based billing for site hosting and application telemetry.
 ms.topic: concept-article
 ms.reviewer: mksuni
-ms.date: 10/27/2026
+ms.date: 11/20/2026
 ai-usage: ai-assisted
 ---
 
@@ -26,7 +26,7 @@ Use the pricing model that corresponds to the workspace or billing configuration
 
 ## How capacity billing works
 
-For capacity-backed Fabric apps, every operation that a Fabric app child service performs consumes CUs from the Fabric capacity assigned to your workspace.
+For capacity-backed Fabric apps, billable operations performed by a Fabric app child service consume CUs from the Fabric capacity assigned to your workspace. Site hosting and application telemetry have [planned billing](#planned-billing-for-site-hosting-and-telemetry) that's separate from the existing service charges described below.
 
 For this deployment path, your workspace must have Fabric F SKU capacity, an active Fabric trial capacity, or Power BI Premium P SKU capacity with Fabric enabled assigned. A Fabric user license alone doesn't provide capacity. During a trial, usage is subject to trial limits; continued use after the trial requires assigning the workspace to paid capacity.
 
@@ -90,9 +90,40 @@ OneLake storage and the read/write operations to serve content consume CUs.
 | **OneLake Write** | Write operations when deploying or updating static content via `rayfin up` | OneLake Write Operations Capacity Usage CU | Background |
 | **OneLake Storage** | Storage of static content files in OneLake | OneLake Storage | Background |
 
+## Planned billing for site hosting and telemetry
+
+Site hosting (static hosting) and application telemetry will have usage-based billing. These additional charges aren't in effect yet. Existing charges for SQL database in Fabric, GraphQL API, User Data Functions, and OneLake continue to apply as described in this article.
+
+### Site hosting (static hosting)
+
+[Site hosting](hosting.md) serves your app's built frontend assets, such as HTML, CSS, and JavaScript, from a Fabric Apps hosting URL. The hosting service currently has no additional charge during preview.
+
+Future site hosting billing is based on the following usage:
+
+| Billing dimension | What it covers |
+| --- | --- |
+| Requests | Requests to the site hosting service for your app's static content. |
+| Data transferred | The volume of data transferred when the site hosting service serves your app's static content. |
+
+These hosting charges are separate from the [OneLake storage and operations](#onelake-storage-static-content) charges. Don't use the OneLake meters as estimates of the future site hosting charges.
+
+### Application telemetry
+
+[Application telemetry](app-metrics.md#collect-application-telemetry) is an optional capability that uses Application Insights to collect application events and diagnostic logs. Enable and deploy telemetry for your app to collect the signals you need.
+
+Future telemetry billing is based on the volume of telemetry data ingested, measured in gigabytes (GB), rather than the number of telemetry queries. This billing applies to application telemetry, not the built-in App Metrics charts.
+
+For setup, collection, querying, and disabling instructions, see [App Metrics and application telemetry](app-metrics.md).
+
+### Billing availability
+
+Billing rates and start dates for site hosting and application telemetry will be communicated before billing begins. Don't assume that the two capabilities will start billing on the same date.
+
 ## Related content
 
 - [Choose a licensing option for Fabric Apps](licensing.md)
+- [Static content hosting for Fabric Apps](hosting.md)
+- [App Metrics and application telemetry](app-metrics.md)
 - [Fabric operations](../enterprise/fabric-operations.md)
 - [Microsoft Fabric Capacity Metrics app](../enterprise/metrics-app.md)
 - [Deploy a Fabric Apps project to Fabric](deploy-app.md)
