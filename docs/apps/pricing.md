@@ -1,6 +1,6 @@
 ---
 title: Pricing for Fabric apps on capacity
-description: Understand Fabric app pricing and capacity usage, including site hosting and telemetry meters that start billing on January 1, 2027.
+description: Understand pricing and capacity usage for Fabric Apps.
 ms.topic: concept-article
 ms.reviewer: mksuni
 ms.date: 11/20/2026
