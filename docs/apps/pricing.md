@@ -99,10 +99,10 @@ OneLake storage and the read/write operations to serve content consume CUs.
 
 [Site hosting](hosting.md) serves your app's frontend files, such as HTML, CSS, and JavaScript. The service measures hosting usage by requests and data transferred.
 
-| Meter | How usage is measured |
-| --- | --- |
-| **Site hosting requests** | Number of requests for your app's static content. |
-| **Site hosting data transfer** | Volume of static content served to users, measured in GB. |
+| Operation | What it covers | Billing meter | Type |
+| --- | --- | --- | --- |
+| **Requests** | Requests for your app's static content | Site hosting requests | Interactive |
+| **Data transfer** | Volume of static content served to users, measured in GB | Site hosting data transfer | Interactive |
 
 These meters are separate from [OneLake storage and operations](#onelake-storage-static-content).
 
@@ -110,9 +110,9 @@ These meters are separate from [OneLake storage and operations](#onelake-storage
 
 [Application telemetry](app-metrics.md#collect-application-telemetry) uses Application Insights to collect events and diagnostic logs when you enable it for your app.
 
-| Meter | How usage is measured |
-| --- | --- |
-| **Telemetry ingestion** | Volume of telemetry data ingested, measured in GB. |
+| Operation | What it covers | Billing meter | Type |
+| --- | --- | --- | --- |
+| **Telemetry ingestion** | Volume of telemetry data ingested, measured in GB | Telemetry ingestion | Interactive |
 
 Telemetry queries have no additional charge. This meter doesn't apply to the built-in App Metrics charts.
 
