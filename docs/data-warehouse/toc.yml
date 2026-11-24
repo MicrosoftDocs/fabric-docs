@@ -119,16 +119,10 @@ items:
             href: deployment-scripts.md
   - name: Develop
     items:
-      - name: AI functions
-        href: ai-functions.md
       - name: Fabric functions
         href: fabric-user-data-functions.md
       - name: Query labels
         href: query-label.md
-      - name: Regular expressions
-        href: regular-expressions.md
-      - name: String similarity comparison
-        href: string-similarity.md
       - name: Transactions
         href: transactions.md
       - name: Warehouse collation
@@ -136,6 +130,20 @@ items:
       - name: Warehouse snapshots
         href: warehouse-snapshot.md
         displayName: Snapshot
+      - name: Built-in functions
+        items:
+          - name: AI functions
+            href: ai-functions.md
+          - name: Analytical functions
+            href: analytical-functions.md
+          - name: JSON functions
+            href: json-functions.md
+          - name: String functions
+            href: string-functions.md
+          - name: Regular expressions
+            href: regular-expressions.md
+          - name: String similarity comparison
+            href: string-similarity.md
       - name: How to
         items:
           - name: Create a sample warehouse
@@ -149,6 +157,8 @@ items:
             href: tutorial-identity.md
           - name: Create inline scalar UDFs
             href: how-to-inline-udf.md
+          - name: Create Fabric UDFs
+            href: ../data-engineering/user-data-functions/create-user-data-functions-portal.md
   - name: Dimensional modeling
     items:
       - name: Overview
@@ -318,6 +328,15 @@ items:
                 href: how-to-observe-utilization.md
       - name: Warehouse capacity
         items:
+          - name: On-demand billing
+            items:
+              - name: Overview
+                href: on-demand-billing.md
+                displayName: on-demand, serverless, workspace compute ceiling
+              - name: Configure on-demand billing
+                href: configure-on-demand-billing.md
+              - name: FAQ
+                href: on-demand-billing-faq.yml
           - name: Burstable capacity
             href: burstable-capacity.md
           - name: Capacity pause and resume

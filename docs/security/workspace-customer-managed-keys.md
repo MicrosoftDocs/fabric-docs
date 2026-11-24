@@ -1,8 +1,8 @@
 ---
 title: Customer-managed keys for Fabric workspaces
 description: Learn how to use workspace customer managed keys to encrypt data-at-rest in your Microsoft Fabric workspace.
-author: msmimart
-ms.author: mimart
+author: teddyberco
+ms.author: tebercov
 ms.topic: how-to
 ms.date: 10/15/2025
 
@@ -41,6 +41,7 @@ Customer-managed keys are currently supported for the following Fabric items:
 * Mirrored Database
 * Eventhouse (preview)
 * Graph
+* Activator
 
 This feature can't be enabled for a workspace that contains unsupported items. When customer-managed key encryption for a Fabric workspace is enabled, only supported items can be created in that workspace. To use unsupported items, create them in a different workspace that doesn't have this feature enabled.
 
@@ -170,6 +171,8 @@ Before you configure your Fabric workspace with a customer-managed key, consider
 * CMK can be enabled and disabled for the workspace while the tenant level encryption setting is on. Once the tenant setting is turned off, you can no longer enable CMK for workspaces in that tenant or disable CMK for workspaces that already have CMK turned on in that tenant. Data in workspaces that enabled CMK before the tenant setting was turned off remains encrypted with the customer managed key. Keep the associated key active to be able to unwrap data in that workspace. Disabling CMK setting on your workspace also limits the ability to add a new BYOK key to your tenant.
 
 * Policy set items aren't protected by workspace CMK. When using Fabric policies, avoid entering sensitive information requiring customer-managed-key protection in the free text fields of the policy set-up, such as rule condition or effect values. 
+
+* Activator items in CMK-enabled workspaces support up to 2,000 events per second.
 
 ## Related content
 

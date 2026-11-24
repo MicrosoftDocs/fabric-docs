@@ -3,7 +3,7 @@ title: "Migrate from Dataflow Gen1 to Dataflow Gen2"
 description: "Guidance to help you migrate your Dataflow Gen1 to Dataflow Gen2 in Data Factory for Microsoft Fabric."
 ms.reviewer: mllopis, alpowers
 ms.topic: concept-article
-ms.date: 11/19/2025
+ms.date: 10/25/2026
 ms.custom: fabric-cat, intro-migration, dataflows
 ai-usage: ai-assisted
 ---
@@ -104,7 +104,6 @@ Dataflow Gen1 remains supported, but it's now in a legacy state and won't receiv
 
 - **Premium customers with Fabric access:** Dataflow Gen2 is the recommended path, offering improvements in performance, scale, reliability, functionality, and built-in AI. Many teams find it helpful to start by evaluating Gen2 for new or evolving workloads where these benefits can be realized quickly.
 - **Pro and Premium Per User (PPU) customers:** Dataflow Gen1 remains a supported option where it best fits your current needs. As new Dataflow Gen2 paths for Pro/PPU scenarios become available, we'll share clear guidance and recommended steps to help with a smooth transition.
-- **GCC customers on Premium:** Dataflow Gen2 support in GCC environments is planned to be available before any future Gen1 transition milestones, ensuring a supported upgrade path.
 
 ### Migration scenarios
 
@@ -112,7 +111,7 @@ When you migrate your dataflows, it's important to think beyond simply copying e
 
 In the [migration scenarios article](dataflow-gen2-migrate-from-dataflow-gen1-scenarios.md), several methods for upgrading, taking inventory, and using accelerators like [Power Query templates](/power-query/power-query-template) are described. These methods can help to ensure a seamless upgrade for your projects.
 
-If you want to upgrade your Dataflow Gen1 items in place, keeping each dataflow's ID, name, schedule, and connections, use the [Dataflows Upgrade Wizard](migrate-to-dataflow-gen2-using-upgrade-wizard.md), which is currently in preview.
+If you want to upgrade your Dataflow Gen1 items in place, keeping each dataflow's ID, name, schedule, and connections, use the [Dataflows Upgrade Wizard](migrate-to-dataflow-gen2-using-upgrade-wizard.md).
 
 ### Roadmap
 
