@@ -58,7 +58,7 @@ This section shows how to prepare the Azure virtual network with a subnet config
 
     :::image type="content" source="media/streaming-connector-virtual-network-on-premises-support/create-virtual-network.png" alt-text="Screenshot of showing the first step of creating virtual network." lightbox="media/streaming-connector-virtual-network-on-premises-support/create-virtual-network.png":::
 
-    You can reuse an existing Azure virtual network in this region. Make sure that your network doesn't conflict with both the primary and secondary IP address ranges that the connector system infrastructure uses. For details, see step 4.  
+    You can reuse an existing Azure virtual network in this region. Ensure that your network doesn't conflict with both the primary and secondary IP address ranges that the connector system infrastructure uses. For details, see step 4.  
 
 2. Navigate to the **Subnets** tab under your virtual network resource to prepare the subnet. 
 3. You can either select an existing subnet to edit or create a new one.
