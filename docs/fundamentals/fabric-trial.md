@@ -264,7 +264,7 @@ If you don't already have an assigned Power BI [Premium Per User (PPU)](/power-b
 
 #### Why can't I start a trial?
 
-Unfortunately, due to a high volume of Fabric trial capacity misuse, the availability of Fabric trial capacities and the size of Fabric trial capacities is not guaranteed. The ability to get a Fabric trial capacity depends on multiple factors including
+Unfortunately, due to a high volume of Fabric trial capacity misuse, the availability of Fabric trial capacities and the size of Fabric trial capacities are not guaranteed. The ability to get a Fabric trial capacity depends on multiple factors, including:
 * whether the Fabric admin for the tenant has disabled Fabric trial capacities
 * whether the tenant has reached its limit for concurrent trial capacities
 * whether the initiating user had previously had a Fabric trial capacity
