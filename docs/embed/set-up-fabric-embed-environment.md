@@ -50,7 +50,7 @@ Your JavaScript or TypeScript application needs a Microsoft Entra ID app registr
 1. Fill in the following fields:
 
    * **Name** - Give your application a name.
-   * **Supported account type** - Select who can use the application. Select *Accounts in this organizational directory only* for single tenant apps, or *Accounts in any organizational directory* for cross-tenant scenarios.
+   * **Supported account type** - Select *Accounts in this organizational directory only* for this same-organization embedding scenario. For supported user access and embedding scenarios, see [Limitations for Microsoft Fabric Embed](what-is-fabric-embed.md#limitations-for-microsoft-fabric-embed).
 
 1. (Optional) In the **Redirect URI** box, add a redirect URL.
 1. Select **Register**. After your app is registered, you're directed to your app's overview page, where you can obtain the **Application ID**. Copy and save the **Application ID** and all information in the **Summary** box for later use. Your Microsoft Fabric Embed environment is ready to use.
