@@ -1,8 +1,8 @@
 ---
 title: "Tutorial: Run Snowflake SQL with Apache Airflow jobs"
 description: Learn how to install the public Apache Airflow Snowflake provider, configure a secure Snowflake connection, and run SQL from an Apache Airflow job in Microsoft Fabric.
-author: makromer
-ms.author: makromer
+author: conxu-ms
+ms.author: conxu
 ms.topic: tutorial
 ms.date: 09/15/2026
 ms.service: fabric
