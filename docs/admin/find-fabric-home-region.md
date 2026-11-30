@@ -1,8 +1,8 @@
 ---
 title: Find your Fabric home region
 description: Learn how to find what your Fabric home region is.
-author: msmimart
-ms.author: mimart
+author: naamatsafrir
+ms.author: naamatsafrir
 ms.topic: overview
 ms.custom: sfi-image-nochange
 ms.date: 08/04/2025

@@ -3,8 +3,8 @@ title: Set conditions for a rule
 description: Include file with instructions to add conditions for a rule in a Fabric activator. 
 ms.topic: include
 ms.date: 05/12/2026
-author: spelluru
-ms.author: spelluru
+author: galir
+ms.author: garezni
 ms.service: fabric
 ms.subservice: rti-eventstream
 ---

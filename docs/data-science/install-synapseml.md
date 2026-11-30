@@ -2,8 +2,8 @@
 title: Install a different version of SynapseML on Microsoft Fabric
 description: Install a different version of SynapseML in a Microsoft Fabric notebook by using the %%configure magic command.
 ms.topic: how-to
-ms.author: scottpolly
-author: s-polly
+ms.author: deevij
+author: der5
 ms.reviewer: scottpolly
 reviewer: s-polly
 ms.date: 05/14/2026

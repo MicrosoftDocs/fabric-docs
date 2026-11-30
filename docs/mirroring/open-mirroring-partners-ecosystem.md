@@ -57,6 +57,12 @@ Open mirroring with Informatica enables near real-time replication to a mirrored
 For more information on Informatica, see [Using open mirroring to replicate data to Microsoft Fabric OneLake](https://docs.informatica.com/integration-cloud/data-ingestion-and-replication/current-version/database-ingestion-and-replication/database-ingestion-and-replication-targets---preparation-and-usa/microsoft-fabric-onelake-targets/using-open-mirroring-to-replicate-data-to-microsoft-fabric-onela.html).
 
 
+## Kanerika
+
+Kanerika's QAD Accelerator uses open mirroring to replicate data from QAD ERP on Progress OpenEdge into Microsoft Fabric OneLake for analytics.
+
+For more information, see [Kanerika’s QAD to Microsoft Fabric mirroring services](https://kanerika.com/services/qad-to-microsoft-fabric-mirroring/).
+
 ## MongoDB
 
 MongoDB integrated with open mirroring for a solution to bring operational data from MongoDB Atlas to Microsoft Fabric for Big data analytics, AI and BI, combining it with the rest of the data estate of the enterprise. Once mirroring is enabled for a MongoDB Atlas collection, the corresponding table in OneLake is kept in sync with the changes in source MongoDB Atlas collection, unlocking opportunities of varied analytics and AI and BI in near real-time.

@@ -1,8 +1,8 @@
 ---
 title: Include file for creating a Private Link service
 description: Include file for creating a Private Link service.
-author: msmimart
-ms.author: mimart
+author: teddyberco
+ms.author: tebercov
 ms.topic: include
 ms.date: 08/13/2025
 ---

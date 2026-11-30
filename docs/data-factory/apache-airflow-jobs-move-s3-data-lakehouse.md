@@ -1,8 +1,8 @@
 ---
 title: "Tutorial: Move data from Amazon S3 to a Microsoft Fabric Lakehouse using Apache Airflow"
 description: Build an Apache Airflow DAG that triggers a Fabric copy job to move large datasets from Amazon S3 to a Microsoft Fabric lakehouse without routing data through Airflow workers.
-author: makromer
-ms.author: makromer
+author: conxu-ms
+ms.author: conxu
 ms.topic: tutorial
 ms.date: 06/01/2026
 ms.service: fabric

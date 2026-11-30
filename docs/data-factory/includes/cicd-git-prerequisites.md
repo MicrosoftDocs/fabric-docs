@@ -1,8 +1,8 @@
 ---
 title: CI/CD Git integration prerequisites include
 description: Shared prerequisites for Git integration in Fabric Data Factory CI/CD articles.
-author: whhender
-ms.author: whhender
+author: conxu-ms
+ms.author: conxu
 ms.topic: include
 ms.date: 06/10/2025
 ---

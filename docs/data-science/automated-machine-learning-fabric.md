@@ -2,8 +2,8 @@
 title: AutoML in Fabric concepts
 description: Use AutoML in Fabric to automate the ML workflow
 ms.topic: overview
-ms.author: scottpolly
-author: s-polly
+ms.author: deevij
+author: der5
 ms.reviewer: scottpolly
 reviewer: s-polly
 ms.date: 09/10/2025

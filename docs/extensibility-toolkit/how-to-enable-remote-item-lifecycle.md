@@ -2,7 +2,7 @@
 title: Enable Item Lifecycle Notifications
 description: Learn how to enable notifications for item lifecycle events in your Fabric workload, including operations from public APIs, CI/CD, and platform-controlled flows.
 
-ms.author: billmath
+ms.author: anoopachuta
 ms.topic: how-to
 ms.custom:
 ms.date: 12/15/2025

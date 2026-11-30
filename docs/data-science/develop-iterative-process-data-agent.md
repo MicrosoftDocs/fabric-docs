@@ -1,8 +1,8 @@
 ---
 title: Adopting an iterative process for improving your data agent
 description: Learn how to adopt an iterative process for improving your data agent.
-ms.author: scottpolly
-author: s-polly
+ms.author: deevij
+author: der5
 ms.reviewer: midesa
 ms.topic: best-practice
 ms.date: 06/12/2025

@@ -1,8 +1,8 @@
 ---
 title: "Manage Fabric identities"
 description: "Learn how to view, understand info, and manage Fabric identities as a Fabric administrator."
-author: msmimart
-ms.author: mimart
+author: naamatsafrir
+ms.author: naamatsafrir
 ms.topic: how-to
 ms.date: 09/01/2026
 ai-usage: ai-assisted

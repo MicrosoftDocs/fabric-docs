@@ -1,8 +1,8 @@
 ---
 title: View audit logs
 description: Learn how to view Power BI audit logs in the Microsoft Purview compliance portal.
-author: msmimart
-ms.author: mimart
+author: naamatsafrir
+ms.author: naamatsafrir
 ms.custom:
   - admin-portal
 ms.topic: how-to
