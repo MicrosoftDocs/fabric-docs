@@ -3,7 +3,7 @@ title: Automate Git integration by using APIs
 description: Learn how to automate Git integration in the Microsoft Fabric Application lifecycle management (ALM) tool, by using APIs and Azure DevOps or GitHub.
 ms.reviewer: Pierre, NimrodShalit
 ms.topic: concept-article
-ms.date: 09/24/2026
+ms.date: 11/30/2026
 ai-usage: ai-assisted
 ms.search.form: Git integration automation, Git integration APIs, Azure DevOps integration, GitHub integration
 #customer intent: As developer, I want to learn how to automate Git integration in the Microsoft Fabric Application lifecycle management (ALM) tool, so that I can simplify continuous integration and continuous delivery (CI/CD) of my content.
@@ -324,8 +324,11 @@ For the complete script, see [Commit all changes to Git](https://github.com/micr
 
 1. Log into Git and get authentication.
 1. Connect to workspace.
-1. Call the [Commit to Git](/rest/api/fabric/core/git/commit-to-git) REST API.
-1. Get the Long Running OperationId for polling the status of the operation.
+1. Call the [Get Status](/rest/api/fabric/core/git/get-status) API to check the state of the workspace before you commit.
+    * If no item has a `workspaceChange` value other than `None`, there's nothing to commit. Stop here. Calling commit anyway fails with the `NoChangesToCommit` error.
+    * If `workspaceHead` is different from `remoteCommitHash`, the connected branch has commits that the workspace doesn't have yet. Stop and [update the workspace from Git](#update-from-git) first. Calling commit anyway fails with the `CommitFailedDueToIncomingChanges` error.
+1. Call the [Commit to Git](/rest/api/fabric/core/git/commit-to-git) REST API. Pass the `workspaceHead` value from Get Status in the request body. If the workspace changes between the two calls, the commit fails with `WorkspaceHeadMismatch` instead of committing an unexpected state.
+1. Get the Long Running OperationId and [poll the status of the operation](#monitor-the-progress-of-long-running-operations) until it succeeds or fails.
 
 ### Selective Commit
 
@@ -335,9 +338,14 @@ For the complete script, see [Commit select changes to Git](https://github.com/m
 
 1. Log into Git and get authentication.
 1. Connect to workspace.
-1. Call the [Get status](/rest/api/fabric/core/git/get-status) API to see which items workspace were changed.
-1. Select the specific items to commit.
-1. Call the [Commit to Git](/rest/api/fabric/core/git/commit-to-git) API to commit the selected changes from the workspace to the connected remote branch.
+1. Call the [Get status](/rest/api/fabric/core/git/get-status) API to see which workspace items changed.
+    * If `workspaceHead` is different from `remoteCommitHash`, stop and [update the workspace from Git](#update-from-git) first.
+1. Select the specific items to commit. Include only items whose `workspaceChange` value isn't `None`. If none of the items you want to commit changed, there's nothing to commit. Stop here.
+1. Call the [Commit to Git](/rest/api/fabric/core/git/commit-to-git) API to commit the selected changes from the workspace to the connected remote branch. Pass the `workspaceHead` value from Get Status in the request body.
+1. Get the Long Running OperationId and [poll the status of the operation](#monitor-the-progress-of-long-running-operations) until it succeeds or fails.
+
+> [!TIP]
+> Before you commit, make sure your Git credentials are configured. For more information, see [Check your Git credentials](#check-your-git-credentials).
 
 ### Monitor the progress of long running operations
 
@@ -352,6 +360,61 @@ In order to [connect](/rest/api/fabric/core/git/connect) to a Git repository or 
 
 * [Create a new connection](#create-a-new-connection-that-stores-your-git-credentials) with your Git provider credentials
 * [Use an existing connection](#get-a-list-of-existing-connections) that you have permissions for.
+
+### Check your Git credentials
+
+Git credentials are configured per user (or per service principal) for each workspace. A user who didn't connect the workspace starts with no Git credentials (`None`), even when the workspace uses Azure DevOps single sign-on. Before you call Get Status, Commit to Git, or Update From Git, call the [Get My Git Credentials](/rest/api/fabric/core/git/get-my-git-credentials) API to check that the caller's credentials are configured.
+
+#### Sample request
+
+```http
+GET https://api.fabric.microsoft.com/v1/workspaces/{workspaceId}/git/myGitCredentials
+```
+
+#### Sample response
+
+```json
+{
+  "source": "ConfiguredConnection",
+  "connectionId": "3f2504e0-4f89-11d3-9a0c-0305e82c3301"
+}
+```
+
+The `source` value tells you how the credentials are configured:
+
+| Source | Meaning | What to do |
+|--------|---------|------------|
+| `Automatic` | Fabric uses the caller's Microsoft Entra identity to access Azure DevOps. | Nothing. You can commit and update. |
+| `ConfiguredConnection` | The caller uses the connection in `connectionId`. | Nothing, as long as the connection's credentials are still valid. If they aren't, [fix your Git credentials](#fix-your-git-credentials). |
+| `None` | The caller has no Git credentials for this workspace. | [Fix your Git credentials](#fix-your-git-credentials). |
+
+If the caller's credentials are `None`, Git API calls such as Get Status and Commit to Git fail with the `GitCredentialsNotConfigured` error. If the credentials in the connection are expired or revoked, for example an expired personal access token or service principal secret, the call fails with the `ProviderAuthenticationFailed` error.
+
+### Fix your Git credentials
+
+To fix either error, call the [Update My Git Credentials](/rest/api/fabric/core/git/update-my-git-credentials) API to set the caller's Git credentials for the workspace. Set `source` to one of these values:
+
+* `Automatic`: for Azure DevOps with a user identity (single sign-on). No `connectionId` is needed. `Automatic` isn't supported for GitHub or for service principals.
+* `ConfiguredConnection`: with a `connectionId` from a [new](#create-a-new-connection-that-stores-your-git-credentials) or [existing](#get-a-list-of-existing-connections) connection with valid credentials. If the connection's credentials expired, you can also update the credentials in the connection itself.
+
+#### Sample request
+
+```http
+PATCH https://api.fabric.microsoft.com/v1/workspaces/{workspaceId}/git/myGitCredentials
+
+{
+  "source": "ConfiguredConnection",
+  "connectionId": "3f2504e0-4f89-11d3-9a0c-0305e82c3301"
+}
+```
+
+For Azure DevOps single sign-on, use this request body instead:
+
+```json
+{
+  "source": "Automatic"
+}
+```
 
 ### Create a new connection that stores your Git credentials
 
