@@ -1,15 +1,20 @@
 ---
 title: Create a Database Connection for Collaboration in a Plan
 description: Learn how to create and share database connections in a plan for multiuser collaboration.
-ms.date: 04/30/2026
+ms.date: 11/28/2026
 ms.topic: how-to
 ---
 
-# Create a database connection for collaboration in a plan
+# Create a database connection for collaboration in a plan (soon to be deprecated)
 
 This article explains how to create a database connection to enable multiuser collaboration on plan items.
 
 This connection is optional and allows other users to comment and collaborate on a plan that you create.
+
+> [!NOTE]
+> The database connection for collaboration isn't required for new plan items created after you enable OneLake storage, or for existing items after you migrate them to OneLake.
+>
+> During preview, existing items that haven't been migrated still use the database connection for collaboration. At general availability (GA), this connection will be deprecated and all plan item metadata will be automatically stored in OneLake. To learn more, see [OneLake enablement](./onelake-enablement-tenant-setting.md).
 
 ## Prerequisites
 
