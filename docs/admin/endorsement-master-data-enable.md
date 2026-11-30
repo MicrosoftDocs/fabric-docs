@@ -1,8 +1,8 @@
 ---
 title: "Enable master data endorsement"
 description: "This article shows Microsoft Fabric administrators how to enable master data endorsement on their tenant."
-author: msmimart
-ms.author: mimart
+author: naamatsafrir
+ms.author: naamatsafrir
 ms.subservice: governance
 ms.topic: how-to
 ms.date: 07/11/2024

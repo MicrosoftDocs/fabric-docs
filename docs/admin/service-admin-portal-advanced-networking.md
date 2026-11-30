@@ -1,8 +1,8 @@
 ---
 title: Overview of advanced networking settings
 description: Learn how to configure advanced networking admin settings in Fabric.
-author: msmimart
-ms.author: mimart
+author: naamatsafrir
+ms.author: naamatsafrir
 ms.custom:
   - tenant-setting
 ms.topic: concept-article

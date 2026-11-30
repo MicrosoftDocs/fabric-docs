@@ -1,8 +1,8 @@
 ---
 title: Capacity reassignment restrictions and common issues
 description: Learn about restrictions and common issues when reassigning workspaces to different capacities in Microsoft Fabric.
-author: msmimart
-ms.author: mimart
+author: naamatsafrir
+ms.author: naamatsafrir
 ms.custom: admin-portal
 ms.topic: overview
 ms.date: 01/30/2026

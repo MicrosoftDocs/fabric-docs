@@ -1,8 +1,8 @@
 ﻿---
 title: Understand Microsoft Fabric admin roles
 description: This article explains the Microsoft Fabric admin roles.
-author: msmimart
-ms.author: mimart
+author: naamatsafrir
+ms.author: naamatsafrir
 ms.topic: concept-article
 ms.custom:
   - has-azure-ad-ps-ref
