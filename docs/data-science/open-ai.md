@@ -4,8 +4,8 @@ description: Use Azure OpenAI Service to solve a large number of natural languag
 ms.topic: how-to
 ms.custom: dev-focus
 ai-usage: ai-assisted
-ms.author: scottpolly
-author: s-polly
+ms.author: deevij
+author: der5
 ms.reviewer: scottpolly
 reviewer: s-polly
 ms.date: 06/30/2025

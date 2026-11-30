@@ -1,8 +1,8 @@
 ﻿---
 title: Fabric region availability
 description: Learn about Microsoft Fabric region availability, including details about the workloads and features supported in each region and how home region impacts access.
-author: msmimart
-ms.author: mimart
+author: naamatsafrir
+ms.author: naamatsafrir
 ms.custom:
   - references_regions
 ms.topic: overview

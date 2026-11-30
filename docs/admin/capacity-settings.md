@@ -1,8 +1,8 @@
 ---
 title: Manage your Fabric capacity
 description: Learn how to manage your Microsoft Fabric capacity and understand that different settings that are available to you.
-author: msmimart
-ms.author: mimart
+author: naamatsafrir
+ms.author: naamatsafrir
 ms.topic: how-to
 ms.date: 03/06/2026
 ai-usage: ai-assisted

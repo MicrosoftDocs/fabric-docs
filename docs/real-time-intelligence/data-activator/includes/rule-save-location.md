@@ -3,8 +3,8 @@ title: Set location for a rule
 description: Include file with instructions to add location for a rule in a Fabric activator. 
 ms.topic: include
 ms.date: 02/27/2026
-author: spelluru
-ms.author: spelluru
+author: galir
+ms.author: garezni
 ms.service: fabric
 ms.subservice: rti-eventstream
 ---

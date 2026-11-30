@@ -1,8 +1,8 @@
 ---
 title: Data agent configurations
 description: Overview of the various configurations for the data agent.
-ms.author: scottpolly
-author: s-polly
+ms.author: deevij
+author: der5
 ms.reviewer: midesa
 ms.topic: concept-article
 ms.date: 08/31/2026

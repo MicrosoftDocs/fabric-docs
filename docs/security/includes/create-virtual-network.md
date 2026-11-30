@@ -1,8 +1,8 @@
 ---
 title: Include file for creating a virtual network
 description: Include file for creating a virtual network.
-author: msmimart
-ms.author: mimart
+author: teddyberco
+ms.author: tebercov
 ms.topic: include
 ms.date: 08/13/2025
 ---

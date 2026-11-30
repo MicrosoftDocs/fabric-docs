@@ -7,7 +7,7 @@ ms.reviewer: alpowers, mibruhje, oaladekomo
 ms.topic: concept-article
 ms.custom: fabric-cat
 ms.collection: ce-skilling-ai-copilot
-ms.date: 08/12/2026
+ms.date: 11/26/2026
 ms.update-cycle: 180-days
 ai-usage: ai-assisted
 ---
@@ -263,6 +263,15 @@ Eligibility for another trial isn't guaranteed, and Microsoft might restrict rep
 If you don't already have an assigned Power BI [Premium Per User (PPU)](/power-bi/enterprise/service-premium-per-user-faq) license, you receive a Power BI [Individual Trial](/power-bi/fundamentals/service-self-service-signup-purchase-for-power-bi?tabs=trial#start-a-trial) when initiating a Fabric trial capacity. This individual trial enables you to perform the actions and use the features that a PPU license enables. Your Account manager still displays the nontrial licenses assigned to you. But in order to make full use of Fabric, your Fabric trial capacity comes with a complementary Power BI Individual trial.
 
 #### Why can't I start a trial?
+
+Unfortunately, due to a high volume of Fabric trial capacity misuse, the availability of Fabric trial capacities and the size of Fabric trial capacities are not guaranteed. The ability to get a Fabric trial capacity depends on multiple factors, including:
+* whether the Fabric admin for the tenant has disabled Fabric trial capacities
+* whether the tenant has reached its limit for concurrent trial capacities
+* whether the initiating user had previously had a Fabric trial capacity
+* the commercial & usage history of the tenant
+* the requested Azure region (Fabric trial capacities are not available in all regions)
+
+As a result, newly created Entra tenants may not be eligible for Fabric trial capacity or may be limited to smaller F4 sized trial capacities. Customers wanting to evaluate Fabric for potential purchase who are blocked can work with their Microsoft Account Team to request enablement. If you do not have a Microsoft Account Team, you can reach out via [Contact Azure Sales](https://azure.microsoft.com/contact/). For students and professionals looking for a personal environment for learning and/or preparing for certification, options include [Azure free account](https://azure.microsoft.com/pricing/purchase-options/azure-account-b) or [Azure for students](https://azure.microsoft.com/resources/students/#tab-azure-for-students) in conjunction with [Fabric capacity pause/resume](../enterprise/pause-resume.md) at low hourly PayGo prices. See [Microsoft Fabric pricing](https://azure.microsoft.com/pricing/details/microsoft-fabric/).
 
 If you don't see the **Start trial** button in your Account manager:
 

@@ -2,8 +2,8 @@
 title: Use AutoML (Python)
 description: Use AutoML APIs in Fabric to automate the ML workflow
 ms.topic: overview
-ms.author: scottpolly
-author: s-polly
+ms.author: deevij
+author: der5
 ms.reviewer: scottpolly
 reviewer: s-polly
 ms.date: 07/22/2026

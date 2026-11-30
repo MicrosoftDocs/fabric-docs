@@ -4,8 +4,8 @@ description: Use SynapseML and Foundry Tools for multivariate anomaly detection.
 ms.topic: how-to
 ms.custom: sfi-ropc-nochange, dev-focus
 ai-usage: ai-assisted
-ms.author: scottpolly
-author: s-polly
+ms.author: deevij
+author: der5
 ms.reviewer: scottpolly
 reviewer: s-polly
 ms.date: 03/03/2026

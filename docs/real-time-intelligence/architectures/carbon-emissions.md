@@ -2,8 +2,8 @@
 title: Carbon emissions management reference architecture
 description: Reference architecture for building comprehensive carbon emissions management solutions using Microsoft Fabric Real-Time Intelligence for real-time emissions monitoring, carbon market intelligence, and environmental compliance analytics.
 ms.reviewer: bisiadele
-ms.author: v-hzargari 
-author: hzargari-ms
+ms.author: oronkaiser 
+author: oronkaiser-msft-nonemu
 ms.topic: example-scenario
 ms.subservice: rti-core
 ms.date: 02/12/2026

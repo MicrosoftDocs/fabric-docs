@@ -1,8 +1,8 @@
 ---
 title: Template app admin settings
 description: Learn how to configure Power BI template app admin settings in Fabric.
-author: msmimart
-ms.author: mimart
+author: naamatsafrir
+ms.author: naamatsafrir
 ms.custom:
   - tenant-setting
 ms.topic: how-to
