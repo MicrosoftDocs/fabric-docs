@@ -4,8 +4,8 @@ description: Learn the prerequisites for using Eventstream workspace monitoring 
 #customer intent: As a Fabric workspace admin, I want to know the prerequisites for using Eventstream workspace monitoring so that I can prepare my workspace and eventstreams for monitoring.
 ms.topic: include
 ms.date: 08/24/2026
-author: spelluru
-ms.author: spelluru
+author: skommajo
+ms.author: skommajosula
 ms.service: fabric
 ms.subservice: rti-eventstream
 ai-usage: ai-assisted

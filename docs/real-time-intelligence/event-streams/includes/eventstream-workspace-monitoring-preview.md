@@ -1,8 +1,8 @@
 ---
 title: Eventstream workspace monitoring preview notice
 description: Preview notice for Eventstream workspace monitoring articles.
-author: spelluru
-ms.author: spelluru
+author: skommajo
+ms.author: skommajosula
 ms.date: 08/24/2026
 ms.topic: include
 ms.service: fabric
