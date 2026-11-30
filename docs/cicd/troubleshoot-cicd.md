@@ -4,7 +4,7 @@ description: Troubleshoot problems with deployment pipelines, the Fabric Applica
 ms.reviewer: NimrodShalit
 ms.topic: troubleshooting
 ms.custom: sfi-image-nochange
-ms.date: 09/23/2026
+ms.date: 11/30/2026
 ms.search.form: Deployment pipelines troubleshooting, View deployment pipeline, Deployment pipelines operations, Deployment rules, Deployment plan
 ---
 
@@ -61,6 +61,22 @@ To understand the considerations and limitations of various lifecycle management
 **Cause**: Your git provider limits the number of Git actions you can perform in a given amount of time. The rate limit can be reached either by performing a large number of Git operations, or by executing operations that involve a large number of items. For information about GitHub rate limits, see [About primary rate limits](https://docs.github.com/rest/using-the-rest-api/rate-limits-for-the-rest-api#about-primary-rate-limits). For Azure DevOps limits, see [Rate and usage limits](/azure/devops/integrate/concepts/rate-limits).
 
 **Solution**: Wait the amount of time specified in the error message, and then try again. If you continue to see this error, contact your Git provider for more information.
+
+#### Git API error: GitCredentialsNotConfigured
+
+**Description of problem**: When I call a Git API, such as Get Status or Commit to Git, the call fails with the `GitCredentialsNotConfigured` error.
+
+**Cause**: Git credentials are configured per user (or per service principal) for each workspace. The caller has no Git credentials for this workspace. A user who didn't connect the workspace starts with no Git credentials, even when the workspace uses Azure DevOps single sign-on.
+
+**Solution**: Call the [Update My Git Credentials](/rest/api/fabric/core/git/update-my-git-credentials) API once for the workspace. For Azure DevOps with a user identity, set `source` to `Automatic`. For GitHub, service principals, or a stored connection, set `source` to `ConfiguredConnection` and pass a `connectionId`. For more information, see [Check your Git credentials](./git-integration/git-automation.md#check-your-git-credentials).
+
+#### Git API error: ProviderAuthenticationFailed
+
+**Description of problem**: When I call a Git API, such as Commit to Git or Update From Git, the call fails with the `ProviderAuthenticationFailed` error.
+
+**Cause**: Fabric couldn't authenticate to your Git provider with the caller's Git credentials. Usually, the credentials stored in the connection expired or were revoked, for example an expired personal access token or service principal secret.
+
+**Solution**: Update the credentials in the connection, or call the [Update My Git Credentials](/rest/api/fabric/core/git/update-my-git-credentials) API with a connection that has valid credentials. For more information, see [Fix your Git credentials](./git-integration/git-automation.md#fix-your-git-credentials).
 
 ### Connect issues
 
@@ -165,6 +181,30 @@ Review the diff to confirm that only dependency paths were adjusted and that no 
 
 **Cause**: The total size of files to commit is limited to 50 MB.  
 **Solution**: If you're trying to commit several items at once, consider committing them in smaller batches. If your commit contains one item with many files, contact <a href="https://support.fabric.microsoft.com/" target="_blank">support</a>.
+
+#### Commit API error: NoChangesToCommit
+
+**Description of problem**: When I call the Commit to Git API, the call fails with the `NoChangesToCommit` error.
+
+**Cause**: The workspace has no uncommitted changes, or none of the items you selected for a selective commit have changes.
+
+**Solution**: Before you commit, call the [Get Status](/rest/api/fabric/core/git/get-status) API. Commit only if the `changes` list contains items whose `workspaceChange` isn't `None`. For a selective commit, include only those items. For more information, see [Commit all](./git-integration/git-automation.md#commit-all).
+
+#### Commit API error: CommitFailedDueToIncomingChanges or WorkspaceHeadMismatch
+
+**Description of problem**: When I call the Commit to Git API, the call fails with the `CommitFailedDueToIncomingChanges` or `WorkspaceHeadMismatch` error.
+
+**Cause**: The Git branch has commits that the workspace doesn't have yet. You can't commit until the workspace is up to date with the branch.
+
+**Solution**: Call the [Get Status](/rest/api/fabric/core/git/get-status) API. If `workspaceHead` differs from `remoteCommitHash`, call the [Update From Git](/rest/api/fabric/core/git/update-from-git) API first, and resolve any conflicts. Then commit, and pass the current `workspaceHead` value in the request. For more information, see [Commit all](./git-integration/git-automation.md#commit-all).
+
+#### Commit API error: DuplicateDisplayNameAndType
+
+**Description of problem**: When I commit to Git, the commit fails with the `DuplicateDisplayNameAndType` error.
+
+**Cause**: The commit would create two items with the same display name and item type in the connected Git folder.
+
+**Solution**: Rename one of the items in the workspace so that each item has a unique display name for its type, and then commit again.
 
 ### Update issues
 
