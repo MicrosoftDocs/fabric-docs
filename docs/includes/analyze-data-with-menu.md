@@ -1,8 +1,8 @@
 ---
 title: Include file for Analyze data with menu
 description: Include file for Analyze data with menu.
-author: spelluru
-ms.author: spelluru
+author: diberry
+ms.author: diberry
 ms.reviewer: tzgitlin, salilkanade, wiassaf
 ms.topic: include
 ms.date: 05/04/2026
