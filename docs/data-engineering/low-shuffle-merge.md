@@ -6,8 +6,8 @@ ms.reviewer: milescole
 ms.topic: reference
 ms.subservice: spark
 ms.date: 05/18/2026
-author: milescole
-ms.author: milescole
+author: vsarad
+ms.author: vijaykris
 ---
 
 # Low shuffle merge optimization on Delta tables
