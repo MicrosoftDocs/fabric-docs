@@ -1,8 +1,8 @@
 ---
 title: Add schema object descriptions to a Microsoft Fabric data agent (preview)
 description: Learn how to add descriptions for schema objects in a Fabric data agent.
-ms.author: scottpolly
-author: s-polly
+ms.author: deevij
+author: der5
 ms.reviewer: midesa
 ms.topic: how-to
 ms.date: 08/21/2026

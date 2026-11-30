@@ -3,7 +3,7 @@ title: Overview of the backend manifest of a workload for the Fabric Workload De
 description: This article describes the overview and key concepts for the backend manifest definition.
 ms.topic: concept-article
 ms.date: 04/29/2026
-ms.author: billmath
+ms.author: gesaur
 #customer intent: As a developer, I want to understand how to create a backend manifest for a customized Fabric workload so that I can create customized user experiences.
 ---
 

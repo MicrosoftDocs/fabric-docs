@@ -1,8 +1,8 @@
 ---
 title: Fabric data agent scenario (preview)
 description: Learn how to configure a Fabric data agent on the AdventureWorks dataset.
-ms.author: scottpolly
-author: s-polly
+ms.author: deevij
+author: der5
 ms.reviewer: amjafari
 ms.topic: tutorial
 ms.date: 05/12/2026

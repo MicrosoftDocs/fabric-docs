@@ -1,8 +1,8 @@
 ---
 title: Create and manage Real-Time Dashboard parameters
 description: Learn how to create, configure, view, and manage parameters and parameter card indicators in a Real-Time Dashboard in Microsoft Fabric.
-author: spelluru
-ms.author: spelluru
+author: oronkaiser-msft-nonemu
+ms.author: oronkaiser
 ms.reviewer: gabil
 ms.topic: how-to
 ms.subservice: rti-dashboard

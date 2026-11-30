@@ -1,8 +1,8 @@
 ---
 title: Create OneLake shortcuts in a KQL database
 description: Learn how to create a OneLake shortcut in a KQL database to query data from internal and external sources.
-author: spelluru
-ms.author: spelluru
+author: oronkaiser-msft-nonemu
+ms.author: oronkaiser
 ms.reviewer: tzgitlin
 ms.topic: how-to
 ms.subservice: rti-eventhouse

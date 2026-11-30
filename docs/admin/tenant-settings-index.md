@@ -1,8 +1,8 @@
 ---
 title: Tenant settings index
 description: A comprehensive index of Microsoft Fabric tenant settings, including descriptions and links to relevant documentation.
-author: msmimart
-ms.author: mimart
+author: naamatsafrir
+ms.author: naamatsafrir
 ms.topic: reference
 ms.collection: ce-skilling-ai-copilot
 ms.update-cycle: 180-days

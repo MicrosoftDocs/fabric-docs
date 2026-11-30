@@ -1,8 +1,8 @@
 ---
 title: Operation list
 description: This article provides a list of all the operations available in Fabric.
-author: msmimart
-ms.author: mimart
+author: naamatsafrir
+ms.author: naamatsafrir
 ms.topic: reference
 ms.date: 11/12/2026
 ms.custom: msecd-doc-authoring-1032

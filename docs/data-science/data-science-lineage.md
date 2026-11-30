@@ -1,8 +1,8 @@
 ---
 title: Data science lineage
 description: Learn how the Microsoft Fabric lineage view helps you answer questions about data changes and report updates.
-ms.author: scottpolly
-author: s-polly
+ms.author: deevij
+author: der5
 ms.reviewer: scottpolly
 reviewer: s-polly
 ms.topic: concept-article

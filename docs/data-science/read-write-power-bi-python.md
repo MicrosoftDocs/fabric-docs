@@ -2,8 +2,8 @@
 title: Read data from semantic models and write data that semantic models can consume using python
 description: Learn how to read data, metadata, and evaluate measures from semantic models using Python's SemPy library in Microsoft Fabric. 
 #customer intent: As a data scientist, I want to read data from semantic models using Python so that I can analyze and manipulate the data programmatically.
-ms.author: scottpolly
-author: s-polly
+ms.author: deevij
+author: der5
 ms.reviewer: scottpolly
 reviewer: s-polly
 ms.topic: how-to

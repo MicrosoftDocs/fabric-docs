@@ -7,7 +7,7 @@ metadata:
   ms.reviewer: jmaldonado
   ms.subservice: data-warehouse
   ms.topic: faq
-  ms.date: 10/21/2026
+  ms.date: 11/30/2026
 title: |
   Frequently asked questions for Microsoft Fabric mirrored databases from Azure Cosmos DB
 summary: | 
@@ -55,17 +55,16 @@ sections:
   - name: Azure Synapse Link and analytical store
     questions:
       - question: |
-          Is mirroring using Azure Cosmos DB's analytical store?
+          With mirroring, are you deprecating Azure Synapse Link for Azure Cosmos DB?
         answer: |
-          No, mirroring doesn't use the analytical store. Mirroring doesn't affect your transactional workloads or throughput consumption.
+          Deprecation for Azure Synapse Link for Azure Cosmos DB for NoSQL was announced in March 2026 with a planned retirement date for March 2029. Existing workloads will continue to function.
+          New workloads should use Fabric mirroring instead.
+      - question: |
+          Is mirroring using Azure Cosmos DB's analytical store or Azure Synapse Link?
+        answer: |
+          No, mirroring doesn't use the analytical store or Synapse Link. Mirroring doesn't affect your transactional workloads or throughput consumption.
 
           In Azure Cosmos DB, continuous backup is a prerequisite for mirroring. This prerequisite allows Fabric to mirror your data without impacting your transactional workloads or requiring the analytical store.
-      - question: |
-          Is mirroring using Azure Synapse Link for Azure Cosmos DB?
-        answer: |
-          No, mirroring in Fabric isn't related to Azure Synapse Link.
-
-          In Azure Cosmos DB, continuous backup is a prerequisite for mirroring. This prerequisite allows Fabric to mirror your data without impacting your transactional workloads or requiring the analytical store.          
       - question: |
           Does mirroring affect how Azure Synapse Link works with Azure Cosmos DB?
         answer: |
@@ -81,12 +80,15 @@ sections:
       - question: |
           Can I disable analytical store for my Azure Cosmos DB account after using mirroring?
         answer: |
-          Mirroring requires Azure Cosmos DB continuous backup as a prerequisite. Azure Cosmos DB accounts with continuous backup enabled can't disable analytical store. Once you disable analytical store on any collections, you cannot enable continuous backup.
-          This is a temporary limitation.
-      - question: |
-          With mirroring, are you deprecating Azure Synapse Link for Azure Cosmos DB?
-        answer: |
-          No, Azure Synapse Link and Azure Synapse Analytics are still available for your workloads. There are no plans to deprecate these workloads. You can continue to use Azure Synapse Link for your production workloads.
+          Yes. To stop Synapse Link, set the analytical time-to-live (TTL) to `0` on each container. This stops writes to the analytical store. Use the [disable Synapse Link script](https://github.com/AzureCosmosDB/cosmos-fabric-samples/tree/main/disable-synapse-link) to find and update every container that has Synapse Link enabled.
+
+          You can't turn off the account-level analytical store setting on an account that has continuous backup enabled. Mirroring requires continuous backup, so this account setting stays on. It doesn't block you from disabling analytical TTL on your containers.
+
+          > [!IMPORTANT]
+          > Enable continuous backup before you disable analytical TTL on any container. If you disable analytical TTL on a container first, you can't enable continuous backup on the account, and you can't use mirroring.
+
+          > [!WARNING]
+          > Disabling analytical TTL permanently removes access to the existing data in the analytical store. If your analytical TTL is longer than your transactional TTL, move that historical data into Fabric first. For steps, see [Migrate from Azure Synapse Link to Cosmos DB mirroring](azure-cosmos-db-migrate-synapse-link.md).
   - name: Data connections and authentication
     questions:
       - question: |
@@ -146,7 +148,8 @@ sections:
       - question: |
           Does Azure Cosmos DB mirroring work across Azure and Fabric regions?
         answer: |
-          Mirroring is supported across regions but this scenario could result in unexpected network data egress costs and latency. Ideally, match your Fabric capacity to one of your Azure Cosmos DB account's regions. For more information, see [replication limitations](azure-cosmos-db-limitations.md#replication-limitations).
+          Mirroring is supported across regions when using *public endpoints only* but this scenario could result in unexpected network data egress costs and latency. Ideally, match your Fabric capacity to one of your Azure Cosmos DB account's regions. For more information, see [replication limitations](azure-cosmos-db-limitations.md#replication-limitations).
+          For accounts using private endpoints or Virtual Networking, cross-region mirroring is not supported.
       - question: |
           Is mirrored data for Azure Cosmos DB only available using the SQL analytics endpoint?
         answer: |
@@ -277,7 +280,7 @@ sections:
       - question: |
           Does Azure Cosmos DB mirroring support private endpoints?
         answer: |
-          No, private endpoints are currently not supported.
+          Yes, mirroring supports Azure Cosmos DB accounts with private endpoints configured. However, ongoing mirroring traffic uses an internal Microsoft network, not your private endpoint or virtual network data gateway. For setup instructions, see [Configure mirroring for Azure Cosmos DB accounts with network restrictions](azure-cosmos-db-private-network.md).
       - question: |
           Does mirrored data from Azure Cosmos DB ever leave my Fabric tenant?
         answer: |
