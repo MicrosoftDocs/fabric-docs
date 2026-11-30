@@ -1,8 +1,8 @@
 ---
 title: ALM – Variable Library
 description: Learn how to use a variable library with a Plan item to reuse semantic model, SQL database, and connection references.
-author: jagan0506
-ms.author: jagan0506
+author: asifkazi
+ms.author: asifkazi
 ms.service: fabric
 ms.date: 09/30/2026
 ms.topic: how-to
