@@ -2,8 +2,8 @@
 title: Smart Meter Insights Reference Architecture
 description: Reference architecture for building comprehensive smart meter insights solutions using Microsoft Fabric Real-Time Intelligence for real-time meter monitoring, customer analytics, and intelligent grid operations.
 ms.reviewer: bisiadele
-ms.author: v-hzargari 
-author: hzargari-ms
+ms.author: oronkaiser 
+author: oronkaiser-msft-nonemu
 ms.topic: example-scenario
 ms.subservice: rti-core
 ms.date: 02/12/2026
