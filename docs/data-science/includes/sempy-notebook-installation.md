@@ -1,8 +1,8 @@
 ---
 title: Install SemPy Python library in your notebook
 description: Code snippet for installing SemPy in a notebook.
-author: s-polly
-ms.author: scottpolly
+author: der5
+ms.author: deevij
 ms.reviewer: scottpolly
 reviewer: s-polly
 ms.topic: include

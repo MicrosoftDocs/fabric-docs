@@ -2,8 +2,8 @@
 title: Visualize tuning and AutoML trials
 description: Learn how to use the flaml.visualization module to analyze and explore your AutoML and hyperparameter tuning trial results in Microsoft Fabric.
 ms.topic: how-to
-ms.author: scottpolly
-author: s-polly
+ms.author: deevij
+author: der5
 ms.reviewer: scottpolly
 reviewer: s-polly
 ms.date: 07/23/2026

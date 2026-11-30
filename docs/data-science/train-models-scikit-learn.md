@@ -1,8 +1,8 @@
 ---
 title: Train models with scikit-learn in Microsoft Fabric
 description: Learn how to train models with scikit-learn, a popular open-source machine learning framework frequently used for supervised and unsupervised learning.
-ms.author: scottpolly
-author: s-polly
+ms.author: deevij
+author: der5
 ms.reviewer: scottpolly
 reviewer: s-polly
 ms.topic: how-to

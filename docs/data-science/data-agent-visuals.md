@@ -1,8 +1,8 @@
 ---
 title: Get visual responses from a Fabric data agent
 description: Learn how to get visual responses such as charts and graphs from a Fabric data agent.
-ms.author: scottpolly
-author: s-polly
+ms.author: deevij
+author: der5
 ms.reviewer: vimeland
 ms.topic: how-to
 ms.date: 05/08/2026

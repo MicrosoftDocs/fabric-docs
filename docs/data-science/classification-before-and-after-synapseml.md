@@ -2,8 +2,8 @@
 title: Classification tasks using SynapseML
 description: Perform the same classification task with and without SynapseML to compare code complexity and results.
 ms.topic: how-to
-ms.author: scottpolly
-author: s-polly
+ms.author: deevij
+author: der5
 ms.reviewer: scottpolly
 reviewer: s-polly
 ms.date: 05/13/2026

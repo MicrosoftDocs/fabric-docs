@@ -2,8 +2,8 @@
 title: Automated ML in Fabric
 description: Overview of Automated ML in Fabric
 ms.topic: overview
-ms.author: scottpolly
-author: s-polly
+ms.author: deevij
+author: der5
 ms.date: 03/16/2026
 reviewer: s-polly
 ms.reviewer: scottpolly

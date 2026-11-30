@@ -1,7 +1,7 @@
 ---
 title: Git integration and deployment pipelines for ML artifacts
 description: Learn how Microsoft Fabric tracks machine learning experiment and model metadata through Git integration and deployment pipelines.
-ms.author: scottpolly
+ms.author: deevij
 ms.topic: concept-article
 ms.service: fabric
 ms.reviewer: scottpolly

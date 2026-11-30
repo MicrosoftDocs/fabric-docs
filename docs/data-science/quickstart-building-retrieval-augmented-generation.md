@@ -1,7 +1,7 @@
 ---
 title: Build retrieval-augmented generation in Microsoft Fabric
 description: Learn how to build a retrieval-augmented generation (RAG) application in Microsoft Fabric using Azure AI Search and Azure OpenAI Service.
-ms.author: lagayhar
+ms.author: deevij
 ms.reviewer: scottpolly
 ms.date: 09/04/2026
 ms.topic: concept-article
