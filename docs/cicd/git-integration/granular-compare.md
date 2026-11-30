@@ -58,7 +58,7 @@ Use the **Changes** tab to inspect changes made in the workspace and choose what
    inline mode. Use the toggle in the compare dialog to switch between a folder-based view
    and flat list view of workspace items.
 
-   :::image type="content" source="media/granular-compare/compare-new-review.png" alt-text="Screenshot of file-level differences for an item in the compare dialog." lightbox="media/granular-compare/compare-new-review.png":::
+   :::image type="content" source="media/granular-compare/compare-new-review.png" alt-text="Screenshot of a deployment plan's file-level differences, with partial file selection and the Commit dropdown highlighted." lightbox="media/granular-compare/compare-new-review.png":::
 
 4. Select the item-level checkbox to include all of the item's files, or select individual
    file checkboxes to include only those files in the commit. Required system files are
