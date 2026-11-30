@@ -8,7 +8,8 @@ ms.service: fabric
 ms.subservice: cicd
 ms.topic: concept-article
 ms.custom:
-ms.date: 09/01/2026
+ms.date: 11/30/2026
+ai-usage: ai-assisted
 ---
 
 # Compare and commit changes in Fabric
@@ -78,6 +79,26 @@ Use the **Changes** tab to inspect changes made in the workspace and choose what
    Unselected files remain uncommitted, so you can continue working on them and include them
    in a later commit. This lets you commit completed work without waiting for the entire item
    to be ready.
+
+### Commit selected files to a new branch
+
+You can commit selected files to a new branch instead of the connected branch, directly
+from the compare dialog. File-level commit to a new branch is supported for
+[supported items](#items-that-support-file-level-commit) in the **Modified** state.
+
+1. In the compare dialog, select the files you want to commit. Required system files remain selected automatically.
+1. Open the dropdown next to **Commit**, and select **Commit to new branch**.
+1. In the **Create a new branch** dialog, enter a **Branch name**.
+1. Review the warnings, and then select **Create**.
+
+:::image type="content" source="media/granular-compare/file-level-commit-new-branch.png" alt-text="Screenshot of the Create a new branch dialog for a partial file-level commit, with warnings, a Branch name field, and Create and Cancel buttons." lightbox="media/granular-compare/file-level-commit-new-branch.png":::
+
+In this example, the deployment plan has a partial file selection: `/.platform` is
+selected, and `plan.yml` isn't. The dialog warns that unselected changes won't be included
+in the new branch and that a partial commit might leave an item incomplete or invalid.
+
+The new branch isn't connected to a workspace. Your current workspace and connected
+branch remain unchanged.
 
 ### Keep file selections for a later commit
 
@@ -160,7 +181,6 @@ For more information, see [Automatically generated system files](source-code-for
 - The compare dialog doesn't display the contents of binary files or files larger than 1 MB.
 - Git status can detect an encoding-only change, such as a file manually uploaded to Git with a different encoding, even when the compare dialog doesn't display a difference.
 - File-level commit is available only for [supported items](#items-that-support-file-level-commit) in the **Modified** state.
-- Commit to another branch from the compare code experience isn't supported, including when the source control pane contains a partial selection.
 
 ## Related content
 
