@@ -2,7 +2,7 @@
 title: HowTo - Enable Remote Endpoints for Custom Items
 description: Learn how to configure remote service endpoints for your custom Fabric items to enable job execution and backend processing.
 
-ms.author: billmath
+ms.author: anoopachuta
 ms.topic: how-to
 ms.custom:
 ms.date: 02/12/2026
