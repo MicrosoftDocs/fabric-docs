@@ -318,13 +318,7 @@ items:
               - name: Writeback - Enable writeback in reading mode
                 href: plan/planning-writeback/planning-how-to-enable-writeback-reading-mode.md
               - name: Writeback FAQ
-                href: plan/planning-writeback/writeback-faq.md
-        - name: Security and governance
-          items:    
-              - name: Configure security settings
-                href: plan/planning-how-to-manage-security.md
-              - name: Configure role-based home layouts
-                href: plan/planning-how-to-create-manage-home-layouts.md 
+                href: plan/planning-writeback/writeback-faq.md 
         - name: Format and display
           items:
               - name: Change layouts
@@ -686,7 +680,11 @@ items:
         - name: Plan projects with Gantt charts
           href: plan/intelligence-how-to-create-gantt-chart.md
   - name: Core capabilities
-    items:
+    items:    
+    - name: Security - Configure security settings
+      href: plan/planning-how-to-manage-security.md
+    - name: Security - Configure OneLake security settings
+      href: plan/planning-how-to-manage-onelake-security.md   
     - name: Save analysis with bookmarks
       href: plan/planning-how-to-add-bookmark.md
     - name: Parameters - Create interactive controls
@@ -700,7 +698,11 @@ items:
     - name: Parameters - Create action parameters
       href: plan/resources/best-practices/parameters/how-to-create-action-parameters.md      
     - name: Parameters - Create date parameters
-      href: plan/resources/best-practices/parameters/how-to-create-date-parameters.md    
+      href: plan/resources/best-practices/parameters/how-to-create-date-parameters.md
+    - name: Configure role-based home layouts
+      href: plan/planning-how-to-create-manage-home-layouts.md
+    - name: Dimension ID mapping
+      href: plan/resources/best-practices/how-to-create-dimension-id-mapping.md  
   - name: Resources
     items:
     - name: Roles
@@ -739,8 +741,6 @@ items:
         href: plan/resources/best-practices/semantic-modeling.md
       - name: ALM – Variable Library
         href: plan/alm-variable-library.md
-      - name: Dimension ID mapping
-        href: plan/resources/best-practices/how-to-create-dimension-id-mapping.md
     - name: Troubleshoot
       items:
           - name: Troubleshoot semantic model issues
