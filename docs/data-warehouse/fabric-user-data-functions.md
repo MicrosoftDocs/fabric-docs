@@ -82,8 +82,8 @@ AS EXTERNAL FUNCTION FunctionSetName.hello_fabric;
 For example, a Python `str` return value is typically inferred as `VARCHAR(MAX)`, but if the function always returns a value with a known maximum length, you can explicitly define the return type as `VARCHAR(100)` or another appropriate length to provide more accurate metadata and type information.
 
 > [!IMPORTANT]
-> If you change the function parameters or return type in your Python code,
-> you must recreate the external function using `CREATE OR ALTER FUNCTION`.
+> If you change the function parameters or return type in your Python code, publish the updated Python function first.
+> Then rerun `CREATE OR ALTER FUNCTION` to update the external function's metadata.
 
 ## Use proxy functions in T-SQL queries
 
