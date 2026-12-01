@@ -9,7 +9,7 @@ ms.custom: copy-job
 ai-usage: ai-generated
 ---
 
-# Change data capture from Oracle database using copy job (Preview)
+# Change data capture from Oracle database using copy job
 
 This tutorial describes how to use change data capture (CDC) in copy job to efficiently replicate data changes from an Oracle database to a destination. Oracle CDC leverages LogMiner, a built-in Oracle Database utility that reads online and archived redo log files to capture data changes. This ensures your destination data stays up to date automatically.
 
