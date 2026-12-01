@@ -801,6 +801,8 @@ items:
     items:
     - name: Agent Builder
       href: connectors/agent-builder-overview.md
+    - name: Declarative agent
+      href: connectors/declarative-agent.md
     - name: Copilot Studio
       href: /microsoft-copilot-studio/agents-experience/fabric-iq-connect
     - name: Microsoft Foundry (preview)
