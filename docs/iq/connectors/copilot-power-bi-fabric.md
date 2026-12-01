@@ -77,7 +77,7 @@ The entry point can appear in tenants that have only Pro workspaces. This integr
 Before users can use Microsoft Copilot in Power BI and Fabric:
 
 - A Fabric administrator must enable **Users can use Copilot and other features powered by Azure OpenAI** in the Fabric admin portal.
-- A Fabric administrator must enable the new **Make Microsoft Copilot available in Power BI and Fabric** tenant setting introduced for this preview. The setting is off by default until December 8, 2026, when the default changes to on.
+- A Fabric administrator must enable the new **Users can access Microsoft Copilot available in Power BI and Fabric** tenant setting introduced for this preview. The setting is off by default until December 8, 2026, when the default changes to on.
 - A Microsoft 365 administrator must enable **Fabric data available in Microsoft Copilot**.
 - Users must have permission and licensed access to the Power BI reports, semantic models, and other supported Fabric items they want to use.
 - The tenant and content must meet the [supported-region requirements](#which-regions-are-supported).
@@ -95,7 +95,7 @@ Fabric administrators can make the experience available to their organization.
 1. Sign in to the [Fabric admin portal](https://app.fabric.microsoft.com/admin-portal).
 1. Select **Tenant settings**.
 1. Verify that **Users can use Copilot and other features powered by Azure OpenAI** is enabled for the intended users.
-1. Enable the new **Make Microsoft Copilot available in Power BI and Fabric** tenant setting introduced for this preview. The setting is off by default until December 8, 2026, when the default changes to on. This setting is separate from the existing standalone Power BI Copilot setting.
+1. Enable the new **Users can access Microsoft Copilot available in Power BI and Fabric** tenant setting introduced for this preview. The setting is off by default until December 8, 2026, when the default changes to on. This setting is separate from the existing standalone Power BI Copilot setting.
 1. Apply the setting to the entire organization or to the supported security groups available in the setting.
 1. Select **Apply**.
 
@@ -129,7 +129,7 @@ The transition follows this schedule:
 | --- | --- |
 | November 10, 2026 | An admin center notice announces the deprecation of standalone Power BI Copilot, its replacement by Microsoft Copilot, and the date when Microsoft Copilot becomes on by default. |
 | November 17, 2026 | The Power BI Feature Blog for Microsoft Ignite announces details of the deprecation and the Microsoft Copilot replacement. |
-| December 8, 2026 | The standalone Power BI Copilot tenant setting switches to off by default, and **Make Microsoft Copilot available in Power BI and Fabric** switches to on by default. Administrators can re-enable the standalone setting to continue using those experiences until retirement. |
+| December 8, 2026 | The standalone Power BI Copilot tenant setting switches to off by default, and **Users can access Microsoft Copilot available in Power BI and Fabric** switches to on by default. Administrators can re-enable the standalone setting to continue using those experiences until retirement. |
 | January 15, 2027 | Standalone Power BI Copilot and App Copilot are fully retired. Retirement removes the standalone entry point and the standalone experiences in Power BI Home, Teams, and mobile. |
 
 If you turn off the standalone setting before retirement, the standalone entry point and experiences on Power BI Home, Teams, and mobile are removed. Re-enabling the setting restores those experiences only until January 15, 2027; it doesn't extend the retirement date.
@@ -178,7 +178,7 @@ The following questions cover the transition, licensing, preview availability, b
 | --- | --- |
 | November 10, 2026 | An admin center notice announces the standalone Power BI Copilot deprecation, the Microsoft Copilot replacement, and the date when Microsoft Copilot becomes on by default. |
 | November 17, 2026 | The Power BI Feature Blog for Microsoft Ignite announces details of the transition. |
-| December 8, 2026 | The standalone Power BI Copilot tenant setting switches to off by default. **Make Microsoft Copilot available in Power BI and Fabric** switches to on by default. Administrators can re-enable standalone Power BI Copilot until retirement. |
+| December 8, 2026 | The standalone Power BI Copilot tenant setting switches to off by default. **Users can access Microsoft Copilot available in Power BI and Fabric** switches to on by default. Administrators can re-enable standalone Power BI Copilot until retirement. |
 | January 15, 2027 | Standalone Power BI Copilot and App Copilot retire. The standalone entry point and standalone experiences in Power BI Home, Teams, and mobile are removed. Re-enabling the standalone setting doesn't extend this date. |
 
 For more information, see [Transition from standalone Power BI Copilot](#transition-from-standalone-power-bi-copilot).
@@ -204,10 +204,6 @@ You still need permission and licensed access to the Power BI or Fabric content 
 | Request priority. | Requests might be throttled to prioritize premium users. | Requests receive priority over basic usage. |
 
 Content permissions and licensed access to the underlying Power BI or Fabric content apply to both experiences. For more information, see [Licensing and available capabilities](#licensing-and-available-capabilities).
-
-### Are request failures for basic users resolved?
-
-Some requests from users with basic licenses can fail during the preview. Fixes are planned to roll out shortly; the issue isn't yet resolved for all basic users.
 
 ### How does this integration affect Fabric capacity and billing?
 
