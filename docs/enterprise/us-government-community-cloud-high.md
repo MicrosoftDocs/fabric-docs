@@ -65,7 +65,7 @@ The following table lists the Fabric workloads and items available in GCC High:
 | Governance and security | Sensitivity label and share item |
 | Mirroring | Mirrored Azure SQL Database |
 | Fabric databases | SQL database in Fabric |
-| Power BI | Power BI report, dashboard, scorecard, semantic model, direct Lake on SQL, direct Lake on OneLake, and paginated report |
+| Power BI | Power BI report, dashboard, scorecard, semantic model, direct Lake on SQL, direct Lake on OneLake, paginated report, and org apps |
 | Real-Time Intelligence | KQL queryset, Activator (All integrations points with RTI), eventhouse and KQL database, eventstream, and Real-Time dashboard |
 
 The following table lists the Fabric platform functionality available in GCC High:
@@ -94,7 +94,7 @@ The following limitations apply to Fabric for GCC High:
 - **Mirroring sources** except mirrored Azure SQL Database aren't supported.
 - **Workspace Private Link** isn't supported.
 - **User Data Functions** isn't supported.
-- **Copilot** have partial support. See support Copilot list above for platform availability. 
+- **Copilot** has partial support. See support Copilot list above for platform availability. 
 
 ## FedRAMP High compliance
 
