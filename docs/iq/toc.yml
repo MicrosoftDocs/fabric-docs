@@ -809,5 +809,9 @@ items:
     items:
     - name: Fabric IQ MCP server
       href: connectors/fabric-iq-mcp.md
+    - name: Third-party AI assistants
+      items:
+      - name: ChatGPT
+        href: connectors/openai-chatgpt.md
     - name: Skills for Fabric
       href: ../fundamentals/skills-for-fabric-overview.md?toc=/fabric/iq/toc.json
