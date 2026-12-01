@@ -43,7 +43,13 @@ An app can use different authentication modes for different connections. Review 
 
 1. Open the Fabric app in the service and select **Share**.
 1. Specify the people you want to grant access to.
-1. Review the app permissions and the related items presented by the sharing experience. For delegated connections, these can include semantic models, SQL analytics endpoints for lakehouses, warehouses, and SQL databases in Fabric that aren't child items of the app.
+1. Review the app permissions and the related items presented by the sharing experience. For delegated connections, these can include:
+
+   - Semantic models.
+   - SQL analytics endpoints for lakehouses.
+   - Warehouses.
+   - SQL databases in Fabric that aren't child items of the app.
+
 1. Review the available permissions for each item. Baseline permissions inherent to access are preselected. Select any additional permissions needed for the operations users perform, without granting more access than they need.
 1. Review items you can't share and items you choose not to share. If recipients don't already have the required access, arrange for someone with sharing authority on those items to grant it.
 1. Choose whether to send an email notification, and then complete sharing.
