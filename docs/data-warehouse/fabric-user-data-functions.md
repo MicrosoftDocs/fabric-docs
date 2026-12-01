@@ -443,6 +443,7 @@ The results resemble the following example:
 
 ## Related content
 
+- [External functions](develop-external-functions.md)
 - [Create a user data functions item in Fabric](../data-engineering/user-data-functions/create-user-data-functions-portal.md)
 - [Fabric user data function programming model overview](../data-engineering/user-data-functions/python-programming-model.md)
 - [Service details and limitations of Fabric user data functions](../data-engineering/user-data-functions/user-data-functions-service-limits.md)
