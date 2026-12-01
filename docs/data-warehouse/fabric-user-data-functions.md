@@ -129,8 +129,8 @@ def normalizeText(value: str) -> str:
 After you create a T-SQL proxy function that references a batch-enabled user data function (UDF), Fabric Data Warehouse automatically detects the batch configuration, including the maximum batch size defined by the remote function. When the query pattern supports batching, the query processor groups multiple function invocations into batches and sends them to the remote service for execution instead of issuing individual requests for each row.
 
 > [!IMPORTANT]
-> If you change the `max_batch_size` argument in your Python code, you must recreate the external function
-> using `CREATE OR ALTER FUNCTION` for the new setting to take effect.
+> If you change the `max_batch_size` argument in your Python code, publish the updated Python function first.
+> Then rerun `CREATE OR ALTER FUNCTION` to update the external function's metadata.
 
 ## List user data functions in a warehouse
 
