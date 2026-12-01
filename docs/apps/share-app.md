@@ -43,7 +43,7 @@ An app can use different authentication modes for different connections. Review 
 
 1. Open the Fabric app in the service and select **Share**.
 1. Specify the people you want to grant access to.
-1. Review the app permissions and the related items presented by the sharing experience. Related items can include semantic models, lakehouses, warehouses, and SQL databases in Fabric that aren't child items of the app.
+1. Review the app permissions and the related items presented by the sharing experience. For delegated connections, these can include semantic models, SQL analytics endpoints for lakehouses, warehouses, and SQL databases in Fabric that aren't child items of the app.
 1. Review the available permissions for each item. Baseline permissions inherent to access are preselected. Select any additional permissions needed for the operations users perform, without granting more access than they need.
 1. Review items you can't share and items you choose not to share. If recipients don't already have the required access, arrange for someone with sharing authority on those items to grant it.
 1. Choose whether to send an email notification, and then complete sharing.
@@ -57,6 +57,18 @@ The sharing experience indicates what you're authorized to share, what you can't
 For the app and related items selected for sharing, Fabric grants direct access with the selected permissions. Recipients might already have access through an existing direct grant or another access path. Review their effective permissions instead of assuming that a new app share is their only source of access.
 
 If you choose to send a notification, recipients receive an email with a link to the Fabric app in the service. This link opens the app within the Fabric or Power BI experience, rather than directly at its separate deployed URL.
+
+### Where sharing stops
+
+When you share a Fabric app directly, the grant covers the app and the related items you select in **Share**. It doesn't automatically grant access to other items that those related items depend on. If an operation requires the signed-in user to have access to another item, ask someone with sharing authority on that item to grant the required permissions separately. For an application-authenticated connection, check the app identity's source permissions rather than the recipient's.
+
+For example, sharing a SQL analytics endpoint for delegated access doesn't also grant **Read** on its parent lakehouse. If the recipient doesn't already have **Read** on the lakehouse, someone with sharing authority on the lakehouse must grant it separately.
+
+### Verify access as a recipient
+
+1. Sign in as a recipient and open the shared app. To verify what the share itself grants, use a recipient account without preexisting access to the items you're testing.
+1. Run a specific operation in the app, such as loading data from a lakehouse through its SQL analytics endpoint using delegated authentication. Opening the app alone doesn't confirm that the recipient can use its data.
+1. If the operation fails with a permissions error, check the deployed connection's authentication mode. For delegated authentication, review the recipient's effective permissions on the related item and any separate item the operation requires. After the required permissions are in place, repeat the same operation as the same recipient.
 
 ### Understand direct access before you remove it
 
