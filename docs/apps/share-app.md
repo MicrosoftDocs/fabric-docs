@@ -62,13 +62,13 @@ If you choose to send a notification, recipients receive an email with a link to
 
 When you share a Fabric app directly, the grant covers the app and the related items you select in **Share**. It doesn't automatically grant access to other items that those related items depend on. If an operation requires the signed-in user to have access to another item, ask someone with sharing authority on that item to grant the required permissions separately. For an application-authenticated connection, check the app identity's source permissions rather than the recipient's.
 
-For example, sharing a SQL analytics endpoint for delegated access doesn't also grant **Read** on its parent lakehouse. If the recipient doesn't already have **Read** on the lakehouse, someone with sharing authority on the lakehouse must grant it separately.
+For example, when you share the app and grant access to a related Direct Lake semantic model, the app share doesn't itself grant the recipient access to the underlying lakehouse. If the model's data connection uses single sign-on (SSO), the recipient needs the required source permissions. If the connection uses a fixed identity with SSO disabled, Direct Lake checks that identity's source permissions for queries instead. The recipient still needs access to query the model, but doesn't need a separate lakehouse grant just to query it through that connection. For details, see [Integrate Direct Lake security](../fundamentals/direct-lake-security-integration.md#connection-configuration).
 
 ### Verify access as a recipient
 
 1. Sign in as a recipient and open the shared app. To verify what the share itself grants, use a recipient account without preexisting access to the items you're testing.
-1. Run a specific operation in the app, such as loading data from a lakehouse through its SQL analytics endpoint using delegated authentication. Opening the app alone doesn't confirm that the recipient can use its data.
-1. If the operation fails with a permissions error, check the deployed connection's authentication mode. For delegated authentication, review the recipient's effective permissions on the related item and any separate item the operation requires. After the required permissions are in place, repeat the same operation as the same recipient.
+1. Run a specific operation in the app, such as loading data from the Direct Lake semantic model. Opening the app alone doesn't confirm that the recipient can use its data. A successful model query also doesn't prove the recipient has direct access to the lakehouse.
+1. If the operation fails with a permissions error, check which identity each connection uses. In the Direct Lake example, check the recipient's permissions on the model, then check the source permissions of the identity the model uses to query the lakehouse. After the required permissions are in place, repeat the same operation as the same recipient.
 
 ### Understand direct access before you remove it
 
