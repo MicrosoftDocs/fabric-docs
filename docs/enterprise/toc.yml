@@ -197,6 +197,8 @@ items:
       href: powerbi/service-government-us-signup.md
     - name: Power BI in China
       href: powerbi/regions-power-bi-china-cloud.md
+    - name: Microsoft Fabric for GCC  Medium
+      href: us-government-community-cloud-medium.md
   - name: Premium
     expanded: false
     items:
