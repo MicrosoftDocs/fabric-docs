@@ -3,7 +3,7 @@ title: Monitor Graph Performance
 description: Monitor graph performance in Microsoft Fabric. Learn what factors affect refresh and query speed, how to identify bottlenecks, and what actions to take.
 #customer intent: As a Fabric user, I want to understand graph performance characteristics so that I can identify bottlenecks and keep my graph workloads running efficiently.
 ms.topic: how-to
-ms.date: 09/17/2026
+ms.date: 11/18/2026
 ms.reviewer: wangwilliam
 ai-usage: ai-assisted
 ---
@@ -27,7 +27,6 @@ Several interconnected factors affect graph performance. Diagnose slow refreshes
 
 ### Graph size and complexity
 
-- Graphs with more than 500 million nodes and edges result in unstable performance. For the full list of limits, see [Current limitations](limitations.md).
 - Each additional node type, edge type, and property adds to the data that graph loads during a refresh. Removing unused node types, edge types, and properties from your model reduces refresh time.
 - Dense graphs (many edges per node) increase traversal cost. If most nodes connect to thousands of other nodes, queries that traverse multiple hops become expensive.
 
