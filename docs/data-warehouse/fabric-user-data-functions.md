@@ -81,6 +81,10 @@ AS EXTERNAL FUNCTION FunctionSetName.hello_fabric;
 
 For example, a Python `str` return value is typically inferred as `VARCHAR(MAX)`, but if the function always returns a value with a known maximum length, you can explicitly define the return type as `VARCHAR(100)` or another appropriate length to provide more accurate metadata and type information.
 
+> [!IMPORTANT]
+> If you change the function parameters or return type in your Python code,
+> you must recreate the external function using `CREATE OR ALTER FUNCTION`.
+
 ## Use proxy functions in T-SQL queries
 
 After you create the proxy function, call it from T-SQL like any other user-defined function.
@@ -110,16 +114,7 @@ Batch mode is typically used when the same function is applied to values from on
 
 For example, when a query applies a user data function to every value in a column, Fabric Data Warehouse can group the input values into batches and submit them together for remote processing. The remote service returns a corresponding batch of results, which are then integrated into the query execution pipeline.
 
-To enable batch mode for a user data function:
-
-1. Open the **User data functions** item.
-1. Go to **Library management** > **Settings**.
-1. Turn on **Preview features**.
-
 Set `max_batch_size=900` in the `@udf.function()` decorator to allow the warehouse to send up to 900 input rows in each invocation:
-
-> [!NOTE]
-> The `max_batch_size` argument is available only when the batch-mode preview is enabled.
 
 ```python
 import fabric.functions as fn
@@ -132,6 +127,10 @@ def normalizeText(value: str) -> str:
 ```
 
 After you create a T-SQL proxy function that references a batch-enabled user data function (UDF), Fabric Data Warehouse automatically detects the batch configuration, including the maximum batch size defined by the remote function. When the query pattern supports batching, the query processor groups multiple function invocations into batches and sends them to the remote service for execution instead of issuing individual requests for each row.
+
+> [!IMPORTANT]
+> If you change the `max_batch_size` argument in your Python code, you must recreate the external function
+> using `CREATE OR ALTER FUNCTION` for the new setting to take effect.
 
 ## List user data functions in a warehouse
 
