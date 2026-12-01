@@ -804,7 +804,7 @@ items:
     - name: Copilot Studio
       href: /microsoft-copilot-studio/agents-experience/fabric-iq-connect
     - name: Microsoft Foundry (preview)
-      href: /azure/foundry/agents/how-to/tools/fabric-iq
+      href: connectors/foundry-fabric-iq.md
   - name: Connect MCP clients and developer tools
     items:
     - name: Fabric IQ MCP server
