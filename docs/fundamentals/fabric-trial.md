@@ -60,7 +60,7 @@ Once the trial expires:
 - Access to the trial capacity is revoked.
 - Any workspaces assigned to the trial capacity will be reassigned to Pro and non Power BI Fabric items will no longer be accessible unless the workspace is reassigned to a paid F or P capacity.
 - Non Power BI Fabric items (like notebooks and pipelines) remain in your tenant, but they become inactive until reassigned to a valid capacity.
-- All content remains stored in OneLake for 7 days and can be reactivated by assigning the workspace to a paid Fabric F or Power BI Premium P capacity.
+- All content remains stored in OneLake for 14 days and can be reactivated by assigning the workspace to a paid Fabric F or Power BI Premium P capacity.
 
 For more information, see [ending your trial](#end-a-fabric-trial). If Copilot becomes unavailable after your trial ends, see [Troubleshoot Copilot unavailability after a trial expires](troubleshoot-copilot-unavailable-after-trial.md).
 
@@ -202,7 +202,7 @@ For more information, see [Canceling, expiring, and closing](../enterprise/fabri
 
 ### Cancel the Fabric trial
 
-Capacity admins and Fabric admins can cancel a trial capacity. The user who starts a trial automatically becomes the Capacity administrator for that trial capacity. The Fabric administrator has full access to all Fabric management tasks. All Fabric items (non-Power BI items) in those workspaces become unusable and may be deleted after 7 days. Only the Capacity or Fabric administrator can cancel the Fabric trial capacity.
+Capacity admins and Fabric admins can cancel a trial capacity. The user who starts a trial automatically becomes the Capacity administrator for that trial capacity. The Fabric administrator has full access to all Fabric management tasks. All Fabric items (non-Power BI items) in those workspaces become unusable and may be deleted after 14 days. Only the Capacity or Fabric administrator can cancel the Fabric trial capacity.
 
 One reason to cancel a trial capacity is when the Capacity administrator of a trial capacity leaves the company. Because Microsoft limits the number of trial capacities available per tenant, you might want to remove the unmanaged trial capacity to make room for other users to sign up for a new trial capacity.
 
