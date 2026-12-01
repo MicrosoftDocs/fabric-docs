@@ -801,13 +801,19 @@ items:
     items:
     - name: Agent Builder
       href: connectors/agent-builder-overview.md
+    - name: Declarative agent
+      href: connectors/declarative-agent.md
     - name: Copilot Studio
       href: /microsoft-copilot-studio/agents-experience/fabric-iq-connect
     - name: Microsoft Foundry (preview)
-      href: /azure/foundry/agents/how-to/tools/fabric-iq
+      href: connectors/foundry-fabric-iq.md
   - name: Connect MCP clients and developer tools
     items:
     - name: Fabric IQ MCP server
       href: connectors/fabric-iq-mcp.md
+    - name: Third-party AI assistants
+      items:
+      - name: ChatGPT
+        href: connectors/openai-chatgpt.md
     - name: Skills for Fabric
       href: ../fundamentals/skills-for-fabric-overview.md?toc=/fabric/iq/toc.json
