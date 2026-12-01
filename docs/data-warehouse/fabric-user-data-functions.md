@@ -436,6 +436,7 @@ The results resemble the following example:
 
 ### Troubleshooting tips
 
+- If a function unexpectedly returns NULL instead of a result, it might indicate an execution error. Try rerunning CREATE OR ALTER FUNCTION to synchronize the external function's metadata, including its parameter signature and maximum batch size (max_batch_size), with the Python function.
 - A high `row_call_count` or an `execution_mode` value of `row` can indicate that the function isn't using batch execution. If you expect batching, confirm that the batch-mode preview is enabled and that the function uses the `max_batch_size` argument.
 - Use `external_service_wait_time_ms` and `average_wait_time_ms_per_call` to identify slow external responses. If these values are high while `data_sent_bytes` and `data_received_bytes` are low, the external service response time is likely the primary delay.
 - Large `data_sent_bytes` or `data_received_bytes` values can also increase execution time. Reduce the input or output payload when the function transfers more data than the scenario requires.
