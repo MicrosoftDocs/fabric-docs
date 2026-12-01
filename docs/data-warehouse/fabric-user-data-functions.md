@@ -84,6 +84,7 @@ For example, a Python `str` return value is typically inferred as `VARCHAR(MAX)`
 > [!IMPORTANT]
 > If you change the function parameters or return type in your Python code, publish the updated Python function first.
 > Then rerun `CREATE OR ALTER FUNCTION` to update the external function's metadata.
+> The function execution will fail if the external function's metadata does not match the published Python function's signature.
 
 ## Use proxy functions in T-SQL queries
 
@@ -131,6 +132,7 @@ After you create a T-SQL proxy function that references a batch-enabled user dat
 > [!IMPORTANT]
 > If you change the `max_batch_size` argument in your Python code, publish the updated Python function first.
 > Then rerun `CREATE OR ALTER FUNCTION` to update the external function's metadata.
+> The function execution will fail if the external function's max_batch_size does not match the published Python function's value.
 
 ## List user data functions in a warehouse
 
