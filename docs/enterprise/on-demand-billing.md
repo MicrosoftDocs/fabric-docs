@@ -45,7 +45,7 @@ The following billing categories are available:
 | Data agents | AI query operations. |
 | Data Factory | Dataflow, data movement, pipeline activity, and Apache Airflow job operations. |
 | VNet data gateway | VNet data gateway uptime operations. |
-| Mirroring | Extended capabilities for mirroring billing operations. |
+| Mirroring | [Core mirroring on F0](on-demand-billing-meters-multipliers.md#mirroring-on-f0) and extended mirroring capabilities. |
 | Data Science | Machine learning model endpoint operations. |
 | Data Warehouse | Warehouse query, SQL analytics endpoint query, snapshot query, and notebooks running T-SQL operations. |
 | Fabric IQ | Ontology modeling, discovery, AI and reasoning, Graph general, ingestion, and serving, and Fabric Planning background and session operations. |
