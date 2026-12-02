@@ -1183,6 +1183,8 @@
           href: dbt-job-how-to.md
         - name: Configure a dbt job
           href: dbt-job-configure.md
+        - name: Configure dbt Fusion 2.0.0 in dbt Job (Preview)
+          href: dbt-v2-public-preview.md
         - name: Generate a dbt starter project from a Fabric warehouse or lakehouse (Preview)
           href: generate-dbt-starter-project-from-fabric-source.md
         - name: Connect to Azure HorizonDB

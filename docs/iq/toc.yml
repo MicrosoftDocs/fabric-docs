@@ -704,7 +704,13 @@ items:
     - name: Configure role-based home layouts
       href: plan/planning-how-to-create-manage-home-layouts.md
     - name: Dimension ID mapping
-      href: plan/resources/best-practices/how-to-create-dimension-id-mapping.md  
+      href: plan/resources/best-practices/how-to-create-dimension-id-mapping.md
+  - name: Fabric platform integrations and capabilities
+    items:
+    - name: Create org apps
+      href: plan/resources/how-to-create-org-apps.md
+    - name: CI/CD for Fabric Planning
+      href: plan/resources/cicd-planning.md
   - name: Resources
     items:
     - name: Roles
@@ -717,10 +723,6 @@ items:
       href: plan/planning-concept-fiscal-year-setup.md
     - name: General - Row-level security (RLS)
       href: plan/planning-concept-row-level-security.md
-    - name: General - Create org apps
-      href: plan/resources/how-to-create-org-apps.md
-    - name: CI/CD for Fabric Planning
-      href: plan/resources/cicd-planning.md
     - name: FAQ
       items:
       - name: Plan general FAQ
@@ -745,7 +747,7 @@ items:
         href: plan/alm-variable-library.md
     - name: Troubleshoot
       items:
-          - name: Troubleshoot semantic model issues
+          - name: Troubleshoot common issues
             href: plan/planning-troubleshoot-semantic-model.md
           - name: Error codes and resolutions
             href: plan/resources/error-codes-and-resolutions.md
