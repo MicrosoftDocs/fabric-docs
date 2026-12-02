@@ -51,11 +51,11 @@ sections:
         You're billed only for the compute consumed by executed queries on warehouses, SQL analytics endpoints, warehouse snapshots, based on Fabric's pay-as-you-go rates. You aren't billed for unused headroom under a workspace compute ceiling. For platform pricing behavior, see [Billing meters and pricing](../enterprise/on-demand-billing.md#billing-meters-and-pricing).
     - question: Does on-demand billing cost the same as Data Warehouse compute on shared capacity?
       answer: |
-        No. On-demand billing for Fabric Data Warehouse is charged at 1.3× the standard pay-as-you-go (PAYG) rate for Data Warehouse compute in the existing shared capacity model. The multiplier applies to the CU-hours you actually consume, not to the configured workspace ceiling. For current per-CU pricing in your region, see the [Fabric pricing page](https://azure.microsoft.com/pricing/details/microsoft-fabric/).
+        No. On-demand billing for Fabric Data Warehouse is charged at 1.3× the standard pay-as-you-go (PAYG) rate for Data Warehouse compute in the existing shared capacity model. The multiplier applies to the CU hours you actually consume, not to the configured workspace ceiling. For current per-CU pricing in your region, see the [Fabric pricing page](https://azure.microsoft.com/pricing/details/microsoft-fabric/).
     - question: What's the difference between a workspace ceiling and a spend limit?
       answer: |
         - Workspace compute ceiling controls how fast a workspace can run. The workspace compute ceiling is the peak concurrent CU.
-        - The 24-hour compute limit caps the total CU-hours consumed by all Data Warehouse workloads across the capacity in a rolling 24-hour window.
+        - The 24-hour compute limit caps the total CU hours consumed by all Data Warehouse workloads across the capacity in a rolling 24-hour window.
 
         For more information, see [On-demand spend limits](on-demand-billing.md#how-on-demand-billing-works).
     - question: What happens when a capacity reaches my 24-hour spend limit?
@@ -66,10 +66,10 @@ sections:
         - Whenever a workspace **Data Warehouse** compute ceiling is hit, queries are queued to avoid exceeding the *concurrent* compute limit.
     - question: Can I set my spend limit to 0?
       answer: |
-        Yes. Setting the spend limit to 0 CU-hours blocks all **Data Warehouse** consumption for that capacity. Operations return an error that indicates the on-demand usage limit is exceeded.
+        Yes. Setting the spend limit to 0 CU hours blocks all **Data Warehouse** consumption for that capacity. Operations return an error that indicates the on-demand usage limit is exceeded.
     - question: How are the capacity spend limit and workspace compute ceiling measured?
       answer: | 
-        The 24-hour compute limit is measured in CU-hours, and the compute ceiling is measured in CUs. The **Settings** page uses these values to derive **Max daily usage (CU-hours)** and **Estimated max vNodes** for each workspace. For more information on CU vs. CU-hours concepts, see [CU vs. CU-hours](../enterprise/on-demand-billing.md#cu-vs-cu-hours).
+        The 24-hour compute limit is measured in CU hours, and the compute ceiling is measured in CUs. The **Settings** page uses these values to derive **Max daily usage (CU hours)** and **Estimated max vNodes** for each workspace. For more information on CU vs. CU hours concepts, see [CU vs. CU hours](../enterprise/on-demand-billing.md#cu-vs-cu-hours).
 
   - name: Workspaces and defaults
     questions:
@@ -109,7 +109,7 @@ sections:
     questions:
     - question: Where do I see on-demand billing usage?
       answer: |
-        Use the **Fabric Capacity Metrics app**. The **On-demand compute** tab shows actual usage for the **Data Warehouse** category alongside other on-demand workloads. Because no 24-hour smoothing is applied, the graphs reflect real peaks and scaling activity. See [Monitor and manage on-demand billing usage in Microsoft Fabric](../enterprise/on-demand-billing-monitor.md).
+        Use the **Fabric Capacity Metrics app**. The **On-demand Compute** tab shows actual usage for the **Data Warehouse** category alongside other on-demand workloads. Because no 24-hour smoothing is applied, the graphs reflect real peaks and scaling activity. See [Monitor and manage on-demand billing usage in Microsoft Fabric](../enterprise/on-demand-billing-monitor.md).
     - question: How can I tell if a workspace is running on shared capacity or on-demand billing?
       answer: |
         Use a T-SQL query on the [queryinsights.sql_pool_insights](/sql/relational-databases/system-views/queryinsights-sql-pool-insights-transact-sql?view=fabric&preserve-view=true) view in the warehouse. The `current_workspace_capacity` column indicates whether the pool is running on shared capacity (F SKU) or on on-demand billing. For on-demand pools the value is a string of the form `On-demand <n> CUs`, where `<n>` is the pool's currently allocated ceiling. 
