@@ -234,7 +234,7 @@ If you don't move the workspaces and their contents to a new capacity that suppo
 
 ### Let the trial expire
 
-A standard Fabric trial capacity lasts 60 days. If you don't reassign workspaces to a paid Fabric capacity before the end of the trial period, non-Power BI Fabric items are removed according to the [retention policy upon removal](../admin/portal-workspaces.md#workspace-states). You have 14 days after the expiration dateou have seven days after the expiration date to save your non-Power BI Fabric items by assigning the workspaces to an F or P capacity that supports Fabric.
+A standard Fabric trial capacity lasts 60 days. If you don't reassign workspaces to a paid Fabric capacity before the end of the trial period, non-Power BI Fabric items are removed according to the [retention policy upon removal](../admin/portal-workspaces.md#workspace-states). You have 14 days after the expiration date to save your non-Power BI Fabric items by assigning the workspaces to an F or P capacity that supports Fabric.
 
 To retain your Fabric items, before your trial ends, [purchase Fabric](https://aka.ms/fabricibiza).
 
