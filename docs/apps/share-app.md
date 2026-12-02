@@ -131,7 +131,7 @@ Keep the Fabric app's access requirements in mind when choosing this approach. U
 
 ## Considerations and limitations
 
-- **Links and notifications:** Copy the address-bar URL to share a service-side link, or send a notification through **Share**. Don't assume the notification contains the separate deployed app URL.
+- **Links and notifications:** Sharing notifications and access request approvals link to the app in the Fabric service. To send someone the deployed app's URL instead, select **Open** from the app's toolbar in Fabric, then copy the URL from your browser's address bar.
 - **Application authentication:** The sharing experience doesn't present application-authenticated source items for per-user grants. Check the app identity's source permissions and the app's data policies if a connection fails.
 - **Delegated authentication:** An unshared related item can prevent a function from working even when the app opens. Resolve the user's access to that item instead of repeatedly sharing only the app.
 - **Lakehouse access:** For delegated access to a lakehouse through its SQL analytics endpoint, app sharing grants permissions on the endpoint but doesn't grant **Read** permission on the parent lakehouse. As a workaround, someone with sharing authority on the parent lakehouse must separately grant **Read** permission to app recipients who don't already have it.
