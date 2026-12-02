@@ -18,11 +18,11 @@ items:
     - name: Frequently asked questions
       href: hub/database-agents-faq.md
     - name: How to
-      items: 
-        - name: Enable and activate Database Agents
-          href: hub/enable-database-agents.md
-        - name: Review a performance issue
-          href: hub/review-performance-issue.md
+      items:
+      - name: Enable and activate Database Agents
+        href: hub/enable-database-agents.md
+      - name: Review a performance issue
+        href: hub/review-performance-issue.md
   - name: Monitor databases in the Database Hub
     href: hub/monitor.md
     items:
@@ -192,6 +192,8 @@ items:
     - name: Mirroring to OneLake Overview
       displayName: Mirroring to OneLake
       href: sql/mirroring-overview.md
+    - name: Configure table mirroring
+      href: sql/configure-mirroring.md
     - name: Mirroring limitations
       displayName: Limitations of Mirroring SQL database to OneLake
       href: sql/mirroring-limitations.md
