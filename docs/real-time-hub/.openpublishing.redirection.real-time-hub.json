@@ -1,6 +1,11 @@
 {
   "redirections": [   
     {
+      "source_path_from_root": "/docs/real-time-hub/add-source-azure-diagnostic-logs-metrics.md",
+      "redirect_url": "/fabric/real-time-hub/add-source-azure-event-hubs",
+      "redirect_document_id": false
+      },
+    {
       "source_path_from_root": "/docs/real-time-hub/whats-new.md",
       "redirect_url": "/fabric/fundamentals/whats-new",
       "redirect_document_id": false
