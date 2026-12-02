@@ -1,7 +1,9 @@
 ---
 title: MySQL Database CDC connector for Fabric event streams
 description: This file has the common content for configuring a MySQL Database Change Data Capture (CDC) connector for Fabric event streams and Real-Time hub. 
-ms.reviewer: xujiang1
+ms.reviewer: xujiang2
+ms.author: xujiang2
+author: xujxu
 ms.topic: include
 ms.date: 12/02/2026
 ---
@@ -21,7 +23,7 @@ ms.date: 12/02/2026
 1. Enter the following information to configure the MySQL DB CDC data source, and then select **Next**.
 
    - **Port**: The default value is 3306. If your selected cloud connection is configured in **Manage connections and gateways**, ensure that the port number matches the one set there. If they don't match, the port number in the cloud connection in **Manage connections and gateways** take precedence. 
-   - **table**: Select **All tables** or **Enter table name(s)**. If you select the latter, specify tables using a comma-separated list of full table identifiers (`databaseName.tableName`) or valid regular expressions. For example:  
+   - **Table(s)**: Select **All tables** or **Enter table name(s)**. If you select the latter, specify tables using a comma-separated list of full table identifiers (`databaseName.tableName`) or valid regular expressions. For example:  
 
       - Use `databaseName.test.*` to select all tables whose names start with `databaseName.test`.  
       - Use `databaseName\.(test1|test2)` to select `databaseName.test1` and `databaseName.test2`.
