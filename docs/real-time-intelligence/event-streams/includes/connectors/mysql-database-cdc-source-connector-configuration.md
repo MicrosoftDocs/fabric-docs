@@ -3,7 +3,7 @@ title: MySQL Database CDC connector for Fabric event streams
 description: This file has the common content for configuring a MySQL Database Change Data Capture (CDC) connector for Fabric event streams and Real-Time hub. 
 ms.reviewer: xujiang1
 ms.topic: include
-ms.date: 04/03/2026
+ms.date: 12/02/2026
 ---
 
 
@@ -44,6 +44,7 @@ ms.date: 04/03/2026
       - `Initial`: The connector runs a snapshot only when no offsets have been recorded for the logical server name, or if it detects that an earlier snapshot failed to complete. After the snapshot completes, the connector begins to stream event records for subsequent database changes.
       - `InitialOnly`: The connector runs a snapshot only when no offsets have been recorded for the logical server name. After the snapshot completes, the connector stops. It doesn't transition to streaming to read change events from the binlog.
       - `NoData`: The connector runs a snapshot that captures only the schema, but not any table data. Set this option if you don't need a consistent snapshot of the data, but you need only the changes happening since the connector starts.
+   - **Store schema history only for captured tables**: When enabled, the schema history stores data definition language (DDL) statements only for the tables that you select for capture, which reduces memory use. If you add tables to capture later, you might need a new snapshot because earlier schema changes for those tables weren't recorded. This setting is off by default.
 
 ### Stream or source details
 
