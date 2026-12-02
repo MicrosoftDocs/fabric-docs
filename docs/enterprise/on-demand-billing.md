@@ -61,22 +61,22 @@ The following billing categories are available:
 
 ## How on-demand billing works
 
-To manage on-demand billing costs, understand the relationship between CUs and CU-hours.
+To manage on-demand billing costs, understand the relationship between CUs and CU hours.
 
-### CU vs. CU-hours
+### CU vs. CU hours
 
 | Concept | Description | Analogy |
 | -- | -- | -- |
 | **CU** (capacity units) | A unit of compute power. Some experiences use CUs to define the maximum concurrent compute available at a given time. | Speed |
-| **CU-hours** | The amount of compute consumed over time, calculated as CUs multiplied by hours. Billing uses CU-hours, and spend limits evaluate the CU-hours consumed during the preceding rolling 24-hour window. | Fuel |
+| **CU hours** | The amount of compute consumed over time, calculated as CUs multiplied by hours. Billing uses CU hours, and spend limits evaluate the CU hours consumed during the preceding rolling 24-hour window. | Fuel |
 
-A billing category that uses 512 CUs continuously for 24 hours consumes 12,288 CU-hours (512 &times; 24). A category that uses 12,288 CUs continuously for one hour consumes the same 12,288 CU-hours.
+A billing category that uses 512 CUs continuously for 24 hours consumes 12,288 CU hours (512 &times; 24). A category that uses 12,288 CUs continuously for one hour consumes the same 12,288 CU hours.
 
 ### Billing meters and pricing
 
-Operations in an on-demand billing category map to separate Azure on-demand billing meters. A category can use multiple meters, and each operation-to-meter mapping has a multiplier against the regional pay-as-you-go price per CU-hour.
+Operations in an on-demand billing category map to separate Azure on-demand billing meters. A category can use multiple meters, and each operation-to-meter mapping has a multiplier against the regional pay-as-you-go price per CU hour.
 
-To calculate the pay-as-you-go price per CU-hour, find the hourly price for a Fabric capacity SKU in your region and currency on the [Microsoft Fabric pricing](https://azure.microsoft.com/pricing/details/microsoft-fabric/) page, and then divide that price by the number of CUs in the SKU. For example, divide the F2 hourly price by `2`.
+To calculate the pay-as-you-go price per CU hour, find the hourly price for a Fabric capacity SKU in your region and currency on the [Microsoft Fabric pricing](https://azure.microsoft.com/pricing/details/microsoft-fabric/) page, and then divide that price by the number of CUs in the SKU. For example, divide the F2 hourly price by `2`.
 
 > [!NOTE]
 > The [Azure Retail Prices REST API](/rest/api/cost-management/retail-prices/azure-retail-prices) returns the regional retail rate for an on-demand billing meter. The rate already includes the on-demand billing multiplier. Don't apply the multiplier again.
@@ -87,13 +87,13 @@ On-demand consumption isn't smoothed. The service sends reported usage to the bi
 
 ## On-demand billing spend limits
 
-Each billing category has a spend limit, which is the CU-hour threshold used to reject new operations based on consumption during the preceding rolling 24-hour window. A spend limit isn't a hard consumption or billing cap. Because the service evaluates usage every five minutes and in-progress operations continue to completion, actual consumption can exceed the configured limit.
+Each billing category has a spend limit, which is the CU hour threshold used to reject new operations based on consumption during the preceding rolling 24-hour window. A spend limit isn't a hard consumption or billing cap. Because the service evaluates usage every five minutes and in-progress operations continue to completion, actual consumption can exceed the configured limit.
 
 Key characteristics of spend limits:
 
 - **24-hour rolling window**: the service evaluates usage every five minutes against the total consumption in the past 24 hours.
 - **When the limit is reached**: the service rejects new jobs for that category. In-progress jobs continue to completion and are charged.
-- **Setting a limit to 0 CU-hours**: rejects new operations for that category. In-progress operations continue to completion, and operations that don't currently enforce spend limits can continue to consume CUs.
+- **Setting a limit to 0 CU hours**: rejects new operations for that category. In-progress operations continue to completion, and operations that don't currently enforce spend limits can continue to consume CUs.
 - **Default value**: if you don't configure a spend limit, it defaults to the full quota for that category.
 - **Maximum value**: the spend limit can't exceed the quota assigned to that category.
 
@@ -104,7 +104,7 @@ Microsoft manages quotas to protect against fraud and maintain service health. O
 - **On-demand billing quota** - Configured for a billing category, subscription, and region. The configured category limit applies independently to each capacity where the category is enabled and determines the upper bound for the spend limit.
 - **On-demand billing-enabled capacity quota** - Limits the number of F0 and hybrid capacities in a subscription and region. The default limit is 20.
 
-The default on-demand quotas depend on the region. Due to regional availability, some quotas can default to 0 CU-hours. You can request an increase from **Quotas** or by creating an Azure support request.
+The default on-demand quotas depend on the region. Due to regional availability, some quotas can default to 0 CU hours. You can request an increase from **Quotas** or by creating an Azure support request.
 
 For more information, see [View and increase on-demand billing quotas](fabric-on-demand-billing-quotas.md).
 

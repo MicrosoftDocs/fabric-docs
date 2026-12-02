@@ -11,11 +11,11 @@ ai-usage: ai-assisted
 
 # Understand on-demand billing meters and multipliers
 
-On-demand billing lets supported Microsoft Fabric operations run outside the capacity's shared compute limit and be billed separately through Azure on-demand billing meters. Each operation maps to an on-demand billing category, meter, and multiplier. The multiplier applies to the regional pay-as-you-go price per CU-hour.
+On-demand billing lets supported Microsoft Fabric operations run outside the capacity's shared compute limit and be billed separately through Azure on-demand billing meters. Each operation maps to an on-demand billing category, meter, and multiplier. The multiplier applies to the regional pay-as-you-go price per CU hour.
 
-For example, a multiplier of `1.3` means the applicable on-demand meter rate is 1.3 times the regional pay-as-you-go price per CU-hour. The multiplier applies to the price, not to the amount of usage reported by the operation.
+For example, a multiplier of `1.3` means the applicable on-demand meter rate is 1.3 times the regional pay-as-you-go price per CU hour. The multiplier applies to the price, not to the amount of usage reported by the operation.
 
-To calculate the pay-as-you-go price per CU-hour, find the hourly price for a Fabric capacity SKU in your region and currency on the [Microsoft Fabric pricing](https://azure.microsoft.com/pricing/details/microsoft-fabric/) page, and then divide that price by the number of CUs in the SKU. For example, divide the F2 hourly price by `2`. The pricing page provides the underlying capacity SKU price, not the final rate for an on-demand billing meter.
+To calculate the pay-as-you-go price per CU hour, find the hourly price for a Fabric capacity SKU in your region and currency on the [Microsoft Fabric pricing](https://azure.microsoft.com/pricing/details/microsoft-fabric/) page, and then divide that price by the number of CUs in the SKU. For example, divide the F2 hourly price by `2`. The pricing page provides the underlying capacity SKU price, not the final rate for an on-demand billing meter.
 
 > [!IMPORTANT]
 > On-demand billing prices and multipliers are subject to change. Use the current Azure pricing information for your region and currency when you estimate charges.
@@ -33,16 +33,16 @@ For more information about Fabric charges in Azure, see [Understand your Azure b
 
 The following simplified formula shows how the multiplier affects pricing:
 
-> **On-demand meter rate per CU-hour = pay-as-you-go price per CU-hour × on-demand billing multiplier**
+> **On-demand meter rate per CU hour = pay-as-you-go price per CU hour × on-demand billing multiplier**
 
 The estimated charge for an operation is:
 
-> **Estimated on-demand charge = CU-hours consumed × on-demand meter rate per CU-hour**
+> **Estimated on-demand charge = CU hours consumed × on-demand meter rate per CU hour**
 
 Your charge is based on the metered usage and the resulting on-demand meter rate. Other Azure pricing factors, including region, currency, and applicable agreements, can affect the final charge.
 
 > [!NOTE]
-> The [Azure Retail Prices REST API](/rest/api/cost-management/retail-prices/azure-retail-prices) returns the regional retail rate for an on-demand billing meter in the `retailPrice` and `unitPrice` properties. This rate already includes the on-demand billing multiplier. Don't apply the multiplier again to a rate returned for an on-demand billing meter. The formulas in this article explain how the on-demand meter rate is derived from the pay-as-you-go price per CU-hour; they aren't an additional calculation to apply to the API result.
+> The [Azure Retail Prices REST API](/rest/api/cost-management/retail-prices/azure-retail-prices) returns the regional retail rate for an on-demand billing meter in the `retailPrice` and `unitPrice` properties. This rate already includes the on-demand billing multiplier. Don't apply the multiplier again to a rate returned for an on-demand billing meter. The formulas in this article explain how the on-demand meter rate is derived from the pay-as-you-go price per CU hour; they aren't an additional calculation to apply to the API result.
 
 ## On-demand billing categories
 
@@ -144,7 +144,7 @@ An operation name can appear in more than one category when Fabric emits the sam
 | Data Warehouse | Warehouse Query (Accelerated) | Data Warehouse Accelerated OD On-Demand Usage CU | 1.3 |
 | Data Warehouse | Warehouse Snapshot Query | Data Warehouse OD On-Demand Usage CU | 1.3 |
 | Data Warehouse | Warehouse Snapshot Query (Accelerated) | Data Warehouse Accelerated OD On-Demand Usage CU | 1.3 |
-| Fabric IQ | Background Job | Fabric Planning - Automated Jobs OD On-Demand Usage CU | 3 |
+| Fabric IQ | Background Job | Fabric Planning - Automated Jobs OD On-Demand Usage CU | 1.5 |
 | Fabric IQ | Graph General Operations | Graph data management OD On-Demand Usage CU | 3 |
 | Fabric IQ | Graph Ingestion Operations | Graph data management OD On-Demand Usage CU | 3 |
 | Fabric IQ | Graph Serving Operations | Graph data management OD On-Demand Usage CU | 3 |
@@ -152,9 +152,9 @@ An operation name can appear in more than one category when Fabric emits the sam
 | Fabric IQ | Ontology AI Reasoning | Ontology AI OD On-Demand Usage CU | 1 |
 | Fabric IQ | Ontology Discovery | Ontology Discovery OD On-Demand Usage CU | 3 |
 | Fabric IQ | Ontology Modeling | Ontology Modeling OD On-Demand Usage CU | 3 |
-| Fabric IQ | Planner Session | Fabric Planning - Planner Sessions OD On-Demand Usage CU | 3 |
-| Fabric IQ | Stakeholder Session | Fabric Planning - Stakeholder Sessions OD On-Demand Usage CU | 3 |
-| Fabric IQ | Viewer Session | Fabric Planning - Viewer Sessions OD On-Demand Usage CU | 3 |
+| Fabric IQ | Planner Session | Fabric Planning - Planner Sessions OD On-Demand Usage CU | 1.5 |
+| Fabric IQ | Stakeholder Session | Fabric Planning - Stakeholder Sessions OD On-Demand Usage CU | 1.5 |
+| Fabric IQ | Viewer Session | Fabric Planning - Viewer Sessions OD On-Demand Usage CU | 1.5 |
 | OneLake | OneLake BCDR Data Retrieval Cold | OneLake Data Retrieval Cold OD On-Demand Usage CU | 1 |
 | OneLake | OneLake BCDR Data Retrieval Cool | OneLake Data Retrieval Cool OD On-Demand Usage CU | 1 |
 | OneLake | OneLake BCDR Diagnostics Event Operation | OneLake BCDR Write Operations OD On-Demand Usage CU | 1 |
