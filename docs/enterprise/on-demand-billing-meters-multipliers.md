@@ -4,7 +4,7 @@ description: Learn how Microsoft Fabric operations map to on-demand billing cate
 author: harieswar7
 ms.author: harieswar
 ms.topic: reference
-ms.date: 11/06/2026
+ms.date: 11/19/2026
 ai-usage: ai-assisted
 #customer intent: As a Fabric capacity administrator, I want to understand how on-demand operations are metered and priced so that I can interpret and manage my Azure charges.
 ---
@@ -57,7 +57,7 @@ The following table lists the on-demand billing categories and the operations th
 | Data agents | AI query operations. |
 | Data Factory | Dataflow, data movement, pipeline activity, and Apache Airflow job operations. |
 | VNet data gateway | VNet data gateway uptime operations. |
-| Mirroring | Extended capabilities for mirroring billing operations. |
+| Mirroring | [Core mirroring on F0](#mirroring-on-f0) and extended mirroring capabilities. |
 | Data Science | Machine learning model endpoint operations. |
 | Data Warehouse | Warehouse query, SQL analytics endpoint query, snapshot query, and notebooks running T-SQL operations. |
 | Fabric IQ | Ontology modeling, discovery, AI and reasoning, Graph general, ingestion, and serving, and Fabric Planning background and session operations. |
@@ -72,6 +72,12 @@ The following table lists the on-demand billing categories and the operations th
 > * Autoscale Billing for Apache Spark has been renamed **On-demand Billing for Apache Spark**. This separate Spark billing feature has its own configuration and meter and isn't represented in this article. Some operations in the mappings use the **Spark Memory Optimized OD On-Demand Usage CU** meter as part of category-based on-demand billing. Those mappings don't represent or change the separate On-demand Billing for Apache Spark configuration. To learn more, see [On-demand Billing for Spark](../data-engineering/autoscale-billing-for-spark-overview.md).
 
 Some OneLake operations use legacy names that contain **via Proxy** or **via Redirect**. Since May 2026, the Capacity Metrics app consolidates these names by operation and storage tier. To reconcile a legacy mapping with the name shown in the app, see [OneLake consumption](../onelake/onelake-consumption.md) and [Understand OneLake capacity consumption](../onelake/onelake-capacity-consumption.md).
+
+## Mirroring on F0
+
+On an F0 capacity, core mirroring compute is billed through the Mirroring category even when extended capabilities aren't enabled. Core and extended mirroring use the existing **Mirror Replication Premium** operation in the [meter mappings](#operation-meter-and-multiplier-mappings).
+
+OneLake storage for mirrored data is also billed on F0; the included mirrored-storage allowance for provisioned capacities doesn't apply. On provisioned capacities (F2 or higher), core mirroring compute remains free, and the [capacity-based mirrored-storage allowance](../mirroring/overview.md#cost-of-mirroring) still applies.
 
 ## Operation, meter, and multiplier mappings
 
