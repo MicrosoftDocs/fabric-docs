@@ -24,22 +24,22 @@ After you enable an on-demand billing category or create an F0 capacity, use the
 
 The Capacity Metrics app shows on-demand consumption at the capacity and billing category levels.
 
-### View on-demand compute
+### View On-demand Compute
 
-Use the **On-demand compute** tab to see consumption for each billing category.
+Use the **On-demand Compute** tab to see consumption for each billing category.
 
 1. Open the **Microsoft Fabric Capacity Metrics** app.
 
 1. Select the capacity you want to monitor.
 
-1. Go to the **On-demand compute** tab.
+1. Go to the **On-demand Compute** tab.
 
 > [!NOTE]
-> In a region with no on-demand billing-enabled capacities, some visuals on the **On-demand compute** page might appear blank or display an error.
+> In a region with no on-demand billing-enabled capacities, some visuals on the **On-demand Compute** page might appear blank or display an error.
 
-The **On-demand compute** tab shows:
+The **On-demand Compute** tab shows:
 
-- **Cumulative CU-hour consumption** for each billing category over the selected time period.
+- **Cumulative CU hour consumption** for each billing category over the selected time period.
 - **Usage relative to spend limits** for each category, so you can see how close you are to your configured limits.
 - **Consumption trends** over the past 14 days.
 - **Overall consumption** across all billing categories on the capacity.
@@ -48,14 +48,14 @@ The **On-demand compute** tab shows:
 > [!NOTE]
 > The following limitations apply to on-demand billing limits:
 >
-> - VNet data gateways don't currently enforce the on-demand limit configured for a 24-hour period. Gateway uptime consumption, measured in CU-hours, can exceed that limit. As a workaround, run the gateway on an F2 or larger Fabric capacity and disable the serverless usage threshold.
+> - VNet data gateways don't currently enforce the on-demand limit configured for a 24-hour period. Gateway uptime consumption, measured in CU hours, can exceed that limit.
 
 ### Understand the consumption view
 
-The consumption view shows how CU-hours add up over the rolling 24-hour window for each billing category. When you enable on-demand billing for a category, its consumption appears on the **On-demand compute** tab. When you disable on-demand billing, new consumption returns to the **Compute** tab.
+The consumption view shows how CU hours add up over the rolling 24-hour window for each billing category. When you enable on-demand billing for a category, its consumption appears on the **On-demand Compute** tab. When you disable on-demand billing, new consumption returns to the **Compute** tab.
 
 > [!TIP]
-> Review the **On-demand compute** tab regularly during the first few weeks after enabling on-demand billing. This practice helps you establish baseline consumption patterns and set appropriate spend limits.
+> Review the **On-demand Compute** tab regularly during the first few weeks after enabling on-demand billing. This practice helps you establish baseline consumption patterns and set appropriate spend limits.
 
 ### Azure bill
 
@@ -80,9 +80,8 @@ Use the [on-demand billing quota guidance](fabric-on-demand-billing-quotas.md) a
 
 The following limitations apply to other Fabric monitoring experiences:
 
-- The Monitor hub capacity-health page doesn't visualize on-demand billing consumption. Use the **On-demand compute** page in the Capacity Metrics app instead.
-- During the public preview of on-demand billing, the capacity operation event schema doesn't distinguish between operations that use provisioned capacity and operations that use on-demand billing. For more information, see [Explore Fabric capacity operation events](../real-time-hub/explore-fabric-capacity-operation-events.md).
-- Capacity overview events don't include on-demand consumption for F0 or hybrid capacities.
+- The Monitor hub capacity-health page doesn't visualize on-demand billing consumption. Use the **On-demand Compute** page in the Capacity Metrics app instead.
+- To monitor on-demand consumption for F0 and hybrid capacities, use [Fabric capacity on-demand overview events in Real-Time hub](../real-time-hub/explore-fabric-capacity-on-demand-overview-events.md).
 
 ## Related content
 

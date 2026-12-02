@@ -34,9 +34,9 @@ The per-capacity on-demand quota model applies to:
 
 The default daily quota for an on-demand billing category is calculated as follows:
 
-> **On-demand CU-hour quota = capacity quota in CUs × 24 hours**
+> **On-demand CU hour quota = capacity quota in CUs × 24 hours**
 
-For example, a capacity quota of 16 CUs results in a default on-demand quota of 384 CU-hours per day for each category. Each capacity in that subscription and region where the category is enabled receives an independent 384-CU-hour quota, which is the maximum configurable spend limit for that category. The capacities don't share a single 384-CU-hour allowance. In-progress operations can continue after the spend limit is reached, so actual consumption and charges can exceed the configured limit. The OneLake category is an exception and has a 100,000-CU-hour daily quota.
+For example, a capacity quota of 16 CUs results in a default on-demand quota of 384 CU hours per day for each category. Each capacity in that subscription and region where the category is enabled receives an independent quota of 384 CU hours, which is the maximum configurable spend limit for that category. The capacities don't share a single allowance of 384 CU hours. In-progress operations can continue after the spend limit is reached, so actual consumption and charges can exceed the configured limit. The OneLake category is an exception and has a daily quota of 100,000 CU hours.
 
 In contrast, `CapacityQuota` is shared by all applicable capacities in the subscription and region. For example, if the `CapacityQuota` limit is 10,000 CUs, creating or resizing a capacity uses part of the same shared 10,000-CU quota.
 
@@ -64,7 +64,7 @@ To request or manage quota increases, you need the permissions included in the [
    - **Usage**: Select **Show all**.
 1. Locate the on-demand billing category whose quota you want to view.
 
-Quota names identify the corresponding on-demand billing category. On-demand quotas are measured in CU-hours per day.
+Quota names identify the corresponding on-demand billing category. On-demand quotas are measured in CU hours per day.
 
 ## Request a quota increase
 
@@ -94,7 +94,7 @@ Submitting a request doesn't immediately change the assigned quota or guarantee 
 ## Regional review considerations
 
 > [!NOTE]
-> Regional availability can override the calculated default quota and set the limit to 0 CU-hours. Submit a quota increase request for review if the quota displays a limit of 0 CU-hours. Approval depends on regional availability and isn't guaranteed.
+> Regional availability can override the calculated default quota and set the limit to 0 CU hours. Submit a quota increase request for review if the quota displays a limit of 0 CU hours. Approval depends on regional availability and isn't guaranteed.
 
 ## Related content
 
