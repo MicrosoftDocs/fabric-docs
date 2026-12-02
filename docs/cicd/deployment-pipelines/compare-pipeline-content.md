@@ -169,7 +169,9 @@ Close the window when you finish examining the differences and deploy to the nex
   - Item type isn't yet supported.
   - Item has an unknown status because the comparison process wasn't completed.
 
-- The content in the change review window can differ from the original because deployment pipelines [modify it before comparison](#file-modifications-before-comparison). In change review, you can expand only definitions that the initial comparison identifies as different. For a semantic model, differences in implicit calculation item ordinals alone don't mark `model.bim` as different. If a measure in that file also changes, expanding the file can show both the measure change and the ordinal differences.
+- Change review shows all differences in the [compared definition](#file-modifications-before-comparison), not just those that affect the item's status.
+
+  For example, two exports of the same semantic model can list calculation items in a different order. That difference alone doesn't mark the model as different. If a measure also changes, the model is marked as different. Change review then shows both the measure change and the difference in order.
 
 ## Related content
 
