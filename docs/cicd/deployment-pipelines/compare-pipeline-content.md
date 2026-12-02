@@ -2,7 +2,7 @@
 title: Compare content in different stages before deployment
 description: Learn how to compare the content of the source stage and target stage before deployment with the Fabric Application lifecycle management (ALM) tool.
 ms.topic: how-to
-ms.date: 12/15/2025
+ms.date: 12/02/2026
 ms.search.form: Deployment pipelines operations
 #customer intent: As a developer, I want to learn how to compare the content of the source stage and target stage before deployment so that I can ensure that the content is correct.
 ---
@@ -169,7 +169,7 @@ Close the window when you finish examining the differences and deploy to the nex
   - Item type isn't yet supported.
   - Item has an unknown status because the comparison process wasn't completed.
 
-- The content in the change review window might look a bit different than the original version since it was [modified before running the comparison](#file-modifications-before-comparison).
+- The content in the change review window can differ from the original because deployment pipelines [modify it before comparison](#file-modifications-before-comparison). It can highlight differences that don't affect the comparison status. For example, differences in ordinal values alone don't mark a semantic model as different. If a measure also changes, change review can highlight both differences.
 
 ## Related content
 
