@@ -109,3 +109,5 @@ Use the thumbs-up/thumbs-down buttons in Copilot Chat to share feedback directly
 - [Fabric IQ integrations overview](overview.md)
 - [Share data with your Microsoft 365 services](/fabric/admin/admin-share-power-bi-metadata-microsoft-365-services)
 - [Use a Fabric data agent in Microsoft 365 Copilot](/fabric/data-science/data-agent-microsoft-365-copilot)
+- [Find content with Fabric IQ item search](item-search.md)
+- [Governance and security for Fabric IQ integrations](governance.md)

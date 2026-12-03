@@ -143,3 +143,5 @@ Your feedback helps improve the Fabric IQ plugin. To send feedback on a specific
 - [Use plugins with Copilot Cowork](/microsoft-365/copilot/cowork/cowork-plugins)
 - [Share data with your Microsoft 365 services](../../admin/admin-share-power-bi-metadata-microsoft-365-services.md)
 - [Power BI semantic models](../../data-warehouse/semantic-models.md)
+- [Find content with Fabric IQ item search](item-search.md)
+- [Governance and security for Fabric IQ integrations](governance.md)
