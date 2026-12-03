@@ -52,6 +52,8 @@ In this user-based authentication model, content is embedded on behalf of the si
 
 Embedding doesn't grant additional permissions or licensing rights. Each viewer must meet the applicable Fabric licensing and access requirements for the dashboard and its underlying data sources.
 
+Authorized Microsoft Entra B2B guest users are supported when they have access in the tenant that hosts the content.
+
 Use these authentication and authorization requirements when you plan a Microsoft Fabric Embed preview solution:
 
 | Authentication requirement | Microsoft Fabric Embed preview behavior |
@@ -78,7 +80,7 @@ Microsoft Fabric Embed, requires the workspace that contains the Real-Time Dashb
 Microsoft Fabric Embed public preview has the following limitations:
 
 > [!IMPORTANT]
-> Microsoft Fabric Embed supports embedding Real-Time Dashboards in applications for users within the same organization. Each viewer must sign in with Microsoft Entra ID and meet the applicable Fabric licensing and access requirements for the dashboard and its underlying data sources. Embedding does not grant additional permissions or licensing rights. App-owns-data embedding for external customers is not supported.
+> Microsoft Fabric Embed supports embedding Real-Time Dashboards for users who have access in the tenant that hosts the content, including authorized Microsoft Entra B2B guest users. Each viewer must sign in with Microsoft Entra ID and meet the applicable Fabric licensing and access requirements for the dashboard and its underlying data sources. Embedding does not grant additional permissions or licensing rights. App-owns-data embedding isn't supported.
 
 - **Only Real-Time Dashboards are supported** - You can't embed other Fabric item types with Microsoft Fabric Embed during public preview. 
 - **Only delegated user authentication is supported** - Users must sign in with Microsoft Entra ID. Service-principal (app-only) authentication isn't supported. 
