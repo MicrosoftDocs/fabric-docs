@@ -194,9 +194,17 @@ Review the diff to confirm that only dependency paths were adjusted and that no 
 
 **Description of problem**: When I call the Commit to Git API, the call fails with the `CommitFailedDueToIncomingChanges` or `WorkspaceHeadMismatch` error.
 
-**Cause**: The Git branch has commits that the workspace doesn't have yet. You can't commit until the workspace is up to date with the branch.
+**Cause**: The two errors have different causes:
 
-**Solution**: Call the [Get Status](/rest/api/fabric/core/git/get-status) API. If `workspaceHead` differs from `remoteCommitHash`, call the [Update From Git](/rest/api/fabric/core/git/update-from-git) API first, and resolve any conflicts. Then commit, and pass the current `workspaceHead` value in the request. For more information, see [Commit all](./git-integration/git-automation.md#commit-all).
+* `CommitFailedDueToIncomingChanges`: The Git branch has commits that the workspace doesn't have yet. You can't commit until the workspace is up to date with the branch.
+* `WorkspaceHeadMismatch`: The `workspaceHead` value in your request doesn't match the commit that the workspace is currently synced to. For example, another caller committed or updated the workspace after your Get Status call. The workspace might still be fully synced with Git.
+
+**Solution**: Call the [Get Status](/rest/api/fabric/core/git/get-status) API again.
+
+* If `workspaceHead` differs from `remoteCommitHash`, call the [Update From Git](/rest/api/fabric/core/git/update-from-git) API first, and resolve any conflicts. Then commit.
+* If `workspaceHead` matches `remoteCommitHash`, you don't need to update. Retry the commit with the new `workspaceHead` value.
+
+For more information, see [Commit all](./git-integration/git-automation.md#commit-all).
 
 #### Commit API error: DuplicateDisplayNameAndType
 

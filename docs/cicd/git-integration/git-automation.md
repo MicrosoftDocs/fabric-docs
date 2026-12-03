@@ -327,7 +327,7 @@ For the complete script, see [Commit all changes to Git](https://github.com/micr
 1. Call the [Get Status](/rest/api/fabric/core/git/get-status) API to check the state of the workspace before you commit.
     * If no item has a `workspaceChange` value other than `None`, there's nothing to commit. Stop here. Calling commit anyway fails with the `NoChangesToCommit` error.
     * If `workspaceHead` is different from `remoteCommitHash`, the connected branch has commits that the workspace doesn't have yet. Stop and [update the workspace from Git](#update-from-git) first. Calling commit anyway fails with the `CommitFailedDueToIncomingChanges` error.
-1. Call the [Commit to Git](/rest/api/fabric/core/git/commit-to-git) REST API. Pass the `workspaceHead` value from Get Status in the request body. If the workspace changes between the two calls, the commit fails with `WorkspaceHeadMismatch` instead of committing an unexpected state.
+1. Call the [Commit to Git](/rest/api/fabric/core/git/commit-to-git) REST API. Pass the `workspaceHead` value from Get Status in the request body. `workspaceHead` is the Git commit that the workspace last synced to. If another commit or update changes it between the two calls, the commit fails with `WorkspaceHeadMismatch`. Item edits made between the two calls don't change `workspaceHead`, so they're included in the commit.
 1. Get the Long Running OperationId and [poll the status of the operation](#monitor-the-progress-of-long-running-operations) until it succeeds or fails.
 
 ### Selective Commit
