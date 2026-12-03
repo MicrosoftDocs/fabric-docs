@@ -16,7 +16,7 @@ Microsoft Fabric encrypts all data-at-rest using Microsoft managed keys. With cu
 
 ## How customer-managed keys work
 
-All Fabric data stores are encrypted at rest with Microsoft-managed keys. Customer-managed keys use envelope encryption, where a Key Encryption Key (KEK) encrypts a Data Encryption Key (DEK). When using customer-managed keys, the Microsoft managed DEK encrypts your data, and then the DEK is encrypted using your customer-managed KEK. The KEK remains in your key management system rather than in Fabric. This ensures that all customer content in a CMK enabled workspace is encrypted using your customer-managed keys.
+All Fabric data stores are encrypted at rest with Microsoft-managed keys. Customer-managed keys use envelope encryption, where a Key Encryption Key (KEK) encrypts a Data Encryption Key (DEK). When using customer-managed keys, the Microsoft managed DEK encrypts your data, and then the DEK is encrypted using your customer-managed KEK. The KEK remains in your key management system. This ensures that customer content in a CMK enabled workspace is protected using your customer-managed keys.
 
 ## Enable encryption with customer-managed keys for your workspace
 
