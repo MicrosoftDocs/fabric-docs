@@ -1,10 +1,12 @@
 ---
 title: Turn on OneLake availability for an eventhouse
 description: Learn how to turn on OneLake availability for a KQL database in an eventhouse so you can query the data in Delta Lake format across Fabric engines.
-ms.reviewer: tzgitlin
+author: anshulsharmas
+ms.author: sharmaanshul
+ms.reviewer: sharmaanshul
 ms.topic: how-to
 ms.subservice: rti-eventhouse
-ms.date: 05/18/2026
+ms.date: 11/24/2026
 ai-usage: ai-assisted
 
 #customer intent: As a Fabric data engineer, I want to turn on OneLake availability for a KQL database or table in an eventhouse so that I can query the data in Delta Lake format from other Fabric engines.
@@ -16,13 +18,13 @@ You can create a logical copy of KQL database data in an eventhouse by turning o
 
 In this article, you learn how to turn on availability of KQL database data in OneLake.
 
-When **OneLake availability** and schema synchronization are enabled, you can also use **Analyze data with** > **SQL analytics endpoint** at the database level to query the Delta Lake representation in near real-time through SQL-based engines.
+When **OneLake availability** and schema synchronization are enabled, you can also use **Analyze data with** > **SQL analytics endpoint** at the database level to query the Delta Lake representation in near real time through SQL-based engines.
 
 ## How OneLake availability works for KQL databases
 
 You can turn on **OneLake availability** at the database or table level. When enabled at the database level, all new tables and their data are made available in OneLake. When turning on the feature, you can also choose to apply this option to existing tables by selecting the *Apply to existing tables* option, to include historic backfill. Turning on at the table level makes only that table and its data available in OneLake. The [Data retention policy](data-policies.md#data-retention-policy) of your KQL database is also applied to the data in OneLake. Data removed from your KQL database at the end of the retention period is also removed from OneLake. If you turn off **OneLake availability**, data is soft deleted from OneLake.
 
-Backend schema synchronization keeps the Delta Lake representation aligned with the KQL database, enabling near-real-time querying through the SQL analytics endpoint and notebooks. For expected latency and batching behavior, see [Adaptive behavior](#adaptive-behavior-for-parquet-file-batching).
+Schema synchronization keeps the Delta Lake representation aligned with the KQL database. Newly ingested data is available to query in near real time through the SQL analytics endpoint and notebooks. For details, see [Near real-time latency](#near-real-time-latency).
 
 While **OneLake availability** is turned on, you can't do the following tasks:
 
@@ -41,7 +43,7 @@ If you need to do any of these tasks, use the following steps:
 > Turning off **OneLake availability** soft deletes your data from OneLake. When you turn availability back on, all data is available in OneLake, including historic backfill.
 
 > [!NOTE]
-> For information about the time it takes for data to appear in OneLake, see [Adaptive behavior](#adaptive-behavior-for-parquet-file-batching). There's no extra storage cost to turn on **OneLake availability**. For more information, see [resource consumption](kql-database-consumption.md#storage-billing).
+> There's no extra storage cost to turn on **OneLake availability**. For more information, see [resource consumption](kql-database-consumption.md#storage-billing).
 
 ## Prerequisites
 
@@ -77,30 +79,18 @@ When **OneLake availability** is enabled, Eventhouse and KQL database items expo
 
 If you turn off **OneLake availability**, the **SQL analytics endpoint** option is removed from this menu until you enable it again.
 
-## Adaptive behavior for parquet file batching
+<a id="adaptive-behavior-for-parquet-file-batching"></a>
 
-An eventhouse intelligently batches incoming data streams into one or more Parquet files structured for analysis. Batching data streams is important when dealing with trickling data, because writing many small Parquet files into the lake can be inefficient. This inefficiency results in higher costs and poor query performance.
+## Near real-time latency
 
-The eventhouse adaptive mechanism can delay write operations to OneLake if there's not enough data to create optimal Parquet files. This behavior ensures that Parquet files are optimal in size and adhere to Delta Lake best practices. It balances the need for prompt data availability with cost and performance considerations.
+An eventhouse makes newly ingested data available in OneLake in near real time, even when data arrives in small batches. In the background, the service continuously optimizes the Delta table by compacting small Parquet files into larger ones to keep queries efficient.
 
-Default and configurable write latency for OneLake availability:
+> [!NOTE]
+> Some databases or tables where you previously enabled **OneLake availability** might still use delayed batching. To switch to near-real-time updates, turn **OneLake availability** off and then [turn it back on](#turn-on-onelake-availability-for-a-kql-database-or-table). Turning it off soft deletes the OneLake copy. When you turn it back on, the service backfills historical data.
 
-| Setting | Default value | Allowed range |
-|---|---|---|
-| Write operation delay (`TargetLatencyInMinutes`) | Up to 3 hours, or until files of sufficient size (typically 200-256 MB) are created | 5 minutes to 3 hours |
+## Monitor OneLake availability
 
-For example, use the following Kusto command to set the write delay to 5 minutes for a single table:
-
-```kusto
-.alter-merge table <TableName> policy mirroring dataformat=parquet with (IsEnabled=true, TargetLatencyInMinutes=5);
-```
-
-> [!CAUTION]
-> Adjusting the delay to a shorter period might result in a suboptimal delta table with a large number of small files, which can lead to inefficient query performance. The resultant table in OneLake is read-only and can't be optimized after creation.
-
-You can monitor how long ago new data was added in the lake by checking your data latency using the [`.show table mirroring operations` command](/azure/data-explorer/kusto/management/show-table-mirroring-operations-command?context=/fabric/context/context-rti&pivots=fabric).
-
-Results are measured from the last time data was added. When *Latency* returns `00:00:00`, all the data in the KQL database is available in OneLake.
+OneLake availability uses open mirroring. To track mirroring progress or investigate a failure, query the `MirroredDatabaseTableExecution` table in your workspace monitoring database. For details, see [Mirrored database operation logs](../mirroring/monitor-logs.md).
 
 ## View Delta Lake files in OneLake
 
@@ -119,7 +109,7 @@ When you [turn on OneLake availability](#turn-on-onelake-availability-for-a-kql-
 
 ## Access the OneLake mirroring policy
 
-By default, when you turn on **OneLake availability** for a KQL database or table, the system enables a [mirroring policy](/azure/data-explorer/kusto/management/mirroring-policy?context=/fabric/context/context-rti&pivots=fabric). You can use the mirroring policy to monitor [data latency](#adaptive-behavior-for-parquet-file-batching) or alter it to [partition delta tables](#partition-delta-tables-in-onelake).
+By default, when you turn on **OneLake availability** for a KQL database or table, the system enables a [mirroring policy](/azure/data-explorer/kusto/management/mirroring-policy?context=/fabric/context/context-rti&pivots=fabric). You can [monitor mirroring progress](#monitor-onelake-availability) or change the policy to [partition Delta tables](#partition-delta-tables-in-onelake).
 
 > [!NOTE]
 > If you turn off **OneLake availability**, the mirroring policy's `IsEnabled` property is set to *false* (`IsEnabled=false`).
