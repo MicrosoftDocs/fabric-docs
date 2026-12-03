@@ -248,3 +248,8 @@ Your feedback helps Microsoft improve this preview. Use the thumbs-up or thumbs-
 - An answer uses the wrong report, semantic model, or filters.
 - The response doesn't reflect the source data.
 - The available capabilities don't match the user's license or permissions.
+
+## Related content
+
+- [Find content with Fabric IQ item search](item-search.md)
+- [Governance and security for Fabric IQ integrations](governance.md)

@@ -791,6 +791,12 @@ items:
   items:
   - name: Overview
     href: connectors/overview.md
+  - name: Concepts
+    items:
+    - name: Find content with item search
+      href: connectors/item-search.md
+    - name: Governance and security
+      href: connectors/governance.md
   - name: In Microsoft Copilot
     items:
     - name: Copilot Chat

@@ -283,3 +283,5 @@ Use the same value for `initialize`, `tools/list`, and `tools/call`. Clients tha
 - [Fabric IQ in Microsoft 365 Copilot Chat](microsoft-365-copilot-overview.md)
 - [Use ontology MCP server](../ontology/how-to-use-ontology-mcp-server.md)
 - [Model Context Protocol specification](https://modelcontextprotocol.io/)
+- [Find content with Fabric IQ item search](item-search.md)
+- [Governance and security for Fabric IQ integrations](governance.md)
