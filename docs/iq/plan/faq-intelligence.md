@@ -169,3 +169,7 @@ The **Ragged Hierarchy** toggle hides empty or blank child members within a hier
 ## Do measures need to be added in a specific order into Values, or does order not matter?
 
 Order doesn't affect the underlying data. The **Values** data well holds measure columns shown side by side. The order you choose determines the left-to-right column order on the sheet.
+
+## Is data input supported in table and matrix visuals?
+
+Yes. Both table and matrix visuals support inserting hierarchies, individual row categories, calculated rows and columns, layout rows (such as empty and break rows), and data input columns for Person, Number, List, Checkbox, and Date.
