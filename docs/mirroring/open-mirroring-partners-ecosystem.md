@@ -59,7 +59,7 @@ For more information on Informatica, see [Using open mirroring to replicate data
 
 ## Kanerika
 
-Kanerika's QAD Accelerator uses open mirroring to replicate data from QAD ERP on Progress OpenEdge into Microsoft Fabric OneLake for analytics.
+Kanerika's QAD Accelerator brings Open Mirroring support to QAD ERP, replicating data from the Progress OpenEdge database directly into Microsoft Fabric. Updates and deletes are applied using defined keys, so data from connected plants, locations, and regions can be kept current in OneLake for Power BI analysis, without manual file exports or separate reporting extracts to maintain.
 
 For more information, see [Kanerika’s QAD to Microsoft Fabric mirroring services](https://kanerika.com/services/qad-to-microsoft-fabric-mirroring/).
 
