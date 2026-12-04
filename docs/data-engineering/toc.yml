@@ -884,6 +884,8 @@ items:
      items:
       - name: Connect to data sources
         href: ./user-data-functions/connect-to-data-sources.md
+      - name: Integrate with Fabric Data Warehouse
+        href: ../data-warehouse/fabric-user-data-functions.md
       - name: Generate invocation code
         href: ./user-data-functions/generate-invocation-code.md
       - name: Integration with Fabric pipelines
@@ -896,8 +898,6 @@ items:
         href: ../real-time-hub/business-events/tutorial-business-events-user-data-function-activation-email.md
       - name: Invoke functions using Python
         href: ./user-data-functions/tutorial-invoke-from-python-app.md
-      - name: Integrate with Fabric Data Warehouse
-        href: ../data-warehouse/fabric-user-data-functions.md
    - name: Manage
      items:
       - name: Manage public and private libraries
