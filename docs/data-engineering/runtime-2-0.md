@@ -75,7 +75,11 @@ Fabric Runtime 2.0 includes the [Native Execution Engine](./native-execution-eng
 Key performance features in Runtime 2.0:
 
 - **Up to six times faster**: Benchmarks show up to six times faster performance compared to open-source Spark on TPC-DS workloads.
-- **Vectorized CSV parsing**: The native execution engine includes a vectorized CSV parser that accelerates CSV ingestion and query workloads. Vectorized JSON parsing and Spark Structured Streaming support are planned for future updates.
+- **Vectorized CSV and JSON parsing**: Generally available native parsers accelerate CSV
+  and JSON ingestion and query workloads.
+
+To learn about the engine, supported capabilities, and current limitations, see the
+[Native execution engine overview](./native-execution-engine-overview.md).
 
 To enable the native execution engine, see [Native execution engine for Fabric Data Engineering](./native-execution-engine-overview.md).
 

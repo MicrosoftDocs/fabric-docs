@@ -245,17 +245,8 @@ The NEE is a vectorized engine based on Meta's Velox C++ library and Intel's Apa
 
 - Computationally intensive workloads (not simple I/O-bound reads).
 
-#### Limitations of NEE
-
-- Doesn't support user-defined functions (UDFs), the `array_contains` function, or structured streaming. Operations fall back to the JVM engine automatically.
-
-- Doesn't accelerate queries against JSON, XML, or CSV formats.
-
-- Doesn't support ANSI SQL mode.
-
-- The round() function might behave differently due to underlying C++ std::round differences.
-
-- `collect_list()` ordering might differ due to shuffle behavior variations.
+To learn about the engine, supported capabilities, and current limitations, see the
+[Native execution engine overview](./native-execution-engine-overview.md).
 
 #### Enable NEE
 
@@ -270,7 +261,8 @@ spark.conf.set("spark.native.enabled", "true")
 In the Spark UI, look for node names ending in `Transformer`, `NativeFileScan`, or `VeloxColumnarToRowExec`. The execution graph uses green for NEE operations and light blue for JVM engine operations. You can also use `df.explain()` to inspect the physical plan for these suffixes.
 
 > [!IMPORTANT]
-> If you're using Runtime 1.2, NEE support isn't available. Validate workload compatibility and upgrade to [Runtime 2.0](./runtime-2-0.md), the latest generally available (GA) and default runtime, to use native acceleration.
+> Validate workload compatibility with the [native execution engine overview](./native-execution-engine-overview.md)
+> and use [Runtime 2.0](./runtime-2-0.md), the latest generally available (GA) and default runtime.
 
 ## Resource profiles
 
@@ -403,7 +395,9 @@ Use Spark DataFrame APIs whenever possible for Catalyst optimizer benefits. When
 - **Avoid regular PySpark Python UDFs:** Each executor launches a separate Python process with serialization overhead.
 
 > [!IMPORTANT]
-> NEE doesn't support UDFs. Spark falls back to the JVM engine automatically for UDF operations.
+> For current UDF capabilities, see [NEE UDF support](./native-execution-engine-udf-complex-types.md).
+> To learn about the engine, supported capabilities, and current limitations, see the
+> [Native execution engine overview](./native-execution-engine-overview.md).
 
 ## Capacity planning and cost optimization
 

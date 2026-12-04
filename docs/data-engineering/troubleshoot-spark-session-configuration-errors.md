@@ -197,29 +197,31 @@ Scala code (yours or a library's) calls `require(...)` with a condition that eva
 
 **Error:** `Spark_System_NativeExecutionEngine_InvalidState`
 
-**What it means:** The Fabric native execution engine encountered an internal error and couldn't process your query. This is a platform-level issue, not a code error.
+**What it means:** The Fabric native execution engine encountered an internal error and
+couldn't process your query. The error message alone doesn't identify the root cause.
 
 **What to do:**
 
-- Retry the job—transient invalid state errors often resolve on the next run.
+- Retry the job to check whether the error is transient.
 
-- If the error is reproducible, try disabling the native execution engine to confirm it's the cause:
+- If the error is reproducible, disable the native execution engine to check whether the
+  failure is related to native execution. For a PySpark notebook or job, run the following
+  before the affected query:
 
 ```python
-%%configure  
-{  
-"conf": {  
-"spark.native.enabled": "false"  
-}  
-}
+spark.conf.set("spark.native.enabled", "false")
 ```
 
-- If you disable the native engine and the issue resolves, your query hit an unsupported edge case. Run with it disabled as a workaround while you contact support.
+- If the query succeeds with native execution disabled, use the Spark JVM engine as a
+  workaround while you contact support. This result helps isolate the issue but doesn't
+  prove that the query uses an unsupported feature.
 
-- Include the full error message and the query/code that triggered it in your support ticket.
+- Include the full error message, the query or code that triggered it, and the results
+  with native execution enabled and disabled in your support ticket.
 
 > [!NOTE]
-> The native execution engine accelerates many common operations but doesn't yet support all Spark SQL features. Complex UDFs, certain data types, or unusual query patterns might fall back to the standard JVM engine or fail.
+> To learn about the engine, supported capabilities, and current limitations, see the
+> [Native execution engine overview](./native-execution-engine-overview.md).
 
 ### MetaStore — HiveException
 

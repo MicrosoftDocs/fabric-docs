@@ -164,9 +164,8 @@ To enable the native execution engine, see [Native execution engine for Fabric D
 
 ## Limitations
 
-- Not all Python libraries are supported within the vectorized path. Libraries that require arbitrary Python object serialization might still trigger fallback.
-- Deeply nested complex types (for example, arrays of maps of structs) might fall back to the JVM engine for certain operations.
-- ANSI mode isn't supported with the native execution engine.
+To learn about the engine, supported capabilities, and current limitations, see the
+[Native execution engine overview](native-execution-engine-overview.md).
 
 ## Related content
 
