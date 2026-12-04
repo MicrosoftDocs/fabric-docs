@@ -11,9 +11,8 @@ This FAQ addresses common questions and clarifications that arise while working 
 
 ## What is the difference between an intelligence sheet and a planning sheet?
 
-* An **intelligence sheet** is a reporting layer that sits on top of a semantic model. It's designed for data visualization by using charts, matrices, KPI cards, Gantt charts, and filters. It doesn't support data entry or writeback.
+* An **intelligence sheet** is a reporting layer that sits on top of a semantic model. It's designed for data visualization by using charts, matrices, KPI cards, Gantt charts, and filters.
 * A **planning sheet** is where you store and edit planning data. Use it to enter inputs, create forecasts, and write data back.
-* The **intelligence sheet** reads data from the semantic model connected to the plan item but doesn't write data back to it.
 
 ## Do I need to create a new plan item for every intelligence sheet?
 
