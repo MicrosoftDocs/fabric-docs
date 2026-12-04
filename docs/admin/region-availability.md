@@ -31,7 +31,7 @@ The following table lists all Azure regions where Power BI or Fabric is availabl
 | Geography    | Region               | Power BI | All Fabric<br> workloads | Unavailable Fabric features |
 |--|--|:--:|:--:|--|
 | Americas     | Brazil South         | ✅ | ✅ |  |
-| Americas     | Canada Central       | ✅ | ✅ |  |
+| Americas     | Canada Central       | ✅ | ✅ | Not available: <br> [Observability in Fabric](../fundamentals/enable-workspace-monitoring.md) |
 | Americas     | Canada East          | ✅ | ✅ |  |
 | Americas     | Chile Central        | ✅ | ❌ | Power BI only region |
 | Americas     | Mexico Central       | ✅ | ✅ |  |
@@ -84,8 +84,8 @@ The following table lists all Azure regions where Power BI or Fabric is availabl
 | Asia Pacific | Korea South          | ✅ | ❌ | Power BI only region |
 | Asia Pacific | Malaysia West        | ✅ | ✅ | Not available: <br> [Fabric App (preview)](../apps/overview.md) |
 | Asia Pacific | New Zealand North    | ✅ | ✅ |  |
-| Asia Pacific | Taiwan North         | ✅ | ✅ | Not available: <br> [Fabric App (preview)](../apps/overview.md) |
-| Asia Pacific | Taiwan Northwest     | ✅ | ✅ | Not available: <br> [Fabric App (preview)](../apps/overview.md) |
+| Asia Pacific | Taiwan North         | ✅ | ✅ | Not available: <br> [Fabric App (preview)](../apps/overview.md) <br> [Observability in Fabric](../fundamentals/enable-workspace-monitoring.md) |
+| Asia Pacific | Taiwan Northwest     | ✅ | ✅ | Not available: <br> [Fabric App (preview)](../apps/overview.md) <br> [Observability in Fabric](../fundamentals/enable-workspace-monitoring.md) |
 
 <!-- TODO: Confirm the Geography values for Taiwan North and Taiwan Northwest when Azure lists these regions. -->
 
