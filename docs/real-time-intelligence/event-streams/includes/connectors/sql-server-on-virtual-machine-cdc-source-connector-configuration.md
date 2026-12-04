@@ -6,7 +6,7 @@ ms.author: xujiang2
 author: xujxu
 ms.topic: include
 ms.custom: sfi-image-nochange
-ms.date: 12/02/2026
+ms.date: 12/04/2026
 ---
 
 Ingest change data from SQL Server on VM databases with automatic table schema registration via CDC into Eventstream.
@@ -48,7 +48,7 @@ Ingest change data from SQL Server on VM databases with automatic table schema r
         - `Double`: Converts values to double-precision floating-point numbers. This setting improves usability and performance but can result in a loss of precision.
         - `String`: Encodes values as formatted strings. This setting makes them easy to consume in downstream systems but loses semantic information about the original numeric type.
     - **Snapshot mode**: Specify the criteria for performing a snapshot when the connector starts:
-        - `Initial`: The connector runs a snapshot of the database. After the snapshot completes, the connector begins to stream event records for subsequent database changes.
+        - `Initial`: The connector runs a snapshot of the database the first time it starts, or if an earlier snapshot didn't complete. After the snapshot completes, the connector begins to stream event records for subsequent database changes. When the connector restarts, it resumes streaming from where it stopped instead of running a new snapshot.
         - `InitialOnly`: The connector runs a snapshot of the database and stops before it streams any change event records. It doesn't capture any subsequent change events.
         - `NoData`: The connector captures only the structure (schema) of all relevant tables, but not any table data. Select this option if you don't need a consistent snapshot of the data, but you need only the changes that happen after the connector starts.
     - **Column exclude list**: Specifies a comma-separated list of regular expressions that match the fully qualified names of columns to exclude from change event values. Use the form `schemaName.tableName.columnName`. Each expression must match the entire column name, not a substring. Primary key columns are always included in the event's key, even if you exclude them from the value.

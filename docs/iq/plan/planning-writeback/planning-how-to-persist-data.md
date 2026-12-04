@@ -1,7 +1,7 @@
 ---
 title: Set Up Writeback to Persist Data
 description: Learn how to write back data from a planning sheet to your database or data platform. Configure destinations and save planning inputs securely. 
-ms.date: 11/26/2026
+ms.date: 12/01/2026
 ms.topic: how-to
 #customer intent: As a user, I want to understand and use writeback effectively.
 ---
@@ -146,3 +146,25 @@ To view past writeback instances, in the **Writeback** ribbon, select **Logs**.
 Select a particular writeback ID to view detailed information.
 
 :::image type="content" source="../media/planning-writeback/planning-how-to-persist-data/writeback-detailed-log-window.png" alt-text="Screenshot of the detailed writeback log for a selected ID, showing status, duration, filter, writeback type, and started by." lightbox="../media/planning-writeback/planning-how-to-persist-data/writeback-detailed-log-window.png":::
+
+## Dimension ID mapping in writeback
+
+Mapping dimension labels to unique column IDs keeps writeback records clean when labels change. The in-place updates described in this section apply only to **Long** and **Wide** writeback, which update existing matching rows in your destination table. **Long with Changes** and **Wide with Changes** retain change history instead of replacing previous values. To learn more about dimension ID mapping, see [Maintain data integrity with dimension ID mapping](../resources/best-practices/how-to-create-dimension-id-mapping.md). Follow the steps below to link dimension labels to their IDs.
+
+> [!NOTE]
+> Your semantic model must include the corresponding ID field before you can map a dimension to it. Configure dimension ID mapping before creating data input fields, adding notes, or applying formatting to the planning sheet.
+
+1. Open the **Data** pane and select the settings icon from the semantic model section.
+1. In the **Dimension ID Mapping** tab, set **Key Strategy** to **ID Column**, then choose the matching ID field for your planning sheet dimension. For example, map *Continent_Name* by selecting *Continent_Code* as the ID field.
+
+    :::image type="content" source="../media/planning-writeback/planning-how-to-persist-data/dimension-id-mapping-configuration.png" alt-text="Screenshot of mapping Continent_name to the Continent_code and setting the key strategy to ID." lightbox="../media/planning-writeback/planning-how-to-persist-data/dimension-id-mapping-configuration.png":::
+
+1. Configure dimension ID mapping for other dimensions in your planning sheet as needed and select **Apply**.
+1. In the **Writeback** ribbon, go to **Writeback Settings** > **Data**. Under **Exclude Dimensions for Writeback**, select the dimension label fields mapped to IDs.
+1. Write back data to the configured destination table.
+
+    With dimension ID mapping configured, writeback writes the corresponding IDs to the destination even when those ID columns are not displayed in the planning sheet. This keeps your sheet focused on dimensions needed for planning.
+
+    During writeback, the mapped IDs identify unique records so renaming a label updates the existing record instead of creating duplicates. For example, if *Product_name* changes from *Air Conditioner* to *Air Conditioners and Air Coolers*, writeback matches on *Product Code* and updates that record in place.
+
+    :::image type="content" source="../media/planning-writeback/planning-how-to-persist-data/writeback-dimension-mapping-comparison.png" alt-text="Screenshot comparing the writeback data with dimension IDs inserted versus writeback with labels only." lightbox="../media/planning-writeback/planning-how-to-persist-data/writeback-dimension-mapping-comparison.png":::

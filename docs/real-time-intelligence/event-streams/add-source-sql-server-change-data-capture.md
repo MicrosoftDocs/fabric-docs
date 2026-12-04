@@ -1,10 +1,12 @@
 ---
 title: Add SQL Server Change Data Capture as a source to eventstream
 description: Learn how to add a SQL Server on virtual machine (VM) database (DB)'s Change Data Capture (CDC) feed as a source to an eventstream.
-ms.reviewer: zhenxilin
+ms.reviewer: xujiang2
 ms.topic: how-to
-ms.date: 5/23/2025
+ms.date: 12/04/2026
 ms.search.form: Source and Destination
+author: xujxu
+ms.author: xujiang2
 ---
 
 # Add SQL Server on VM DB (CDC) source to an eventstream

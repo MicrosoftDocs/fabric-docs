@@ -1,12 +1,12 @@
 ---
 title: Azure SQL Database CDC Source in Fabric Real-Time hub
 description: This article describes how to add an Azure SQL Database Change Data Capture (CDC) as an event source in Fabric Real-Time hub.
-ms.reviewer: anboisve
+ms.reviewer: xujiang2
 ms.topic: how-to
 ms.custom: sfi-image-nochange
-ms.date: 04/02/2026
-author: galir
-ms.author: garezni
+ms.date: 12/04/2026
+author: xujxu
+ms.author: xujiang2
 ---
 
 # Add Azure SQL Database Change Data Capture (CDC) as source in Real-Time hub
