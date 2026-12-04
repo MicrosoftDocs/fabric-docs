@@ -686,7 +686,9 @@ items:
     - name: Security - Configure security settings
       href: plan/planning-how-to-manage-security.md
     - name: Security - Configure OneLake security settings
-      href: plan/planning-how-to-manage-onelake-security.md   
+      href: plan/planning-how-to-manage-onelake-security.md
+    - name: Security - Configure row level security (RLS)
+      href: plan/core-capabilities/how-to-configure-row-level-security.md
     - name: Save analysis with bookmarks
       href: plan/planning-how-to-add-bookmark.md
     - name: Parameters - Create interactive controls
@@ -721,8 +723,6 @@ items:
       href: plan/capacity-throttling.md
     - name: General - Fiscal year setup
       href: plan/planning-concept-fiscal-year-setup.md
-    - name: General - Row-level security (RLS)
-      href: plan/planning-concept-row-level-security.md
     - name: FAQ
       items:
       - name: Plan general FAQ
