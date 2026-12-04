@@ -959,6 +959,8 @@
             href: cdc-copy-job.md
           - name: Audit columns
             href: audit-columns-copy-job.md
+          - name: Copy data to and from Eventstreams (preview)
+            href: copy-job-eventstream.md
           - name: Run copy job from a pipeline
             href: copy-job-activity.md
           - name: Copy job with virtual network data gateway
