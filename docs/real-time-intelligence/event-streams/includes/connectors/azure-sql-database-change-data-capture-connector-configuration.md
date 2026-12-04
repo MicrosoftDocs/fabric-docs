@@ -1,9 +1,11 @@
 ---
 title: Azure SQL Database CDC connector for Fabric event streams
 description: The include file has the common content for configuring an Azure SQL Database Change Data Capture (CDC) connector for Fabric event streams and Real-Time hub. 
-ms.reviewer: zhenxilin
+ms.reviewer: xujiang2
+ms.author: xujiang2
+author: xujxu
 ms.topic: include
-ms.date: 04/02/2026
+ms.date: 12/04/2026
 ---
 
 Ingest change data from Azure SQL databases with automatic table schema registration via CDC into Eventstream.
@@ -30,7 +32,7 @@ Ingest change data from Azure SQL databases with automatic table schema registra
 1. Select **Connect**.
 
       :::image type="content" source="./media/azure-sql-database-cdc-source-connector/connection-credentials.png" alt-text="Screenshot that shows the Connection credentials section of the New connection page." :::
-1. Now, on the **Connect** page, select **All tables**, or **Enter table name(s)**. If you select the latter, specify tables using a comma-separated list of full table identifiers (`schemaName.tableName`) or valid regular expressions. For example:  
+1. Now, on the **Connect** page, for **Table(s)**, select **All tables (Includes all future new tables)** or **Enter table name(s)**. If you select the latter, specify tables using a comma-separated list of full table identifiers (`schemaName.tableName`) or valid regular expressions. For example:  
 
       - Use `dbo.test.*` to select all tables whose names start with `dbo.test`.  
       - Use `dbo\.(test1|test2)` to select `dbo.test1` and `dbo.test2`.  
@@ -43,14 +45,17 @@ Ingest change data from Azure SQL databases with automatic table schema registra
         - `Double`: Converts values to double-precision floating-point numbers. This setting improves usability and performance but might result in a loss of precision.
         - `String`: Encodes values as formatted strings. This setting makes it easy to consume in downstream systems but loses semantic information about the original numeric type.
     - **Snapshot mode**: Specify the criteria for performing a snapshot when the connector starts:
-        - `Initial`: The connector runs a snapshot only when no offsets have been recorded for the logical server name, or if it detects that an earlier snapshot failed to complete. After the snapshot completes, the connector begins to stream event records for subsequent database changes.
-        - `InitialOnly`: The connector runs a snapshot only when no offsets have been recorded for the logical server name. After the snapshot completes, the connector stops. It doesn't transition to streaming to read change events from the binlog.
-        - `NoData`: The connector runs a snapshot that captures only the schema, but not any table data. Set this option if you don't need a consistent snapshot of the data, but you need only the changes happening since the connector starts.
-    - **Column exclude list**: Specifies columns to exclude from change event values using fully qualified names (schemaName.tableName.columnName).
-    - **Database applicationIntent**: Determines the routing behavior in SQL Server Always On availability groups:
+        - `Initial`: The connector runs a snapshot of the database. After the snapshot completes, the connector begins to stream event records for subsequent database changes.
+        - `InitialOnly`: The connector runs a snapshot of the database and stops before it streams any change event records. It doesn't capture any subsequent change events.
+        - `NoData`: The connector captures only the structure (schema) of all relevant tables, but not any table data. Select this option if you don't need a consistent snapshot of the data, but you need only the changes that happen after the connector starts.
+    - **Column exclude list**: Specifies a comma-separated list of regular expressions that match the fully qualified names of columns to exclude from change event values. Use the form `schemaName.tableName.columnName`. Each expression must match the entire column name, not a substring. Primary key columns are always included in the event's key, even if you exclude them from the value.
+    - **Database applicationIntent**: Determines how a SQL Server Always On availability group routes the connection:
         - `ReadWrite`: Connects to the primary replica. Use this option if the connection needs to perform both read and write operations.
-        - `ReadOnly`: Allows routing to a readable secondary replica for read-only operations. Use it to enable CDC directly on replicas. It requires to set snapshot.isolation.mode to snapshot, which is the only one transaction isolation mode supported for read-only replicas.
-    - **Snapshot select statement override**: Use the property if you want a snapshot to include only a subset of the rows in a table. This property affects snapshots only. It doesn't apply to events that the connector reads from the log.
+        - `ReadOnly`: Requests a read-only connection. When you connect through an Always On availability group listener that has read-only routing configured, the connection is routed to a readable secondary replica. Change data capture must be enabled on the primary replica.
+    - **Heartbeat interval (ms)**: Specifies the interval, in milliseconds, between heartbeat messages. Enter `0` to disable heartbeat messages, or leave it blank to use the connector default. The value must be a whole number from 0 to 2,147,483,647.
+    - **Store schema history only for captured tables**: When set to `True`, the schema history stores data definition language (DDL) statements only for the tables that you select for capture, which reduces memory use. If you add tables to capture later, you might need a new snapshot because earlier schema changes for those tables weren't recorded.
+    - **Heartbeat action query**: Specifies a query that the connector runs on the source database when it sends a heartbeat message.
+    - **Snapshot select statement override**: Specifies the table rows to include in a snapshot. Use this setting if you want a snapshot to include only a subset of the rows in a table. Select **Add**, and then enter the fully qualified table name in **Table** (for example, `dbo.table`) and a `SELECT` statement in **Select statement** (for example, `SELECT * FROM dbo.table WHERE id < 999`). This setting affects snapshots only. It doesn't apply to events that the connector reads from the log.
 
 ### Stream or source details
 
