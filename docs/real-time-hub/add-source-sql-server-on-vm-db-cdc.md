@@ -1,11 +1,11 @@
 ---
 title: SQL Server on VM DB (CDC) Source in Fabric Real-Time hub
 description: This article describes how to add SQL Server on Virtual Machine (VM) Database (DB) Change Data Capture (CDC) as an event source in Fabric Real-Time hub.
-ms.reviewer: anboisve
+ms.reviewer: xujiang2
 ms.topic: how-to
-ms.date: 04/03/2026
-author: galir
-ms.author: garezni
+ms.date: 12/04/2026
+author: xujxu
+ms.author: xujiang2
 ---
 
 # Add SQL Server on VM DB (CDC) as source in Real-Time hub
