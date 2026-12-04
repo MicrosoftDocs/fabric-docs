@@ -1,11 +1,11 @@
 ---
 title: Azure SQL Managed Instance Change Data Capture Source in Fabric Eventstream
 description: Azure SQL Managed Instance CDC can stream real-time data changes to your eventstream. Learn how to configure and connect this source step by step.
-ms.reviewer: zhenxilin
+ms.reviewer: xujiang2
 ms.topic: how-to
-ms.date: 04/03/2026
-author: skommajo
-ms.author: skommajosula
+ms.date: 12/04/2026
+author: xujxu
+ms.author: xujiang2
 ms.search.form: Source and Destination
 ---
 
