@@ -2,11 +2,11 @@
 title: Eventstream streaming connector virtual network and on-premises support guide
 description: Learn how to create and manage Streaming virtual network data gateways, connect streaming source’s network to the Azure virtual network and then add data source in private network into Eventstream.
 ms.reviewer: spelluru
-ms.author: skommajosula
-author: skommajo
 ms.topic: how-to
 ms.custom: sfi-image-nochange, sfi-ropc-nochange
-ms.date: 11/25/2026
+ms.date: 12/04/2026
+author: xujxu
+ms.author: xujiang2
 ms.search.form: Eventstream connector private network support
 ---
 
