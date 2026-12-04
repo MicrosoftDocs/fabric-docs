@@ -13,6 +13,8 @@ Through the Model Context Protocol (MCP) server, AI systems can discover and int
 [!INCLUDE [Fabric feature-preview-note](../../includes/feature-preview-note.md)]
 
 >[!NOTE]
+> The Ontology MCP endpoint URL is subject to change in future releases. Consumers should avoid hardcoding the URL in their applications or integrations.
+>
 > Due to a known issue, you can't currently use Service Principal to access the ontology MCP.
 
 ## Prerequisites
