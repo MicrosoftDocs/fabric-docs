@@ -58,7 +58,7 @@ The following table lists the Fabric workloads and items available in GCC High:
 | Workload | Available items and capabilities |
 | --- | --- |
 | Data Engineering | Lakehouse, lakehouse SQL analytics endpoint, notebook, Spark job definition, environment, lakehouse with schema, API for GraphQL, and Spark connector for SQL Data Warehouse |
-| Data Factory | Pipeline, Dataflow Gen2, virtual network data gateway, and on-premises data gateway |
+| Data Factory | Pipeline, Dataflow Gen2, and virtual network data gateway |
 | Data Science | Machine learning model and experiment |
 | Data Warehouse | Warehouse and SQL analytics endpoint |
 | Developer experience | Deployment pipelines and variable library |
