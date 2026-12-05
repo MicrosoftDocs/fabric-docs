@@ -9,9 +9,7 @@ ai-usage: ai-assisted
 
 # Native execution engine for Fabric Data Engineering
 
-The native execution engine is a groundbreaking enhancement for Apache Spark job executions in Microsoft Fabric. This vectorized engine optimizes the performance and efficiency of your Spark queries by running them directly on your lakehouse infrastructure. The engine's seamless integration means it requires no code modifications and avoids vendor lock-in. It supports Apache Spark APIs and is compatible with **[Runtime 1.3 (Apache Spark 3.5)](./runtime-1-3.md)** and **[Runtime 2.0 (Apache Spark 4.1)](./runtime-2-0.md)**, and works with Parquet, Delta, CSV, and JSON formats. Regardless of your data's location within OneLake, or if you access data via shortcuts, the native execution engine maximizes efficiency and performance.
-
-Native acceleration for both CSV and JSON is generally available.
+The native execution engine is a groundbreaking enhancement for Apache Spark job executions in Microsoft Fabric. This vectorized engine optimizes the performance and efficiency of your Spark queries by running them directly on your lakehouse infrastructure. The engine's seamless integration means it requires no code modifications and avoids vendor lock-in. It supports Apache Spark APIs and is compatible with **[Runtime 2.0 (Apache Spark 4.1)](./runtime-2-0.md)** and **[Runtime 1.3 (Apache Spark 3.5)](./runtime-1-3.md)**, and works with Parquet, Delta, CSV, and JSON formats. Regardless of your data's location within OneLake, or if you access data via shortcuts, the native execution engine maximizes efficiency and performance.
 
 The native execution engine significantly elevates query performance while minimizing operational costs. Actual results vary by workload characteristics and configuration. The engine is adept at managing a wide array of data processing scenarios, ranging from routine data ingestion, batch jobs, and ETL (extract, transform, load) tasks, to complex data science analytics and responsive interactive queries. Users benefit from accelerated processing times, heightened throughput, and optimized resource utilization.
 
@@ -38,7 +36,12 @@ The native execution engine is generally available. The following procedures sho
 enable it for notebooks, Spark job definitions, and entire environments.
 
 > [!IMPORTANT]
-> The native execution engine supports [Runtime 1.3 (Apache Spark 3.5, Delta Lake 3.2)](./runtime-1-3.md) and [Runtime 2.0 (Apache Spark 4.1, Delta Lake 4.2)](./runtime-2-0.md).
+> Use [Runtime 2.0 (Apache Spark 4.1, Delta Lake 4.2)](./runtime-2-0.md) with the native execution engine
+> for supported workloads to benefit from the latest enhancements, performance improvements,
+> and a longer support window. The engine also supports
+> [Runtime 1.3 (Apache Spark 3.5, Delta Lake 3.2)](./runtime-1-3.md), which is in the end of support announced (EOSA) stage.
+> If you're using Runtime 1.3, validate workload compatibility and
+> [plan your migration to Runtime 2.0](./runtime-2-0-migration-guide.md).
 
 ### Enable at the environment level
 

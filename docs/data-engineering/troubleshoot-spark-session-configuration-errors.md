@@ -220,6 +220,12 @@ spark.conf.set("spark.native.enabled", "false")
   with native execution enabled and disabled in your support ticket.
 
 > [!NOTE]
+> For supported workloads, use [Runtime 2.0](./runtime-2-0.md) with the native execution
+> engine for the latest enhancements, performance improvements, and a longer support window.
+> [Runtime 1.3](./runtime-1-3.md) is in the end of support announced (EOSA) stage. If you're
+> using Runtime 1.3, validate workload compatibility and
+> [plan your migration to Runtime 2.0](./runtime-2-0-migration-guide.md).
+>
 > To learn about the engine, supported capabilities, and current limitations, see the
 > [Native execution engine overview](./native-execution-engine-overview.md).
 

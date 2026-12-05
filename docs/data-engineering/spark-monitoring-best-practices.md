@@ -231,7 +231,12 @@ Use this summary table to avoid the most common monitoring and operations mistak
 
 ### Always use the latest general availability runtime
 
-Fabric Runtime 2.0 (Spark 4.1, Java 21, Python 3.13) is the current general availability (GA) runtime. Always start new workloads on the latest runtime to benefit from the latest performance and reliability improvements.
+Use [Fabric Runtime 2.0](./runtime-2-0.md) (Spark 4.1, Java 21, Python 3.13), the latest
+generally available (GA) runtime, with the native execution engine for supported workloads.
+This combination provides the latest enhancements, performance improvements, and a longer
+support window. [Runtime 1.3](./runtime-1-3.md) is in the end of support announced (EOSA)
+stage. Validate workload compatibility and
+[plan your migration to Runtime 2.0](./runtime-2-0-migration-guide.md) if you're using Runtime 1.3.
 
 ### Native execution engine (NEE)
 
