@@ -37,7 +37,7 @@ By adjusting driver values and assumptions, you can evaluate different business 
 
 > [!NOTE]
 >
-> Fabric plan's driver configuration currently supports one driver row for each target row, with a single constant operand. It doesn't support period-specific operands or multiple driver rows for a single target row.
+> Fabric plan's driver configuration currently supports one driver row for each target row. It doesn't support multiple driver rows for a single target row.
 >
 > For calculations involving relatively constant drivers, such as `Cost = Headcount × Cost per Employee`, use the basic row model to define the target row and its driver relationships. You can then apply forecasting feature to derive planning values.
 
@@ -140,3 +140,7 @@ Fabric plan provides two modeling frameworks that support different approaches t
 **Driver-based planning** is a business planning methodology that builds on the row model. The row model provides the structure for defining business drivers and their relationships, while driver configuration enables users to introduce additional calculation logic, reference values across periods, and adjust assumptions to derive target values.
 
 Together, these capabilities help you build flexible, connected budgets, plans, and forecasts using business inputs, historical data, and planning assumptions.
+
+## Related content
+
+[Configure driver-based planning](./planning-how-to-configure-driver-based-planning.md).

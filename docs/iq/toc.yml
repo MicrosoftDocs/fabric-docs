@@ -253,6 +253,8 @@ items:
                 href: plan/planning-row-model/how-to-create-templates.md
               - name: Row model - Configure row properties
                 href: plan/planning-row-model/planning-how-to-configure-model-row-properties.md         
+              - name: Row model - Configure driver-based planning
+                href: plan/planning-how-to-configure-driver-based-planning.md
         - name: Forecasting
           items: 
               - name: Create forecasts
