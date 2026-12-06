@@ -133,6 +133,8 @@ items:
             href: upgrade-warehouse.md
           - name: Use pre- and post-deployment scripts
             href: deployment-scripts.md
+          - name: Use deployment configurations
+            href: deployment-configurations.md
   - name: Develop
     items:
       - name: Fabric functions

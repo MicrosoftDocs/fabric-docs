@@ -1076,6 +1076,8 @@ items:
             displayName: capacity, throttling, activator, fabric, usage, consumption, rti, real-time intelligence
       - name: How-to guides
         items:
+          - name: Connect a local AI agent to Activator triggers (preview)
+            href: data-activator/activator-trigger-driven-agents.md
           - name: Combine multiple streams
             href: data-activator/combine-multiple-streams.md
           - name: Monitor eventstream for stopped events
