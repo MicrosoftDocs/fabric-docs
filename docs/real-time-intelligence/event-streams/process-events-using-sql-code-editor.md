@@ -1,273 +1,247 @@
 ---
-title: Process Events Using a SQL Operator
-description: Learn how to use a SQL operator to process events that flow through eventstreams. 
-ms.reviewer: vashriva
+title: Process events using a SQL operator
+description: Learn how to use a SQL operator to process events that flow through eventstreams.
+ms.reviewer: arindamc
 ms.topic: how-to
-ms.date: 03/04/2026
+ms.date: 12/05/2026
 ms.search.form: Event Processor
 ai-usage: ai-assisted
 ---
 
-# Process events by using a SQL operator
+# Use a SQL operator to process streaming events
 
-A SQL operator, also called a SQL code editor, is a new data transformation capability in Microsoft Fabric eventstreams. SQL operators provide a code editing experience where you can easily define your own custom data transformation logic by using simple SQL expressions. This article describes how to use a SQL operator for data transformations in an eventstream.
+With a SQL operator, you can filter, transform, aggregate, and route streaming data to multiple
+outputs in Microsoft Fabric eventstreams. Queries use the Azure Stream Analytics (ASA)
+query language, including its support for time-window calculations.
 
-> [!NOTE]
-> Eventstream artifact names that include an underscore (_) or dot (.) aren't compatible with SQL operators. For the best experience, create a new eventstream without using underscores or dots in the artifact name.
+This article focuses on the SQL editor experience: inspect input schemas, define outputs,
+write and test queries, and publish the transformation.
 
 ## Prerequisites
 
-- Access to a workspace in the Fabric capacity license mode or the trial license mode with Contributor or higher permissions.
+- You need access to a workspace in the Fabric capacity license mode or the trial license
+  mode with Contributor or higher permissions.
+- Use an eventstream with a configured source and incoming events to query and test. To get
+  started, [create an eventstream](./create-manage-an-eventstream.md) and [add a source](./add-manage-eventstream-sources.md).
+
+The walkthrough uses the sample stock-market events. Substitute your own input and output names;
+the multiple-output example requires an input field named `symbol`.
+
+## Limitations
+
+Before you add a SQL operator:
+
+- Eventstream names that include an underscore (_) or dot (.) aren't compatible with SQL
+  operators. Create an eventstream without underscores or dots in its name.
+- Don't combine a SQL operator with built-in operators in the same processing path.
+  Chaining multiple SQL operators in one path isn't supported.
+- Create new destination nodes for the SQL operator. Existing destination nodes can't be
+  reused.
 
 ## Add a SQL operator to an eventstream
 
-To perform stream processing operations on your data streams by using a SQL operator, add a SQL operator to your eventstream by using the following instructions:
+Follow these steps to configure a query and publish its results to a destination.
 
-1. Create a new eventstream. Then add a SQL operator to it by using one of the following options:
-    - On the ribbon, select **Transform events**, and then select **SQL**.
+1. Open your eventstream in **Edit** mode. Select **Transform events** on the ribbon.
+   Alternatively, select **+** next to the stream node on the canvas, and then select
+   **Transform events**.
 
-      :::image type="content" source="./media/process-events-using-sql-code-editor/transform-sql-menu.png" alt-text="Screenshot that shows the selection of a SQL operator on the menu for transforming events." lightbox="./media/process-events-using-sql-code-editor/transform-sql-menu.png":::
-    - On the canvas, select **Transform events or add destination**, and then select **SQL Code**.
+    :::image type="content" source="./media/process-events-using-sql-code-editor/transform-sql-menu.png" alt-text="Screenshot of the canvas with the plus button and Transform events menu option highlighted." lightbox="./media/process-events-using-sql-code-editor/transform-sql-menu.png":::
 
-      :::image type="content" source="./media/process-events-using-sql-code-editor/transform-sql-inline.png" alt-text="Screenshot that shows the selection of a SQL operator in the list for transforming events on the canvas." lightbox="./media/process-events-using-sql-code-editor/transform-sql-inline.png":::
+1. In the **Transform events** pane, under **Custom code operators**, select **Configure**
+   on the **SQL code** card.
 
-1. A new SQL node is added to your eventstream. Select the pencil icon to continue setting up the SQL operator.  
+    :::image type="content" source="./media/process-events-using-sql-code-editor/transform-sql-inline.png" alt-text="Screenshot of the SQL code card with Configure highlighted." lightbox="./media/process-events-using-sql-code-editor/transform-sql-inline.png":::
 
-      :::image type="content" source="./media/process-events-using-sql-code-editor/sql-configure-button.png" alt-text="Screenshot that shows the selection of the pencil icon on the SQL operator node." lightbox="./media/process-events-using-sql-code-editor/sql-configure-button.png":::
+1. On the **SQL code** pane, enter a unique **Operation name**, such as `StockMarketQuery`.
+   Select **Edit query** to open the full-screen SQL editor.
 
-1. On the **SQL Code** pane, specify a unique name for the SQL operator node in the eventstream.
+    :::image type="content" source="./media/process-events-using-sql-code-editor/operation-name-edit-query.png" alt-text="Screenshot of the Operation name field and Edit query button highlighted." lightbox="./media/process-events-using-sql-code-editor/operation-name-edit-query.png":::
 
-1. Edit the query in the query area, or select **Edit query** to enter the full-screen code editor view.  
+1. Inspect your input in the **Query data** pane.
 
-      :::image type="content" source="./media/process-events-using-sql-code-editor/operation-name-edit-query.png" alt-text="Screenshot that shows the box for entering an operation name and the button for editing a query on the SQL Code pane." lightbox="./media/process-events-using-sql-code-editor/operation-name-edit-query.png":::
+    :::image type="content" source="./media/process-events-using-sql-code-editor/sql-full-editor.png" alt-text="Screenshot of the initial SQL editor with Schematized events and Classified events highlighted in Query data." lightbox="./media/process-events-using-sql-code-editor/sql-full-editor.png":::
 
-1. The full-screen code editor mode features an input/output explorer pane on the left side. The code editor section is adjustable, so you can resize it according to your preferences. The preview section at the bottom enables you to view both your input data and your query's test result.
+    Expand the input to view its schema information:
 
-      :::image type="content" source="./media/process-events-using-sql-code-editor/sql-full-editor.png" alt-text="Screenshot that shows the SQL full editor." lightbox="./media/process-events-using-sql-code-editor/sql-full-editor.png":::
+    - Under **Schematized events**, expand an entry to view schema content retrieved from
+      the schemas registered in the schema set.
+    - Under **Classified events**, entries appear only after you
+      [identify and save a classifier](./process-events-with-classifier.md#classify-events)
+      for your input stream. Expand an entry to view schema information inferred from
+      the events currently present in the eventstream.
 
-1. Select the text in the **Outputs** section, and then enter a name for the destination node. The SQL operator supports all Real-Time Intelligence destinations, including an eventhouse, lakehouse, activator, or stream.
+    For example, expanding a classified stock event shows inferred fields such as `time`,
+    `symbol`, and `bidPrice`.
 
-    :::image type="content" source="./media/process-events-using-sql-code-editor/select-destination.png" alt-text="Screenshot that shows the Outputs area with the plus button selected." lightbox="./media/process-events-using-sql-code-editor/select-destination.png":::
+    :::image type="content" source="./media/process-events-using-sql-code-editor/classified-events-schema.png" alt-text="Screenshot of an expanded classified stock event showing inferred fields and type icons." lightbox="./media/process-events-using-sql-code-editor/classified-events-schema.png":::
 
-1. Specify an alias or name for the output destination where the data processed through the SQL operator is written.
+1. In **Outputs**, select **+** and choose an output type. This walkthrough uses
+   **Eventhouse**. The menu also includes **Activator**, **Business events**, **Lakehouse**,
+   and **Stream**.
 
-    :::image type="content" source="./media/process-events-using-sql-code-editor/output-alias.png" alt-text="Screenshot that shows the name for an output." :::
+    :::image type="content" source="./media/process-events-using-sql-code-editor/select-destination.png" alt-text="Screenshot of the add-output menu with the plus button and Eventhouse option highlighted." lightbox="./media/process-events-using-sql-code-editor/select-destination.png":::
 
-1. Add **SQL query** for the required data transformation.
+    Select the output name to enter an alias, such as `StocksPriceEventhouseDest`. Use
+    this alias in the query's `INTO` clause.
 
-    An eventstream is built on top of Azure Stream Analytics, and it supports the same query semantics of the Stream Analytics query language. To learn more about the syntax and usage, see [Azure Stream Analytics and Eventstream Query Language Reference](/stream-analytics-query/stream-analytics-query-language-reference).
+    :::image type="content" source="./media/process-events-using-sql-code-editor/output-alias.png" alt-text="Screenshot of the named StocksPriceEventhouseDest output highlighted in the Outputs list." lightbox="./media/process-events-using-sql-code-editor/output-alias.png":::
+
+1. Replace the initial query's `[OUTPUT]` placeholder with your output alias. Use the
+   names in **Query data** and fields that exist in your input.
+
+    For supported query syntax, see the
+    [Azure Stream Analytics and Eventstream query language reference](/stream-analytics-query/stream-analytics-query-language-reference).
 
     Here's the basic query structure:
 
     ```sql
-    SELECT 
-    
-        column1, column2, ... 
-    
-    INTO 
-    
-        [output alias] 
-    
-    FROM 
-    
-        [input alias] 
+    SELECT column1, column2, ...
+    INTO [output alias]
+    FROM [input alias]
     ```
 
-    This query example shows the detection of high temperatures in a room every minute:
+    Start with this pass-through query to send all input fields to the eventhouse output.
+    The names match the stock-market walkthrough:
 
     ```sql
-    
-        SELECT 
-        System.Timestamp AS WindowEnd, 
-        roomId, 
-        AVG(temperature) AS AvgTemp 
-    INTO 
-        output 
-    FROM 
-        input 
-    GROUP BY 
-        roomId, 
-        TumblingWindow(minute, 1) 
-    HAVING 
-        AVG(temperature) > 75 
+    SELECT * INTO [StocksPriceEventhouseDest] FROM [StockMarketES-stream]
     ```
 
-    This query example shows a `CASE` statement to categorize temperature:
+    For other transformation patterns, see [Query examples](#query-examples).
 
-    ```sql
-    SELECT
-        deviceId, 
-        temperature, 
-        CASE  
-            WHEN temperature > 85 THEN 'High' 
-            WHEN temperature BETWEEN 60 AND 85 THEN 'Normal' 
-            ELSE 'Low' 
-        END AS TempCategory 
-    INTO 
-        CategorizedTempOutput 
-    FROM 
-        SensorInput 
-    ````
+1. Select **Test query** on the ribbon. On the **Test result** tab, check that the results
+   match your transformation logic.
 
-1. On the ribbon, use the **Test query** command to validate the transformation logic. Test query results appear on the **Test result** tab.
+    :::image type="content" source="./media/process-events-using-sql-code-editor/test-results.png" alt-text="Screenshot of the valid stock-market query and populated results, with Test query and Test result highlighted." lightbox="./media/process-events-using-sql-code-editor/test-results.png":::
 
-    :::image type="content" source="./media/process-events-using-sql-code-editor/test-results.png" alt-text="Screenshot that shows a test result." lightbox="./media/process-events-using-sql-code-editor/test-results.png":::
+1. Select **Save** on the ribbon to save the query and exit the SQL editor. On the
+   **SQL code** pane, select **Save** if the button is enabled.
 
-1. When you finish testing, select **Save** on the ribbon  to get back to the eventstream canvas.  
+    > [!NOTE]
+    > Saving the query doesn't publish your eventstream changes. Changes made in **Edit**
+    > mode go live after you publish the eventstream.
 
-    :::image type="content" source="./media/process-events-using-sql-code-editor/ribbon.png" alt-text="Screenshot that shows the ribbon for a query, including commands for testing the query and saving." lightbox="./media/process-events-using-sql-code-editor/ribbon.png":::  
+1. Configure the destination node. For destination-specific settings, see
+   [Add and manage a destination in an eventstream](./add-manage-eventstream-destinations.md).
 
-1. On the **SQL Code** pane, if the **Save** button is enabled, select it to save the settings.
+1. Select **Publish** to apply the changes.
 
-    :::image type="content" source="./media/process-events-using-sql-code-editor/save-query.png" alt-text="Screenshot that shows the SQL Code pane and the Save button." lightbox="./media/process-events-using-sql-code-editor/save-query.png":::  
+    :::image type="content" source="./media/process-events-using-sql-code-editor/complete.png" alt-text="Screenshot of the single-output eventstream in Edit mode with Publish highlighted." lightbox="./media/process-events-using-sql-code-editor/complete.png":::
 
-1. Configure the destination.
+    In **Live** view, check the topology and data preview. For more information, see
+    [Edit and publish an eventstream](./edit-publish.md).
 
-    :::image type="content" source="./media/process-events-using-sql-code-editor/complete.png" alt-text="Screenshot that shows a completed eventstream." lightbox="./media/process-events-using-sql-code-editor/complete.png":::
+    :::image type="content" source="./media/process-events-using-sql-code-editor/published-live-view.png" alt-text="Screenshot of the published single-output topology and populated data preview, with Live highlighted." lightbox="./media/process-events-using-sql-code-editor/published-live-view.png":::
 
-## More examples
+## Generate and reuse common table expressions
 
-The following examples show common real-time analytics scenarios you can implement with the SQL operator.
+The SQL editor can generate a common table expression (CTE) that filters the input to
+a classified event type.
 
-**Per-minute city sales aggregation** - Use `TumblingWindow` to compute fixed, nonoverlapping one-minute sales totals grouped by city:
+Generating a CTE from a classified event requires a
+[schema-aware eventstream (Preview)](./create-schema-aware-eventstream.md).
 
-```sql
-SELECT
-    System.Timestamp AS WindowEnd,
-    city,
-    SUM(salesAmount) AS TotalSales
-INTO
-    output
-FROM
-    input
-GROUP BY
-    city,
-    TumblingWindow(minute, 1)
-```
+This example starts with the single-output pass-through query from the walkthrough,
+before adding any CTEs. First,
+[identify and save a classifier](./process-events-with-classifier.md#classify-events)
+for your input so that the event type you want appears under **Classified events**.
 
-**Burst and bot detection** - Use `HoppingWindow` to detect users who place an unusually high number of orders within a five-minute rolling window, evaluated every minute:
+1. In the query editor, place the cursor before the `SELECT ... INTO` statement.
 
-```sql
-SELECT
-    System.Timestamp AS WindowEnd,
-    userId,
-    COUNT(*) AS OrderCount
-INTO
-    output
-FROM
-    input
-GROUP BY
-    userId,
-    HoppingWindow(minute, 5, 1)
-HAVING
-    COUNT(*) > 10
-```
+1. In **Query data**, expand **Classified events** under your input. Hover over the event
+   type you want, such as `NSFT`, and select **Insert code snippet** (the arrow icon).
 
-**Anomaly flagging against a rolling baseline** - Use `HoppingWindow` to compute a rolling average and flag devices whose maximum metric value exceeds twice the average within the window, which indicates a potential anomaly:
+    :::image type="content" source="./media/process-events-using-sql-code-editor/insert-classified-event-common-table-expression.png" alt-text="Screenshot of the NSFT classified event with the Insert code snippet arrow highlighted and its tooltip visible." lightbox="./media/process-events-using-sql-code-editor/insert-classified-event-common-table-expression.png":::
+
+1. Review the generated `WITH` clause. For `NSFT`, the editor creates `NSFTEvents`, which
+   selects input events whose `symbol` is `NSFT`. In this example, the existing output
+   statement still reads from the full input stream.
+
+    :::image type="content" source="./media/process-events-using-sql-code-editor/generated-classified-event-common-table-expression.png" alt-text="Screenshot of the generated NSFTEvents CTE highlighted above the existing output query." lightbox="./media/process-events-using-sql-code-editor/generated-classified-event-common-table-expression.png":::
+
+1. Change the output statement to read from the generated CTE: use `FROM [NSFTEvents]`
+   to process only the `NSFT` events. Then
+   [test, save, and publish the query](#add-a-sql-operator-to-an-eventstream).
+
+You can also define CTEs manually with a
+[WITH clause](/stream-analytics-query/with-azure-stream-analytics) to reuse intermediate
+logic. In the following example, both output statements reference the named result
+`InputStream`.
 
 ```sql
-SELECT
-    System.Timestamp AS WindowEnd,
-    deviceId,
-    AVG(metricValue) AS RollingAvg,
-    MAX(metricValue) AS CurrentMax
-INTO
-    output
-FROM
-    input
-GROUP BY
-    deviceId,
-    HoppingWindow(minute, 10, 1)
-HAVING
-    MAX(metricValue) > 2 * AVG(metricValue)
-```
+-- Named result reused by both outputs
+WITH InputStream AS (
+    SELECT *
+    FROM [SQLDemoES-stream]
+)
 
-## Write to multiple destinations from a single SQL operator
-
-With SQL operator, you can send data to multiple output sinks or destinations by adding multiple `INTO` clauses in your SQL query and by defining multiple outputs. 
-
-### Define multiple outputs in the query editor
-
-1. Select **Edit** (Pencil icon) on the SQL operator node to open the **SQL Code** pane.
-1. In the **SQL Code** pane, select **Edit query** to open the full-screen code editor.
-
-    :::image type="content" source="./media/process-events-using-sql-code-editor/edit-query-sql-code-button.png" alt-text="Screenshot that shows the SQL Code pane." lightbox="./media/process-events-using-sql-code-editor/edit-query-sql-code-button.png":::
-1. In the full-screen code editor, select **+** in the **Outputs** section to add a new output. Select the output type of your choice. It creates an alias of the output that you can use it in a query. Select the name of the created output and enter a name of your choice. 
-
-    :::image type="content" source="./media/process-events-using-sql-code-editor/add-output.png" alt-text="Screenshot that shows the button for adding an output in the SQL full editor." lightbox="./media/process-events-using-sql-code-editor/add-output.png":::
-
-
-### Use multiple SELECT ... INTO statements
-
-Each `SELECT` statement can write to a different output. Add the query to write output to multiple destinations. 
-
-In the following query example, the first `SELECT` statement writes to an output named `RawArchive` (type: Lakehouse), and the second `SELECT` statement writes to an output named `AggregationResults` (type: Eventhouse).
-
-```sql
-
--- Query 1: Archive all data to Lakehouse
+-- Query 1: Archive all data to a lakehouse
 SELECT *
 INTO [RawArchive]
-FROM [SQLDemoES-stream]
+FROM [InputStream]
 
--- Query 2: Aggregate and filter data to create a real time dashboard to an Eventhouse
+-- Query 2: Aggregate and filter data for an eventhouse
 SELECT System.Timestamp() AS EventTime, COUNT(*) AS EventCount
 INTO [AggregationResults]
-FROM [SQLDemoES-stream]
+FROM [InputStream]
 GROUP BY TumblingWindow(minute, 1)
 HAVING COUNT(*) > 100
 ```
 
-### Reuse intermediate logic (best practice)
+## Write to multiple destinations from a single SQL operator
 
-If you want to avoid duplicating logic, use a WITH clause and fan out to multiple outputs from there. In the following example, the `InputStream` common table expression (CTE) is defined to read from the input stream once, and then the two `SELECT` statements reference the `InputStream` CTE to write to different outputs. This approach is more efficient because it avoids reading from the input stream multiple times.
+To send results to multiple destinations, define an output for each destination and use
+multiple `SELECT ... INTO` statements in one query.
 
-1. Enter the following query in the SQL code editor to read from the input stream once and write to multiple outputs.
+All outputs from the same query share the same activation status, data insights, and
+runtime logs.
+
+1. Select the SQL operator node. On the **SQL code** pane, select **Edit query**.
+
+1. In **Outputs**, select **+** and choose the output type. Select the new output's name to
+   enter an alias. Repeat for each additional destination.
+
+    For this example, keep the **Eventhouse** output named `StocksPriceEventhouseDest`
+    and add a **Stream** output named `NSFTPriceFeed`.
+
+1. Enter a query with a `SELECT ... INTO` statement for each output. Replace the input
+   and output aliases with your own names.
+
+    The following query filters events whose `symbol` is `NSFT` into `NSFTPriceFeed`,
+    while sending all events to `StocksPriceEventhouseDest`. The `WITH` clause names
+    the filtered result `NSFTEvents`. You can
+    [generate this CTE from a classified event](#generate-and-reuse-common-table-expressions)
+    instead of writing the filter yourself.
 
     ```sql
-    
-    --Base query:  Reading input stream once
-    With InputStream AS(
-    SELECT * 
-    FROM [SQLDemoES-stream] )
-    
-    -- Query 1: Archive all data to Lakehouse
-    SELECT *
-    INTO [RawArchive]
-    FROM InputStream
-    
-    -- Query 2: Aggregate and filter data to create a real time dashboard to an Eventhouse
-    SELECT System.Timestamp() AS EventTime, COUNT(*) AS EventCount
-    INTO [AggregationResults]
-    FROM InputStream
-    GROUP BY TumblingWindow(minute, 1)
-    HAVING COUNT(*) > 100
-    
+    WITH NSFTEvents AS (
+        SELECT *
+        FROM [StockMarketES-stream]
+        WHERE [StockMarketES-stream].[symbol] = 'NSFT'
+    )
+    SELECT * INTO [NSFTPriceFeed] FROM [NSFTEvents]
+    SELECT * INTO [StocksPriceEventhouseDest] FROM [StockMarketES-stream]
     ```
 
-1. Select **Test query** to validate the query result. Each output defined in the query has a separate tab in the **Test results** panel. 
+1. Select **Test query**. On the **Test result** tab, use the output selector to check each
+   output's results.
 
-    :::image type="content" source="./media/process-events-using-sql-code-editor/add-multiple-destination-query.png" alt-text="Screenshot that shows an example of adding multiple destination queries in the SQL full editor." lightbox="./media/process-events-using-sql-code-editor/add-multiple-destination-query.png":::
+    :::image type="content" source="./media/process-events-using-sql-code-editor/add-multiple-destination-query.png" alt-text="Screenshot of the valid two-output stock-market query and filtered results, with the Test result output selector highlighted." lightbox="./media/process-events-using-sql-code-editor/add-multiple-destination-query.png":::
 
-1. Select **Save** to save the query and exit the editor. 
- 
-    :::image type="content" source="./media/process-events-using-sql-code-editor/save-query-multiple-tables.png" alt-text="Screenshot that shows the Save button in the SQL full editor." lightbox="./media/process-events-using-sql-code-editor/save-query-multiple-tables.png":::
+1. Save the query, configure the destinations, and publish the eventstream as described in
+   [Add a SQL operator to an eventstream](#add-a-sql-operator-to-an-eventstream).
 
-1. Select **Save** again in the SQL Editor pane.
+    The following example shows a SQL operator connected to two output destinations.
 
-1. Select each destination node created from the SQL operator, and then configure the destination settings for each of them.
+    :::image type="content" source="./media/process-events-using-sql-code-editor/multiple-destinations-sql-operator.png" alt-text="Screenshot of the published SQL operator branching to NSFTPriceFeed and the eventhouse destination." lightbox="./media/process-events-using-sql-code-editor/multiple-destinations-sql-operator.png":::
 
-    :::image type="content" source="./media/process-events-using-sql-code-editor/configure-destination-nodes.png" alt-text="Screenshot that shows the configuration links for each destination node." lightbox="./media/process-events-using-sql-code-editor/configure-destination-nodes.png":::    
+## Use event time
 
-1. After you finish the configuration, your eventstream should look like the following example, where the SQL operator node has two output destinations.
+By default, eventstreams process events by arrival time. To use event time, also
+called application time, specify `TIMESTAMP BY` in your query.
 
-    :::image type="content" source="./media/process-events-using-sql-code-editor/multiple-destinations-sql-operator.png" alt-text="Screenshot that shows an example of a SQL operator with multiple outputs." lightbox="./media/process-events-using-sql-code-editor/multiple-destinations-sql-operator.png":::
-
-### Configure event ordering policies in SQL operator
-
-With SQL operator, you can process data using event or application time. By default, Eventstream uses **arrival time**. To process by **event time**, you must explicitly configure it using `TIMESTAMP BY` in your query.
-
-#### Sample input
+For an input event with an `eventTime` field:
 
 ```json
 {
@@ -277,37 +251,136 @@ With SQL operator, you can process data using event or application time. By defa
 }
 ```
 
-#### Sample query using event time
+Use the following query to assign that field as the event timestamp. Replace `Input` and
+`Output` with your aliases.
 
 ```sql
-
 SELECT
     deviceId,
     temperature,
     System.Timestamp() AS EventTimestamp
 INTO
-    Output
+    [Output]
 FROM
-    Input
+    [Input]
 TIMESTAMP BY eventTime;
-
 ```
 
-You can also add thresholds for late arrival and out of order events under advanced settings of the SQL operator. 
+You can also set thresholds for late-arriving and out-of-order events in the SQL
+operator's advanced settings.
 
-:::image type="content" source="./media/process-events-using-sql-code-editor/advanced-settings.png" alt-text="Screenshot that shows advanced settings of a SQL operator." lightbox="./media/process-events-using-sql-code-editor/advanced-settings.png":::
+:::image type="content" source="./media/process-events-using-sql-code-editor/advanced-settings.png" alt-text="Screenshot of SQL operator advanced settings for late-arriving and out-of-order events." lightbox="./media/process-events-using-sql-code-editor/advanced-settings.png":::
 
+## Query examples
 
-## Limitations
+The following examples show other transformation patterns. Replace input and output
+aliases with your own names, keep the square brackets, and use fields that exist in your
+input.
 
-- The SQL operator is designed to centralize all your transformation logic. As a result, you can't use it alongside other built-in operators within the same processing path. Chaining multiple SQL operators in a single path is also not supported.
+### Process temperature readings
 
-- If you add a SQL operator to your topology, you must create new destination nodes. Existing destination nodes cannot be reused with the SQL operator.
+Use `TumblingWindow` to calculate each room's average temperature in one-minute windows.
+This example returns rooms whose average temperature exceeds 75. The input must contain
+`roomId` and `temperature` fields.
 
+```sql
+SELECT
+    System.Timestamp() AS WindowEnd,
+    roomId,
+    AVG(temperature) AS AvgTemp
+INTO
+    [output]
+FROM
+    [input]
+GROUP BY
+    roomId,
+    TumblingWindow(minute, 1)
+HAVING
+    AVG(temperature) > 75
+```
 
+Use a `CASE` expression to categorize each temperature as high, normal, or low.
+
+```sql
+SELECT
+    deviceId,
+    temperature,
+    CASE
+        WHEN temperature > 85 THEN 'High'
+        WHEN temperature BETWEEN 60 AND 85 THEN 'Normal'
+        ELSE 'Low'
+    END AS TempCategory
+INTO
+    [CategorizedTempOutput]
+FROM
+    [SensorInput]
+```
+
+### Aggregate city sales
+
+Use `TumblingWindow` to compute fixed, nonoverlapping one-minute sales totals by city.
+
+```sql
+SELECT
+    System.Timestamp() AS WindowEnd,
+    city,
+    SUM(salesAmount) AS TotalSales
+INTO
+    [output]
+FROM
+    [input]
+GROUP BY
+    city,
+    TumblingWindow(minute, 1)
+```
+
+### Detect order bursts
+
+Use `HoppingWindow` to identify users who place more than 10 orders within a five-minute
+rolling window, evaluated every minute. This pattern can help detect bursts or potential
+bot activity.
+
+```sql
+SELECT
+    System.Timestamp() AS WindowEnd,
+    userId,
+    COUNT(*) AS OrderCount
+INTO
+    [output]
+FROM
+    [input]
+GROUP BY
+    userId,
+    HoppingWindow(minute, 5, 1)
+HAVING
+    COUNT(*) > 10
+```
+
+### Flag potential anomalies
+
+Use `HoppingWindow` to compute a rolling average and flag devices whose maximum metric
+value exceeds twice the average in a 10-minute window.
+
+```sql
+SELECT
+    System.Timestamp() AS WindowEnd,
+    deviceId,
+    AVG(metricValue) AS RollingAvg,
+    MAX(metricValue) AS CurrentMax
+INTO
+    [output]
+FROM
+    [input]
+GROUP BY
+    deviceId,
+    HoppingWindow(minute, 10, 1)
+HAVING
+    MAX(metricValue) > 2 * AVG(metricValue)
+```
 
 ## Related content
 
 - [Add and manage a destination in an eventstream](./add-manage-eventstream-destinations.md)
-
+- [Edit and publish an eventstream](./edit-publish.md)
+- [Azure Stream Analytics and Eventstream query language reference](/stream-analytics-query/stream-analytics-query-language-reference)
 
