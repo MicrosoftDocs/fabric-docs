@@ -1,12 +1,12 @@
 ---
 title: Eventstream streaming connector virtual network and on-premises support overview
 description: Learn how Eventstream streaming connectors securely access streaming sources in virtual networks and on‑premises environments with a streaming virtual network data gateway.
-ms.reviewer: spelluru
-ms.author: skommajosula
-author: skommajo
+ms.reviewer: xujiang2
+ms.author: xujiang2
+author: xujxu
 ms.topic: how-to
 ms.custom: sfi-image-nochange, sfi-ropc-nochange
-ms.date: 01/27/2026
+ms.date: 12/07/2026
 ms.search.form: Eventstream connector private network support
 ---
 
@@ -45,9 +45,6 @@ To learn more about how to create and manage the streaming virtual network data 
 To get the detailed step-to-step configuration guide, check out the [Streaming Connector Private Network Support Guide](./streaming-connector-private-network-support-guide.md).
 
 ## Limitations
-
-- **Data preview on sources in private network is not supported**.  
-    Some connector sources support previewing the data, such as the database Change Data Capture (CDC) sources, Confluent, Amazon Web Services (AWS) Kinesis, etc. if they are in a public network. When they are in private network, the data preview on these sources can't work. It shows errors when previewing it in either Edit mode or Live mode. 
 
 - **The source with virtual network/subnet configured cannot be updated after this eventstream is published**.  
     Once the virtual network or subnet is configured for your Eventstream source, it won't be updated unless you make changes and republish the Eventstream. We recommend that you don't modify the virtual network or subnet settings while the connector is running.  
