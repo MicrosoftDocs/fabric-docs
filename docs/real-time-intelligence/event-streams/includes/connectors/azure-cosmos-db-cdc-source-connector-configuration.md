@@ -1,9 +1,11 @@
 ---
 title: Azure Cosmos DB CDC connector for Fabric event streams
 description: Include file that provides the common content for configuring an Azure Cosmos DB Change Data Capture (CDC) connector for Fabric event streams and Real-Time hub.
-ms.reviewer: xujiang1
+ms.reviewer: xujiang2
 ms.topic: include
-ms.date: 04/03/2026
+ms.date: 12/07/2026
+author: xujxu
+ms.author: xujiang2
 ---
 
 1. On the **Connect** screen, under **Connection**, select **New connection** to create a cloud connection linking to your Azure Cosmos DB database.

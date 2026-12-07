@@ -2,11 +2,11 @@
 title: MQTT Source in Fabric Eventstream
 description: Learn how to add a Message Queuing Telemetry Transport (MQTT) source to an eventstream.
 #customer intent: As a data engineer, I want to add an MQTT source to an eventstream so that I can ingest IoT device data into Fabric Real-Time Intelligence for processing and routing.
-ms.reviewer: xujiang1
+ms.reviewer: xujiang2
 ms.topic: how-to
-ms.date: 06/29/2026
-author: skommajo
-ms.author: skommajosula
+ms.date: 12/07/2026
+author: xujxu
+ms.author: xujiang2
 ms.search.form: Source and Destination
 ms.custom: reference_regions
 ---

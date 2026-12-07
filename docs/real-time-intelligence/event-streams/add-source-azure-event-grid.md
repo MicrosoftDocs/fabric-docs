@@ -1,16 +1,18 @@
 ---
 title: Connect an Event Grid Namespace Source to an Eventstream
 description: Learn how to add Azure Event Grid namespace to a Microsoft Fabric eventstream for real-time event and MQTT data ingestion.
-ms.reviewer: xujiang1
+ms.reviewer: xujiang2
 ms.topic: how-to
 ms.custom:
   - ai-gen-docs-bap
   - ai-gen-title
   - ai-seo-date:12/03/2025
   - ai-gen-description
-ms.date: 09/08/2025
+ms.date: 12/07/2026
 ai-usage: ai-assisted
 #customer intent: As a user who's planning IoT data monitoring, I want to connect an Azure Event Grid namespace to a Microsoft Fabric eventstream so that I can process MQTT messages and standard events for real-time analytics.
+author: xujxu
+ms.author: xujiang2
 ---
 
 # Add an Event Grid namespace to an eventstream for real-time event and MQTT data ingestion

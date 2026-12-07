@@ -1,9 +1,11 @@
 ---
 title: Azure Service Bus connector for Fabric eventstreams
 description: This file has the common content for configuring an Azure Service Bus connector for Fabric eventstreams and real-time hub. 
-ms.reviewer: xujiang1
+ms.reviewer: xujiang2
 ms.topic: include
-ms.date: 04/01/2026
+ms.date: 12/07/2026
+author: xujxu
+ms.author: xujiang2
 ---
 
 
