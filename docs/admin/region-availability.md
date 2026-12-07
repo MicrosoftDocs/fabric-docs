@@ -82,7 +82,7 @@ The following table lists all Azure regions where Power BI or Fabric is availabl
 | Asia Pacific | Japan West           | ✅ | ✅ | Not available: <br> [Digital twin builder (preview)](../real-time-intelligence/digital-twin-builder/overview.md) |
 | Asia Pacific | Korea Central        | ✅ | ✅ |  |
 | Asia Pacific | Korea South          | ✅ | ❌ | Power BI only region |
-| Asia Pacific | Malaysia West        | ✅ | ✅ | Not available: <br> [Fabric App (preview)](../apps/overview.md) |
+| Asia Pacific | Malaysia West        | ✅ | ✅ |  |
 | Asia Pacific | New Zealand North    | ✅ | ✅ |  |
 | Asia Pacific | Taiwan North         | ✅ | ✅ | Not available: <br> [Fabric App (preview)](../apps/overview.md) <br> [Observability in Fabric](../fundamentals/enable-workspace-monitoring.md) |
 | Asia Pacific | Taiwan Northwest     | ✅ | ✅ | Not available: <br> [Fabric App (preview)](../apps/overview.md) <br> [Observability in Fabric](../fundamentals/enable-workspace-monitoring.md) |
