@@ -48,17 +48,13 @@ To get the detailed step-to-step configuration guide, check out the [Streaming C
 
 - **The source with virtual network/subnet configured cannot be updated after this eventstream is published**.  
     Once the virtual network or subnet is configured for your Eventstream source, it won't be updated unless you make changes and republish the Eventstream. We recommend that you don't modify the virtual network or subnet settings while the connector is running.  
-
 - **Custom DNS Server is not supported yet**  
     If your source is located in a private network with a custom DNS server configured, the injected streaming connector within your Azure virtual network might not be able to resolve the source server’s address. There are three options to work around this issue:
-
     - Create and link a [Private DNS Zone](/azure/dns/private-dns-privatednszone) to your injected virtual network and add an A record resolving your data source DNS name to the private IP address.
     - Create a [DNS Private Resolver](/azure/dns/dns-private-resolver-overview), which forwards DNS traffic to your custom DNS server.
     - Configure the private IP address directly when creating your connector. This option doesn't work for connectors that require a fully qualified domain name.
-
 - **Race condition issue may occur when creating and deleting vNet connector with same virtual network’s subnet configured at same time**  
     If you delete a connector source with a virtual network subnet configured and add a new connector source with the same subnet in Eventstream's edit mode, publishing both changes might cause race condition conflicts. To prevent this issue, follow these steps: delete the connector source with virtual network in Edit mode -> publish the eventstream -> reenter edit mode -> add the new connector source with virtual network -> and publish again.
-
 
 ## Related content
 
