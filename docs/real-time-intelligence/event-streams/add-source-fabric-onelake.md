@@ -1,11 +1,11 @@
 ---
 title: Fabric OneLake Events Source in Eventstream
 description: Add Fabric OneLake events to an eventstream to capture real-time data changes. Follow this how-to guide to configure the source, publish, and transform your events.
-ms.reviewer: xujiang1
+ms.reviewer: xujiang2
 ms.topic: how-to
-ms.date: 04/02/2026
-author: skommajo
-ms.author: skommajosula
+ms.date: 12/07/2026
+author: xujxu
+ms.author: xujiang2
 ms.search.form: Source and Destination
 ---
 

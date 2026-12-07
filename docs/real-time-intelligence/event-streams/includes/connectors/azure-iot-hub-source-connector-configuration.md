@@ -1,11 +1,13 @@
 ---
 title: Azure IoT Hub connector for Fabric eventstreams
 description: This file has the common content for configuring an Azure IoT Hub connector for Fabric eventstreams and real-time hub.
-ms.reviewer: xujiang1
+ms.reviewer: xujiang2
 ms.topic: include
 ms.custom: sfi-image-nochange
-ms.date: 04/22/2026
+ms.date: 12/07/2026
 ai-usage: ai-assisted
+author: xujxu
+ms.author: xujiang2
 ---
 
 ::: zone pivot="basic-features"

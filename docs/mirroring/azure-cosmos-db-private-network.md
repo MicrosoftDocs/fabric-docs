@@ -20,6 +20,8 @@ Use the selector at the top of this article to choose how Fabric reaches your ac
 
 You perform most steps in the [Azure portal](https://portal.azure.com) and the [Fabric portal](https://app.fabric.microsoft.com). Three Azure Cosmos DB account settings don't have a portal control, so this guide provides Azure CLI and Azure PowerShell commands for them.
 
+> [!VIDEO ba929084-c534-4ed1-a32a-a29e4f1116b0]
+
 ## Choose a configuration path
 
 Compare the two paths to decide which one fits your environment.
