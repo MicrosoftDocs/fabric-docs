@@ -268,9 +268,6 @@ While the native execution engine (NEE) in Fabric significantly boosts performan
 
 - **Intermediate type mismatch for `collect_list()` / `collect_set()`** (Runtime 1.3; resolved in Runtime 2.0): On Runtime 1.3, Spark uses `BINARY` as the intermediate type for these aggregations, whereas NEE uses `ARRAY`. This mismatch might lead to compatibility issues during query planning or execution.
 
-> [!div class="nextstepaction"]
-> [Watch this Fabric espresso video on native execution engine](https://youtu.be/8GJj4QlFlsw?si=r7M5VUI7NdyoR66v)
-
 ## Related content
 
 - [Delta Lake in Fabric overview](../fundamentals/delta-lake-overview.md)
