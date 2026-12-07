@@ -180,6 +180,10 @@ To avoid unexpected overage charges:
 
 To learn more about overage, see [Capacity overage overview](../../../enterprise/capacity-overage-overview.md).
 
+#### Does planning work on a Fabric trial?
+
+Yes. Use the trial capacity to measure your real session mix before you buy. When you move the workspace to a paid capacity, each person starts a new session there at first engagement.
+
 #### How long does a session last?
 
 Each session runs for a rolling window of 730 hours, equivalent to 30 days and 10 hours. Any planning users under the same tenant and capacity, returning within the 30-day period will not start a new session.
