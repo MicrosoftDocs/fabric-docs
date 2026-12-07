@@ -113,6 +113,8 @@ items:
       href: plan/overview.md
     - name: Planning sheets overview
       href: plan/planning-overview.md
+    - name: Microsoft Entra B2B
+      href: plan/microsoft-entra-b2b.md
     - name: PowerTable sheets overview
       href: plan/powertable-overview.md
     - name: Intelligence sheets overview
