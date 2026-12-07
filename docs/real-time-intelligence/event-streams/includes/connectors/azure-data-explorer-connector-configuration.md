@@ -2,7 +2,10 @@
 title: Azure Data Explorer connector for Fabric eventstreams
 description: This file has the common content for configuring an Azure Data Explorer connector for Fabric eventstreams and real-time hub. 
 ms.topic: include
-ms.date: 04/01/2026
+ms.date: 12/07/2026
+author: xujxu
+ms.author: xujiang2
+ms.reviewer: xujiang2
 ---
 
 1. On the **Configure connection settings** page, select **New connection**.
