@@ -1,11 +1,13 @@
 ---
 title: Add Azure Blob Storage event source to an eventstream
 description: Learn how to add Azure Blob Storage event source to an eventstream. This feature is currently in preview.
-ms.reviewer: xujiang1
+ms.reviewer: xujiang2
 ms.topic: how-to
 ms.custom: sfi-image-nochange
-ms.date: 03/31/2026
+ms.date: 12/07/2026
 ms.search.form: Source and Destination
+author: xujxu
+ms.author: xujiang2
 ---
 
 # Add Azure Blob Storage event source to an eventstream

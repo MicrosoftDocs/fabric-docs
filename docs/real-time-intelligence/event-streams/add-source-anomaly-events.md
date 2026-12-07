@@ -1,10 +1,12 @@
 ---
 title: Add Anomaly detection events source to an eventstream
 description: Learn how to add Anomaly detection events source to an eventstream.
-ms.reviewer: zhenxilin
+ms.reviewer: xujiang2
 ms.topic: how-to
-ms.date: 03/06/2026
+ms.date: 12/07/2026
 ms.search.form: Source and Destination
+author: xujxu
+ms.author: xujiang2
 ---
 
 # Add anomaly detection events to an eventstream (preview)

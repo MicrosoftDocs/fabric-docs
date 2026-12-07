@@ -5,7 +5,7 @@ ms.reviewer: xujiang2
 ms.author: xujiang2
 author: xujxu
 ms.topic: include
-ms.date: 12/04/2026
+ms.date: 12/07/2026
 ---
 
 Ingest change data from Azure SQL Managed Instance databases with automatic table schema registration via CDC into Eventstream.

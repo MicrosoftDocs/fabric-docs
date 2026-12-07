@@ -5,7 +5,7 @@ description: Add an Azure SQL Database CDC source to your eventstream with this 
 ms.reviewer: xujiang2
 ms.topic: how-to
 ms.custom: sfi-image-nochange
-ms.date: 12/04/2026
+ms.date: 12/07/2026
 author: xujxu
 ms.author: xujiang2
 ms.search.form: Source and Destination
