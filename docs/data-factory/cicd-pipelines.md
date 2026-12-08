@@ -4,7 +4,7 @@ title: CI/CD for pipelines in Data Factory
 description: This article describes how to set up continuous integration and delivery (CI/CD) for pipelines in Data Factory for Microsoft Fabric.
 ms.reviewer: conxu
 ms.topic: how-to
-ms.date: 06/10/2025
+ms.date: 12/07/2026
 ms.custom: pipelines
 ai-usage: ai-assisted
 ---
@@ -246,13 +246,14 @@ Consider using batch APIs when:
 
 The following known limitations apply to CI/CD for pipelines in Data Factory:
 
-- **Workspace variables**: CI/CD doesn't currently support workspace variables.
 - **Git Integration limited support**: Currently, Fabric only supports Git integration with Azure DevOps and GitHub. Azure DevOps Git integration is recommended as GitHub Git integration has more limitations.
 - **Pipeline activities with OAuth connectors**: For MS Teams and Outlook connectors, when deploying to a higher environment, users must manually open each pipeline and sign into each activity, which is a limitation currently.
 - **Pipelines invoking dataflows**: When a pipeline that invokes a dataflow is promoted, it will still reference the dataflow in the previous workspace, which is incorrect. This behavior occurs because dataflows are not currently supported in deployment pipelines.
 
 ## Related content
 
+- [Variable library integration with pipelines](variable-library-integration-with-data-pipelines.md)
+- [Variable library CI/CD](../cicd/variable-library/variable-library-cicd.md)
 - [Configure CI/CD for dbt jobs using Variable Library](simplify-cicd-for-dbt-jobs.md)
 - [Introduction to the CI/CD process as part of the ALM cycle in Microsoft Fabric](../cicd/cicd-overview.md?source=recommendations)
 - [Get started with Git integration, the Fabric Application Lifecycle Management (ALM) tool](../cicd/git-integration/git-get-started.md?tabs=azure-devops%2CAzure%2Ccommit-to-git)

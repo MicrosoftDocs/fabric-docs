@@ -133,6 +133,8 @@ items:
     href: deployment-plan/deployment-plan-attach.md
   - name: Automate deployments with a deployment plan
     href: deployment-plan/deployment-plan-automation.md
+  - name: Monitor deployment plan changes
+    href: deployment-plan/deployment-plan-workspace-monitoring.md
   - name: Troubleshoot deployment plans
     href: deployment-plan/deployment-plan-troubleshoot.md
 - name: Understand dependency binding in cross-workspace deployment

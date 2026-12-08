@@ -40,7 +40,7 @@ Customer-managed keys are currently supported for the following Fabric items:
 * Industry solutions
 * SQL Database
 * Mirrored Database
-* Eventhouse (preview)
+* Eventhouse
 * Graph
 * Activator
 
