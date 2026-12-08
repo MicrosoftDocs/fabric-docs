@@ -1,25 +1,36 @@
 ---
-title: Create a Schema-Aware Eventstream (Preview)
-description: Learn how to opt in to schema-aware Eventstreams in Microsoft Fabric Real-Time Intelligence.
-ms.reviewer: xujiang1
+title: Create a schema-aware eventstream (preview)
+description: Learn how to create a schema-aware eventstream in Microsoft Fabric and get started with enhanced data preview.
+ms.reviewer: arindamc
 ms.topic: how-to
-ms.date: 09/07/2026
+ms.date: 12/06/2026
 ms.custom: schema-aware-eventstream, preview
 ms.search.form: Create schema-aware eventstream
+ai-usage: ai-assisted
 ---
 
-# Create a schema-aware event stream in Microsoft Fabric (preview)
+# Create a schema-aware eventstream in Microsoft Fabric (preview)
 
-Schema-aware event streams provide a unified event processing experience for schematized and unschematized events. This article shows you how to opt in when you create a new event stream.
+This article shows you how to opt in to the schema-aware experience when you create a
+new eventstream. Schema-aware eventstreams let you process events with or without
+registered schemas and explore them with enhanced data preview. For
+capabilities and event types, see the
+[schema-aware eventstreams overview](./schema-aware-eventstreams-overview.md).
 
 > [!IMPORTANT]
-> Schema-aware event streams are in **Preview**. The existing event stream experience continues to be available, and existing event streams aren't changed. You can't enable the schema-aware experience on an existing event stream. Create a new event stream and opt in during creation.
+> Schema-aware eventstreams are in preview. You can't enable the schema-aware
+> experience on an existing eventstream. Create a new eventstream and opt in during
+> creation. The existing experience remains available, and existing eventstreams
+> aren't changed.
 
 ## Prerequisites
 
-- Access to a workspace in a Microsoft Fabric capacity or trial license mode, with Contributor or higher permissions.
-- Familiarity with the existing create flow. See [Create an Eventstream in Microsoft Fabric](./create-manage-an-eventstream.md).
-- Optional: an Event SchemaSet (GA) if you plan to process events tagged with registered schemas.
+You need access to a workspace with the Fabric capacity or Fabric Trial workspace type
+and Contributor or higher permissions.
+
+You don't need an event schema set to create the eventstream. Registered schemas are
+managed in generally available
+[event schema sets](../schema-sets/schema-registry-overview.md#schema-sets).
 
 ## Create a schema-aware eventstream
 
@@ -28,53 +39,30 @@ Schema-aware event streams provide a unified event processing experience for sch
 1. On the **New item** page, search for and select **Eventstream**.
 1. In the **New Eventstream** dialog, enter a name.
 1. Select **Enable schema-aware eventstream (Preview)** to opt in.
-1. Select **Create**.
-
-    Creating the eventstream can take a few seconds. When it's ready, you're
-    taken to the eventstream editor.
 
     :::image type="content" source="./media/create-schema-aware-eventstream/enable-schema-aware-eventstream.png" alt-text="Screenshot of the New Eventstream dialog with Enable schema-aware eventstream selected." lightbox="./media/create-schema-aware-eventstream/enable-schema-aware-eventstream.png":::
 
-## What's different in the editor
+1. Select **Create**.
 
-Schema-aware Eventstreams don't display a separate badge or status after
-creation. In **Edit** mode, use the redesigned **Data preview** experience and
-the **Classify unschematized events** button to confirm that you're using a
-schema-aware Eventstream.
-
-:::image type="content" source="./media/process-events-with-classifier/manage-classifier.png" alt-text="Screenshot of a schema-aware Eventstream in Edit mode with the Data preview grid and Classify unschematized events button." lightbox="./media/process-events-with-classifier/manage-classifier.png":::
-
-After you create a schema-aware Eventstream, you can:
-
-- Ingest and process both schematized and unschematized events.
-- Associate a source with a registered schema from an Event SchemaSet. Incoming
-  events are validated and interpreted against that schema.
-- Select a **classifier column** (a classifier or discriminator field) so
-  Eventstream can organize, distinguish, and process unschematized events with
-  different shapes. See
-  [Classify unschematized events (Preview)](./process-events-with-classifier.md).
-- Keep a source untyped and combine it with schematized or classified events in
-  the same Eventstream.
-- Explore deeply nested payloads, event headers, and metadata, and export event
-  details for further analysis.
-- Automatically recognize events tagged with schemas registered through Event
-  SchemaSet and the Fabric tenant-level schema registry.
-- Process schematized, classified, and untyped events with updated operators and
-  destinations in one Eventstream.
+    Creating the eventstream can take a few seconds. When it's ready, the
+    eventstream editor will open automatically.
 
 ## Next steps
 
-1. Add sources and begin ingesting events.
-1. Use data preview to understand the payloads, headers, and metadata. See
-   [Preview data in a schema-aware Eventstream (Preview)](./preview-data-schema-aware.md).
-1. If unschematized events have different shapes, use the
-   [Classifier workflow](./process-events-with-classifier.md).
-1. If events reference registered schemas, follow the schema-association
-   procedure in the documentation for your supported source.
+1. If the schemas of your events are registered in a Schemaset, follow the schema-association procedure to
+   [add and configure a supported source](../schema-sets/use-event-schemas.md#supported-sources).
+   Otherwise, [add and configure a source](./add-manage-eventstream-sources.md).
+   Then begin ingesting events.
+1. Use [enhanced data preview](./preview-data-schema-aware.md) to explore nested
+   payloads, event headers, and metadata, and download selected events as JSON.
 
-## Related content
+    The following example shows a selected event row in **Data preview** with
+    **View row details** highlighted.
 
-- [Schema-aware Eventstreams overview (Preview)](./schema-aware-eventstreams-overview.md)
-- [Classify unschematized events (Preview)](./process-events-with-classifier.md)
-- [Preview data in a schema-aware Eventstream (Preview)](./preview-data-schema-aware.md)
-- [Use event schemas in Eventstreams](../schema-sets/use-event-schemas.md)
+    :::image type="content" source="./media/preview-data-schema-aware/open-row-details.png" alt-text="Screenshot of a selected event row in Data preview with View row details highlighted." lightbox="./media/preview-data-schema-aware/open-row-details.png":::
+
+1. If your unschematized events have different shapes,
+   [classify the events](./process-events-with-classifier.md).
+
+For an end-to-end example, see
+[Tutorial: Explore and classify events with different schemas](./tutorial-explore-classify-schema-aware-events.md).

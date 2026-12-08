@@ -3,7 +3,7 @@ title: Add Azure Cosmos DB CDC source to an eventstream
 description: Learn how to add an Azure Cosmos DB Change Data Capture (CDC) source to an eventstream.
 ms.reviewer: xujiang2
 ms.topic: how-to
-ms.date: 12/07/2026
+ms.date: 12/08/2026
 ms.search.form: Source and Destination
 author: xujxu
 ms.author: xujiang2
