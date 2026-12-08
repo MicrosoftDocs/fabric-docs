@@ -117,13 +117,13 @@ Copilot/AI meters separately.
 
 Planning in Fabric is supported on Microsoft Fabric (F) SKUs and Power BI Premium (P) SKUs across all Fabric regions. It isn't supported on Power BI Embedded (A) SKUs or Premium Per User (PPU) workspaces. Below F64, only people who build and modify semantic models need Power BI Pro to work in Fabric Planning.
 
-#### 3 ways to buy capacity:
+#### Three ways to buy capacity:
 
 | Capacity type | Details |
 |---|---|
 | **Pay-as-you-go capacity**<br>No commitment | Billed for the time the capacity runs. Scale when you need to. |
-| **Reserved capacity**<br>Lowest rate | About 41% below pay-as-you-go, on an annual or multi-year term. Best for steady, predictable use. |
-| **F0 serverless capacity**<br>Preview · Coming soon | No capacity to buy or size up front. Fabric Planning sessions and automation jobs cost 1.5x the pay-as-you-go price, about $0.27 per CU-hour. Best for surges, pilots and occasional use. |
+| **Reserved capacity**<br>Lowest rate | Billed below pay-as-you-go, on an annual or multiyear term. Best for steady, predictable use. |
+| **F0 serverless capacity**<br>Preview · Coming soon | No capacity to buy or size up front. Fabric planning sessions and automation jobs cost 1.5x the regional pay-as-you-go price per CU-hour. Best for surges, pilots and occasional use. |
 
 ## Billing on an F0 capacity SKU
 
@@ -243,5 +243,5 @@ If the number of active sessions exceeds what the SKU supports, you overcommit t
 
 ## Related content
 
-[On-demand billing in Microsoft Fabric ](../../../enterprise/on-demand-billing.md)
+[On-demand billing in Microsoft Fabric](../../../enterprise/on-demand-billing.md)
 
