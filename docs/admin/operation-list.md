@@ -54,6 +54,7 @@ To audit OneLake data access and storage operations, use [OneLake diagnostics](.
 | Auto bind user credentials to   git | :::no-loc text="AutoBindGitCredentials"::: | Auto bind existing user credentials for a git provider to a   git connection |
 | Binded Power BI semantic model to gateway | :::no-loc text="BindToGateway"::: |   |
 | Binded monikers to Power BI datasources | :::no-loc text="BindMonikersToDatasources"::: |   |
+| Blocked artifact as admin | :::no-loc text="BlockedArtifactAsAdmin"::: | A tenant administrator successfully placed a block on a previously unblocked artifact. |
 | Branch Out in Git | :::no-loc text="BranchOutInGit"::: | Branch out in Git is a workspace activity which is generated when a new workspace is created, which is connected to a newly forked git   branch based on the git branch that is connected to the origin workspace. |
 | Browsed PostgreSQL database objects | :::no-loc text="PgSQLDbObjectExplorer"::: | Generated when a user browses PostgreSQL database schema objects through Object Explorer. The audit log records caller identity, operation result, and the affected PostgreSQL database artifact. |
 | Cancel Datamart Batch | :::no-loc text="CancelDatamartBatch"::: |   |
@@ -634,6 +635,7 @@ To audit OneLake data access and storage operations, use [OneLake diagnostics](.
 | Trial License Extension | :::no-loc text="TrialLicenseExtension"::: | Extend user trials by user list or tenant  |
 | Unassign warehouse server alias | :::no-loc text="UnassignWarehouseServerAlias"::: | A workspace administrator unassigned the server alias from a Fabric Warehouse workspace.  |
 | Unassign Workspace From Alm Pipeline | :::no-loc text="UnassignWorkspaceFromAlmPipeline"::: |   |
+| Unblocked artifact as admin | :::no-loc text="UnblockedArtifactAsAdmin"::: | A tenant administrator successfully removed an existing block from a previously blocked artifact. |
 | Undelete blob | :::no-loc text="UndeleteBlob"::: | OneLake operation. Restore a soft deleted blob. |
 | Undo Git | :::no-loc text="UndoGit"::: | Undo Git is an item activity, which is generated when users undo changes done to item.  |
 | Unfollow Goal | :::no-loc text="UnfollowGoal"::: |   |
