@@ -149,6 +149,8 @@ items:
                     href: workspace-outbound-access-protection-semantic-models.md
                   - name: Power BI reports
                     href: workspace-outbound-access-protection-power-bi-reports.md
+                  - name: Paginated reports
+                    href: workspace-outbound-access-protection-paginated-reports.md
               - name: Real-Time Intelligence
                 items:
                   - name: Activator
