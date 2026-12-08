@@ -40,7 +40,6 @@ Workspace requirements depend on your app's licensing option:
 
 For licensing requirements, see [Choose a licensing option for Fabric Apps](licensing.md). To create an app with either option, follow [Create an app from the portal](create-app.md#create-an-app-from-portal).
 
-
 ## How it works
 
 A Fabric app brings together frontend hosting and managed backend services. Your frontend uses the Rayfin client to access data APIs, invoke functions, manage files, and query connected data. Fabric manages the hosting, networking, and scaling. Deployed apps use Fabric SSO (Microsoft Entra ID single sign-on) for user authentication; other sign-in providers aren't available after deployment.
