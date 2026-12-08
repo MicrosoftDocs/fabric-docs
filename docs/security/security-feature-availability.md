@@ -2,8 +2,8 @@
 title: Fabric security features availability
 description: Learn about the support status of the Fabric security features Workspace private links, Customer managed keys, and Outbound access protection for various Fabric workloads and items. Find out if items are currently supported in preview or general availability.
 #customer intent: As a Fabric security admin or decision-maker, I want to learn if certain security features are supported for specific workload items.
-author: msmimart
-ms.author: mimart
+author: teddyberco
+ms.author: tebercov
 ms.reviewer: mimart
 ms.date: 10/02/2026
 ms.topic: concept-article
@@ -40,7 +40,7 @@ The following table shows the support status for each Fabric item. A check mark 
 |  | On-premises data gateway: Pipeline/Copy Job | ✓ | - | ✓ |
 |  | On-premises data gateway: Dataflow Gen2 | -| - | ✓ |
 |  | Data Workflow (previously Airflow) | - | - | - |
-|  | Data Build Tool job | - | - | Preview |
+|  | Data Build Tool job | - | - | - |
 | **Data Science** | ML Model | ✓ | ✓ | ✓ |
 |  | Experiment | ✓ | ✓ | ✓ |
 |  | Data Agent | ✓ | - | Preview |
@@ -67,6 +67,7 @@ The following table shows the support status for each Fabric item. A check mark 
 |  | Mirrored Azure Databricks Catalog | - | - | - |
 |  | Mirrored Azure SQL Database | ✓ | ✓ | ✓ |
 |  | Mirrored Azure SQL Managed Instance | ✓ | ✓ | ✓ |
+|  | Mirrored Azure Monitor | - | - | Preview |
 |  | Mirrored Dataverse | - | - | - |
 |  | Mirrored Google Bigquery | - | ✓ | ✓ |
 |  | Mirrored Oracle | - | ✓ | ✓ |
@@ -76,30 +77,35 @@ The following table shows the support status for each Fabric item. A check mark 
 |  | Mirrored SQL Server 2016-2022 | - | ✓ | ✓ |
 |  | Mirrored SQL Server 2025 | ✓ | ✓ | ✓ |
 |  | Open Mirroring | ✓ | ✓ | ✓ |
+|  | Mirrored CONNECT by AVEVA | - | - | Preview |
+|  | Mirrored AWS Glue Catalog | - | - | Preview |
+|  | Mirrored Dremio Catalog | - | - | Preview |
+|  | Mirrored Sentinel Catalog | - | - | Preview |
+|  | Mirrored Google Lakehouse runtime catalog | - | - | Preview |
 | **Fabric Databases** | SQL database in Fabric | Preview | ✓ | - |
 |  | Cosmos DB |  | - | - |
 |  | Snowflake database | - | - | Preview |
 | **OneLake** | Shortcut | ✓ | ✓ | ✓ |
-| **Power BI** | Power BI Report | - | - | Preview |
+| **Power BI** | Power BI Report | - | - | ✓ |
 |  | Dashboard | - | - | - |
 |  | Scorecard | - | - | - |
-|  | Semantic Model | - | - | Preview |
+|  | Semantic Model | - | - | ✓ |
 |  | Streaming dataflow | - | - | - |
 |  | Streaming dataset | - | - | - |
-|  | Paginated Report | - | - | - |
+|  | Paginated Report | - | - | Preview |
 |  | Datamart | - | - | - |
 |  | Exploration | - | - | - |
 |  | Org App | - | - | - |
 |  | Metric Set | - | - | - |
 | **Real-Time Intelligence** | KQL Queryset | ✓ | Preview | ✓ |
-|  | Activator | ✓ | - | ✓ |
+|  | Activator | ✓ | ✓ | ✓ |
 |  | Eventhouse/KQL DB | ✓ | ✓ | ✓ |
 |  | Eventstream | ✓ | - | Preview |
 |  | Real-Time Dashboard | ✓ | Preview | ✓ |
 |  | Anomaly detector  | - | - | - |
 |  | Digital Twin Builder | - | - | - | 
 |  | Event Schema Set  | - | - | ✓ |
-|  | Map | - | - | Preview |
+|  | Map | - | - | ✓ |
 
 ## Related links
 

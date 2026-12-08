@@ -1,11 +1,11 @@
 ---
 title: Consume a data agent in Microsoft Copilot Studio (preview)
 description: Learn how to consume a data agent in Microsoft Copilot Studio.
-ms.author: scottpolly
-author: s-polly
+ms.author: deevij
+author: der5
 ms.reviewer: amjafari
 ms.topic: how-to
-ms.date: 05/12/2026
+ms.date: 11/30/2026
 ms.update-cycle: 180-days
 ms.collection: ce-skilling-ai-copilot
 ai-usage: ai-assisted
@@ -73,6 +73,9 @@ Before you can connect a Fabric data agent to Microsoft Copilot Studio, ensure t
 1. If there's already a connection between Microsoft Fabric and the custom AI agent, you can select **Next** and move to next step. Otherwise, select the dropdown and select **Create new connection** to establish a connection between Microsoft Fabric and Copilot Studio.
 
    :::image type="content" source="./media/data-agent-microsoft-copilot-studio/microsoft-copilot-studio-connector.png" alt-text="Screenshot showing to add the Fabric connector to Copilot Studio." lightbox="./media/data-agent-microsoft-copilot-studio/microsoft-copilot-studio-connector.png":::
+
+   > [!NOTE]
+   > The connection in this step uses the **Microsoft Fabric data agent** connector. This connector is built only for the Fabric integration in Copilot Studio. You can't use it on its own or in other solutions, such as Power Automate flows, Power Apps, or Azure Logic Apps.
 
    > [!NOTE]
    > Ensure to publish your Fabric data agent before adding to your custom AI agent in Copilot Studio. The Fabric data agent and Microsoft Copilot resources should be on the same tenant, and both Microsoft Fabric and Microsoft Copilot should be signed in with the same account.

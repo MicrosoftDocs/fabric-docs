@@ -1,8 +1,8 @@
 ---
 title: Fabric-specific limitations for the Snowflake connector
 description: Known limitations and workarounds for Snowflake connections in Microsoft Fabric.
-author: whhender
-ms.author: whhender
+author: conxu-ms
+ms.author: conxu
 ms.date: 10/08/2026
 ms.topic: include
 ms.service: fabric

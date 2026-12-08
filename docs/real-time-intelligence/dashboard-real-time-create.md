@@ -4,8 +4,8 @@ description: Learn how to create and customize Real-Time Dashboards to visualize
 ms.reviewer: mibar
 ms.topic: how-to
 ms.date: 10/11/2026
-author: spelluru
-ms.author: spelluru
+author: oronkaiser-msft-nonemu
+ms.author: oronkaiser
 ms.subservice: rti-dashboard
 ms.search.form: product-kusto, Real-Time Dashboard
 ai-usage: ai-assisted

@@ -1,8 +1,8 @@
 ---
 title: Evaluate your data agent
 description: Learn how to use the Python data agent SDK to evaluate your data agent.
-ms.author: scottpolly
-author: s-polly
+ms.author: deevij
+author: der5
 ms.topic: how-to
 ms.date: 09/01/2026
 ms.reviewer: midesa

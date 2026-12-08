@@ -1,10 +1,11 @@
 ---
 title: Operation list
 description: This article provides a list of all the operations available in Fabric.
-author: msmimart
-ms.author: mimart
+author: naamatsafrir
+ms.author: naamatsafrir
 ms.topic: reference
 ms.date: 11/12/2026
+ms.custom: msecd-doc-authoring-1032
 ---
 # Operation list
 
@@ -113,7 +114,6 @@ To audit OneLake data access and storage operations, use [OneLake diagnostics](.
 | Create Link Goals | :::no-loc text="CreateLinkGoals"::: |   |
 | Create Managed Private   Endpoint | :::no-loc text="CreateManagedPrivateEndpoint"::: | Create a private endpoint within a managed virtual network for   a workspace |
 | Create Managed VNet | :::no-loc text="CreateManagedVNet"::: | Create managed virtual network for a workspace |
-| Create MetricSet Metric   Endpoint | :::no-loc text="CreateMetricSetMetric"::: | Create metric in a metricset endpoint |
 | Create Notebook Resource | :::no-loc text="CreateNotebookResource"::: | Create resources in notebook.  |
 | Create Org App | :::no-loc text="CreateOrgApp"::: |   |
 | Create Personal Datasource | :::no-loc text="CreatePersonalDatasource"::: |   |
@@ -196,7 +196,6 @@ To audit OneLake data access and storage operations, use [OneLake diagnostics](.
 | Delete Link Goals | :::no-loc text="DeleteLinkGoals"::: |   |
 | Delete Managed Private   Endpoint | :::no-loc text="DeleteManagedPrivateEndpoint"::: | Delete a private endpoint within a managed virtual network for   a workspace |
 | Delete Managed VNet | :::no-loc text="DeleteManagedVNet"::: | Delete managedvirtual network for a workspace |
-| Delete MetricSet Metric   Endpoint | :::no-loc text="DeleteMetricSetMetric"::: | Delete metric in a metricset endpoint |
 | Delete Model Version | :::no-loc text="DeleteModelVersion"::: | Triggered when a Machine Learning Model version is removed   |
 | Delete Notebook Resource | :::no-loc text="DeleteNotebookResource"::: | Update resources in notebook.  |
 | Delete Scorecard Hierarchy | :::no-loc text="DeleteScorecardHierarchy"::: | Triggered when a [scorecard hierarchy](/power-bi/create-reports/service-metrics-get-started-hierarchies) is deleted. That is, the hierarchy's metadata is deleted, not the values of the goals in it. |
@@ -351,7 +350,6 @@ To audit OneLake data access and storage operations, use [OneLake diagnostics](.
 | Get Hierarchy Goal Values | :::no-loc text="GetHierarchyGoalValues"::: |   |
 | Get item sizes for workspace | :::no-loc text="GetItemsSize"::: | Retrieves the computed sizes of all items in the workspace. Does not refresh the data |
 | Get Lakehouse Table Details | :::no-loc text="GetLakehouseTableDetails"::: |   |
-| Get MetricSet Metric Endpoint | :::no-loc text="GetMetricSetMetric"::: | Read metric in a metricset endpoint |
 | Get Model Diagram Layouts | :::no-loc text="GetPowerBIDataModelDiagramLayouts"::: | Get diagram layouts when open data model in web model view.  |
 | Get Model SAS Token via Lockbox | :::no-loc text="GetModelSASTokenViaLockbox"::: | Gets the SAS Token for a given model in a tenant via Lockbox  |
 | Get My Goals | :::no-loc text="GetMyGoals"::: |   |
@@ -388,7 +386,6 @@ To audit OneLake data access and storage operations, use [OneLake diagnostics](.
 | Get Workspaces Via Admin Api | :::no-loc text="GetWorkspacesViaAdminApi"::: |   |
 | Get a task flow | :::no-loc text="GetTaskFlow"::: |   |
 | Get all connections | :::no-loc text="GetAllConnections"::: | Get all connections |
-| Get all metric sets Endpoint | :::no-loc text="GetAllMetricSets"::: | Get all metric sets endpoint |
 | Get data artifact table   details | :::no-loc text="GetDataArtifactTableDetails"::: | Get the details (for example, schema) for a data item table |
 | Get datasource share policy | :::no-loc text="GetDatasourceShareTenantPolicy"::: | Retrieve the datasource share policy set by the tenant  |
 | Get delegated capacity tenant setting overrides | :::no-loc text="GetCapacityDelegatedTenantSettingOverridesViaAdminApi"::: | Get capacity delegated tenant setting overrides  |
@@ -460,6 +457,8 @@ To audit OneLake data access and storage operations, use [OneLake diagnostics](.
 | Post Notebook Comment | :::no-loc text="PostNotebookComment"::: |   |
 | Post configure credentials | :::no-loc text="PostGitProviderCredentials"::: | Configure git provider credentials for a specific user |
 | Posted Power BI comment | :::no-loc text="PostComment"::: |   |
+| Modified by Power BI MCP | :::no-loc text="ModifiedByPowerBIMCP"::: | Power BI MCP tool called to modify the semantic model. |
+| Read by Power BI MCP | :::no-loc text="ReadByPowerBIMCP"::: | Power BI MCP tool called to read semantic model metadata. |
 | Preview Lakehouse Table | :::no-loc text="PreviewLakehouseTable"::: |   |
 | Printed Power BI Dashboard | :::no-loc text="PrintDashboard"::: |   |
 | Printed Power BI report page | :::no-loc text="PrintReport"::: |   |
@@ -479,7 +478,7 @@ To audit OneLake data access and storage operations, use [OneLake diagnostics](.
 | ReadDataflow | :::no-loc text="ReadDataflow"::: | Read Dataflow  |
 | Rebind Report | :::no-loc text="RebindReport"::: |   |
 | Received Power BI dataflow secret from Key Vault | :::no-loc text="ReceiveDataflowSecretFromKeyVault"::: |   |
-| Recovered an item (Preview) | :::no-loc text="ArtifactRecovered"::: | Generated when a soft-deleted item is recovered. Available when [item recovery](item-recovery.md) is enabled in tenant admin settings.  |
+| Recovered an item | :::no-loc text="ArtifactRecovered"::: | Generated when a soft-deleted item is recovered. Available when [item recovery](item-recovery.md) is enabled in tenant admin settings.  |
 | Recovered folder (Preview) | :::no-loc text="RecoveredSubfolder"::: | Generated when one or more soft-deleted folders are recovered as part of artifact recovery. Available when [item recovery](item-recovery.md) is enabled in tenant admin settings.  |
 | Refresh Datamart | :::no-loc text="RefreshDatamart"::: |   |
 | Refresh Goal Current Value Rollup | :::no-loc text="RefreshGoalCurrentValueRollup"::: |   |
@@ -586,6 +585,8 @@ To audit OneLake data access and storage operations, use [OneLake diagnostics](.
 | Rotate Tenant Key | :::no-loc text="RotateTenantKey"::: |   |
 | Rotated Power BI gateway tenant key | :::no-loc text="RotateTenantKeyEncryptionKey"::: |   |
 | Run Artifact | :::no-loc text="RunArtifact"::: |   |
+| Run Graph Query | :::no-loc text="RunGraphQuery"::: | Generated when a user runs a query against a Microsoft Fabric Graph instance. |
+| Run Load Graph Data | :::no-loc text="RunLoadGraphData"::: | Generated when a request to load or refresh data in a Microsoft Fabric Graph instance is processed. The activity status indicates whether the request succeeded or failed. |
 | Save Model Diagram Layouts | :::no-loc text="SavePowerBIDataModelDiagramLayouts"::: | Save diagram layouts after update data model in web model view.  |
 | Saved an autogenerated report to Power BI | :::no-loc text="SaveAutogeneratedReport"::: | After exploring an autogenerated Power BI report in an external application, a user saved it to the Power BI service.  |
 | Saved an autogenerated semantic model to Power BI | :::no-loc text="SaveAutogeneratedDataset"::: | After exploring an autogenerated Power BI semantic model in an external application, a user saved it to the Power BI service.  |
@@ -616,7 +617,7 @@ To audit OneLake data access and storage operations, use [OneLake diagnostics](.
 | Shared Power BI dashboard | :::no-loc text="ShareDashboard"::: |   |
 | Shared Power BI report | :::no-loc text="ShareReport"::: |   |
 | Shared Power BI semantic model | :::no-loc text="ShareDataset"::: |   |
-| Soft-deleted an item (Preview) | :::no-loc text="ArtifactSoftDeleted"::: | Generated when an item is soft-deleted and moved to the recycle bin. Available when [item recovery](item-recovery.md) is enabled in tenant admin settings.  |
+| Soft-deleted an item | :::no-loc text="ArtifactSoftDeleted"::: | Generated when an item is soft-deleted and moved to the recycle bin. Available when [item recovery](item-recovery.md) is enabled in tenant admin settings.  |
 | Start Notebook Session | :::no-loc text="StartNotebookSession"::: |   |
 | Start Publish Environment | :::no-loc text="StartPublishEnvironment"::: | Start publish environment |
 | Started Power BI extended trial | :::no-loc text="OptInForExtendedProTrial"::: | Not currently used  |
@@ -674,7 +675,6 @@ To audit OneLake data access and storage operations, use [OneLake diagnostics](.
 | Update Hierarchy Goal Value | :::no-loc text="UpdateHierarchyGoalValue"::: |   |
 | Update Hierarchy Note | :::no-loc text="UpdateHierarchyNote"::: |   |
 | Update In Place Sharing Settings | :::no-loc text="UpdateInPlaceSharingSettings"::: |  |
-| Update MetricSet Metric   Endpoint | :::no-loc text="UpdateMetricSetMetric"::: | Update metric in a metricset endpoint |
 | Update Notebook Library | :::no-loc text="UpdateNotebookLibrary"::: |  |
 | Update Notebook Resource | :::no-loc text="UpdateNotebookResource"::: | Update resources in notebook. |
 | Update Notebook Spark Property | :::no-loc text="UpdateNotebookSparkProperty"::: |  |
@@ -763,6 +763,7 @@ To audit OneLake data access and storage operations, use [OneLake diagnostics](.
 | Viewed Power BI report | :::no-loc text="ViewReport"::: | A report is also generated per page when exporting a report. Some fields such as CapacityID and CapacityName, will return null if the report or dashboard is viewed from a Power BI app, rather than a Power BI workspace. |
 | Viewed Power BI tile | :::no-loc text="ViewTile"::: |  |
 | Viewed Power BI usage metrics | :::no-loc text="ViewUsageMetrics"::: |  |
+| Viewed Workspace App | :::no-loc text="ViewedWorkspaceApp"::: | Viewed Workspace App is generated when a user opens a Power BI workspace app. |
 | View or modify CMK encryption settings | :::no-loc text="GetWorkspaceEncryption"::: | Logged when the encryption settings page is opened in the portal, modified, or applied to items. |
 | disable workspace | :::no-loc text="DisableWorkspaceViaAdminApi"::: | Disables the workspace |
 | Disable CMK encryption for your workspace | :::no-loc text="DisableWorkspaceEncryption"::: | Triggered when CMK encryption is disabled for a workspace |

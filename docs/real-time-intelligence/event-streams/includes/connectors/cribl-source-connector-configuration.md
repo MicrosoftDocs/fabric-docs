@@ -4,8 +4,8 @@ description: This file has the common content for configuring a Cribl connector 
 ms.reviewer: zhenxilin
 ms.topic: include
 ms.date: 06/22/2026
-author: spelluru
-ms.author: spelluru
+author: skommajo
+ms.author: skommajosula
 ms.service: fabric
 ms.subservice: rti-eventstream
 ---

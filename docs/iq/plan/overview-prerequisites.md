@@ -15,11 +15,22 @@ This article lists all the required prerequisites, tenant settings, and capacity
 
 [Fabric administrators](../../admin/roles.md) can grant access to these settings in **OneLake catalog** > **Govern** > **Configurations** > [**Tenant settings**](../../admin/tenant-settings-index.md).
 
-1. Under [Integration settings](../../admin/tenant-settings-index.md#integration-settings), enable **Allow XMLA endpoints and Analyze in Excel with on-premises semantic models**.
+> [!NOTE]
+> **Native planning engine - OneLake storage for plan metadata (in preview)**
+>
+> Experience greater performance and newer capabilities in Fabric plan by enabling the native planning engine. Plan supports OneLake as the storage location for application metadata and for planning sheet writeback data. Enable this capability that is currently in preview. To learn more on enabling this setting, see [OneLake enablement setting](./onelake-enablement-tenant-setting.md#enable-onelake-storage-for-new-plan-items).
+>
+> After you enable this tenant setting in the admin portal and on the corresponding workspace, plan item metadata for new plan items is automatically stored in OneLake. You won't need to configure a [connection to a SQL database in Fabric](#viewer-collaboration-soon-to-be-deprecated) to support multiuser collaboration.
+
+* Under [Integration settings](../../admin/tenant-settings-index.md#integration-settings), enable **Allow XMLA endpoints and Analyze in Excel with on-premises semantic models**.
 
    :::image type="content" source="media/overview-prerequisites/allow-xmla-endpoints.png" alt-text="Screenshot of enabling allow xmla endpoints and analyze in excel with on-premises semantic models.":::
 
-1. For service principal-based authentication, enable [Service principals can call Fabric public APIs](../../admin/service-admin-portal-developer.md#service-principals-can-call-fabric-public-apis) under **Developer settings**.
+* Under [Developer settings](../../admin/tenant-settings-index.md#developer-settings), enable **Embed content in apps**.
+
+   :::image type="content" source="media/overview-prerequisites/embed-content-apps.png" alt-text="Screenshot of Developer settings with the Embed content in apps toggle enabled and applied to the entire organization.":::
+
+* For service principal-based authentication, enable [Service principals can call Fabric public APIs](../../admin/service-admin-portal-developer.md#service-principals-can-call-fabric-public-apis) under **Developer settings**.
 
    :::image type="content" source="media/overview-prerequisites/service-principal-calls.png" alt-text="Screenshot of enabling service principals can call Fabric public APIs option." lightbox="media/overview-prerequisites/service-principal-calls.png":::
 
@@ -36,12 +47,21 @@ This article lists all the required prerequisites, tenant settings, and capacity
 
     :::image type="content" source="media/overview-prerequisites/set-xmla-read-only.png" alt-text="Screenshot of setting xmla endpoints as read only or read write.":::
 
-## Optional: Database connections
+## Database connections
 
-The following list contains optional database connections that you can configure to enable specific scenarios such as collaboration and writeback.
+Configure the following database connections to enable specific scenarios such as viewer collaboration and writeback.
 
-* Create and share a Fabric SQL database connection with report viewers so they can collaborate on the plan report. For more information, see [Create a database connection for collaboration](planning-how-to-create-database-connection.md).
-* Create and configure a writeback destination if you want to write back the plan data. For more information, see [Create a writeback destination](planning-writeback/planning-how-to-persist-data.md#create-a-writeback-destination).
+### Viewer collaboration (soon to be deprecated)
+
+For plan items created with the previous planning engine, a SQL database in Fabric (`__fabric_plan_sys`) is automatically created in your workspace to store plan report metadata. For items that haven't been migrated to OneLake, create and share a connection to this database with report viewers so they can collaborate on the plan report. For more information, see [Create a database connection for collaboration](planning-how-to-create-database-connection.md).
 
 > [!NOTE]
-> During plan item creation, a Fabric SQL database is automatically created in your workspace. This database stores your plan report's metadata.
+> This database connection for collaboration isn't required for new plan items created after you enable OneLake storage in tenant and workspace settings, or for existing items after you migrate them to OneLake. During preview, existing items that haven't been migrated still require the connection for collaboration. At general availability (GA), this connection will be deprecated and all plan item metadata will be automatically stored in OneLake. To learn more, see [OneLake enablement](./onelake-enablement-tenant-setting.md).
+
+### Writeback destination
+
+Create and configure a Fabric SQL database connection for the following purposes:
+
+* As the writeback destination for planning sheets if you want to write back plan data to a SQL database in Fabric. For more information, see [Create a writeback destination](planning-writeback/planning-how-to-persist-data.md#create-a-writeback-destination). To choose OneLake instead, enable the [native planning engine](#tenant-settings) in both tenant and workspace settings. For existing plan items, also [migrate the item to OneLake](./onelake-enablement-tenant-setting.md#migrate-existing-plan-items-to-onelake).
+
+* To create PowerTable table apps and manage your master and transactional data in Fabric SQL databases.

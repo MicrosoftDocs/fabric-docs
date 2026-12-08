@@ -1,8 +1,8 @@
 ---
 title: Sensitivity label inheritance from data sources in Power BI
 description: Learn how Power BI semantic models can inherit sensitivity labels from data sources
-author: msmimart
-ms.author: mimart
+author: sakjai
+ms.author: sakjai
 ms.topic: concept-article
 ms.date: 07/13/2026
 LocalizationGroup: Data from files
@@ -57,7 +57,7 @@ To make sure sensitivity label inheritance from an Excel file works:
 ## Considerations and limitations
 
 * Inheritance from data sources is supported only for semantic models with enhanced metadata. See [Using enhanced semantic model metadata](/power-bi/connect-data/desktop-enhanced-dataset-metadata) for more information.
-* Inheritance from data sources is supported only for semantic models using the Import data connectivity mode. Live connection and DirectQuery connectivity isn't supported.
+* Inheritance from data sources is supported only for semantic models using the Import data connectivity mode. Live connection, DirectQuery connectivity, and Direct Lake models aren't supported.
 * Inheritance from data sources isn't supported in connections via gateways or Azure Virtual Network (VNet). This means that inheritance from an Excel file located on a local machine won't work, because this requires a gateway. 
 
 ## Related content

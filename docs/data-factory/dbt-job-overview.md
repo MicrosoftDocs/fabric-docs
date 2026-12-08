@@ -11,24 +11,17 @@ ai-usage: ai-assisted
 
 # dbt job in Microsoft Fabric
 
-A [dbt](https://docs.getdbt.com/) job brings the power of dbt (Data Build Tool) directly into the Fabric experience. You can transform data with SQL in a familiar, unified environment. Build, test, and deploy dbt models on top of your Fabric data warehouse or other supported warehouses—no need to install local tools or manage external orchestration.
+A [dbt](https://docs.getdbt.com/) job brings the power of dbt (Data Build Tool) directly into the Fabric experience. You can transform data with SQL in a familiar, unified environment. Build, test, and deploy dbt models on top of your Fabric data warehouse or other supported data platforms—no need to install local tools or manage external orchestration.
 
-You can develop and manage transformation logic entirely within Fabric. Author your models, define dependencies, and run tests in one place while you use Fabric's enterprise-grade security and governance.
+dbt Job in Microsoft Fabric is generally available (GA). You can develop and manage transformation logic entirely within Fabric. Author your models, define dependencies, and run tests in one place while you use Fabric's enterprise-grade security and governance.
 
-Fabric integrates with dbt Core to provide:
+Fabric integrates with dbt Core and supports dbt Fusion 2.0.0 (Preview) for select adapters, providing:
 
 - No-code setup for onboarding and configuration
 - Native scheduling and monitoring to keep workflows reliable and transparent
 - Visual insights into dbt runs, tests, and lineage—all within the same workspace as your pipelines and reports
 
 This approach combines the flexibility of code-first development with the simplicity of low-code orchestration so analytics and engineering teams can collaborate and scale transformations across the organization.
-
-## Enable dbt jobs
-
-1. Go to **OneLake catalog** > **Govern** > **Configurations** > **Tenant settings**.
-1. Enable the **dbt jobs (preview)** feature for your organization or specific security groups.
-
-   :::image type="content" source="media/dbt-job/enable-dbt.png" alt-text="Screenshot of the Fabric UI with the tenant settings to enable dbt job." lightbox="media/dbt-job/enable-dbt.png":::
 
 ## Required permissions and access
 
@@ -52,12 +45,24 @@ The following table shows the adapters supported in dbt jobs, along with the run
 | PostgreSQL Database | dbt-postgres | 1.10.0 | 1.0 | 1.11 | 3.12 |
 | Snowflake | dbt-snowflake | 1.11.5 | 1.0 | 1.11 | 3.12 |
 
+
 > [!NOTE]
 > This matrix reflects versions available in the Fabric-managed dbt job runtime. 
 >
 > V1.0 is the latest dbt job runtime version in Fabric.
 >
 > Adapter versions and dbt versions are updated regularly to include new features, performance improvements, and platform compatibility updates. For adapter configuration and setup, refer to [Configure a dbt job](dbt-job-configure.md).
+
+### dbt Fusion 2.0.0 (Preview)
+
+In addition to dbt Core, dbt Job supports dbt Fusion 2.0.0 (Preview), using version `2.0.0-preview.218`.
+
+The preview is available for the following adapters:
+
+- Fabric Data Warehouse
+- Snowflake
+
+To configure the Fusion engine, see [Configure dbt Fusion 2.0.0 in dbt Job (Preview)](dbt-v2-public-preview.md).
 
 ## Limitations
 
@@ -72,4 +77,5 @@ The following table shows the adapters supported in dbt jobs, along with the run
 - [Step-by-step dbt job tutorial](dbt-job-sample-tutorial.md)
 - [Create a new dbt job](dbt-job-how-to.md)
 - [Configure a dbt job](dbt-job-configure.md)
+- [Configure dbt Fusion 2.0.0 in dbt Job (Preview)](dbt-v2-public-preview.md)
 - [dbt Official Documentation](https://docs.getdbt.com/)

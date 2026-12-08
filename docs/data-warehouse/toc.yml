@@ -75,18 +75,34 @@ items:
     items:
       - name: Better together - the lakehouse and warehouse
         href: ../data-engineering/lakehouse-sql-analytics-endpoint-use-cases.md?toc=/fabric/data-warehouse/toc.json&bc=/fabric/data-warehouse/toc.json
-      - name: Data types
-        href: data-types.md
-      - name: IDENTITY column
-        href: identity.md
-      - name: Primary, foreign, and unique keys
-        href: table-constraints.md
-      - name: Tables
-        href: tables.md
-      - name: Temp tables
-        href: temp-tables.md
-      - name: T-SQL surface area
-        href: tsql-surface-area.md
+      - name: Dimensional modeling
+        items:
+          - name: Overview
+            href: dimensional-modeling-overview.md
+          - name: Dimension tables
+            href: dimensional-modeling-dimension-tables.md
+          - name: Fact tables
+            href: dimensional-modeling-fact-tables.md
+          - name: Load tables
+            href: dimensional-modeling-load-tables.md
+      - name: Table design
+        items:
+          - name: Data clustering
+            href: data-clustering.md
+          - name: Data types
+            href: data-types.md
+          - name: IDENTITY column
+            href: identity.md
+          - name: Primary, foreign, and unique keys
+            href: table-constraints.md
+          - name: Statistics
+            href: statistics.md
+          - name: Tables
+            href: tables.md
+          - name: Temp tables
+            href: temp-tables.md
+      - name: Warehouse collation
+        href: collation.md
       - name: How to
         items:
           - name: Create IDENTITY column
@@ -117,25 +133,47 @@ items:
             href: upgrade-warehouse.md
           - name: Use pre- and post-deployment scripts
             href: deployment-scripts.md
+          - name: Use deployment configurations
+            href: deployment-configurations.md
   - name: Develop
     items:
-      - name: AI functions
-        href: ai-functions.md
       - name: Fabric functions
         href: fabric-user-data-functions.md
       - name: Query labels
         href: query-label.md
-      - name: Regular expressions
-        href: regular-expressions.md
-      - name: String similarity comparison
-        href: string-similarity.md
-      - name: Transactions
-        href: transactions.md
       - name: Warehouse collation
         href: collation.md
       - name: Warehouse snapshots
         href: warehouse-snapshot.md
         displayName: Snapshot
+      - name: Built-in functions
+        items:
+          - name: AI functions
+            href: ai-functions.md
+          - name: Analytical functions
+            href: analytical-functions.md
+          - name: JSON functions
+            href: json-functions.md
+          - name: String functions
+            href: string-functions.md
+          - name: Regular expressions
+            href: regular-expressions.md
+          - name: String similarity comparison
+            href: string-similarity.md
+      - name: Programmability
+        items:
+          - name: Procedures
+            href: develop-procedures.md
+          - name: Views
+            href: develop-views.md
+          - name: Scalar functions
+            href: develop-scalar-functions.md
+          - name: Table-valued functions
+            href: develop-table-valued-function.md
+          - name: External functions
+            href: develop-external-functions.md
+          - name: Transactions
+            href: transactions.md
       - name: How to
         items:
           - name: Create a sample warehouse
@@ -149,16 +187,8 @@ items:
             href: tutorial-identity.md
           - name: Create inline scalar UDFs
             href: how-to-inline-udf.md
-  - name: Dimensional modeling
-    items:
-      - name: Overview
-        href: dimensional-modeling-overview.md
-      - name: Dimension tables
-        href: dimensional-modeling-dimension-tables.md
-      - name: Fact tables
-        href: dimensional-modeling-fact-tables.md
-      - name: Load tables
-        href: dimensional-modeling-load-tables.md
+          - name: Create Fabric UDFs
+            href: ../data-engineering/user-data-functions/create-user-data-functions-portal.md
   - name: Load data into the warehouse
     items:
       - name: Explore file content with OPENROWSET
@@ -233,6 +263,8 @@ items:
                 href: howto-dynamic-data-masking.md
   - name: Query data
     items:
+      - name: T-SQL surface area
+        href: tsql-surface-area.md
       - name: Query tools
         items:
           - name: Query using Visual Query editor
@@ -318,6 +350,15 @@ items:
                 href: how-to-observe-utilization.md
       - name: Warehouse capacity
         items:
+          - name: On-demand billing
+            items:
+              - name: Overview
+                href: on-demand-billing.md
+                displayName: on-demand, serverless, workspace compute ceiling
+              - name: Configure on-demand billing
+                href: configure-on-demand-billing.md
+              - name: FAQ
+                href: on-demand-billing-faq.yml
           - name: Burstable capacity
             href: burstable-capacity.md
           - name: Capacity pause and resume

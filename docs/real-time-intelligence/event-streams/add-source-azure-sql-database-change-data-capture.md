@@ -2,12 +2,12 @@
 title: Azure SQL Database CDC Source in Fabric Eventstream
 description: Add an Azure SQL Database CDC source to your eventstream with this step-by-step guide. Configure your connection, publish, and visualize live data. Try it today.
 #customer intent: As a data engineer, I want to add an Azure SQL Database CDC source to my eventstream so that I can capture and stream real-time data changes from my SQL database.
-ms.reviewer: zhenxilin
+ms.reviewer: xujiang2
 ms.topic: how-to
 ms.custom: sfi-image-nochange
-ms.date: 04/02/2026
-author: spelluru
-ms.author: spelluru
+ms.date: 12/07/2026
+author: xujxu
+ms.author: xujiang2
 ms.search.form: Source and Destination
 ---
 

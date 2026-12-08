@@ -137,8 +137,11 @@ For more information, see [Tenant settings for Fabric IQ in Microsoft 365 Copilo
 
 ## Related content
 
+- [Fabric IQ integrations overview](overview.md)
 - [Get started with the Fabric IQ MCP server](fabric-iq-mcp.md)
 - [Fabric IQ in Microsoft 365 Copilot Chat](microsoft-365-copilot-overview.md)
 - [Fabric IQ in Microsoft 365 Copilot Cowork](cowork-overview.md)
 - [Build agents in Agent Builder](/microsoft-365/copilot/extensibility/agent-builder-build-agents)
 - [Share and manage agents built in Agent Builder](/microsoft-365/copilot/extensibility/agent-builder-share-manage-agents)
+- [Find content with Fabric IQ item search](item-search.md)
+- [Governance and security for Fabric IQ integrations](governance.md)

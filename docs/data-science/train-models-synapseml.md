@@ -1,8 +1,8 @@
 ---
 title: How to train models with SynapseML
 description: Train a classification model with SynapseML in a Microsoft Fabric notebook using the TrainClassifier and ComputeModelStatistics classes.
-ms.author: scottpolly
-author: s-polly
+ms.author: deevij
+author: der5
 ms.reviewer: scottpolly
 reviewer: s-polly
 ms.custom: dev-focus

@@ -178,6 +178,7 @@ Here are a few example prompts:
 
 ## Related content
 
+- [Connect a local AI agent to Activator triggers](data-activator/activator-trigger-driven-agents.md)
 - [Get started with the remote MCP server for eventhouses](mcp-remote-eventhouse.md)
 - [Get started with the remote MCP server for operations agents](mcp-remote-operations-agent.md)
 - [What is Fabric Activator?](data-activator/activator-introduction.md)

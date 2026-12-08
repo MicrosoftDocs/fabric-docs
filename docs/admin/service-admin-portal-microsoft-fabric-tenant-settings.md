@@ -1,8 +1,8 @@
 ﻿---
 title: Microsoft Fabric tenant settings
 description: Learn how to configure Microsoft Fabric tenant settings in Fabric.
-author: msmimart
-ms.author: mimart
+author: naamatsafrir
+ms.author: naamatsafrir
 ms.custom:
   - tenant-setting
 ms.topic: concept-article
@@ -58,12 +58,6 @@ For more information, see [Serve real-time predictions with ML model endpoints](
 This setting allows users to use statistical detection algorithms to detect anomalies in real-time data.
 
 For more information, see [Detect anomalies in Real-Time Intelligence](https://aka.ms/AD_docs).
-
-## Users can create dbt job items (preview)
-
-Users can import, author, and execute dbt projects directly within Fabric, enabling SQL-based transformation workflows without setting up a separate CLI environment.
-
-For more information, see [dbt job items in Fabric](https://aka.ms/dbtjob_docs).
 
 ## Enable operations agents
 

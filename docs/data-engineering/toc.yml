@@ -142,6 +142,8 @@ items:
         href: notebookutils/notebookutils-variable-library.md
       - name: Business event utilities
         href: notebookutils/notebookutils-business-events.md
+      - name: Power Query utilities (preview)
+        href: notebookutils/notebookutils-power-query.md
     - name: Operations and engineering
       items:
       - name: Run notebooks in high concurrency mode
@@ -882,6 +884,8 @@ items:
      items:
       - name: Connect to data sources
         href: ./user-data-functions/connect-to-data-sources.md
+      - name: Integrate with Fabric Data Warehouse
+        href: ../data-warehouse/fabric-user-data-functions.md
       - name: Generate invocation code
         href: ./user-data-functions/generate-invocation-code.md
       - name: Integration with Fabric pipelines

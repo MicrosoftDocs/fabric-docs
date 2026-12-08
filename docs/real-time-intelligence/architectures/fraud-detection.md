@@ -3,8 +3,8 @@ title: Fraud Detection Architecture With Real-Time Intelligence
 description: Learn how to build a robust fraud detection solution using Microsoft Fabric Real-Time Intelligence for real-time monitoring, risk scoring, and automated prevention.
 #customer intent: As a fraud analyst, I want to understand how to use Microsoft Fabric Real-Time Intelligence for fraud detection so that I can monitor and respond to suspicious transactions in real time.
 ms.reviewer: bisiadele
-ms.author: spelluru
-author: spelluru
+ms.author: oronkaiser
+author: oronkaiser-msft-nonemu
 ms.topic: example-scenario
 ms.subservice: rti-core
 ms.date: 02/12/2026

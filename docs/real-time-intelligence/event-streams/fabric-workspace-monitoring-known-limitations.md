@@ -2,8 +2,8 @@
 title: Eventstream Workspace Monitoring Known Limitations (preview)
 description: Eventstream monitoring known issues include periodic node updates, outdated artifact names, and missing diagnostic logs. Find workarounds to keep your data flowing.
 #customer intent: As a Fabric admin, I want to understand the known limitations of Eventstream workspace monitoring so that I can set expectations for my team
-author: spelluru
-ms.author: spelluru
+author: skommajo
+ms.author: skommajosula
 ms.reviewer: spelluru
 ms.date: 08/24/2026
 ms.topic: article
@@ -43,9 +43,6 @@ The **ArtifactId** and **WorkspaceId** columns always contain the correct, curre
 
 The EventStreamMetrics and EventStreamErrorMetrics tables use a **CorrelationId** column to identify the underlying service resource (such as a processing job or event hub entity) rather than the individual Eventstream node name. In most cases, there's a one-to-one relationship between a CorrelationId and a node. However, when an Eventstream uses advanced processing (such as the SQL operator with multiple destinations), a single CorrelationId might map to multiple nodes. Use the **NodeDirection** and **NodeType** columns together with the **CorrelationId** to distinguish between nodes.
 
-## Diagnostic logs aren't yet available
-
-During public preview, the monitoring tables show metrics and error counts, but not detailed diagnostic log messages. This limitation means you can see that errors occurred, but not the specific error messages. Detailed diagnostic logs are planned for a future release.
 
 ## Related content
 

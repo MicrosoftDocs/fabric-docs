@@ -2,11 +2,11 @@
 title: Add Amazon Kinesis Data Streams source to an eventstream
 description: Amazon Kinesis Data Streams source integration lets you process real-time streaming data in your eventstream. Learn how to configure and connect in Fabric.
 #customer intent: As a data engineer, I want to add Amazon Kinesis Data Streams as a source to my eventstream so that I can ingest real-time streaming data from AWS into Microsoft Fabric.
-ms.reviewer: zhenxilin
+ms.reviewer: xujiang2
 ms.topic: how-to
-ms.date: 03/31/2026
-author: spelluru
-ms.author: spelluru
+ms.date: 12/07/2026
+author: xujxu
+ms.author: xujiang2
 ms.search.form: Source and Destination
 ---
 

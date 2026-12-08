@@ -1,8 +1,8 @@
 ---
 title: Best practices for improving data agent query generation
 description: Learn how to help a Fabric data agent understand your data and generate more accurate queries.
-ms.author: scottpolly
-author: s-polly
+ms.author: deevij
+author: der5
 ms.reviewer: midesa
 ms.topic: how-to
 ms.date: 08/27/2026

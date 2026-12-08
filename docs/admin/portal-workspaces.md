@@ -1,8 +1,8 @@
 ---
 title: Manage workspaces
 description: Learn how to find, review, and manage workspaces from the Govern section of the OneLake catalog.
-author: mimart
-ms.author: mimart
+author: naamatsafrir
+ms.author: naamatsafrir
 ms.reviewer: yuturchi
 ms.topic: how-to
 ms.date: 09/08/2026

@@ -81,6 +81,11 @@ AS EXTERNAL FUNCTION FunctionSetName.hello_fabric;
 
 For example, a Python `str` return value is typically inferred as `VARCHAR(MAX)`, but if the function always returns a value with a known maximum length, you can explicitly define the return type as `VARCHAR(100)` or another appropriate length to provide more accurate metadata and type information.
 
+> [!IMPORTANT]
+> If you change the function parameters or return type in your Python code, publish the updated Python function first.
+> Then rerun `CREATE OR ALTER FUNCTION` to update the external function's metadata.
+> The function execution will fail if the external function's metadata does not match the published Python function's signature.
+
 ## Use proxy functions in T-SQL queries
 
 After you create the proxy function, call it from T-SQL like any other user-defined function.
@@ -110,16 +115,7 @@ Batch mode is typically used when the same function is applied to values from on
 
 For example, when a query applies a user data function to every value in a column, Fabric Data Warehouse can group the input values into batches and submit them together for remote processing. The remote service returns a corresponding batch of results, which are then integrated into the query execution pipeline.
 
-To enable batch mode for a user data function:
-
-1. Open the **User data functions** item.
-1. Go to **Library management** > **Settings**.
-1. Turn on **Preview features**.
-
 Set `max_batch_size=900` in the `@udf.function()` decorator to allow the warehouse to send up to 900 input rows in each invocation:
-
-> [!NOTE]
-> The `max_batch_size` argument is available only when the batch-mode preview is enabled.
 
 ```python
 import fabric.functions as fn
@@ -132,6 +128,11 @@ def normalizeText(value: str) -> str:
 ```
 
 After you create a T-SQL proxy function that references a batch-enabled user data function (UDF), Fabric Data Warehouse automatically detects the batch configuration, including the maximum batch size defined by the remote function. When the query pattern supports batching, the query processor groups multiple function invocations into batches and sends them to the remote service for execution instead of issuing individual requests for each row.
+
+> [!IMPORTANT]
+> If you change the `max_batch_size` argument in your Python code, publish the updated Python function first.
+> Then rerun `CREATE OR ALTER FUNCTION` to update the external function's metadata.
+> The function execution will fail if the external function's max_batch_size does not match the published Python function's value.
 
 ## List user data functions in a warehouse
 
@@ -435,12 +436,14 @@ The results resemble the following example:
 
 ### Troubleshooting tips
 
+- If a function unexpectedly returns NULL instead of a result, it might indicate an execution error. Try rerunning CREATE OR ALTER FUNCTION to synchronize the external function's metadata, including its parameter signature and maximum batch size (max_batch_size), with the Python function.
 - A high `row_call_count` or an `execution_mode` value of `row` can indicate that the function isn't using batch execution. If you expect batching, confirm that the batch-mode preview is enabled and that the function uses the `max_batch_size` argument.
 - Use `external_service_wait_time_ms` and `average_wait_time_ms_per_call` to identify slow external responses. If these values are high while `data_sent_bytes` and `data_received_bytes` are low, the external service response time is likely the primary delay.
 - Large `data_sent_bytes` or `data_received_bytes` values can also increase execution time. Reduce the input or output payload when the function transfers more data than the scenario requires.
 
 ## Related content
 
+- [External functions](develop-external-functions.md)
 - [Create a user data functions item in Fabric](../data-engineering/user-data-functions/create-user-data-functions-portal.md)
 - [Fabric user data function programming model overview](../data-engineering/user-data-functions/python-programming-model.md)
 - [Service details and limitations of Fabric user data functions](../data-engineering/user-data-functions/user-data-functions-service-limits.md)
