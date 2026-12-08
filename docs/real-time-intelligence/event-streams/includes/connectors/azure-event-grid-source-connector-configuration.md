@@ -2,7 +2,10 @@
 title: Azure Event Grid connector for Fabric eventstreams
 description: The include file has common content for configuring an Azure Event Grid connector for Fabric eventstreams and real-time hub.
 ms.topic: include
-ms.date: 04/01/2026
+ms.date: 12/07/2026
+author: xujxu
+ms.author: xujiang2
+ms.reviewer: xujiang2
 ---
 
 On the **Configure connection settings** page, follow these steps:

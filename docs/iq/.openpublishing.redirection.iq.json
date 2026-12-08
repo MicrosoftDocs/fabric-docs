@@ -159,6 +159,11 @@
       "source_path_from_root": "/docs/iq/plan/planning-concept-row-level-security.md",
       "redirect_url": "/fabric/iq/plan/core-capabilities/how-to-configure-row-level-security",
       "redirect_document_id": true
+    },
+    {
+      "source_path_from_root": "/docs/iq/plan/overview-roles.md",
+      "redirect_url": "/fabric/iq/plan/resources/user-sessions-planning",
+      "redirect_document_id": true
     }
   ]
 }

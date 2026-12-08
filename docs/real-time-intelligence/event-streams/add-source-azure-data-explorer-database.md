@@ -1,9 +1,11 @@
 ---
 title: Add an Azure Data Explorer Database as a Source
 description: Learn how to add an Azure Data Explorer database as a source to a Microsoft Fabric eventstream.
-ms.reviewer: xujiang1
+ms.reviewer: xujiang2
 ms.topic: how-to
-ms.date: 04/01/2026
+ms.date: 12/07/2026
+author: xujxu
+ms.author: xujiang2
 ---
 
 # Add an Azure Data Explorer database source to an eventstream (preview)

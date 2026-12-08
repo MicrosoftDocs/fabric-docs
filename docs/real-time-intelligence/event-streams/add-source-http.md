@@ -2,11 +2,11 @@
 title: HTTP Source in Fabric Eventstream
 description: HTTP source for eventstreams lets you stream JSON API data in real time. Learn how to configure, connect, and publish an HTTP source in Microsoft Fabric.
 #customer intent: As a data engineer, I want to add an HTTP source to my eventstream so that I can stream data from an HTTP endpoint into Microsoft Fabric for real-time processing.
-ms.reviewer: zhenxilin
+ms.reviewer: xujiang2
 ms.topic: how-to
-ms.date: 04/02/2026
-author: skommajo
-ms.author: skommajosula
+ms.date: 12/07/2026
+author: xujxu
+ms.author: xujiang2
 ms.search.form: Source and Destination
 ---
 

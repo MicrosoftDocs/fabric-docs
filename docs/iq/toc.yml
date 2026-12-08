@@ -113,6 +113,8 @@ items:
       href: plan/overview.md
     - name: Planning sheets overview
       href: plan/planning-overview.md
+    - name: Microsoft Entra B2B
+      href: plan/microsoft-entra-b2b.md
     - name: PowerTable sheets overview
       href: plan/powertable-overview.md
     - name: Intelligence sheets overview
@@ -717,8 +719,8 @@ items:
       href: plan/resources/cicd-planning.md
   - name: Resources
     items:
-    - name: Roles
-      href: plan/overview-roles.md
+    - name: User sessions
+      href: plan/resources/user-sessions-planning.md
     - name: Billing and capacity usage
       href: plan/resources/billing-fabric-plan.md
     - name: Capacity throttling

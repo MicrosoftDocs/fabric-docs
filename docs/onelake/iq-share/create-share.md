@@ -3,14 +3,14 @@ title: Create a Share with IQ Sharing
 description: Learn how to use IQ Sharing to create a Share, select a supported Fabric item, add recipients, and distribute an invitation.
 ms.reviewer: shivnarayanan
 ms.topic: how-to
-ms.date: 11/10/2026
+ms.date: 12/02/2026
 ai-usage: ai-assisted
-#customer intent: As a data producer, I want to create a Share with IQ Sharing so that users in another Fabric tenant can access a supported item.
+#customer intent: As a producer, I want to create a Share with IQ Sharing so that users in another Fabric tenant can access a supported item.
 ---
 
 # Create a Share with IQ Sharing (preview)
 
-As a data producer, use IQ Sharing to share data with another tenant. Create a **Share**, select the source items, add recipients, and set the required expiration date.
+As a producer, use IQ Sharing to share supported Fabric items with consumers in another tenant. Create a **Share**, select the source items, add recipients, and set the required expiration date.
 
 > [!NOTE]
 > IQ Sharing is currently in preview. This preview is provided without a service-level agreement and isn't recommended for production workloads. Certain features might not be supported or might have constrained capabilities. For more information, see [Supplemental Terms of Use for Microsoft Azure Previews](https://azure.microsoft.com/support/legal/preview-supplemental-terms/).
@@ -21,12 +21,26 @@ Complete these prerequisites before you create a Share.
 
 | Persona | Requirement |
 | --- | --- |
-| Fabric administrator | In the Fabric admin portal tenant settings, enable **Enable Share Item (preview)** in the data producer's tenant. |
-| Fabric administrator | In the Fabric admin portal tenant settings, enable **External data sharing** in the data producer's tenant. |
-| Fabric administrator (optional) | In the Fabric admin portal tenant settings, enable **Enable Share Subscription Item (preview)** in the data producer's tenant. This setting allows the tenant to accept Shares through IQ Sharing. It's optional for a tenant that only produces Shares. |
-| Data producer | Use a workspace that contains the supported Fabric item you want to share. |
-| Data producer | Have the required [workspace role](#workspace-roles-and-share-permissions) and [source-item permissions](#source-item-permissions). |
-| Data producer | Identify the intended recipients. Recipients can be users identified by email address or service principals. |
+| Fabric administrator | In the Fabric admin portal tenant settings, enable **Enable Share Item (preview)** in the producer's tenant. |
+| Fabric administrator | In the Fabric admin portal tenant settings, enable **External data sharing** in the producer's tenant. |
+| Fabric administrator (optional) | In the Fabric admin portal tenant settings, enable **Enable Share Subscription Item (preview)** in the producer's tenant. This setting allows the tenant to accept Shares through IQ Sharing. It's optional for a tenant that only produces Shares. |
+| Producer | Use a workspace that contains the supported Fabric item you want to share. |
+| Producer | Have the required [workspace role](#workspace-roles-and-share-permissions) and [source-item permissions](#source-item-permissions). |
+| Producer | Identify the intended recipients. Recipients can be users identified by email address or service principals. |
+
+### Prepare data items
+
+Verify that each data item is listed under [Supported item types](onelake-share-overview.md#supported-item-types). You must have the required [source-item permissions](#source-item-permissions) for each item you include in the Share.
+
+### Prepare an ontology
+
+Before sharing an ontology:
+
+- Verify that it uses only lakehouse data sources.
+- Verify that the ontology and all required lakehouse items reside in the same producer workspace.
+- Include the ontology and every required lakehouse item in the Share.
+- Verify that the producer and consumer workspace capacities are in the same region. IQ Sharing supports cross-tenant sharing only.
+- Verify that the existing **Users can create ontology (preview) items** and **Users can create Fabric items** [settings](../../iq/ontology/overview-tenant-settings.md) are enabled for the relevant users or security groups.
 
 ## Create a Share
 
@@ -56,11 +70,14 @@ Complete these prerequisites before you create a Share.
 
    :::image type="content" source="media/create-share/select-data-supported-types.png" alt-text="Screenshot of a prerelease Select data step showing the Select data button and an expanded list of item types." lightbox="media/create-share/select-data-supported-types.png":::
 
-1. In the OneLake catalog, select the item you want to share, and then select **Select**.
+1. In the OneLake catalog, select items according to what you're sharing, and then select **Select**:
+
+   - **Data items:** Select the supported data items you want to share. See [Prepare data items](#prepare-data-items).
+   - **Ontologies:** Select the ontology and all required lakehouse items. See [Prepare an ontology](#prepare-an-ontology).
 
    :::image type="content" source="media/create-share/select-data-item.png" alt-text="Screenshot of the OneLake catalog showing a selected lakehouse and the Select button." lightbox="media/create-share/select-data-item.png":::
 
-1. Confirm the item under **Selected items**, and then select **Next**. To change the selection, select **Modify selection**.
+1. Review **Selected items**, and then select **Next**. For an ontology, verify that the ontology and every required lakehouse item are included. To change the selection, select **Modify selection**.
 
    :::image type="content" source="media/create-share/selected-data.png" alt-text="Screenshot of the Select data step showing one selected lakehouse, Modify selection, and Next." lightbox="media/create-share/selected-data.png":::
 
