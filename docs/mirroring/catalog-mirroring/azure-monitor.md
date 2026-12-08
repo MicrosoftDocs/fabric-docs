@@ -1,13 +1,14 @@
 ---
-title: "Mirror Azure Monitor Data in Microsoft Fabric (Preview)"
+title: "Mirror Azure Monitor Data in Microsoft Fabric"
 description: Learn about the Mirror Azure Monitor feature in Microsoft Fabric, which connects Log Analytics tables to Fabric workloads without replicating data.
 ms.reviewer: nirarazy, ilanawaitser
 ms.date: 11/10/2026
 ms.topic: overview
 ms.search.form: Fabric Mirroring
+ai-usage: ai-assisted
 ---
 
-# Mirror Azure Monitor in Microsoft Fabric (preview)
+# Mirror Azure Monitor in Microsoft Fabric
 
 The **Mirror Azure Monitor** feature makes operational data from Azure Monitor available to Microsoft Fabric workloads without copying or replicating the data. The data stays in Log Analytics storage. The mirrored item connects to the same Delta Lake storage that Azure Monitor uses.
 
@@ -16,9 +17,6 @@ Unlike other Fabric mirrored items (such as mirrored databases for SQL or Snowfl
 The differentiated value is real-time reasoning across domains. Rather than sequential handoffs between siloed teams, Fabric brings IT signals and business data together so that a single event drives coordinated action for multiple audiences. One incident can drive multiple outcomes across the teams within the same workflow. Unifying business data (such as ERP and CRM) with observability data in OneLake, without copying it, turns raw telemetry into meaningful business insight.
 
 For step-by-step setup instructions, see [Tutorial: Configure the Mirror Azure Monitor solution](azure-monitor-tutorial.md).
-
-> [!IMPORTANT]
-> The **Mirror Azure Monitor** feature is in **public preview**. Capabilities, permissions, and billing might change before general availability.
 
 ## Why use mirroring for Azure Monitor data?
 
@@ -116,24 +114,24 @@ Azure RBAC on the Log Analytics workspace and Fabric workspace permissions on th
 
 - A user who is denied access to a Log Analytics table in Azure can still read that table through the mirrored item if Fabric workspace permissions allow it.
 - Granular row-level or column-level security configured in Log Analytics doesn't carry through to the mirrored item.
-- Azure Monitor table-level protection isn't enforced on the mirrored item. During public preview, all tables in the connected workspace are available through the mirrored item, regardless of table-level protection settings in Azure Monitor.
+- Azure Monitor table-level protection isn't enforced on the mirrored item. All tables in the connected workspace are available through the mirrored item, regardless of table-level protection settings in Azure Monitor.
 
 Validate the security model end to end before exposing a mirrored item to a broader Fabric audience. Treat the mirrored item as a new attack surface that needs its own access review.
 
 ## Considerations
 
-The following constraints apply during public preview:
+The following constraints apply:
 
 - **Outbound access protection.** Mirrored Azure Monitor items support workspace outbound access protection. To let the item connect when outbound access protection is enabled, allow its connection type in the workspace's data connection rules. Endpoint exceptions aren't supported. For more information, see [Workspace outbound access protection for mirrored catalogs and Snowflake database](../../security/workspace-outbound-access-protection-mirrored-catalogs-snowflake-database.md).
-- **Table count.** A mirrored Azure Monitor item supports approximately **500 tables**. This limit is soft during preview and might change. For larger workspaces, create multiple mirrored items, each scoped to a subset of tables.
-- **No historical backfill.** During public preview, mirrored Azure Monitor items show **new data only**. Data that arrived in the workspace before the table was mirrored isn't backfilled into Fabric.
+- **Table count.** A mirrored Azure Monitor item supports approximately **500 tables**. This limit is soft and might change. For larger workspaces, create multiple mirrored items, each scoped to a subset of tables.
+- **No historical backfill.** Mirrored Azure Monitor items show **new data only**. Data that arrived in the workspace before the table was mirrored isn't backfilled into Fabric.
 - **Read-only.** Mirrored items are read-only in Fabric. Writing back to Azure Monitor through the mirrored item isn't supported.
 - **Regional availability.** Available in all supported Microsoft Fabric regions, which are a subset of Azure regions. For the current list, see [Microsoft Fabric region availability](../../admin/region-availability.md).
 - **Initial setup latency.** Tables typically take about **15 minutes** to appear in OneLake and Eventhouse after the mirrored item is created. The item itself appears immediately.
 - **Cross-region behavior.** Reads work across regions, but network egress might apply. See [Cost considerations](#cost-considerations).
 - **Auth lifecycle.** Mirrored items created with organizational-account authentication break if the creating user leaves the tenant or loses workspace access. See [Security and permissions](#security-and-permissions).
-- **Data purge requires two steps.** After onboarding to Fabric, purging data requires two separate operations: the Log Analytics [data purge API](/azure/azure-monitor/logs/personal-data-mgmt) for the copy in Azure Monitor, and the Lake Data Purge API for the copy in OneLake storage. Purging one doesn't purge the other. During public preview, if you must purge data before the Lake Data Purge API is available, contact support.
-- **Some columns aren't available.** Mirrored tables don't include the `_ResourceId`, `_SubscriptionId`, and `Type` system columns, all of type `string` during preview.
+- **Data purge requires two steps.** After onboarding to Fabric, purging data requires two separate operations: the Log Analytics [data purge API](/azure/azure-monitor/logs/personal-data-mgmt) for the copy in Azure Monitor, and the Lake Data Purge API for the copy in OneLake storage. Purging one doesn't purge the other. If you must purge data before the Lake Data Purge API is available, contact support.
+- **Some columns aren't available.** Mirrored tables don't include the `_ResourceId`, `_SubscriptionId`, and `Type` system columns, all of type `string`.
 
 <!-- REVIEWER NOTE (remove before merge): confirm the 500-table number (hard vs soft cap), the regional availability link target, and the exact Sentinel-workspace block behavior with Nir Arazy / engineering. -->
 

@@ -4,10 +4,11 @@ description: "This article describes workspace outbound access protection in Mic
 author: teddyberco
 ms.author: tebercov
 ms.topic: overview
-ms.date: 11/10/2026
+ms.date: 12/07/2026
 
 #customer intent: As a Fabric administrator, I want to control and secure outbound connections from workspace artifacts so that I can protect organizational data and ensure compliance with security policies.
 
+ai-usage: ai-assisted
 ---
 
 # Workspace outbound access protection
@@ -67,7 +68,7 @@ The following table summarizes the supported workloads and item types that can b
 | Mirrored catalogs and Snowflake database | Data connection rules | <ul><li>Mirrored catalogs</li><li>Snowflake database</li></ul> | [Workspace outbound access protection for mirrored catalogs and Snowflake database](workspace-outbound-access-protection-mirrored-catalogs-snowflake-database.md) |
 | OneLake | Managed private endpoints | <ul><li>OneLake shortcuts</li></ul> | [Workspace outbound access protection for OneLake](workspace-outbound-access-protection-onelake.md) |
 | Real-Time Events (preview) | Data connection rules | <ul><li>Azure, Fabric, and Business events</li></ul> | [Workspace outbound access protection for Real-Time Events](workspace-outbound-access-protection-real-time-events.md) |
-| Power BI | Data connection rules for semantic models and interactive report-to-model connections | <ul><li>Semantic models</li><li>Interactive reports</li></ul> | Workspace outbound access protection for Power BI: [Semantic models](workspace-outbound-access-protection-semantic-models.md) and [Interactive reports](workspace-outbound-access-protection-power-bi-reports.md) |
+| Power BI | Data connection rules for semantic models, interactive report-to-model connections, and paginated reports | <ul><li>Semantic models</li><li>Interactive reports</li><li>Paginated reports</li></ul> | Workspace outbound access protection for Power BI: [Semantic models](workspace-outbound-access-protection-semantic-models.md), [Interactive reports](workspace-outbound-access-protection-power-bi-reports.md), and [Paginated reports](workspace-outbound-access-protection-paginated-reports.md) |
 
 ## Considerations and limitations
 
@@ -97,7 +98,7 @@ This section outlines important considerations and limitations when using worksp
 
 * Workspace outbound access protection isn't currently compatible with [Fabric external data sharing](/fabric/governance/external-data-sharing-overview). Cross-tenant allow lists aren't supported with workspace outbound access protection. 
 
-* Power BI items other than semantic models and interactive reports don't yet support outbound access protection. You can't create unsupported items in workspaces with outbound access protection enabled. If unsupported items already exist in a workspace, you can't enable outbound access protection on that workspace.
+* Power BI items other than semantic models, interactive reports, and paginated reports don't yet support outbound access protection. You can't create unsupported items in workspaces with outbound access protection enabled. If unsupported items already exist in a workspace, you can't enable outbound access protection on that workspace.
 
 ### Data connection rules
 

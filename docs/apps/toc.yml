@@ -91,6 +91,8 @@ items:
     href: dev-prod-workflow.md
   - name: Author and share app templates
     href: author-templates.md
+  - name: Lifecycle management guide
+    href: fabric-apps-lifecycle-management.md
 - name: Monitoring
   items:
   - name: Monitor usage and troubleshoot

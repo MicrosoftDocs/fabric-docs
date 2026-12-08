@@ -1,5 +1,5 @@
 ---
-title: "Troubleshoot the Mirror Azure Monitor Feature in Fabric (Preview)"
+title: "Troubleshoot the Mirror Azure Monitor Feature in Fabric"
 description: Resolve common issues with mirrored Azure Monitor items in Microsoft Fabric, including missing data, tables in an error state, authentication failures, and item creation errors.
 ms.reviewer: nirarazy, ilanawaitser
 ms.date: 07/22/2026
@@ -10,9 +10,6 @@ ms.search.form: Fabric Mirroring
 
 <!--
 ================================================================================
-HOLD: Do not merge until the Azure Monitor data in Fabric public preview is
-publicly announced. Content is staged ahead of the launch.
-
 Source: support TSG (Shahar Aharoni, with Nir Arazy and Gal Haggiag) and the
 7/20 Nir sync. Internal support-only content (telemetry sources, escalation
 routing, and checkpoint internals) is intentionally omitted from this public
@@ -20,12 +17,9 @@ article. Reviewer: Nir Arazy.
 ================================================================================
 -->
 
-# Troubleshoot the Mirror Azure Monitor feature in Microsoft Fabric (preview)
+# Troubleshoot the Mirror Azure Monitor feature in Microsoft Fabric
 
 This article helps you diagnose connection, table discovery, item health, data availability, and Lakehouse shortcut issues for mirrored Azure Monitor data in Microsoft Fabric. For a short checklist of connection setup failures, see [Troubleshoot connection failures](azure-monitor-tutorial.md#troubleshoot-connection-failures) in the tutorial.
-
-> [!IMPORTANT]
-> Mirrored Azure Monitor items in Fabric are in **public preview**. Behavior and error messages might change before general availability.
 
 ## Troubleshooting flow
 
@@ -106,7 +100,7 @@ To validate:
 1. Compare the latest timestamps in Log Analytics and Fabric.
 1. Determine whether the issue affects one table or all tables.
 
-During public preview, mirrored items show **new data only**. Historical data from before the table was mirrored isn't backfilled, so a table stays empty until new data streams in on the Azure side.
+Mirrored items show **new data only**. Historical data from before the table was mirrored isn't backfilled, so a table stays empty until new data streams in on the Azure side.
 
 ## A column such as `_ResourceId` is missing
 
@@ -139,7 +133,7 @@ Symptoms include slow query startup, slow table expansion, inconsistent latency,
 
 A connection that you create by using the **workspace identity** authentication mode fails to validate.
 
-Workspace identity authentication has a known issue during early public preview. A fix is rolling out.
+Workspace identity authentication has a known issue. A fix is rolling out.
 
 To unblock this issue, create the connection by using **service principal** (cross-tenant) or **organizational account** (same-tenant) authentication. Switch to workspace identity after the fix ships.
 
@@ -149,7 +143,7 @@ To unblock this issue, create the connection by using **service principal** (cro
 
 You try to share the mirrored item, but the recipient can't access it. Sharing also doesn't send a notification email, even when you select the option to send one.
 
-During public preview, the person you share the item with currently needs at least the **Contributor** role on the Fabric workspace. A fix to allow lower-privilege sharing is rolling out. Until then, use the OneLake security workaround if the Contributor role is too broad. Because the notification email isn't sent, tell the recipient directly that the item is shared and give them the link.
+The person you share the item with currently needs at least the **Contributor** role on the Fabric workspace. A fix to allow lower-privilege sharing is rolling out. Until then, use the OneLake security workaround if the Contributor role is too broad. Because the notification email isn't sent, tell the recipient directly that the item is shared and give them the link.
 
 ## Known limitations
 

@@ -16,8 +16,6 @@ A mirrored AWS Glue catalog in Fabric integrates the data cataloged in your AWS 
 
 For a tutorial on configuring your AWS environment for AWS Glue catalog mirroring into Fabric, see [Tutorial: Configure mirrored AWS Glue catalog](aws-glue-tutorial.md).
 
-[!INCLUDE [feature-preview-note](../../includes/feature-preview-note.md)]
-
 When you mirror an AWS Glue catalog, there's no data movement or duplication. Only the AWS Glue catalog structure is mirrored to Fabric, and the underlying Iceberg table data stays in Amazon S3 and is accessed through shortcuts. Changes to the underlying data might not appear in Fabric immediately. Propagation can take anywhere from a few seconds to several minutes, as described in the [SQL analytics endpoint performance documentation](../../data-engineering/sql-analytics-endpoint-performance.md).
 
 ## What analytics experiences are built in

@@ -29,7 +29,6 @@ In this tutorial, you:
 - A Claude Pro, Max, Team, Enterprise, or Console account with Claude Code access.
 - A Microsoft account with access to Fabric.
 - A Fabric workspace where you have Contributor, Member, or Admin permissions.
-- The Fabric Apps workload enabled for your tenant.
 - A UTF-8 CSV file with a header row. Know the full path to the file before you start Claude Code.
 
 > [!IMPORTANT]
