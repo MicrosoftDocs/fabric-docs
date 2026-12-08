@@ -31,7 +31,6 @@ In this tutorial, you:
 - A GitHub account with access to GitHub Copilot.
 - A Microsoft account with access to Fabric.
 - A Fabric workspace where you have Contributor, Member, or Admin permissions.
-- The Fabric Apps workload enabled for your tenant.
 - The Semantic Model Execute Queries REST API tenant setting enabled.
 - Build and Read permissions on a semantic model hosted on Fabric or Power BI capacity.
 - The workspace ID and item ID for the semantic model.

@@ -13,8 +13,6 @@ ai-usage: ai-assisted
 
 This article lists current limitations and considerations with Google Lakehouse runtime catalog mirroring in Microsoft Fabric.
 
-[!INCLUDE [feature-preview-note](../../includes/feature-preview-note.md)]
-
 ## Limitations and considerations
 
 - You can only mirror Apache Iceberg V2 tables. Google Lakehouse runtime catalog doesn't support Iceberg V1 tables.

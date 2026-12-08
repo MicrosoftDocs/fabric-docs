@@ -13,8 +13,6 @@ ai-usage: ai-assisted
 
 This article lists current limitations and considerations with Dremio catalog mirroring in Microsoft Fabric.
 
-[!INCLUDE [feature-preview-note](../../includes/feature-preview-note.md)]
-
 ## Limitations and considerations
 
 - Catalog mirroring requires public internet access to the Dremio project and the storage location of all Iceberg tables. Catalog mirroring doesn't support source firewall rules or other source-network restrictions. Mirrored catalogs support [workspace outbound access protection in Fabric](../../security/workspace-outbound-access-protection-mirrored-catalogs-snowflake-database.md).
