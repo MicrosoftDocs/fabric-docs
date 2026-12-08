@@ -4,7 +4,7 @@ description: Learn how workspace monitoring in Microsoft Fabric collects logs an
 author: SnehaGunda
 ms.author: sngun
 ms.topic: overview
-ms.date: 08/13/2026
+ms.date: 12/02/2026
 #customer intent: As a workspace admin I want to monitor my workspace to gain insights into the usage and performance of my workspace so that I can optimize my workspace and improve the user experience.
 ai-usage: ai-assisted
 ---
@@ -38,6 +38,7 @@ After you [enable workspace monitoring](enable-workspace-monitoring.md), you can
 | Workload | Fabric artifact name | Supported events and logs |
 |---|---|---|
 | Databases | SQL database in Fabric | <ul><li>SQL DB native perf used storage metrics</li><li>SQL DB native perf CPU metrics</li></ul> |
+| CI/CD | Deployment plan | [Deployment plan change logs](../cicd/deployment-plan/deployment-plan-workspace-monitoring.md) |
 | Data Engineering | GraphQL API | <ul><li>[Graph QL metrics](../data-engineering/graphql-operations.md)</li><li>[Graph QL operation logs](../data-engineering/graphql-operations.md)</li></ul> |
 | Data Factory | Copy job | [Copy job activity run details logs](../data-factory/copy-job-workspace-monitoring.md) |
 | Data Factory | Dataflow Gen2 | [Dataflow Gen2 logs](../data-factory/dataflow-gen2-workspace-monitoring.md) |

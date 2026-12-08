@@ -4,7 +4,7 @@ title: CI/CD for copy job in Data Factory
 description: This article describes how to set up continuous integration and delivery (CI/CD) for copy job in Fabric Data Factory.
 ms.reviewer: yexu
 ms.topic: how-to
-ms.date: 06/20/2025
+ms.date: 12/07/2026
 ms.custom: copy-job
 ai-usage: ai-assisted
 ---
@@ -173,11 +173,11 @@ After deploying your copy job from the development workspace to test or producti
 
 Here are some of the current limitations when using CI/CD for copy job in Data Factory:
 
-- **Workspace variables**: CI/CD doesn't currently support workspace variables.
 - **Git Integration limited support**: Currently, Fabric only supports Git integration with Azure DevOps and GitHub. Azure DevOps Git integration is recommended as GitHub Git integration has more limitations.
 
 ## Related content
 
+- [Variable library CI/CD](../cicd/variable-library/variable-library-cicd.md)
 - [Introduction to the CI/CD process as part of the ALM cycle in Fabric](../cicd/cicd-overview.md?source=recommendations)
 - [Get started with Git integration, the Fabric Application Lifecycle Management (ALM) tool](../cicd/git-integration/git-get-started.md?tabs=azure-devops%2CAzure%2Ccommit-to-git)
 - [Get started using deployment pipelines, the Fabric Application Lifecycle Management (ALM) tool](../cicd/deployment-pipelines/get-started-with-deployment-pipelines.md?tabs=from-fabric%2Cnew%2Cstage-settings-new)
