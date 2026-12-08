@@ -66,6 +66,8 @@ items:
     items:
       - name: Observe with Microsoft Foundry
         href: ../fabric-data-agent-foundry-observability.md
+      - name: Understand activity with Microsoft Agent 365
+        href: ../fabric-data-agent-agent-365-observability.md
       - name: Get user feedback for a Fabric data agent in Microsoft Copilot
         href: ../data-agent-microsoft-copilot-feedback.md
   - name: Source Control, CI/CD, and ALM for Fabric data agent
