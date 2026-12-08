@@ -86,7 +86,7 @@ The following steps describe how to deploy a plan when the plan and semantic mod
     :::image type="content" source="../media/resources/cicd-planning/plan-semantic-model-connection-data-loaded.png" alt-text="Screenshot of plan connecting to semantic model from the target workspace." lightbox="../media/resources/cicd-planning/plan-semantic-model-connection-data-loaded.png":::
 
 > [!TIP]
-> You can automate planning deployments in CI/CD workflows using a service principal identity, provided the service principal is enabled in Fabric tenant settings and has at least a Contributor role on the target workspace.
+> You can automate planning deployments in CI/CD workflows using a service principal identity, provided the service principal is enabled in Fabric tenant settings, has Admin permission on the deployment pipeline, and has at least the Contributor role on both the source and target workspaces. For more information, see [Deployment pipeline permissions](../../../cicd/deployment-pipelines/understand-the-deployment-process.md#permissions).
 
 ## Deploy planning items with stand-alone semantic models
 
