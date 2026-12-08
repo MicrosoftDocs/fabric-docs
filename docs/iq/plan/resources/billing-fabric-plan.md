@@ -122,7 +122,7 @@ Planning in Fabric is supported on Microsoft Fabric (F) SKUs and Power BI Premiu
 | Capacity type | Details |
 |---|---|
 | **Pay-as-you-go capacity**<br>No commitment | Billed for the time the capacity runs. Scale when you need to. |
-| **Reserved capacity**<br>Lowest rate | Billed below pay-as-you-go, on an annual or multiyear term. Best for steady, predictable use. |
+| **Reserved capacity**<br>Lowest rate | Billed below pay-as-you-go. Best for steady, predictable use. |
 | **F0 serverless capacity**<br>1.5x pay-as-you-go price| No capacity to buy or size up front. Fabric planning sessions and automation jobs cost 1.5x the regional pay-as-you-go price per CU-hour. Best for surges, pilots and occasional use. |
 
 ## Billing on an F0 capacity SKU
