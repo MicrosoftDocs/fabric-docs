@@ -117,6 +117,14 @@ Copilot/AI meters separately.
 
 Planning in Fabric is supported on Microsoft Fabric (F) SKUs and Power BI Premium (P) SKUs across all Fabric regions. It isn't supported on Power BI Embedded (A) SKUs or Premium Per User (PPU) workspaces. Below F64, only people who build and modify semantic models need Power BI Pro to work in Fabric Planning.
 
+#### Three ways to buy capacity:
+
+| Capacity type | Details |
+|---|---|
+| **Pay-as-you-go capacity**<br>No commitment | Billed for the time the capacity runs. Scale when you need to. |
+| **Reserved capacity**<br>Lowest rate | Billed below pay-as-you-go. Best for steady, predictable use. |
+| **F0 serverless capacity**<br>1.5x pay-as-you-go price| No capacity to buy or size up front. Fabric planning sessions and automation jobs cost 1.5x the regional pay-as-you-go price per CU-hour. Best for surges, pilots and occasional use. |
+
 ## Billing on an F0 capacity SKU
 
 When using an F0 capacity, capacity consumption is billed at 1.5x the base CU-hours assigned to each session type (Planner, Stakeholder, or Viewer). For example, a full Stakeholder session represents 167.9 × 1.5 = 251.85 CU-hours on F0.
@@ -180,6 +188,10 @@ To avoid unexpected overage charges:
 
 To learn more about overage, see [Capacity overage overview](../../../enterprise/capacity-overage-overview.md).
 
+#### Does planning work on a Fabric trial?
+
+Yes. Use the trial capacity to measure your real session mix before you buy. When you move the workspace to a paid capacity, each person starts a new session there at first engagement.
+
 #### How long does a session last?
 
 Each session runs for a rolling window of 730 hours, equivalent to 30 days and 10 hours. Any planning users under the same tenant and capacity, returning within the 30-day period will not start a new session.
@@ -228,3 +240,8 @@ Sessions continue to be recorded even if the capacity is exhausted through other
 #### What if too many users are assigned to a small-capacity SKU?
 
 If the number of active sessions exceeds what the SKU supports, you overcommit the SKU. This condition is particularly relevant for smaller SKUs such as F2 and F4, as well as for capacities shared with other Fabric workloads. You might need to dynamically control the number of users assigned to a capacity to avoid overcommitting the SKU.
+
+## Related content
+
+[On-demand billing in Microsoft Fabric](../../../enterprise/on-demand-billing.md)
+
