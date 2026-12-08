@@ -18,10 +18,6 @@ In addition, you can enhance your security posture by using customer-managed key
 
 When you enable CMK for a workspace that contains a Fabric Eventhouse, all data in Eventhouse storage are protected using your Azure Key Vault-hosted encryption keys. With customer-managed keys, you can connect your Fabric workspace directly to your own **Azure Key Vault**. You maintain complete control over key creation, access, and rotation, ensuring compliance with your organization's security and governance policies.
 
-> [!IMPORTANT]
-> This feature could require the Eventhouse to scale out. This feature is only supported on a minimum of 16 Capacity Units (CU) Eventhouse.
-
-
 > [!Note]
 > When Fabric Eventhouse identifies that access to a customer-managed key is revoked, it will automatically suspend access to the resource to delete any cached data. Once access to the key is returned, the Eventhouse will be resumed automatically.
 
