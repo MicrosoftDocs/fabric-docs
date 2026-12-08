@@ -13,15 +13,12 @@ ai-usage: ai-assisted
 
 [Catalog mirroring for AWS Glue](aws-glue.md) enables Microsoft Fabric customers to read Iceberg data cataloged in the AWS Glue Data Catalog from Fabric workloads.
 
-[!INCLUDE [feature-preview-note](../../includes/feature-preview-note.md)]
-
 ## Prerequisites
 
 - You must have an AWS account with an AWS Glue Data Catalog that contains the Apache Iceberg tables you want to mirror.
 - The AWS Glue Iceberg REST catalog endpoint and the Amazon S3 locations that store the Iceberg data must be reachable over the public internet. Source firewall rules and other source-network restrictions aren't supported. Mirrored catalogs support [workspace outbound access protection in Fabric](../../security/workspace-outbound-access-protection-mirrored-catalogs-snowflake-database.md). See [limitations and considerations of this feature](aws-glue-limitations.md).
 - You need an AWS Identity and Access Management (IAM) user with an access key and the permissions described in [Configure AWS authentication](#configure-aws-authentication).
 - You need a Fabric workspace associated with a Fabric capacity (F SKU or Trial).
-- Your Fabric tenant administrator must enable the [tenant admin setting](../../admin/about-tenant-settings.md) titled **Enable new mirrored catalog items (Preview)**.
 
 ## Configure AWS authentication
 
@@ -74,7 +71,7 @@ Follow these steps to create a new mirrored AWS Glue catalog in Fabric.
 
 1. Go to https://fabric.microsoft.com.
 
-1. Select **+ New** and then **Mirrored AWS Glue catalog (preview)**.
+1. Select **+ New** and then **Mirrored AWS Glue catalog**.
 
 1. Select an existing connection if you have one configured.
 

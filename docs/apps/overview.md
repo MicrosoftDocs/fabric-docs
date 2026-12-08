@@ -40,18 +40,6 @@ Workspace requirements depend on your app's licensing option:
 
 For licensing requirements, see [Choose a licensing option for Fabric Apps](licensing.md). To create an app with either option, follow [Create an app from the portal](create-app.md#create-an-app-from-portal).
 
-### Tenant admin settings
-
-A Fabric tenant administrator must enable the Fabric Apps workload before users can create items.
-
-1. Sign in to the [Fabric admin portal](https://app.fabric.microsoft.com/admin-portal).
-1. Navigate to **Tenant settings**.
-1. Under **Fabric Apps**, toggle the setting to **Enabled**.
-1. Choose whether to enable for the entire organization or specific security groups.
-1. Select **Apply**.
-
-Changes might take a few minutes to propagate.
-
 ## How it works
 
 A Fabric app brings together frontend hosting and managed backend services. Your frontend uses the Rayfin client to access data APIs, invoke functions, manage files, and query connected data. Fabric manages the hosting, networking, and scaling. Deployed apps use Fabric SSO (Microsoft Entra ID single sign-on) for user authentication; other sign-in providers aren't available after deployment.

@@ -13,8 +13,6 @@ ai-usage: ai-assisted
 
 By using [catalog mirroring for Google Lakehouse runtime catalog](google-lakehouse-runtime.md), you can read Apache Iceberg data managed in Google Cloud Lakehouse from Microsoft Fabric workloads.
 
-[!INCLUDE [feature-preview-note](../../includes/feature-preview-note.md)]
-
 ## Prerequisites
 
 - A Google Cloud project with billing enabled and the BigLake API enabled.
@@ -23,7 +21,6 @@ By using [catalog mirroring for Google Lakehouse runtime catalog](google-lakehou
 - Permission to create and manage a Google Cloud Workload Identity Pool and provider and to grant Google Cloud IAM roles.
 - Your Microsoft Entra tenant ID. If you use individual identity bindings, also obtain the object ID of each Microsoft Entra identity that you want to authorize.
 - A Fabric workspace associated with a Fabric capacity (F SKU or Trial).
-- Your Fabric tenant administrator must enable the [tenant admin setting](../../admin/about-tenant-settings.md) titled **Enable new mirrored catalog items (Preview)**.
 
 ## Configure Google Cloud Workload Identity Federation
 
@@ -113,7 +110,7 @@ Follow these steps to create a mirrored Google Lakehouse runtime catalog in Fabr
 
 1. Go to https://powerbi.com.
 
-1. Select **+ New**, and then select **Mirrored Google Lakehouse runtime catalog (preview)**.
+1. Select **+ New**, and then select **Mirrored Google Lakehouse runtime catalog**.
 
 1. Select an existing connection if you have one configured.
 
