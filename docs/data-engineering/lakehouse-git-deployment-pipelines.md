@@ -127,7 +127,7 @@ When the source workspace has Data Access Roles tracking and opt-in enabled, the
 
 ## OneLake shortcuts with delegated access
 
-Delegated OneLake Shortcuts add a second authentication option to the existing shortcut experience you already know. Instead of accessing the target data as each signed-in user, a delegated shortcut accesses the target through a configured connection identity. That identity can be an organizational account, a service principal. This identity is attached to the shortcut, so all access to the shortcut reaches the target as the delegated identity.
+Delegated OneLake Shortcuts add a second authentication option to the existing shortcut experience you already know. Instead of accessing the target data as each signed-in user, a delegated shortcut accesses the target through a configured connection identity. That identity can be an organizational account or a service principal. This identity is attached to the shortcut, so all access to the shortcut reaches the target as the delegated identity.
 
 Lakehouse Git integration and deployment pipelines now include the connectionId of OneLake shortcuts that use a connection (delegated shortcuts). Previously this property no present in the lakehouse definition.
 
