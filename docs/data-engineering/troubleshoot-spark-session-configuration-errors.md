@@ -2,7 +2,7 @@
 title: Troubleshoot Spark session, configuration, and platform errors
 description: Diagnose and resolve Spark session startup, configuration, and platform errors in Microsoft Fabric, including initialization timeouts and submit failures.
 ms.topic: troubleshooting-error-codes
-ms.date: 07/27/2026
+ms.date: 12/09/2026
 ms.reviewer: jejiang
 ai-usage: ai-assisted
 ---
@@ -96,7 +96,11 @@ Common examples:
 
 - Check your custom JARs—are they compiled for the correct Spark and Scala version (for example, Spark 3.4 / Scala 2.12)?
 
-- If you recently added a library to the environment, remove it and retry.
+- Check whether the missing class is configured in a startup property such as `spark.plugins`. Spark must load these classes while it creates the `SparkContext`.
+
+- If a startup class is provided through Environment Libraries, upload the JAR to OneLake and configure its ABFS path in `spark.jars`. Remove the same JAR from Environment Libraries to avoid duplicate loading. For detailed steps, see [Load JARs required during Spark startup](library-management.md#load-jars-required-during-spark-startup).
+
+- If the JAR isn't required during startup and you recently added it to the environment, remove it and retry.
 
 - Search driver logs for `ClassNotFoundException` to identify the missing class.
 

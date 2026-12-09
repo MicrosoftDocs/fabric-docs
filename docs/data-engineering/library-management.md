@@ -3,7 +3,8 @@ title: Manage Apache Spark libraries
 description: Learn how to manage and use Python, R, and Java libraries in Microsoft Fabric, including best practices for environments and inline installation.
 ms.reviewer: shuaijunye
 ms.topic: how-to
-ms.date: 03/25/2026
+ms.date: 12/09/2026
+ai-usage: ai-assisted
 #customer intent: As a user, I want to learn about the mechanisms that Microsoft Fabric offers to manage libraries in order to make use of prewritten code.
 ---
 
@@ -49,6 +50,11 @@ If you have common libraries for different code items and don't need to update t
 Publishing time depends on the mode you choose. Quick mode publishes in about 5 seconds and installs libraries at session start. Full mode resolves dependencies and creates a stable snapshot; it typically takes 3 to 6 minutes to publish, and session startup adds 1 to 3 minutes for dependency deployment.
 
 The benefit of this approach is that successfully installed libraries are guaranteed to be available when a Spark session starts with the environment attached. It saves the effort of maintaining common libraries for your projects and is recommended for pipeline scenarios because of its stability.
+
+> [!IMPORTANT]
+> JARs that Spark must load while it initializes the driver are an exception. For example, Spark loads classes configured in `spark.plugins` while it creates the `SparkContext`, before environment library personalization completes. Store these JARs in OneLake and configure their ABFS paths in `spark.jars` so Spark localizes them when it launches the application.
+>
+> Don't add the same JAR through both `spark.jars` and Environment Libraries. Loading duplicate copies can cause class loader conflicts.
 
 ### Scenario 3: Inline installation in interactive run
 
@@ -197,6 +203,28 @@ You can add *.jar* files to notebook sessions with the following command.
 
 The preceding code cell uses lakehouse storage as an example. In the notebook explorer, you can copy the full ABFS path of the file and replace it in the code.
 :::image type="content" source="media\environment-library-management\library-management-get-path-abfs.png" alt-text="Screenshot of the menu commands to get the ABFS path." lightbox="media\environment-library-management\library-management-get-path-abfs.png":::
+
+### Load JARs required during Spark startup
+
+Some Spark extensions must be available before a notebook can run a `%%configure` cell. Examples include classes configured in startup properties such as `spark.plugins`.
+
+For these extensions:
+
+1. Upload the JAR to a OneLake or Lakehouse Files location that the Spark application can access.
+1. Copy the file's ABFS path.
+1. In the environment's **Spark compute** properties, set `spark.jars` to the ABFS path.
+1. Configure the startup property, such as `spark.plugins`, without changing its required class name.
+1. Remove the same JAR from Environment Libraries to prevent duplicate loading.
+1. Save and publish the environment, and then start a new Spark session.
+
+For example:
+
+```text
+spark.jars=abfss://<workspace>@onelake.dfs.fabric.microsoft.com/<lakehouse>/Files/<path>/<file>.jar
+spark.plugins=com.contoso.spark.ExampleSparkPlugin
+```
+
+If the session fails with `ClassNotFoundException` before notebook code runs, see [ClassNotFoundException during session startup](troubleshoot-spark-session-configuration-errors.md#scenario-2--classnotfoundexception).
 
 ## Related content
 
