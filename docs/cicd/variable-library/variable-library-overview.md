@@ -55,17 +55,42 @@ Users can create, edit, and manage variables and value-sets through the Fabric U
 
 The following items support the variable library:
 
-- [Pipeline ](../../data-factory/variable-library-integration-with-data-pipelines.md)
-- [Shortcut for a lakehouse ](../../onelake/assign-variables-to-shortcuts.md)
-- Notebook, through [NotebookUtils](../../data-engineering/notebookutils/notebookutils-variable-library.md) and [`%%configure`](../../data-engineering/author-execute-notebook.md#spark-session-configuration-magic-command)
-- [Dataflow Gen 2](../../data-factory/dataflow-gen2-variable-library-integration.md)
-- [Copy job](../../data-factory/cicd-copy-job.md)
-- [User data functions](../../data-engineering/user-data-functions/python-programming-model.md#get-variables-from-fabric-variable-libraries)
-- [Eventstream](/fabric/real-time-intelligence/event-streams/overview)
-- [Deployment plan](../deployment-plan/deployment-plan-overview.md) action parameters
-- [Plan](../../iq/plan/overview.md)
-- [Catalog mirroring](../../mirroring/catalog-mirroring/dremio.md)
-- [Map](../../real-time-intelligence/map/about-fabric-maps.md)
+* Data Factory:
+
+  * [Copy job](../../data-factory/cicd-copy-job.md#connection-parameterization-with-variable-library-for-copy-job)
+  * [Dataflow Gen 2](../../data-factory/dataflow-gen2-variable-library-integration.md)
+  * [Pipeline ](../../data-factory/variable-library-integration-with-data-pipelines.md)
+  * [Apache Airflow job](../../data-factory/apache-airflow-jobs-variable-library-integration.md)
+  * [dbt job](../../data-factory/simplify-cicd-for-dbt-jobs.md)
+
+* Real-Time Intelligence:
+
+  * [Eventstream](../../real-time-intelligence/event-streams/variable-library-support.md)
+  * [Map](../../real-time-intelligence/map/about-fabric-maps.md)
+  * Event schema set
+  * [Operations agent](/rest/api/fabric/articles/item-management/definitions/operations-agent-definition#variable-references-in-datasources) data sources
+
+* Fabric IQ:
+
+  * [Plan](../../iq/plan/alm-variable-library.md)
+  * [Ontology](/rest/api/fabric/articles/item-management/definitions/ontology-definition#fabric-item-reference-details) *(preview)*
+  * Graph model
+  * Graph queryset
+
+* Data Engineering:
+
+  * [Shortcut for a lakehouse ](../../onelake/assign-variables-to-shortcuts.md)
+  * Notebook, through [NotebookUtils](../../data-engineering/notebookutils/notebookutils-variable-library.md) and [`%%configure`](../../data-engineering/author-execute-notebook.md#spark-session-configuration-magic-command)
+  * [User data functions](../../data-engineering/user-data-functions/python-programming-model.md#get-variables-from-fabric-variable-libraries)
+
+* CI/CD:
+
+  * [Deployment plan](../deployment-plan/deployment-plan-overview.md) action parameters
+
+* Mirroring:
+
+  * Mirrored database (selected sources only)
+  * [Catalog mirroring](../../mirroring/catalog-mirroring/dremio.md)
 
 ## Naming conventions
 
