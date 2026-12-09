@@ -230,6 +230,11 @@ batch-mode preview and configure `max_batch_size=900` on the Python function's
 `@udf.function()` decorator, as described in
 [Configure batch mode execution](fabric-user-data-functions.md#configure-batch-mode-execution).
 
+> [!IMPORTANT]
+> Setting an appropriate `max_batch_size` is critical for query performance when the same function is invoked across hundreds or thousands of rows.
+> Processing multiple rows in a single batch reduces the overhead of individual function calls and can improve query execution time
+> by several orders of magnitude, depending on the workload.
+
 Fabric imports the remote batch configuration when you create or alter the SQL proxy. If you
 change `max_batch_size`, publish the updated Python function, then rerun `CREATE OR ALTER FUNCTION`
 to synchronize the proxy's metadata. Execution fails if the stored and published batch sizes differ.
