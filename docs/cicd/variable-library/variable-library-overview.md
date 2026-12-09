@@ -2,7 +2,7 @@
 title: Fabric Application Lifecycle Management Variable Library
 description: Learn how to use a Microsoft Fabric application lifecycle management (ALM) variable library to customize your release stages.
 ms.topic: overview
-ms.date: 11/25/2026
+ms.date: 12/09/2026
 ms.search.form: Variable library overview
 #customer intent: As a developer, I want to learn how to use a Fabric application lifecycle management (ALM) variable library to customize my release stages, so that I can manage my content lifecycle.
 ---
@@ -91,6 +91,11 @@ The following items support the variable library:
 
   * Mirrored database (selected sources only)
   * [Catalog mirroring](../../mirroring/catalog-mirroring/dremio.md)
+
+## Customer-managed keys
+
+Variable libraries support workspace customer-managed keys. To configure encryption,
+see [Customer-managed keys for Fabric workspaces](../../security/workspace-customer-managed-keys.md).
 
 ## Naming conventions
 
