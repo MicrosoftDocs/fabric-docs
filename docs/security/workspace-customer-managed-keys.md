@@ -4,7 +4,7 @@ description: Learn how to use workspace customer managed keys to encrypt data-at
 author: teddyberco
 ms.author: tebercov
 ms.topic: how-to
-ms.date: 12/03/2026
+ms.date: 12/09/2026
 ai-usage: ai-assisted
 
 #customer intent: As a Microsoft Fabric workspace administrator, I want to use customer-managed keys to encrypt my workspace data at rest.
@@ -43,6 +43,8 @@ Customer-managed keys are currently supported for the following Fabric items:
 * Eventhouse
 * Graph
 * Activator
+* [Variable library](../cicd/variable-library/variable-library-overview.md)
+* [Deployment plan](../cicd/deployment-plan/deployment-plan-overview.md) (preview)
 
 This feature can't be enabled for a workspace that contains unsupported items. When customer-managed key encryption for a Fabric workspace is enabled, only supported items can be created in that workspace. To use unsupported items, create them in a different workspace that doesn't have this feature enabled.
 
