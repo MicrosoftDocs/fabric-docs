@@ -19,6 +19,17 @@ items:
     href: workspace-identity.md
   - name: Authenticate with workspace identity
     href: workspace-identity-authenticate.md
+  - name: Fabric managed identity (preview)
+    href: fabric-managed-identity-overview.md
+    items:
+    - name: Permission model
+      href: fabric-managed-identity-permissions.md
+    - name: Create and manage a managed identity
+      href: fabric-managed-identity-create.md
+    - name: Grant access to resources
+      href: fabric-managed-identity-use.md
+    - name: Support and limitations
+      href: fabric-managed-identity-support.md
   - name: Governance and compliance documentation
     href: ../admin/index.yml
   - name: Admin documentation
