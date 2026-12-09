@@ -109,6 +109,11 @@ For advanced Python patterns, supported types, connections, and context objects,
 
 Fabric Data Warehouse can execute external user data functions in batch mode.
 
+> [!IMPORTANT]
+> Setting an appropriate `max_batch_size` is critical for query performance when the same function is invoked across hundreds or thousands of rows.
+> Processing multiple rows in a single batch reduces the overhead of individual function calls and can improve query execution time
+> by several orders of magnitude, depending on the workload.
+
 Batch mode execution sends multiple function invocations in a single request to the remote Fabric User Data Function (UDF) service, reducing network overhead and request latency. A batch can contain up to 900 function calls.
 
 Batch mode is typically used when the same function is applied to values from one or more table columns, allowing the query processor to evaluate many rows in a single remote call instead of issuing a separate request for each row. This method can significantly improve query performance, particularly for large datasets and high-latency external function calls.
