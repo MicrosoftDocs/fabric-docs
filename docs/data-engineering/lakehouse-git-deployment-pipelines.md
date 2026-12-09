@@ -3,7 +3,7 @@ title: Lakehouse git integration and deployment pipelines
 description: Learn what lakehouse metadata is tracked in git-connected workspaces and deployment pipelines in Microsoft Fabric.
 ms.reviewer: dacoelho
 ms.topic: concept-article
-ms.date: 10/13/2026
+ms.date: 12/08/2026
 ms.search.form: lakehouse git deployment pipelines alm ci cd
 ai-usage: ai-assisted
 ---
@@ -124,6 +124,27 @@ When the source workspace has Data Access Roles tracking and opt-in enabled, the
 
 > [!IMPORTANT]
 > Microsoft Entra member IDs aren't tracked in git for security reasons. During git and deployment pipeline operations, members are preserved between workspaces only if role names match exactly. Use caution when renaming roles that have members assigned to them.
+
+## OneLake shortcuts with delegated access
+
+Delegated OneLake Shortcuts add a second authentication option to the existing shortcut experience you already know. Instead of accessing the target data as each signed-in user, a delegated shortcut accesses the target through a configured connection identity. That identity can be an organizational account, a service principal. This identity is attached to the shortcut, so all access to the shortcut reaches the target as the delegated identity.
+
+Lakehouse Git integration and deployment pipelines now include the connectionId of OneLake shortcuts that use a connection (delegated shortcuts). Previously this property no present in the lakehouse definition.
+
+Lakehouse will show ```Uncommitted``` changes after OneLake delegated shortcut support enablement.
+
+### What you will see
+
+- Git: in a Git-connected workspace, lakehouses with delegated OneLake shortcuts appear once under Source control as having uncommitted changes, even if nothing was edited. The change is the connectionId added to those shortcuts in ```shortcuts.metadata.json```.
+- Deployment pipelines: the stage comparison may show these lakehouses as different until they are deployed again.
+ 
+This is **expected**. It's a one-time change to how the definition is represented. Your shortcuts, data and connections are not modified, and shortcuts without a connection are unaffected.
+ 
+### What to do
+ 
+- Commit: commit the change to Git, or deploy again through the pipeline, so source control and the workspace match.
+- Connections in target workspaces: when you deploy or sync to another workspace, make sure the referenced connection exists and the user has access to it there. To use a different connection per stage, set connectionId from a variable library.
+- Invalid connection: if a connectionId in the definition isn't valid, the import fails with an error naming the shortcut. Update the value and try again.
 
 ## Related content
 
