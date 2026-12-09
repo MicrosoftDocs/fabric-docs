@@ -1,7 +1,8 @@
 ---
 ms.reviewer: mjbrown
 ms.topic: include
-ms.date: 12/03/2025
+ms.date: 12/08/2026
+ai-usage: ai-assisted
 ---
 
 ## Schema and data changes limitations
@@ -10,13 +11,13 @@ ms.date: 12/03/2025
 
 - Changing the type of data in a property across multiple items cause the replicator to upcast the data where applicable. This behavior is in parity with the native delta experience. Any data that doesn't fit into the supported criteria becomes a null type. For example, changing an array property to a string upcasts to a null type.
 
-- Adding new properties to items cause mirroring to seamlessly detect the new properties and add corresponding columns to the warehouse table. If item properties are removed or missing, they have a null value for the corresponding record.
+- Adding new properties to items causes mirroring to seamlessly detect the new properties and add corresponding columns to the warehouse table. If item properties are removed or missing, they have a null value for the corresponding record.
 
 - Replicating data using mirroring doesn't have a full-fidelity or well-defined schema. Mirroring automatically and continuously tracks property changes and data type (when allowed).
 
 ## Nested data limitations
 
-- Nested JSON objects in Azure Cosmos DB items are represented as JSON strings in warehouse tables.
+- Nested JSON objects in Cosmos DB items are represented as JSON strings in warehouse tables.
 
 - Commands such as `OPENJSON`, `CROSS APPLY`, and `OUTER APPLY` are available to expand JSON string data selectively.
 
@@ -25,20 +26,4 @@ ms.date: 12/03/2025
 - PowerQuery includes `ToJson` to expand JSON string data selectively.
 
 - Mirroring doesn't have schema constraints on the level of nesting. For more information, see [Azure Cosmos DB analytical store schema constraints](/azure/cosmos-db/analytical-store-introduction#schema-constraints).
-
-<a id="data-warehouse-limitations"></a>
-
-## SQL analytics endpoint limitations
-
-- Existing tables before November 18, 2025 only support **varchar(8000)** and need to be recreated to adopt new data type and support data up to 2 MB which is the maximum Cosmos DB document size.
-
-- The SQL analytics endpoint supports **varchar(max)** up to 2 MB for tables created after November 18, 2025.
-
-## Mirrored item limitations
-
-- Enabling mirroring for an Azure Cosmos DB account in a workspace requires either the **admin** or **member** role in your workspace.
-
-- Stopping replication disables mirroring completely.
-
-- Starting replication again reseeds all of the target warehouse tables. This operation effectively starts mirroring from scratch.
 
