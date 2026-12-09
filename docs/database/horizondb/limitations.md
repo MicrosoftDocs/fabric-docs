@@ -2,7 +2,7 @@
 title: "Limitations for Microsoft Fabric HorizonDB"
 description: Review the current public preview boundaries for Fabric HorizonDB, including PostgreSQL, lifecycle, integration, storage, and security limitations.
 ms.reviewer: scoriani
-ms.date: 11/06/2026
+ms.date: 12/09/2026
 ms.topic: reference
 ms.update-cycle: 180-days
 ms.search.form: Fabric HorizonDB limitations, PostgreSQL database limitations
@@ -15,9 +15,19 @@ This article describes the current public preview boundaries for Fabric HorizonD
 > [!IMPORTANT]
 > Fabric HorizonDB is in public preview. Capabilities, limits, and behavior might change before general availability. For more information, see [Microsoft Fabric preview features](../../fundamentals/preview.md).
 
+## Regional availability
+
+Fabric HorizonDB is available in the Stage 1 and Stage 2 regions listed in the following table. Availability in Stage 3 regions is planned to start on December 15, 2026.
+
+| Stage | Regions | Availability |
+|---|---|---|
+| Stage 1 | Australia East, Southeast Asia, Brazil South, Canada Central, Central US, Mexico Central, North Central US, Central India, East Asia, Japan East, Korea Central, South India, France Central, South Africa North, Spain Central, Sweden Central, Switzerland North, and UK West. | Available. |
+| Stage 2 | Japan West, Canada East, South Central US, West US 2, West US 3, Italy North, Poland Central, and West Europe. | Available. |
+| Stage 3 | UAE North, East US, East US 2, West US, Germany West Central, Norway East, Switzerland West, and UK South. | Planned starting December 15, 2026. |
+
 ## Availability and creation
 
-- Fabric HorizonDB must be available in the Fabric region and capacity used by your workspace.
+- Fabric HorizonDB must be available in the Fabric region and capacity used by your workspace and your home tenant.
 - Creation requires a preview-enabled workspace, active supported Fabric capacity, Contributor or Admin access, and permission to create the required items.
 - Provisioning is asynchronous. An accepted create request isn't proof that the PostgreSQL endpoint is ready.
 - No numeric provisioning-time guarantee is published.
