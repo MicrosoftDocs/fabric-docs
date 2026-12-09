@@ -129,21 +129,21 @@ When the source workspace has Data Access Roles tracking and opt-in enabled, the
 
 Delegated OneLake Shortcuts add a second authentication option to the existing shortcut experience you already know. Instead of accessing the target data as each signed-in user, a delegated shortcut accesses the target through a configured connection identity. That identity can be an organizational account or a service principal. This identity is attached to the shortcut, so all access to the shortcut reaches the target as the delegated identity.
 
-Lakehouse Git integration and deployment pipelines now include the connectionId of OneLake shortcuts that use a connection (delegated shortcuts). Previously this property no present in the lakehouse definition.
+Lakehouse Git integration and deployment pipelines now include the connectionId of OneLake shortcuts that use a connection (delegated shortcuts). Previously this property wasn't present in the lakehouse definition.
 
-Lakehouse will show ```Uncommitted``` changes after OneLake delegated shortcut support enablement.
+Lakehouse shows 
 
-### What you will see
+### What you see
 
-- Git: in a Git-connected workspace, lakehouses with delegated OneLake shortcuts appear once under Source control as having uncommitted changes, even if nothing was edited. The change is the connectionId added to those shortcuts in ```shortcuts.metadata.json```.
-- Deployment pipelines: the stage comparison may show these lakehouses as different until they are deployed again.
+- Git: in a Git-connected workspace, lakehouses with delegated OneLake shortcuts appear once under Source control as having uncommitted changes, even if you didn't edit anything. The change is the connectionId added to those shortcuts in 
+- Deployment pipelines: the stage comparison might show these lakehouses as different until you deploy them again.
  
-This is **expected**. It's a one-time change to how the definition is represented. Your shortcuts, data and connections are not modified, and shortcuts without a connection are unaffected.
+This change is **expected**. It's a one-time change to how the definition is represented. Your shortcuts, data, and connections aren't modified, and shortcuts without a connection aren't affected.
  
 ### What to do
  
 - Commit: commit the change to Git, or deploy again through the pipeline, so source control and the workspace match.
-- Connections in target workspaces: when you deploy or sync to another workspace, make sure the referenced connection exists and the user has access to it there. To use a different connection per stage, set connectionId from a variable library.
+- Connections in target workspaces: when you deploy or sync to another workspace, ensure the referenced connection exists and you have access to it. To use a different connection per stage, set connectionId from a variable library.
 - Invalid connection: if a connectionId in the definition isn't valid, the import fails with an error naming the shortcut. Update the value and try again.
 
 ## Related content
