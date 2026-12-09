@@ -5,7 +5,7 @@ description: Learn about the support status of the Fabric security features Work
 author: teddyberco
 ms.author: tebercov
 ms.reviewer: mimart
-ms.date: 10/02/2026
+ms.date: 12/09/2026
 ms.topic: concept-article
 ---
 
@@ -50,8 +50,8 @@ The following table shows the support status for each Fabric item. A check mark 
 | **Developer Experience** | API for GraphQL | - | ✓ | - |
 |  | Deployment Pipeline |  | - | ✓ |
 |  | Git Integration | ✓ | - | ✓ |
-|  | Variable Library | ✓ | - | ✓ |
-|  | Deployment Plan | - | - | ✓ |
+|  | Variable Library | ✓ | ✓ | ✓ |
+|  | Deployment Plan | - | Preview | ✓ |
 | **Governance and Security** | Sensitivity Label | - | - | - |
 |  | Share item | - | - | - |
 | **Fabric IQ** | Graph model  | - | - | ✓ |

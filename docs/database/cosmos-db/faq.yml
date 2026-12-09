@@ -5,7 +5,7 @@ metadata:
   author: markjbrown
   ms.author: mjbrown
   ms.topic: faq
-  ms.date: 11/03/2025
+  ms.date: 12/08/2026
   ai-usage: ai-assisted
 title: Frequently asked questions for Cosmos DB in Fabric
 summary: |
@@ -22,19 +22,22 @@ sections:
 
           Cosmos DB is a distributed NoSQL database. You can store semi-structured or unstructured data in Cosmos DB in Fabric. Cosmos DB in Fabric can be used alongside your relational data and your data in OneLake in Fabric, enabling a unified data platform for your applications.
 
-          Cosmos DB data is made available to Fabric OneLake automatically. This integration provides deep integration of Cosmos DB with the rest of Fabric platform, enabling seamless analytics, Real-time intelligence, User Data Functions (UDFs), GraphQL, Data Science and BI with Copilot, and data agents all in one place.
+          Cosmos DB data is made available to Fabric OneLake automatically. This integration connects Cosmos DB with the rest of Fabric, including analytics, Real-Time Intelligence, Fabric User Data Functions, data science, BI with Copilot, and data agents.
 
           For more information, see [Cosmos DB in Fabric](overview.md).
       - question: |
           How does Cosmos DB in Fabric differ from Azure Cosmos DB?
         answer: |
-          Cosmos DB in Fabric uses the same underlying engine and infrastructure as Azure Cosmos DB, providing the same performance, reliability, and availability guarantees. However, there are key differences:
+          Cosmos DB in Fabric runs on the same database engine as Azure Cosmos DB, but service levels differ. Cosmos DB in Fabric is covered by the Microsoft Fabric SLA, not the Azure Cosmos DB SLA, and runs in a single region with availability zones. For details, see the Microsoft Fabric section of [Service Level Agreements (SLA) for Online Services](https://www.microsoft.com/licensing/docs/view/Service-Level-Agreements-SLA-for-Online-Services).
+
+          Other key differences include:
 
           - **Integration**: Cosmos DB in Fabric is tightly integrated with Microsoft Fabric and OneLake, providing automatic data mirroring for analytics without ETL pipelines.
           - **Management**: Cosmos DB in Fabric offers a simplified management experience with optimized defaults, reducing database management complexity.
           - **Billing**: Usage is measured in Fabric capacity units (CUs) rather than Azure request units (RUs), and is billed through your Fabric capacity.
           - **Authentication**: Cosmos DB in Fabric uses Microsoft Entra authentication exclusively, with no primary/secondary keys.
           - **Licensing**: Requires a Power BI Premium, Fabric Capacity, or Trial Capacity license.
+          - **Availability**: Single region with availability zones. Multi-region replication and multi-region writes aren't supported.
           
           For more information, see [Cosmos DB in Fabric overview](overview.md) and [billing and utilization](billing-usage.md).
       - question: |
@@ -207,7 +210,7 @@ sections:
           - **Spatial index**: Support for geospatial queries using point, line, and polygon data types.
           - **Composite index**: Support for optimizing queries that filter or sort on multiple properties simultaneously.
           - **Vector index**: Support for indexing and searching vector embeddings for AI applications using DiskANN or quantized flat vector indexes.
-          - **Full-text index**: Support for full-text indexing and search on your documents with language-specific support.
+          - **Full-text index**: Full-text indexing and search with BM25 scoring. English is generally available. Other languages are in early preview, and stopword removal is English only.
           
           For more information, see [indexing in Cosmos DB in Fabric](indexing.md) and [vector indexing](index-vector-data.md).
       - question: |
@@ -237,9 +240,9 @@ sections:
       - question: |
           How can I set user permissions for my Cosmos DB in Fabric artifact?
         answer: |
-          Cosmos DB in Fabric inherits user Fabric workspace permissions. For example, if a user has workspace viewer permissions, they have read-only access to the Cosmos DB artifact. Currently, you can set item-level permissions. However, they will be applied to all Cosmos DB artifacts within the workspace.
+          Cosmos DB in Fabric inherits user Fabric workspace permissions. For example, if a user has workspace viewer permissions, they have read-only access to the Cosmos DB artifact. You can also grant access to an individual Cosmos DB item with item permissions. Item permissions on the mirrored item grant read access only. Anything beyond read requires a workspace role.
 
-          For more information, see [limitations for Cosmos DB in Fabric](limitations.md).
+          For more information, see [Authorization in Cosmos DB in Fabric](authorization.md).
       - question: |
           Does Cosmos DB in Fabric support customer-managed keys (CMK)?
         answer: |
@@ -248,7 +251,7 @@ sections:
       - question: |
           Does Cosmos DB in Fabric support Private Link?
         answer: |
-          Private Link is not currently supported at the Cosmos DB artifact level. However, Private Links are available at the Fabric tenant level to secure connectivity to the Fabric service.
+          Private Link isn't supported at the Cosmos DB item level. Fabric [workspace-level private links](../../security/security-workspace-level-private-links-overview.md) and tenant-level private links are supported.
 
           For more information, see [Private links in Fabric](../../security/security-private-links-overview.md).
       - question: |
@@ -280,7 +283,7 @@ sections:
       - question: |
           Where is Cosmos DB in Fabric available?
         answer: |
-          Cosmos DB in Fabric is available in regions where Microsoft Fabric is supported. Your Cosmos DB database is located in the region of your Fabric workspace, which is based on the capacity region.
+          Cosmos DB in Fabric is available in most regions where Microsoft Fabric is supported. For regions where it isn't available, see [Limitations in Cosmos DB in Fabric](limitations.md#regional-availability). Your Cosmos DB database is located in the region of your Fabric workspace, which is based on the capacity region.
 
           For the current list of supported regions, see [Fabric regional availability](../../admin/region-availability.md).
       - question: |
@@ -312,7 +315,7 @@ sections:
       - question: |
           Does Cosmos DB in Fabric support stored procedures, triggers, and user-defined functions?
         answer: |
-          No. Cosmos DB stored procedures, triggers, and user-defined functions (UDFs) are not currently supported in Cosmos DB in Fabric.
+          No. Cosmos DB stored procedures, triggers, and user-defined functions (UDFs) aren't currently supported in Cosmos DB in Fabric. Cosmos DB user-defined functions are different from Fabric User Data Functions.
 
           For more information, see [limitations for Cosmos DB in Fabric](limitations.md).
       - question: |
@@ -324,9 +327,7 @@ sections:
       - question: |
           Are there any limitations with JSON data size?
         answer: |
-          Documents within Cosmos DB have a 2 MB limit. 
-          
-          JSON strings within a document greater than 8 KB are truncated when queried from the mirrored SQL analytics endpoint. The workaround is to create a shortcut of the mirrored database in Fabric Lakehouse or use Spark to query your data.
+          Documents within Cosmos DB have a 2 MB limit. String values up to 2 MB can be queried from the SQL analytics endpoint.
 
           For more information, see [limitations for Cosmos DB in Fabric](limitations.md).
   - name: Development and integration
@@ -360,7 +361,7 @@ sections:
           - Custom migration scripts using the SDKs
           - [Azure Cosmos DB Desktop Data Migration Tool](https://github.com/AzureCosmosDB/data-migration-desktop-tool)
           
-          The migration process involves exporting data from Azure Cosmos DB and importing it into Cosmos DB in Fabric using compatible SDKs and connection strings with Microsoft Entra authentication.
+          The migration process involves exporting data from Azure Cosmos DB and importing it into Cosmos DB in Fabric using compatible SDKs and the Fabric endpoint with Microsoft Entra authentication.
 additionalContent: |
   ## Related content
 

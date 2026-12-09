@@ -1,8 +1,8 @@
 ---
 title: "Limits and Quotas in Microsoft Fabric Mirrored Databases From Azure Cosmos DB"
 description: This article includes a list of limitations and quotas for Microsoft Fabric mirrored databases from Azure Cosmos DB.
-ms.reviewer: mjbrown, jmaldonado
-ms.date: 10/21/2026
+ms.reviewer: mjbrown
+ms.date: 12/08/2026
 ms.topic: limits-and-quotas
 ai-usage: ai-assisted
 ms.custom:
@@ -102,6 +102,22 @@ This article details the current limitations for Azure Cosmos DB accounts mirror
 - Fabric has existing limitations with T-SQL. For more information, see [T-SQL limitations](../data-warehouse/tsql-surface-area.md#limitations).
 
 [!INCLUDE[Cosmos DB Mirroring Limitations](cosmos-db/includes/mirroring-limitations.md)]
+
+<a id="data-warehouse-limitations"></a>
+
+## SQL analytics endpoint limitations
+
+- Tables created before November 18, 2025, use **varchar(8000)**. They upgrade to **varchar(max)** automatically at the next schema change. To upgrade sooner, stop and restart replication, which reseeds all tables.
+
+- The SQL analytics endpoint supports **varchar(max)** up to 2 MB for tables created after November 18, 2025.
+
+## Mirrored item limitations
+
+- To enable mirroring for an Azure Cosmos DB account in a workspace, you need either the **admin** or **member** role in your workspace.
+
+- Stopping replication disables mirroring completely.
+
+- Starting replication again reseeds all of the target warehouse tables. This operation effectively starts mirroring from scratch.
 
 ## Related content
 
