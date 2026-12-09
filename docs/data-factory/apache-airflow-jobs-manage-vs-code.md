@@ -1,8 +1,8 @@
 ---
 title: Manage Apache Airflow Jobs in Microsoft Fabric from Visual Studio Code
 description: Create, configure, and monitor Apache Airflow jobs in Microsoft Fabric from VS Code using the Data Factory MCP server with GitHub Copilot.
-author: makromer
-ms.author: makromer
+author: conxu-ms
+ms.author: conxu
 ms.topic: how-to
 ms.date: 06/01/2026
 ms.service: fabric

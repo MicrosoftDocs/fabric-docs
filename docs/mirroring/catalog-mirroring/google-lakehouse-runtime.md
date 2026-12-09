@@ -16,8 +16,6 @@ A mirrored Google Lakehouse runtime catalog in Fabric integrates the Apache Iceb
 
 For a tutorial on configuring your Google Cloud environment for catalog mirroring into Fabric, see [Tutorial: Configure mirrored Google Lakehouse runtime catalog](google-lakehouse-runtime-tutorial.md).
 
-[!INCLUDE [feature-preview-note](../../includes/feature-preview-note.md)]
-
 When you mirror a Google Lakehouse runtime catalog, there's no data movement or duplication. Only the catalog structure is mirrored to Fabric. The underlying Iceberg table data stays in Google Cloud Storage and is accessed through shortcuts. Changes to the underlying data might not appear in Fabric immediately. Propagation can take anywhere from a few seconds to several minutes, as described in the [SQL analytics endpoint performance documentation](../../data-engineering/sql-analytics-endpoint-performance.md).
 
 ## What analytics experiences are built in

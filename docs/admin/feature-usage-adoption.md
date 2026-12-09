@@ -1,8 +1,8 @@
 ---
 title: Feature usage and adoption report
 description: Learn how to use the Microsoft feature usage and adoption report.
-author: msmimart
-ms.author: mimart
+author: naamatsafrir
+ms.author: naamatsafrir
 ms.topic: concept-article
 ms.custom: sfi-image-nochange
 ms.date: 12/17/2025

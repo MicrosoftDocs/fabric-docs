@@ -1,23 +1,23 @@
 ---
-title: Workspace outbound access protection for Power BI reports (preview)
+title: Workspace outbound access protection for Power BI reports
 description: Learn how workspace outbound access protection applies to Power BI reports, including exceptions for semantic models in other workspaces.
 author: kgremban
 ms.author: kgremban
 ms.reviewer: kayu
 ms.topic: concept-article
-ms.date: 11/08/2026
+ms.date: 12/07/2026
 #customer intent: As a report author or workspace admin, I want to understand how outbound access protection affects Power BI reports, so that I can publish and consume reports in protected workspaces.
 ai-usage: ai-assisted
 ---
 
-# Workspace outbound access protection for Power BI reports (preview)
+# Workspace outbound access protection for Power BI reports
 
 Power BI reports in a workspace with outbound access protection (OAP) enabled can query semantic models in the same workspace. They can also query semantic models in other workspaces when a workspace admin explicitly allows each destination workspace through an OAP exception policy. Cross-workspace report-to-model connections are blocked by default.
 
 Most report features are client-side features. They run in the browser, not in the Fabric service, so they fall outside the scope of OAP. These client-side features remain enabled for reports in protected workspaces. OAP doesn't constrain them. Use local network security rules to block unwanted outbound client connections.
 
 > [!NOTE]
-> This feature is in preview. Only interactive Power BI reports (`.pbix`) are supported. Paginated reports, dashboards, and scorecards aren't supported in workspaces with outbound access protection enabled and can't be created in these workspaces.
+> This article applies to interactive Power BI reports (`.pbix`). For paginated reports, see [Workspace outbound access protection for paginated reports](workspace-outbound-access-protection-paginated-reports.md). Dashboards and scorecards aren't supported in workspaces with outbound access protection enabled.
 
 ## How enforcement works
 
@@ -90,7 +90,7 @@ To use Power BI reports in a protected workspace:
 ## Considerations and limitations
 
 - **Cross-workspace connections are blocked by default**: A report can query a semantic model in another workspace only when the report workspace has a **Power BI Semantic Model** exception for that destination workspace.
-- **Interactive reports only**: Only interactive Power BI reports (`.pbix`) are supported. Paginated reports, dashboards, and scorecards aren't supported in protected workspaces and can't be created in them.
+- **Other Power BI items**: Paginated reports have separate [workspace OAP guidance](workspace-outbound-access-protection-paginated-reports.md). Dashboards and scorecards aren't supported in protected workspaces.
 - **Client-side features aren't constrained**: Custom visuals, image URLs, web content, maps, web URL actions, R and Python visuals, drillthrough URLs, User Data Functions, exports, subscriptions, alerts, and the RDL visual continue to function in protected workspaces. OAP doesn't block them.
 - **F SKU required**: Outbound access protection requires Fabric capacity. Power BI Premium (P SKUs), Embedded (EM SKUs), and Pro workspaces aren't supported.
 - **Propagation delay**: Policy changes can take about 15 minutes to take effect.

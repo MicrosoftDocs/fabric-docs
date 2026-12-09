@@ -1,11 +1,11 @@
 ---
 title: Real-time Weather Source in Fabric Eventstream
 description: Real-time weather data streaming made easy. Learn how to add a real-time weather source to an eventstream, configure it, and publish live weather data. Get started now.
-ms.reviewer: zhenxilin
+ms.reviewer: xujiang2
 ms.topic: how-to
-ms.date: 04/01/2026
-author: spelluru
-ms.author: spelluru
+ms.date: 12/07/2026
+author: xujxu
+ms.author: xujiang2
 ms.search.form: Source and Destination
 ---
 

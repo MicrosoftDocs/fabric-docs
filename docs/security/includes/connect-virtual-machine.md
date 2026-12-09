@@ -1,8 +1,8 @@
 ---
 title: Include file for connecting to a virtual machine
 description: Include file for connecting to a virtual machine.
-author: msmimart
-ms.author: mimart
+author: teddyberco
+ms.author: tebercov
 ms.topic: include
 ms.date: 08/13/2025
 ---

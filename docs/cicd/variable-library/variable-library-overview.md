@@ -2,7 +2,7 @@
 title: Fabric Application Lifecycle Management Variable Library
 description: Learn how to use a Microsoft Fabric application lifecycle management (ALM) variable library to customize your release stages.
 ms.topic: overview
-ms.date: 09/01/2026
+ms.date: 12/09/2026
 ms.search.form: Variable library overview
 #customer intent: As a developer, I want to learn how to use a Fabric application lifecycle management (ALM) variable library to customize my release stages, so that I can manage my content lifecycle.
 ---
@@ -55,25 +55,56 @@ Users can create, edit, and manage variables and value-sets through the Fabric U
 
 The following items support the variable library:
 
-- [Pipeline ](../../data-factory/variable-library-integration-with-data-pipelines.md)
-- [Shortcut for a lakehouse ](../../onelake/assign-variables-to-shortcuts.md)
-- Notebook, through [NotebookUtils](../../data-engineering/notebookutils/notebookutils-variable-library.md) and [`%%configure`](../../data-engineering/author-execute-notebook.md#spark-session-configuration-magic-command)
-- [Dataflow Gen 2](../../data-factory/dataflow-gen2-variable-library-integration.md)
-- [Copy job](../../data-factory/cicd-copy-job.md)
-- [User data functions](../../data-engineering/user-data-functions/python-programming-model.md#get-variables-from-fabric-variable-libraries)
-- [Eventstream](/fabric/real-time-intelligence/event-streams/overview)
-- [Deployment plan](../deployment-plan/deployment-plan-overview.md) action parameters
-- [Plan](../../iq/plan/overview.md)
-- [Catalog mirroring](../../mirroring/catalog-mirroring/dremio.md)
+* Data Factory:
+
+  * [Copy job](../../data-factory/cicd-copy-job.md#connection-parameterization-with-variable-library-for-copy-job)
+  * [Dataflow Gen 2](../../data-factory/dataflow-gen2-variable-library-integration.md)
+  * [Pipeline ](../../data-factory/variable-library-integration-with-data-pipelines.md)
+  * [Apache Airflow job](../../data-factory/apache-airflow-jobs-variable-library-integration.md)
+  * [dbt job](../../data-factory/simplify-cicd-for-dbt-jobs.md)
+
+* Real-Time Intelligence:
+
+  * [Eventstream](../../real-time-intelligence/event-streams/variable-library-support.md)
+  * [Map](../../real-time-intelligence/map/about-fabric-maps.md)
+  * Event schema set
+  * [Operations agent](/rest/api/fabric/articles/item-management/definitions/operations-agent-definition#variable-references-in-datasources) data sources
+
+* Fabric IQ:
+
+  * [Plan](../../iq/plan/alm-variable-library.md)
+  * [Ontology](/rest/api/fabric/articles/item-management/definitions/ontology-definition#fabric-item-reference-details) *(preview)*
+  * Graph model
+  * Graph queryset
+
+* Data Engineering:
+
+  * [Shortcut for a lakehouse ](../../onelake/assign-variables-to-shortcuts.md)
+  * Notebook, through [NotebookUtils](../../data-engineering/notebookutils/notebookutils-variable-library.md) and [`%%configure`](../../data-engineering/author-execute-notebook.md#spark-session-configuration-magic-command)
+  * [User data functions](../../data-engineering/user-data-functions/python-programming-model.md#get-variables-from-fabric-variable-libraries)
+
+* CI/CD:
+
+  * [Deployment plan](../deployment-plan/deployment-plan-overview.md) action parameters
+
+* Mirroring:
+
+  * Mirrored database (selected sources only)
+  * [Catalog mirroring](../../mirroring/catalog-mirroring/dremio.md)
+
+## Customer-managed keys
+
+Variable libraries support workspace customer-managed keys. To configure encryption,
+see [Customer-managed keys for Fabric workspaces](../../security/workspace-customer-managed-keys.md).
 
 ## Naming conventions
-The name of variable library item itself must follow these conventions:
 
-- Isn't empty
-- Doesn't have leading or trailing spaces
-- Starts with a letter
-- Can include letters, numbers, underscores, hyphens, and spaces
-- Doesn't exceed 256 characters in length
+The name of a variable library item must follow these conventions:
+
+- Starts with an English letter (`A-Z` or `a-z`)
+- Contains only English letters, numbers, underscores, hyphens, and spaces
+- Doesn't end with a space
+- Doesn't exceed 255 characters
 
 The variable library name is *not* case sensitive.
 

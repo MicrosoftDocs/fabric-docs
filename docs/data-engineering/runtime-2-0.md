@@ -27,7 +27,13 @@ Fabric Runtime 2.0 incorporates the following components and upgrades designed t
 > Fabric runtime release channels let you test upcoming runtime changes early and validate workload compatibility before updates become the default. This approach helps reduce unexpected production disruptions and provides greater control over runtime upgrades. Learn more about [release channels](./release-channels.md).
 
 > [!TIP]
-> Fabric Runtime 2.0 includes support for [the Native Execution Engine](./native-execution-engine-overview.md), which can significantly enhance performance without more costs. You can enable the native execution engine at the environment level so that all jobs and notebooks automatically inherit the enhanced performance capabilities.
+> Use Runtime 2.0 with the [native execution engine](./native-execution-engine-overview.md)
+> for supported workloads to benefit from the latest enhancements, performance improvements,
+> and a longer support window. [Runtime 1.3](./runtime-1-3.md) is in the end of support
+> announced (EOSA) stage. If you're using Runtime 1.3, validate workload compatibility and
+> [plan your migration to Runtime 2.0](./runtime-2-0-migration-guide.md).
+> Enable the native execution engine at the environment level so that new jobs and notebook
+> sessions attached to that environment inherit the setting.
 
 ## Enable Runtime 2.0
 
@@ -75,7 +81,11 @@ Fabric Runtime 2.0 includes the [Native Execution Engine](./native-execution-eng
 Key performance features in Runtime 2.0:
 
 - **Up to six times faster**: Benchmarks show up to six times faster performance compared to open-source Spark on TPC-DS workloads.
-- **Vectorized CSV parsing**: The native execution engine includes a vectorized CSV parser that accelerates CSV ingestion and query workloads. Vectorized JSON parsing and Spark Structured Streaming support are planned for future updates.
+- **Vectorized CSV and JSON parsing**: Generally available native parsers accelerate CSV
+  and JSON ingestion and query workloads.
+
+To learn about the engine, supported capabilities, and current limitations, see the
+[Native execution engine overview](./native-execution-engine-overview.md).
 
 To enable the native execution engine, see [Native execution engine for Fabric Data Engineering](./native-execution-engine-overview.md).
 

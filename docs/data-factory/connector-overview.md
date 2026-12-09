@@ -39,7 +39,7 @@ Fabric supports these connectors in dataflow Gen2, pipelines, and copy jobs. Sel
 | [Amazon RDS for Oracle](connector-amazon-rds-for-oracle-overview.md) |  | ✓/− | ✓/− |
 | [Amazon RDS for SQL Server](connector-amazon-rds-for-sql-server-overview.md) |  | ✓/− | ✓/− |
 | [Amazon Redshift](connector-amazon-redshift-overview.md) | ✓/− | ✓/− |  |
-| [Amazon S3](connector-amazon-s3-overview.md) |  | ✓/✓ | ✓/✓ |
+| [Amazon S3](connector-amazon-s3-overview.md) | ✓/✓ (preview) | ✓/✓ | ✓/✓ |
 | [Amazon S3 Compatible](connector-amazon-s3-compatible-overview.md) |  | ✓/✓ | ✓/✓ |
 | [Anaplan](connector-anaplan-overview.md) | ✓/− |  |  |
 | Asana | ✓/− |  |  |
@@ -52,7 +52,7 @@ Fabric supports these connectors in dataflow Gen2, pipelines, and copy jobs. Sel
 | [Azure Analysis Services](connector-azure-analysis-services-overview.md) | ✓/− |  |  |
 | [Azure Blobs](connector-azure-blob-storage-overview.md) | ✓/− | ✓/✓ | ✓/✓ |
 | [Azure Cosmos DB for MongoDB](connector-azure-cosmos-db-for-mongodb-overview.md) |  | ✓/✓ | ✓/✓ |
-| [Azure Cosmos DB for MongoDB vCore (Beta)](/power-query/connectors/azure-cosmos-db-for-mongodb-vcore#connect-to-azure-cosmos-db-for-mongodb-vcore-database-from-power-query-online) | ✓/− |  |  |
+| [Azure DocumentDB](/power-query/connectors/azure-cosmos-db-for-mongodb-vcore#connect-to-azure-cosmos-db-for-mongodb-vcore-database-from-power-query-online) (connector: Azure Cosmos DB for MongoDB vCore, Beta) | ✓/− |  |  |
 | [Azure Cosmos DB v2](connector-azure-cosmosdb-for-nosql-overview.md) | ✓/− | ✓/✓ | ✓/✓ |
 | [Azure Cost Management](/power-query/connectors/azure-cost-management) | ✓/− |  |  |
 | [Azure Data Explorer (Kusto)](connector-azure-data-explorer-overview.md) | ✓/✓ | ✓/✓ | ✓/✓ |
@@ -117,7 +117,7 @@ Fabric supports these connectors in dataflow Gen2, pipelines, and copy jobs. Sel
 | [FTP](connector-ftp-overview.md) |  | ✓/− | ✓/− |
 | [Funnel](connector-funnel-overview.md) | ✓/− |  |  |
 | [Google Analytics](connector-google-analytics-overview.md) | ✓/− |  |  |
-| [Google BigQuery](connector-google-bigquery-overview.md) | ✓/− | ✓/✓ | ✓/✓ |
+| [Google BigQuery](connector-google-bigquery-overview.md) | ✓/✓ (destination in preview) | ✓/✓ | ✓/✓ |
 | [Google BigQuery (Microsoft Entra ID)](/power-query/connectors/google-bigquery-aad#connect-to-google-bigquery-microsoft-entra-id-data-from-power-query-online) | ✓/− |  |  |
 | [Google Cloud Storage](connector-google-cloud-storage-overview.md) |  | ✓/✓ | ✓/✓ |
 | [Google Sheets](connector-google-sheets-overview.md) | ✓/− |  |  |

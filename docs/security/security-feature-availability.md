@@ -2,10 +2,10 @@
 title: Fabric security features availability
 description: Learn about the support status of the Fabric security features Workspace private links, Customer managed keys, and Outbound access protection for various Fabric workloads and items. Find out if items are currently supported in preview or general availability.
 #customer intent: As a Fabric security admin or decision-maker, I want to learn if certain security features are supported for specific workload items.
-author: msmimart
-ms.author: mimart
+author: teddyberco
+ms.author: tebercov
 ms.reviewer: mimart
-ms.date: 10/02/2026
+ms.date: 12/09/2026
 ms.topic: concept-article
 ---
 
@@ -50,8 +50,8 @@ The following table shows the support status for each Fabric item. A check mark 
 | **Developer Experience** | API for GraphQL | - | ✓ | - |
 |  | Deployment Pipeline |  | - | ✓ |
 |  | Git Integration | ✓ | - | ✓ |
-|  | Variable Library | ✓ | - | ✓ |
-|  | Deployment Plan | - | - | ✓ |
+|  | Variable Library | ✓ | ✓ | ✓ |
+|  | Deployment Plan | - | Preview | ✓ |
 | **Governance and Security** | Sensitivity Label | - | - | - |
 |  | Share item | - | - | - |
 | **Fabric IQ** | Graph model  | - | - | ✓ |
@@ -86,26 +86,26 @@ The following table shows the support status for each Fabric item. A check mark 
 |  | Cosmos DB |  | - | - |
 |  | Snowflake database | - | - | Preview |
 | **OneLake** | Shortcut | ✓ | ✓ | ✓ |
-| **Power BI** | Power BI Report | - | - | Preview |
+| **Power BI** | Power BI Report | - | - | ✓ |
 |  | Dashboard | - | - | - |
 |  | Scorecard | - | - | - |
-|  | Semantic Model | - | - | Preview |
+|  | Semantic Model | - | - | ✓ |
 |  | Streaming dataflow | - | - | - |
 |  | Streaming dataset | - | - | - |
-|  | Paginated Report | - | - | - |
+|  | Paginated Report | - | - | Preview |
 |  | Datamart | - | - | - |
 |  | Exploration | - | - | - |
 |  | Org App | - | - | - |
 |  | Metric Set | - | - | - |
 | **Real-Time Intelligence** | KQL Queryset | ✓ | Preview | ✓ |
-|  | Activator | ✓ | - | ✓ |
-|  | Eventhouse/KQL DB | ✓ | Preview | ✓ |
+|  | Activator | ✓ | ✓ | ✓ |
+|  | Eventhouse/KQL DB | ✓ | ✓ | ✓ |
 |  | Eventstream | ✓ | - | Preview |
 |  | Real-Time Dashboard | ✓ | Preview | ✓ |
 |  | Anomaly detector  | - | - | - |
 |  | Digital Twin Builder | - | - | - | 
 |  | Event Schema Set  | - | - | ✓ |
-|  | Map | - | - | Preview |
+|  | Map | - | - | ✓ |
 
 ## Related links
 

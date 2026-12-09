@@ -1,8 +1,8 @@
 ---
 title: Supported Scenarios for Workspace Private Links
 description: Find information and links for supported and unsupported workspace-level private link scenarios.
-author: msmimart
-ms.author: mimart
+author: teddyberco
+ms.author: tebercov
 ms.reviewer: karthikeyana, wiassaf
 ms.topic: overview
 ms.date: 10/13/2026
@@ -370,7 +370,7 @@ Data agents can connect to any data source that supports workspace-level private
 Current limitations: 
 - Any private link limitations that apply to a data source also apply when a Data Agent connects to that source. These limitations are inherent to the item types themselves, and not a limitation of Data Agents.
 - Cross-region private-link access for SQL sources is also not supported.
-- Private links are not supported for external integrations such as AI Foundry or Microsoft 365.
+- Private links aren't supported for integrations with Microsoft Copilot and Microsoft Copilot Studio.
 
 ## Supported and unsupported management tools
 

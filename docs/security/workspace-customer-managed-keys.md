@@ -1,10 +1,11 @@
 ---
 title: Customer-managed keys for Fabric workspaces
 description: Learn how to use workspace customer managed keys to encrypt data-at-rest in your Microsoft Fabric workspace.
-author: msmimart
-ms.author: mimart
+author: teddyberco
+ms.author: tebercov
 ms.topic: how-to
-ms.date: 10/15/2025
+ms.date: 12/09/2026
+ai-usage: ai-assisted
 
 #customer intent: As a Microsoft Fabric workspace administrator, I want to use customer-managed keys to encrypt my workspace data at rest.
 ---
@@ -15,7 +16,7 @@ Microsoft Fabric encrypts all data-at-rest using Microsoft managed keys. With cu
 
 ## How customer-managed keys work
 
-All Fabric data stores are encrypted at rest with Microsoft-managed keys. Customer-managed keys use envelope encryption, where a Key Encryption Key (KEK) encrypts a Data Encryption Key (DEK). When using customer-managed keys, the Microsoft managed DEK encrypts your data, and then the DEK is encrypted using your customer-managed KEK. Use of a KEK that never leaves Key Vault allows the data encryption keys themselves to be encrypted and controlled. This ensures that all customer content in a CMK enabled workspace is encrypted using your customer-managed keys.
+All Fabric data stores are encrypted at rest with Microsoft-managed keys. Customer-managed keys use envelope encryption, where a Key Encryption Key (KEK) encrypts a Data Encryption Key (DEK). When using customer-managed keys, the Microsoft managed DEK encrypts your data, and then the DEK is encrypted using your customer-managed KEK. The KEK remains in your key management system. This ensures that customer content in a CMK enabled workspace is protected using your customer-managed keys.
 
 ## Enable encryption with customer-managed keys for your workspace
 
@@ -39,8 +40,11 @@ Customer-managed keys are currently supported for the following Fabric items:
 * Industry solutions
 * SQL Database
 * Mirrored Database
-* Eventhouse (preview)
+* Eventhouse
 * Graph
+* Activator
+* [Variable library](../cicd/variable-library/variable-library-overview.md)
+* [Deployment plan](../cicd/deployment-plan/deployment-plan-overview.md) (preview)
 
 This feature can't be enabled for a workspace that contains unsupported items. When customer-managed key encryption for a Fabric workspace is enabled, only supported items can be created in that workspace. To use unsupported items, create them in a different workspace that doesn't have this feature enabled.
 
@@ -58,7 +62,11 @@ Fabric uses the *Fabric Platform CMK* app to access your Azure Key Vault. For th
 
 Follow the instructions in [Create an enterprise application from a multitenant application in Microsoft Entra ID](/entra/identity/enterprise-apps/create-service-principal-cross-tenant) to create a service principal for an application called *Fabric Platform CMK* with app ID *61d6811f-7544-4e75-a1e6-1c59c0383311* in your Microsoft Entra ID tenant.
 
-### Step 3: Configure Azure Key Vault
+### Step 3: Configure Azure Key Vault or Managed HSM
+
+Configure Azure Key Vault or Managed HSM so that Fabric can access your key.
+
+#### Azure Key Vault
 
 You need to configure your Key Vault so that Fabric can access it. This step is performed by a user that has Key Vault privileges, such as a [Key Vault Administrator](/azure/role-based-access-control/built-in-roles/security#key-vault-administrator). For more information, see Azure [Security](/azure/role-based-access-control/built-in-roles#security) roles.
 
@@ -84,9 +92,23 @@ You need to configure your Key Vault so that Fabric can access it. This step is 
 
 10. Select **Review + assign** and then select **Review + assign** to confirm your choice.
 
-### Step 4: Create an Azure Key Vault key
+#### Azure Managed HSM
 
-To create an Azure Key Vault key, follow the instructions in [Create a key vault using the Azure portal](/azure/key-vault/general/quick-create-portal).
+Complete these prerequisites for Managed HSM, including when you use EKM:
+
+1. [Provision and activate a Managed HSM](/azure/key-vault/managed-hsm/quick-create-cli).
+1. Ensure that soft-delete and purge protection are enabled, as required by the [workspace CMK key requirements](#key-vault-requirements).
+1. Grant the *Fabric Platform CMK* service principal from step 2 access by using [Managed HSM local RBAC](/azure/key-vault/managed-hsm/access-control). The [Managed HSM Crypto Service Encryption User](/azure/key-vault/managed-hsm/built-in-roles) role grants permissions to read key metadata and wrap and unwrap keys. Ensure that the role assignment covers the key you configure in step 4.
+
+If you plan to use external key management (EKM), you must complete the workspace CMK prerequisites for your Managed HSM in addition to configuring the EKM Proxy.
+
+### Step 4: Configure your customer-managed key
+
+For Azure Key Vault, follow the instructions in [Create a key vault using the Azure portal](/azure/key-vault/general/quick-create-portal) to create a key.
+
+For Managed HSM, [create a key in Managed HSM](/azure/key-vault/managed-hsm/key-management#create-an-hsm-key).
+
+For Managed HSM with EKM, complete the Managed HSM prerequisites in step 3, then configure the EKM Proxy and [create an external key reference](/azure/key-vault/managed-hsm/external-key-management-key-lifecycle#create-an-external-key-reference).
 
 ### Key Vault requirements
 
@@ -105,6 +127,18 @@ For more information, see [About keys](/azure/key-vault/keys/about-keys).
 
 You can also use Azure Key Vaults for which the [firewall setting is enabled](/azure/key-vault/general/network-security#key-vault-firewall-enabled-trusted-services-only). When you disable public access to the Key Vault, you can choose the option to 'Allow Trusted Microsoft Services to bypass this firewall.'
 
+### Use external key management
+
+You can use [Azure Key Vault Managed HSM external key management (EKM)](/azure/key-vault/managed-hsm/external-key-management-overview) with workspace customer-managed keys. With EKM, your key-encryption key remains in an external HSM outside Microsoft infrastructure. Fabric accesses the key through Managed HSM, not directly through your external HSM.
+
+The Managed HSM and the Fabric workspace must be in the same Microsoft Entra tenant. This requirement applies to the Managed HSM resource, not the location of your external HSM.
+
+EKM requires both the Managed HSM CMK prerequisites and an EKM Proxy connected to your external HSM.
+
+In step 5, enter the versionless Managed HSM key identifier, in the format `https://{hsm-name}.managedhsm.azure.net/keys/{key-name}`.
+
+Review the [EKM key lifecycle guidance](/azure/key-vault/managed-hsm/external-key-management-key-lifecycle) and [shared responsibilities](/azure/key-vault/managed-hsm/external-key-management-shared-responsibility) before deployment. You're responsible for the availability, connectivity, and recovery of the external components.
+
 ### Step 5: Enable encryption using customer-managed keys
 
 After completing the prerequisites, follow the steps in this section to enable customer-managed keys in your Fabric workspace.
@@ -119,7 +153,7 @@ After completing the prerequisites, follow the steps in this section to enable c
 
 1. Select **Apply**.
 
-Once you complete these steps, your workspace is encrypted with a customer-managed key. This means that all data in OneLake is encrypted and that existing and future items in the workspace are encrypted by the customer-managed key you used for the setup. You can review the encryption status *Active, In progress or Failed* in the **Encryption** tab in workspace settings. Items for which encryption is in progress or failed are listed categorically too. The key needs to remain active in the Key Vault while encryption is in progress *(Status: In progress)*. Refresh the page to view the latest encryption status. If encryption has failed for some items in the workspace, you can retry using a different key.
+Once you complete these steps, your workspace is protected with a customer-managed key. You can review the encryption status *Active, Enable in progress or Failed* in the **Encryption** tab in workspace settings. Items for which encryption is in progress or failed are listed categorically too. The key needs to remain active in the Key Vault while encryption is in progress *(Status: Enable/Disable in progress)*. Refresh the page to view the latest encryption status. If encryption has failed for some items in the workspace, you can retry using a different key.
 
 ## Revoke access
 
@@ -168,6 +202,10 @@ Before you configure your Fabric workspace with a customer-managed key, consider
 * You can enable CMK by using the Fabric portal or APIs. Workspace administrators can use APIs Assign Workspace Encryption, Get Workspace Encryption, and Reset Workspace Encryption to turn CMK setting on or off and view the CMK status of the workspace. Tenant administrators can use List Workspaces API to get the encryption status of all the workspaces in their tenant.
 
 * CMK can be enabled and disabled for the workspace while the tenant level encryption setting is on. Once the tenant setting is turned off, you can no longer enable CMK for workspaces in that tenant or disable CMK for workspaces that already have CMK turned on in that tenant. Data in workspaces that enabled CMK before the tenant setting was turned off remains encrypted with the customer managed key. Keep the associated key active to be able to unwrap data in that workspace. Disabling CMK setting on your workspace also limits the ability to add a new BYOK key to your tenant.
+
+* Policy set items aren't protected by workspace CMK, even when created in a CMK-enabled workspace. When using Fabric policies, avoid entering sensitive information requiring customer-managed-key protection in the policy set-up fields, such as rule condition or effect values. 
+
+* Activator items in CMK-enabled workspaces support up to 2,000 events per second.
 
 ## Related content
 

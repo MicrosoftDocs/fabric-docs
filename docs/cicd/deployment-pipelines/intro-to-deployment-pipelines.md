@@ -2,7 +2,7 @@
 title: Overview of Fabric deployment pipelines
 description: An introduction to deployment pipelines in the Fabric Application lifecycle management (ALM) tool. Learn which items can be deployed, the structure of a pipeline, and how to pair items.
 ms.topic: overview
-ms.date: 09/24/2026
+ms.date: 11/24/2026
 ai-usage: ai-assisted
 ms.search.form: Create deployment pipeline, View deployment pipeline, Introduction to Deployment pipelines
 #customer intent: As a developer, I want to learn about deployment pipelines in the Fabric service so that I can manage my development process efficiently.
@@ -41,83 +41,93 @@ When you deploy content from one pipeline stage to another, the copied content c
 >[!IMPORTANT]
 >Beginning February 12, 2026, Fabric deployment pipelines retire support for semantic models that aren't upgraded to Enhanced Metadata. For more information, see [Retirement of semantic model support for deployment pipelines](../troubleshoot-cicd.md#retirement-of-semantic-model-support-for-deployment-pipelines).
 
-* Data Engineering items:
-
-  * [Environment](../../data-engineering/environment-git-and-deployment-pipeline.md#set-up-a-deployment-pipeline-for-an-environment)
-  * [GraphQL](../../data-engineering/graphql-source-control-and-deployment.md#api-for-graphql-in-deployment-pipeline)
-  * [Lakehouse](../../data-engineering/lakehouse-git-deployment-pipelines.md#what-is-tracked)
-  * [Notebook](../../data-engineering/notebook-source-control-deployment.md#notebook-in-deployment-pipelines)
-  * [Spark Job Definitions](../../data-engineering/spark-job-definition-source-control.md)
-  * [User Data Functions](../../data-engineering/user-data-functions/user-data-functions-overview.md)
-
-* Data Science items:
-  * [Machine learning experiments](../../data-science/machine-learning-artifacts-git-deployment-pipelines.md#machine-learning-experiments-and-models-in-deployment-pipelines) *(preview)*
-  * [Machine learning models](../../data-science/machine-learning-artifacts-git-deployment-pipelines.md#machine-learning-experiments-and-models-in-deployment-pipelines) *(preview)*
-  * [Data Agents](../../data-science/how-to-create-data-agent.md)
-
-* Data Factory items:
-
-  * [Copy Job](../../data-factory/cicd-copy-job.md#deployment-pipelines-for-git)
-  * [Dataflows gen2](../../data-factory/dataflow-gen2-cicd-and-git-integration.md)
-  * [Pipeline](../../data-factory/cicd-pipelines.md)
-  * [Mirrored database](../../mirroring/mirrored-database-cicd.md#mirrored-database-in-deployment-pipelines)
-  * [Mount ADF](../../data-factory/tutorial-bring-azure-data-factory-to-fabric.md)
-  * [Mirrored snowflake](../../mirroring/snowflake.md) *(preview)*
-  * [Airflow](../../data-factory/apache-airflow-jobs-concepts.md) *(preview)*
-  * [dbt Job](../../data-factory/dbt-job-overview.md)
-  * [Operations Agent](../../data-factory/operations-agent-for-pipelines.md) *(preview)*
-  
-
-* Real-Time Intelligence items:
-
-  * [Activator](../../real-time-intelligence/git-deployment-pipelines.md)
-  * [Digital twin builder](../../real-time-intelligence/digital-twin-builder/overview.md) *(preview)*
-  * [Eventhouse](../../real-time-intelligence/git-deployment-pipelines.md)
-  * [Eventstream](../../real-time-intelligence/event-streams/eventstream-cicd.md#deploy-eventstream-items-from-one-stage-to-another)
-  * [KQL database](../../real-time-intelligence/git-deployment-pipelines.md)
-  * [KQL queryset](../../real-time-intelligence/git-deployment-pipelines.md)
-  * [Real-Time Dashboard](../../real-time-intelligence/git-deployment-pipelines.md)
-  * [Maps](../../real-time-intelligence/map/about-fabric-maps.md)
-  * [Event Schema Set](../../real-time-intelligence/schema-sets/create-manage-event-schemas.md) *(preview)*
-  * [Anomaly detection](../../real-time-intelligence/multivariate-anomaly-overview.md) *(preview)*
-
-* Data Warehouse items:
-
-  * [Warehouse](../../data-warehouse/development-deployment.md#fabric-deployment-pipelines)
-  * Mirrored Azure Databricks Catalog 
-
-* Power BI items:
+* Power BI:
 
   * Dashboard *(preview)*
   * Dataflow *(preview)*
-  * [Org app](/power-bi/consumer/org-app-items/org-app-cicd) *(preview)*
-  * Paginated report *(preview)*
-  * Report (based on supported semantic models) *(preview)*
+  * [Org app](/power-bi/developer/embedded/org-app-cicd#org-apps-in-deployment-pipelines)
+  * [Paginated report](/power-bi/paginated-reports/paginated-reports-report-builder-power-bi#use-deployment-pipelines-with-paginated-reports) *(preview)*
+  * [Report](/power-bi/create-reports/tutorial-end-to-end-power-bi#phase-5-publish-the-report-to-the-power-bi-service) (based on supported semantic models)
   * Semantic model (that originates from a .pbix file and isn't a PUSH dataset) *(preview)*
 
-* Database items:
+* Data Factory:
+
+  * [Copy Job](../../data-factory/cicd-copy-job.md#deployment-pipelines-for-git)
+  * [Dataflows gen2](../../data-factory/dataflow-gen2-cicd-and-git-integration.md)
+  * [Pipeline](../../data-factory/cicd-pipelines.md#get-started-with-deployment-pipelines-for-git)
+  * [Mount ADF](../../data-factory/tutorial-bring-azure-data-factory-to-fabric.md)
+  * [Airflow](../../data-factory/cicd-apache-airflow-jobs.md#deployment-pipelines) *(preview)*
+  * [dbt Job](../../data-factory/simplify-cicd-for-dbt-jobs.md)
+
+* Databases:
 
   * [SQL database](../../database/sql/deployment-pipelines.md)
-  * [Cosmos database](../../database/cosmos-db/overview.md) *(preview)*
+  * [Cosmos database](../../database/cosmos-db/how-to-continuous-integration-deployment.md#configure-deployment-pipeline)
 
-* Graph:
+* Real-Time Intelligence:
+
+  * [Activator](../../real-time-intelligence/git-deployment-pipelines.md#deployment-pipelines)
+  * [Eventhouse](../../real-time-intelligence/git-deployment-pipelines.md#deployment-pipelines)
+  * [Eventstream](../../real-time-intelligence/event-streams/eventstream-cicd.md#deploy-eventstream-items-from-one-stage-to-another)
+  * [KQL database](../../real-time-intelligence/git-deployment-pipelines.md#deployment-pipelines)
+  * [KQL queryset](../../real-time-intelligence/git-deployment-pipelines.md#deployment-pipelines)
+  * [Real-Time Dashboard](../../real-time-intelligence/git-deployment-pipelines.md#deployment-pipelines)
+  * [Maps](../../real-time-intelligence/map/about-fabric-maps.md)
+  * [Event Schema Set](../../real-time-hub/automate-event-consumption-rest-api-cicd.md#use-deployment-pipelines)
+  * [Digital twin builder](../../real-time-intelligence/digital-twin-builder/concept-integrating-fabric.md#lifecycle-management-and-cicd) *(preview)*
+  * [Anomaly detection](../../real-time-intelligence/multivariate-anomaly-overview.md) *(preview)*
+  * [Operations Agent](../../data-factory/operations-agent-for-pipelines.md) *(preview)*
+
+* Fabric IQ:
+
+  * [Plan](../../iq/plan/resources/cicd-planning.md#deploy-planning-items-to-other-workspaces) *(preview)*
+  * [Ontology](../../iq/ontology/overview.md) *(preview)*
   * [Graph Model](../../graph/overview.md)
   * [Graph QuerySet](../../graph/overview.md)
 
-* CI/CD items:
+* Data Engineering:
 
-  * [Variable Library](../variable-library/variable-library-overview.md)
+  * [Environment](../../data-engineering/environment-git-and-deployment-pipeline.md#set-up-a-deployment-pipeline-for-an-environment)
+  * [GraphQL](../../data-engineering/graphql-source-control-and-deployment.md#api-for-graphql-in-deployment-pipeline)
+  * [Lakehouse](../../data-engineering/lakehouse-git-deployment-pipelines.md#deployment-pipelines)
+  * [Notebook](../../data-engineering/notebook-source-control-deployment.md#notebook-in-deployment-pipelines)
+  * [Spark Job Definitions](../../data-engineering/spark-job-definition-deployment-pipeline.md)
+  * [User Data Functions](../../data-engineering/user-data-functions/git-and-deployment-pipelines.md#user-data-functions-in-deployment-pipelines)
+
+* Data Science:
+
+  * [Machine learning experiments](../../data-science/machine-learning-artifacts-git-deployment-pipelines.md#machine-learning-experiments-and-models-in-deployment-pipelines) *(preview)*
+  * [Machine learning models](../../data-science/machine-learning-artifacts-git-deployment-pipelines.md#machine-learning-experiments-and-models-in-deployment-pipelines) *(preview)*
+  * [Data Agents](../../data-science/data-agent-source-control.md#deployment-pipelines-for-data-agents)
+
+* Data Warehouse:
+
+  * [Warehouse](../../data-warehouse/development-deployment.md#fabric-deployment-pipelines)
+
+* CI/CD:
+
   * [Deployment plan](../deployment-plan/deployment-plan-overview.md) *(preview)*
+  * [Variable Library](../variable-library/variable-library-cicd.md#variable-libraries-and-deployment-pipelines)
 
-* Industry solutions:
+* Mirroring:
 
-  * [Healthcare](/industry/healthcare/healthcare-data-solutions/application-lifecycle-management) *(preview)*
+  * [Mirrored database](../../mirroring/mirrored-database-cicd.md#mirrored-database-in-deployment-pipelines)
+  * [Mirrored snowflake](../../mirroring/mirrored-database-cicd.md#mirrored-database-in-deployment-pipelines) *(preview)*
+  * Mirrored Azure Databricks Catalog
+
+* Fabric Apps:
+
+  * [Fabric app](../../apps/source-control.md#use-with-deployment-pipelines)
+
+* Governance and administration:
+
+  * [Fabric policies](../../governance/fabric-policies-overview.md) *(preview)*
+  * [Workspace monitoring](../../fundamentals/workspace-monitoring-overview.md) *(preview)*
+
+* Industry solutions: Healthcare:
+
+  * [Healthcare](/industry/healthcare/healthcare-data-solutions/application-lifecycle-management#workflow) *(preview)*
   * HealthCare Cohort *(preview)*
-
-* IQ (preview) items:
-
-  * [Ontology](../../iq/ontology/overview.md) *(preview)*
-  * [Plan](../../iq/plan/overview.md) *(preview)*
 
 ## Pipeline structure
 

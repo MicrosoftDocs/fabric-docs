@@ -1,9 +1,11 @@
 ---
 title: MySQL Database CDC connector for Fabric event streams
 description: This file has the common content for configuring a MySQL Database Change Data Capture (CDC) connector for Fabric event streams and Real-Time hub. 
-ms.reviewer: xujiang1
+ms.reviewer: xujiang2
+ms.author: xujiang2
+author: xujxu
 ms.topic: include
-ms.date: 04/03/2026
+ms.date: 12/07/2026
 ---
 
 
@@ -21,7 +23,7 @@ ms.date: 04/03/2026
 1. Enter the following information to configure the MySQL DB CDC data source, and then select **Next**.
 
    - **Port**: The default value is 3306. If your selected cloud connection is configured in **Manage connections and gateways**, ensure that the port number matches the one set there. If they don't match, the port number in the cloud connection in **Manage connections and gateways** take precedence. 
-   - **table**: Select **All tables** or **Enter table name(s)**. If you select the latter, specify tables using a comma-separated list of full table identifiers (`databaseName.tableName`) or valid regular expressions. For example:  
+   - **Table(s)**: Select **All tables** or **Enter table name(s)**. If you select the latter, specify tables using a comma-separated list of full table identifiers (`databaseName.tableName`) or valid regular expressions. For example:  
 
       - Use `databaseName.test.*` to select all tables whose names start with `databaseName.test`.  
       - Use `databaseName\.(test1|test2)` to select `databaseName.test1` and `databaseName.test2`.
@@ -44,6 +46,7 @@ ms.date: 04/03/2026
       - `Initial`: The connector runs a snapshot only when no offsets have been recorded for the logical server name, or if it detects that an earlier snapshot failed to complete. After the snapshot completes, the connector begins to stream event records for subsequent database changes.
       - `InitialOnly`: The connector runs a snapshot only when no offsets have been recorded for the logical server name. After the snapshot completes, the connector stops. It doesn't transition to streaming to read change events from the binlog.
       - `NoData`: The connector runs a snapshot that captures only the schema, but not any table data. Set this option if you don't need a consistent snapshot of the data, but you need only the changes happening since the connector starts.
+   - **Store schema history only for captured tables**: When enabled, the schema history stores data definition language (DDL) statements only for the tables that you select for capture, which reduces memory use. If you add tables to capture later, you might need a new snapshot because earlier schema changes for those tables weren't recorded. This setting is off by default.
 
 ### Stream or source details
 

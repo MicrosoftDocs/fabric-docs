@@ -57,15 +57,15 @@ The following table lists the Fabric workloads and items available in GCC High:
 
 | Workload | Available items and capabilities |
 | --- | --- |
-| Data Engineering | Lakehouse, lakehouse SQL analytics endpoint, notebook, Spark job definition, environment, lakehouse with schema, API for GraphQL, User Data Functions, and Spark connector for SQL Data Warehouse |
-| Data Factory | Pipeline, Dataflow Gen2, Copy job, virtual network data gateway, and on-premises data gateway |
+| Data Engineering | Lakehouse, lakehouse SQL analytics endpoint, notebook, Spark job definition, environment, lakehouse with schema, API for GraphQL, and Spark connector for SQL Data Warehouse |
+| Data Factory | Pipeline, Dataflow Gen2, and virtual network data gateway |
 | Data Science | Machine learning model and experiment |
 | Data Warehouse | Warehouse and SQL analytics endpoint |
 | Developer experience | Deployment pipelines and variable library |
 | Governance and security | Sensitivity label and share item |
 | Mirroring | Mirrored Azure SQL Database |
 | Fabric databases | SQL database in Fabric |
-| Power BI | Power BI report, dashboard, scorecard, semantic model, direct Lake on SQL, direct Lake on OneLake, and paginated report |
+| Power BI | Power BI report, dashboard, scorecard, semantic model, direct Lake on SQL, direct Lake on OneLake, paginated report, and org apps |
 | Real-Time Intelligence | KQL queryset, Activator (All integrations points with RTI), eventhouse and KQL database, eventstream, and Real-Time dashboard |
 
 The following table lists the Fabric platform functionality available in GCC High:
@@ -77,6 +77,7 @@ The following table lists the Fabric platform functionality available in GCC Hig
 | Real-Time Hub | Offers same functionality and capabilities as the public Fabric. |
 | OneLake security | Offers same functionality and capabilities as the public Fabric. |
 | OneLake disaster recovery | Offers same functionality and capabilities as the public Fabric. |
+| Copilot | Power BI - report pane summaries, ask data questions, narrative visual with Copilot, summaries in email subscriptions, report authoring in Desktop, generate measure descriptions (web and Desktop), DAX query view Copilot (web and Desktop); Dataflow Gen2 |
 
 Items other than those listed in these tables aren't currently available in GCC High. Feature availability can differ from the public/commercial Fabric service because of government cloud requirements and service dependencies.
 
@@ -92,7 +93,8 @@ The following limitations apply to Fabric for GCC High:
 - **Fabric IQ items** (graph model, graph queryset, operations agent, and ontology) aren't supported.
 - **Mirroring sources** except mirrored Azure SQL Database aren't supported.
 - **Workspace Private Link** isn't supported.
-- **Copilot Power BI** isn't supported.
+- **User Data Functions** isn't supported.
+- **Copilot** has partial support. See support Copilot list above for platform availability. 
 
 ## FedRAMP High compliance
 

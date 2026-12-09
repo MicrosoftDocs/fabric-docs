@@ -2,8 +2,8 @@
 title: Create AutoML trials in Fabric
 description: Learn how to use AutoML to easily fit models to  your data
 ms.topic: how-to
-ms.author: scottpolly
-author: s-polly
+ms.author: deevij
+author: der5
 ms.reviewer: scottpolly
 reviewer: s-polly
 ms.date: 07/22/2026

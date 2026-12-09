@@ -3,7 +3,7 @@ title: What is a deployment plan in Microsoft Fabric?
 description: Learn what a Microsoft Fabric deployment plan is, what it controls during a deployment operation, and where you can attach one.
 ms.reviewer: NimrodShalit
 ms.topic: overview
-ms.date: 09/24/2026
+ms.date: 12/09/2026
 ms.custom:
   - deployment_plan
 ms.search.form: Deployment plan
@@ -89,6 +89,15 @@ You can attach a plan when you use a supported Git integration operation, deploy
 Create a plan on the deployment plan canvas, where you add deployment groups, define their order, and configure actions. For instructions, see [Create a deployment plan](how-to-create-deployment-plan.md).
 
 A deployment plan is a workspace item. When the workspace is connected to Git, commit the plan with the items that it references so the plan can move through your CI/CD process.
+
+## Customer-managed keys
+
+Deployment plans support workspace customer-managed keys in preview. To configure encryption,
+see [Customer-managed keys for Fabric workspaces](../../security/workspace-customer-managed-keys.md).
+
+## Monitor deployment plan changes
+
+Use workspace monitoring to review recorded changes to a deployment plan item, including structural changes to deployment groups and actions. These logs don't report deployment execution results. For the table schema and sample queries, see [Monitor deployment plan changes with workspace monitoring](deployment-plan-workspace-monitoring.md).
 
 ## If an operation fails
 

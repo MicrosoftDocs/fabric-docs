@@ -11,7 +11,7 @@ ms.topic: include
 | [Azure Database for MySQL (preview)](../azure-database-mysql.md) | [Database mirroring](../overview.md#how-does-database-mirroring-work) | [Tutorial: Azure Database for MySQL (preview)](../azure-database-mysql-tutorial.md) |
 | [Azure SQL Database](../azure-sql-database.md) | [Database mirroring](../overview.md#how-does-database-mirroring-work) | [Tutorial: Azure SQL Database](../azure-sql-database-tutorial.md) |
 | [Azure SQL Managed Instance](../azure-sql-managed-instance.md) | [Database mirroring](../overview.md#how-does-database-mirroring-work) | [Tutorial: Azure SQL Managed Instance](../azure-sql-managed-instance-tutorial.md) |
-| [Dremio catalog (preview)](../catalog-mirroring/dremio.md) | [Metadata mirroring](../overview.md#how-does-metadata-mirroring-work) | [Tutorial: Dremio (preview)](../catalog-mirroring/dremio-tutorial.md) |
+| [Dremio catalog](../catalog-mirroring/dremio.md) | [Metadata mirroring](../overview.md#how-does-metadata-mirroring-work) | [Tutorial: Dremio](../catalog-mirroring/dremio-tutorial.md) |
 | [Google BigQuery](../google-bigquery.md) | [Database mirroring](../overview.md#how-does-database-mirroring-work) | [Tutorial: Google BigQuery](../google-bigquery-tutorial.md) |
 | [Oracle](../oracle.md) | [Database mirroring](../overview.md#how-does-database-mirroring-work) | [Tutorial: Oracle](../oracle-tutorial.md) |
 | [SAP](../sap.md) | [Database mirroring](../overview.md#how-does-database-mirroring-work) | [Tutorial: SAP Datasphere](../sap-datasphere-tutorial.md) |

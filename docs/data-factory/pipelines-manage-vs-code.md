@@ -1,8 +1,8 @@
 ---
 title: Manage Pipelines in Microsoft Fabric from Visual Studio Code
 description: Create, run, and monitor Fabric pipelines from Visual Studio Code using the DataFactory MCP server with GitHub Copilot.
-author: makromer
-ms.author: makromer
+author: conxu-ms
+ms.author: conxu
 ms.topic: tutorial
 ms.date: 06/08/2026
 ms.subservice: data-factory

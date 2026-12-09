@@ -3,7 +3,7 @@ title: Overview of Fabric Git integration
 description: An introduction to integrating Git version control with the Fabric Application lifecycle management (ALM) tool
 ms.reviewer: NimrodShalit
 ms.topic: overview
-ms.date: 09/01/2026
+ms.date: 11/24/2026
 ms.search.form: Git integration supported items, Introduction to Git integration
 #customer intent: As a developer I want to learn about the Git integration feature in Fabric so that my team can collaborate more effectively.
 ---
@@ -58,77 +58,88 @@ The following Git providers are supported:
 
 The following items currently support Git integration:
 
-* Data Engineering items:
+* Power BI:
+
+  * [Org app](/power-bi/developer/embedded/org-app-cicd#org-apps-and-git-integration)
+  * [Paginated report](/power-bi/paginated-reports/paginated-github-integration) *(preview)*
+  * [Report](./source-code-format.md#report-files) (except reports connected to semantic models hosted in [Azure Analysis Services](/azure/analysis-services/analysis-services-overview), [SQL Server Analysis Services](/analysis-services/analysis-services-overview), or reports exported by Power BI Desktop that depend on semantic models hosted in [MyWorkspace](../../admin/portal-workspaces.md#govern-my-workspaces))
+  * [Semantic model](./source-code-format.md#semantic-model-files) (except push datasets, live connections to Analysis Services, model v1) *(preview)*
+
+* Data Factory:
+
+  * [Copy Job](../../data-factory/cicd-copy-job.md#git-integration-for-copy-job)
+  * [Dataflow gen2](../../data-factory/dataflow-gen2-cicd-and-git-integration.md)
+  * [Pipeline](../../data-factory/cicd-pipelines.md)
+  * [Mount ADF](../../data-factory/tutorial-bring-azure-data-factory-to-fabric.md)
+  * [Airflow](../../data-factory/cicd-apache-airflow-jobs.md#git-integration-for-airflow) *(preview)*
+  * [dbt Job](../../data-factory/dbt-job-overview.md)
+
+* Databases:
+
+  * [SQL database](../../database/sql/source-control.md)
+  * [Cosmos database](../../database/cosmos-db/how-to-continuous-integration-deployment.md#integrate-with-git)
+
+* Real-Time Intelligence:
+
+  * [Activator](../../real-time-intelligence/git-activator.md)
+  * [Eventhouse](../../real-time-intelligence/git-eventhouse-kql-database.md)
+  * [Eventstream](../../real-time-intelligence/git-eventstream.md)
+  * [KQL database](../../real-time-intelligence/git-eventhouse-kql-database.md)
+  * [KQL queryset](../../real-time-intelligence/git-kql-queryset.md)
+  * [Real-Time Dashboard](../../real-time-intelligence/git-real-time-dashboard.md)
+  * [Maps](../../security/experience-specific-guidance.md#map)
+  * [Event Schema Set](../../real-time-hub/automate-event-consumption-rest-api-cicd.md#use-git-integration)
+  * [Digital twin builder](../../real-time-intelligence/digital-twin-builder/concept-integrating-fabric.md#lifecycle-management-and-cicd) *(preview)*
+  * [Anomaly detection](../../real-time-intelligence/multivariate-anomaly-overview.md) *(preview)*
+  * [Operations Agent](../../security/experience-specific-guidance.md#operations-agents) *(preview)*
+
+* Fabric IQ:
+
+  * [Plan](../../iq/plan/resources/cicd-planning.md#configure-git-integration) *(preview)*
+  * [Ontology](../../security/experience-specific-guidance.md#ontology) *(preview)*
+  * [Graph Model](../../graph/overview.md)
+  * [Graph QuerySet](../../graph/overview.md)
+
+* Data Engineering:
 
   * [Environment](../../data-engineering/environment-git-and-deployment-pipeline.md#integrate-git-for-fabric-environments)
   * [GraphQL](../../data-engineering/graphql-source-control-and-deployment.md#api-for-graphql-git-integration)
   * [Lakehouse](../../data-engineering/lakehouse-git-deployment-pipelines.md#git-integration)
   * [Notebooks](../../data-engineering/notebook-source-control-deployment.md#notebook-git-integration)
   * [Spark Job Definitions](../../data-engineering/spark-job-definition-source-control.md)
-  * [User Data Functions](../../data-engineering/user-data-functions/user-data-functions-overview.md)
+  * [User Data Functions](../../data-engineering/user-data-functions/git-and-deployment-pipelines.md#set-up-a-connection)
 
-* Data Science items:
+* Data Science:
+
   * [Machine learning experiments](../../data-science/machine-learning-artifacts-git-deployment-pipelines.md#machine-learning-experiments-and-models-git-integration) *(preview)*
   * [Machine learning models](../../data-science/machine-learning-artifacts-git-deployment-pipelines.md#machine-learning-experiments-and-models-git-integration) *(preview)*
-  * [Data Agents](../../data-science/how-to-create-data-agent.md)
+  * [Data Agents](../../data-science/data-agent-source-control.md#git-integration)
 
-* Data Factory items:
-
-  * [Copy Job](../../data-factory/cicd-copy-job.md#git-integration-for-copy-job)
-  * [Dataflow gen2](../../data-factory/dataflow-gen2-cicd-and-git-integration.md)
-  * [Pipeline](../../data-factory/cicd-pipelines.md)
-  * [Mirrored database](../../mirroring/mirrored-database-cicd.md#mirrored-database-git-integration)
-  * [Mount ADF](../../data-factory/tutorial-bring-azure-data-factory-to-fabric.md)
-  * [Mirrored snowflake](../../mirroring/snowflake.md) *(preview)*
-  * [Airflow](../../data-factory/apache-airflow-jobs-concepts.md) *(preview)*
-  * [dbt Job](../../data-factory/dbt-job-overview.md)
-  * [Operations Agent](../../data-factory/operations-agent-for-pipelines.md) *(preview)*
-
-* Real-Time Intelligence items:
-
-  * [Activator](../../real-time-intelligence/git-deployment-pipelines.md)
-  * [Eventhouse](../../real-time-intelligence/git-deployment-pipelines.md)
-  * [Eventstream](../../real-time-intelligence/git-deployment-pipelines.md)
-  * [KQL database](../../real-time-intelligence/git-deployment-pipelines.md)
-  * [KQL queryset](../../real-time-intelligence/git-deployment-pipelines.md)
-  * [Real-Time Dashboard](../../real-time-intelligence/git-deployment-pipelines.md)
-  * [Maps](../../real-time-intelligence/map/about-fabric-maps.md)
-  * [Event Schema Set](../../real-time-intelligence/schema-sets/create-manage-event-schemas.md) *(preview)*
-  * [Digital twin builder](../../real-time-intelligence/digital-twin-builder/overview.md) *(preview)*
-  * [Anomaly detection](../../real-time-intelligence/multivariate-anomaly-overview.md) *(preview)*
-
-* Data Warehouse items:
+* Data Warehouse:
 
   * [Warehouse](../../data-warehouse/git-integration.md)
-  * Mirrored Azure Databricks Catalog 
 
-* Power BI items:
-
-  * [Org app](/power-bi/consumer/org-app-items/org-app-cicd)
-  * [Paginated report](/power-bi/paginated-reports/paginated-github-integration) *(preview)*
-  * [Report](./source-code-format.md#report-files) (except reports connected to semantic models hosted in [Azure Analysis Services](/azure/analysis-services/analysis-services-overview), [SQL Server Analysis Services](/analysis-services/analysis-services-overview), or reports exported by Power BI Desktop that depend on semantic models hosted in [MyWorkspace](../../admin/portal-workspaces.md#govern-my-workspaces)) *(preview)*
-  * [Semantic model](./source-code-format.md#semantic-model-files) (except push datasets, live connections to Analysis Services, model v1) *(preview)*
-
-* Database items:
-
-  * [SQL database](../../database/sql/source-control.md)
-  * [Cosmos database](../../database/cosmos-db/overview.md) *(preview)*
-
-* Graph:
-  * [Graph Model](../../graph/overview.md)
-  * [Graph QuerySet](../../graph/overview.md)
-
-* CI/CD items:
+* CI/CD:
 
   * [Deployment plan](../deployment-plan/deployment-plan-overview.md) *(preview)*
-  * [Variable Library](../variable-library/variable-library-overview.md)
+  * [Variable Library](../variable-library/variable-library-cicd.md#variable-libraries-and-git-integration)
 
-* IQ (preview) items:
+* Mirroring:
 
-  * [Ontology](../../iq/ontology/overview.md) *(preview)*
-  * [Plan](../../iq/plan/overview.md) *(preview)*
+  * [Mirrored database](../../mirroring/mirrored-database-cicd.md#mirrored-database-git-integration)
+  * [Mirrored snowflake](../../mirroring/mirrored-database-cicd.md#mirrored-database-git-integration) *(preview)*
+  * Mirrored Azure Databricks Catalog
 
-* Industry solutions:
+* Fabric Apps:
+
+  * [Fabric app](../../apps/source-control.md)
+
+* Governance and administration:
+
+  * [Fabric policies](../../governance/fabric-policies-rest-api.md#git-integration-and-cicd-for-fabric-policy-sets) *(preview)*
+  * [Workspace monitoring](../../fundamentals/workspace-monitoring-overview.md) *(preview)*
+
+* Industry solutions: Healthcare:
 
   * [Healthcare](/industry/healthcare/healthcare-data-solutions/application-lifecycle-management) *(preview)*
   * HealthCare Cohort *(preview)*

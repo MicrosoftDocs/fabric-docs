@@ -1,8 +1,8 @@
 ﻿---
 title: Audit and usage admin settings
 description: Learn how to configure Fabric audit and usage admin settings.
-author: msmimart
-ms.author: mimart
+author: naamatsafrir
+ms.author: naamatsafrir
 ms.custom:
   - tenant-setting
 ms.topic: concept-article

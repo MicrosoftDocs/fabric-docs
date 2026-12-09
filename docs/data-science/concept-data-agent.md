@@ -1,8 +1,8 @@
 ---
 title: Fabric data agent creation
 description: Learn how to create a Fabric data agent that can answer questions about data.
-ms.author: scottpolly
-author: s-polly
+ms.author: deevij
+author: der5
 ms.reviewer: amjafari
 ms.topic: concept-article
 ms.date: 05/11/2026

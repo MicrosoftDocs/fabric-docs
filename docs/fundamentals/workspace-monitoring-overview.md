@@ -4,7 +4,7 @@ description: Learn how workspace monitoring in Microsoft Fabric collects logs an
 author: SnehaGunda
 ms.author: sngun
 ms.topic: overview
-ms.date: 08/13/2026
+ms.date: 12/02/2026
 #customer intent: As a workspace admin I want to monitor my workspace to gain insights into the usage and performance of my workspace so that I can optimize my workspace and improve the user experience.
 ai-usage: ai-assisted
 ---
@@ -38,6 +38,7 @@ After you [enable workspace monitoring](enable-workspace-monitoring.md), you can
 | Workload | Fabric artifact name | Supported events and logs |
 |---|---|---|
 | Databases | SQL database in Fabric | <ul><li>SQL DB native perf used storage metrics</li><li>SQL DB native perf CPU metrics</li></ul> |
+| CI/CD | Deployment plan | [Deployment plan change logs](../cicd/deployment-plan/deployment-plan-workspace-monitoring.md) |
 | Data Engineering | GraphQL API | <ul><li>[Graph QL metrics](../data-engineering/graphql-operations.md)</li><li>[Graph QL operation logs](../data-engineering/graphql-operations.md)</li></ul> |
 | Data Factory | Copy job | [Copy job activity run details logs](../data-factory/copy-job-workspace-monitoring.md) |
 | Data Factory | Dataflow Gen2 | [Dataflow Gen2 logs](../data-factory/dataflow-gen2-workspace-monitoring.md) |
@@ -45,14 +46,15 @@ After you [enable workspace monitoring](enable-workspace-monitoring.md), you can
 | Data Warehouse | <ul><li>Warehouse</li><li>SQL analytics endpoint</li><li>warehouse snapshot</li></ul> |[Warehouse query execution logs](../data-warehouse/warehouse-workspace-monitoring.md) |
 | Mirroring | Mirrored database | [Mirrored database execution logs](../mirroring/monitor-logs.md) |
 | Power BI | Semantic models | [Semantic model operation logs](../enterprise/powerbi/semantic-model-operations.md) |
+| Fabric IQ | Graph model | [Workspace monitoring for graph](../graph/workspace-monitoring.md) |
 | Real-Time hub | Job Events | [Job event logs](item-job-event-logs.md) |
 | Real-Time hub | Event schema set | [Event schema set operation logs](../real-time-intelligence/schema-sets/event-schema-set-operation-logs.md) |
 | Real-Time Intelligence | Activator | [Activator rule notifications](../real-time-intelligence/data-activator/activator-workspace-monitoring.md) |
 | Real-Time Intelligence | Eventhouse | <ul><li>[Metric operation logs](../real-time-intelligence/monitor-metrics.md)</li><li>[Command logs](../real-time-intelligence/monitor-logs-command.md)</li><li>[Data operation logs](../real-time-intelligence/monitor-logs-data-operation.md)</li><li>[Query logs](../real-time-intelligence/monitor-logs-query.md)</li><li>[Ingestion results logs](../real-time-intelligence/monitor-logs-ingestion-results.md)</li><li>[Capacity throttling logs](../real-time-intelligence/monitor-logs-capacity-throttling.md)</li><li>[Sub-optimal size logs](../real-time-intelligence/monitor-logs-sub-optimal-size.md)</li><li>[Scale-out event logs](../real-time-intelligence/monitor-logs-scaleout-events.md)</li></ul> |
 | Real-Time Intelligence | Eventstream | <ul><li>[Eventstream node status](../real-time-intelligence/event-streams/fabric-workspace-monitoring.md)</li><li>[Eventstream metrics](../real-time-intelligence/event-streams/fabric-workspace-monitoring.md)</li><li>[Eventstream error metrics](../real-time-intelligence/event-streams/fabric-workspace-monitoring.md)</li></ul> |
 | Real-Time Intelligence | Map | [Fabric Maps operation logs](../real-time-intelligence/map/workspace-monitoring.md) |
-| Real-Time Intelligence | KQL Queryset | Queryset operation logs |
-| Real-Time Intelligence | Real-Time Dashboards | Real-Time Dashboard operation logs |
+| Real-Time Intelligence | KQL Queryset | [KQL queryset operation logs](../real-time-intelligence/monitor-kql-querysets-with-workspace-monitoring.md) |
+| Real-Time Intelligence | Real-Time Dashboards | [Real-Time Dashboard operation logs](../real-time-intelligence/monitor-real-time-dashboards-with-workspace-monitoring.md) |
 
 ## Sample queries
 

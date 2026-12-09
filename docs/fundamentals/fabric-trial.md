@@ -7,7 +7,7 @@ ms.reviewer: alpowers, mibruhje, oaladekomo
 ms.topic: concept-article
 ms.custom: fabric-cat
 ms.collection: ce-skilling-ai-copilot
-ms.date: 08/12/2026
+ms.date: 11/26/2026
 ms.update-cycle: 180-days
 ai-usage: ai-assisted
 ---
@@ -60,7 +60,7 @@ Once the trial expires:
 - Access to the trial capacity is revoked.
 - Any workspaces assigned to the trial capacity will be reassigned to Pro and non Power BI Fabric items will no longer be accessible unless the workspace is reassigned to a paid F or P capacity.
 - Non Power BI Fabric items (like notebooks and pipelines) remain in your tenant, but they become inactive until reassigned to a valid capacity.
-- All content remains stored in OneLake for 7 days and can be reactivated by assigning the workspace to a paid Fabric F or Power BI Premium P capacity.
+- All content remains stored in OneLake for 14 days and can be reactivated by assigning the workspace to a paid Fabric F or Power BI Premium P capacity.
 
 For more information, see [ending your trial](#end-a-fabric-trial). If Copilot becomes unavailable after your trial ends, see [Troubleshoot Copilot unavailability after a trial expires](troubleshoot-copilot-unavailable-after-trial.md).
 
@@ -202,14 +202,14 @@ For more information, see [Canceling, expiring, and closing](../enterprise/fabri
 
 ### Cancel the Fabric trial
 
-Capacity admins and Fabric admins can cancel a trial capacity. The user who starts a trial automatically becomes the Capacity administrator for that trial capacity. The Fabric administrator has full access to all Fabric management tasks. All Fabric items (non-Power BI items) in those workspaces become unusable and may be deleted after 7 days. Only the Capacity or Fabric administrator can cancel the Fabric trial capacity.
+Capacity admins and Fabric admins can cancel a trial capacity. The user who starts a trial automatically becomes the Capacity administrator for that trial capacity. The Fabric administrator has full access to all Fabric management tasks. All Fabric items (non-Power BI items) in those workspaces become unusable and may be deleted after 14 days. Only the Capacity or Fabric administrator can cancel the Fabric trial capacity.
 
 One reason to cancel a trial capacity is when the Capacity administrator of a trial capacity leaves the company. Because Microsoft limits the number of trial capacities available per tenant, you might want to remove the unmanaged trial capacity to make room for other users to sign up for a new trial capacity.
 
 If you don't move the workspaces and their contents to a new capacity that supports Fabric:
 
 - The workspace type of any workspaces assigned to that trial capacity changes to Power BI Pro. 
-- All non Power BI Fabric items in the workspaces become unusable and may be deleted after seven days. Your Power BI items are unaffected and still available when the workspace type returns to Power BI Pro.    
+- All non Power BI Fabric items in the workspaces become unusable and may be deleted after 14 days.ay be deleted after seven days. Your Power BI items are unaffected and still available when the workspace type returns to Power BI Pro.    
 - You can't create workspaces that support Fabric capabilities.
 - You can't share Fabric items, such as machine learning models, warehouses, and notebooks, and collaborate on them with other Fabric users.
 - You can't create any other analytics solutions using these Fabric items.
@@ -234,7 +234,7 @@ If you don't move the workspaces and their contents to a new capacity that suppo
 
 ### Let the trial expire
 
-A standard Fabric trial capacity lasts 60 days. If you don't reassign workspaces to a paid Fabric capacity before the end of the trial period, non-Power BI Fabric items are removed according to the [retention policy upon removal](../admin/portal-workspaces.md#workspace-states). You have seven days after the expiration date to save your non-Power BI Fabric items by assigning the workspaces to an F or P capacity that supports Fabric.
+A standard Fabric trial capacity lasts 60 days. If you don't reassign workspaces to a paid Fabric capacity before the end of the trial period, non-Power BI Fabric items are removed according to the [retention policy upon removal](../admin/portal-workspaces.md#workspace-states). You have 14 days after the expiration date to save your non-Power BI Fabric items by assigning the workspaces to an F or P capacity that supports Fabric.
 
 To retain your Fabric items, before your trial ends, [purchase Fabric](https://aka.ms/fabricibiza).
 
@@ -263,6 +263,15 @@ Eligibility for another trial isn't guaranteed, and Microsoft might restrict rep
 If you don't already have an assigned Power BI [Premium Per User (PPU)](/power-bi/enterprise/service-premium-per-user-faq) license, you receive a Power BI [Individual Trial](/power-bi/fundamentals/service-self-service-signup-purchase-for-power-bi?tabs=trial#start-a-trial) when initiating a Fabric trial capacity. This individual trial enables you to perform the actions and use the features that a PPU license enables. Your Account manager still displays the nontrial licenses assigned to you. But in order to make full use of Fabric, your Fabric trial capacity comes with a complementary Power BI Individual trial.
 
 #### Why can't I start a trial?
+
+Unfortunately, due to a high volume of Fabric trial capacity misuse, the availability of Fabric trial capacities and the size of Fabric trial capacities are not guaranteed. The ability to get a Fabric trial capacity depends on multiple factors, including:
+* whether the Fabric admin for the tenant has disabled Fabric trial capacities
+* whether the tenant has reached its limit for concurrent trial capacities
+* whether the initiating user had previously had a Fabric trial capacity
+* the commercial & usage history of the tenant
+* the requested Azure region (Fabric trial capacities are not available in all regions)
+
+As a result, newly created Entra tenants may not be eligible for Fabric trial capacity or may be limited to smaller F4 sized trial capacities. Customers wanting to evaluate Fabric for potential purchase who are blocked can work with their Microsoft Account Team to request enablement. If you do not have a Microsoft Account Team, you can reach out via [Contact Azure Sales](https://azure.microsoft.com/contact/). For students and professionals looking for a personal environment for learning and/or preparing for certification, options include [Azure free account](https://azure.microsoft.com/pricing/purchase-options/azure-account-b) or [Azure for students](https://azure.microsoft.com/resources/students/#tab-azure-for-students) in conjunction with [Fabric capacity pause/resume](../enterprise/pause-resume.md) at low hourly PayGo prices. See [Microsoft Fabric pricing](https://azure.microsoft.com/pricing/details/microsoft-fabric/).
 
 If you don't see the **Start trial** button in your Account manager:
 

@@ -2,8 +2,8 @@
 title: Grocery store operations reference architecture
 description: Reference architecture for building comprehensive grocery store operations solutions using Microsoft Fabric Real-Time Intelligence for real-time temperature monitoring, food safety compliance, and intelligent refrigeration management.
 ms.reviewer: bisiadele
-ms.author: spelluru
-author: spelluru
+ms.author: oronkaiser
+author: oronkaiser-msft-nonemu
 ms.topic: example-scenario
 ms.subservice: rti-core
 ms.date: 02/12/2026

@@ -1,8 +1,8 @@
 ---
 title: "Enable item certification"
 description: "This article shows Microsoft Fabric administrators how to enable item certification in their tenant."
-author: msmimart
-ms.author: mimart
+author: naamatsafrir
+ms.author: naamatsafrir
 ms.subservice: governance
 ms.topic: how-to
 ms.date: 07/11/2024

@@ -2,12 +2,12 @@
 title: MySQL Database CDC Source in Fabric Eventstream
 description: Stream MySQL change data into your eventstream with CDC. Learn how to configure, connect, and publish a MySQL DB CDC source in just a few steps. Try it today.
 #customer intent: As a data engineer, I want to add a MySQL CDC source to my eventstream so that I can capture real-time database changes in Microsoft Fabric.
-ms.reviewer: zhenxilin
+ms.reviewer: xujiang2
 ms.topic: how-to
 ms.custom: sfi-image-nochange
-ms.date: 04/03/2026
-author: spelluru
-ms.author: spelluru
+ms.date: 12/07/2026
+author: xujxu
+ms.author: xujiang2
 ms.search.form: Source and Destination
 ---
 

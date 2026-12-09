@@ -1,8 +1,8 @@
 ﻿---
 title: Enable Microsoft Fabric for your organization
 description: Learn how to enable Microsoft Fabric for your organization.
-author: msmimart
-ms.author: mimart
+author: naamatsafrir
+ms.author: naamatsafrir
 ms.topic: overview
 ms.date: 08/27/2026
 ai-usage: ai-assisted

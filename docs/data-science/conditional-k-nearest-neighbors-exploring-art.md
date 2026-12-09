@@ -1,7 +1,7 @@
 ---
-author: s-polly
+author: der5
 description: Use the conditional k-nearest-neighbors algorithm in a Microsoft Fabric notebook to find visually similar artwork across cultures and mediums.
-ms.author: scottpolly
+ms.author: deevij
 ms.date: 05/13/2026
 ms.reviewer: scottpolly
 ms.topic: how-to

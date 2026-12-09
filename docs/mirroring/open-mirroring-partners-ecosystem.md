@@ -29,7 +29,7 @@ For more information, see [ASAPIO Integration Add-on, Fabric Connector](https://
 
 CData Sync brings Open Mirroring support to over 150 enterprise data sources with minimal configuration, for both on-premises and in the cloud. Open Mirroring with Sync helps organizations reflect data changes from critical sources like SAP, NetSuite, Salesforce, and SQL Server directly into Fabric for immediate analysis.
 
-For more information, see [CData Sync's Open Mirroring release blog](https://www.cdata.com/blog/sync-expands-ms-fabric-support-open-mirroring). 
+For more information, see [CData Sync Microsoft OneLake Mirroring destination documentation](https://docs.sync.cdata.com/26.4/en/connections/destinations/microsoft-onelake-mirroring-destination).
 
 ## CluedIn
 
@@ -56,6 +56,12 @@ Open mirroring with Informatica enables near real-time replication to a mirrored
 
 For more information on Informatica, see [Using open mirroring to replicate data to Microsoft Fabric OneLake](https://docs.informatica.com/integration-cloud/data-ingestion-and-replication/current-version/database-ingestion-and-replication/database-ingestion-and-replication-targets---preparation-and-usa/microsoft-fabric-onelake-targets/using-open-mirroring-to-replicate-data-to-microsoft-fabric-onela.html).
 
+
+## Kanerika
+
+Kanerika's QAD Accelerator brings Open Mirroring support to QAD ERP, replicating data from the Progress OpenEdge database directly into Microsoft Fabric. Updates and deletes are applied using defined keys, so data from connected plants, locations, and regions can be kept current in OneLake for Power BI analysis, without manual file exports or separate reporting extracts to maintain.
+
+For more information, see [Kanerika’s QAD to Microsoft Fabric mirroring services](https://kanerika.com/services/qad-to-microsoft-fabric-mirroring/).
 
 ## MongoDB
 

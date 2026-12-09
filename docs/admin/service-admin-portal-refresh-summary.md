@@ -1,8 +1,8 @@
 ---
 title: View refresh summary
 description: Learn how to view your capacity's refresh history and investigate refresh errors.
-author: msmimart
-ms.author: mimart
+author: naamatsafrir
+ms.author: naamatsafrir
 ms.custom:
   - admin-portal
 ms.topic: how-to

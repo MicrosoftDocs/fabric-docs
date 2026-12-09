@@ -1,8 +1,8 @@
 ---
 title: Train classification models using explainable boosting machines
 description: Learn how to train classification models using explainable boosting machines
-ms.author: scottpolly
-author: s-polly
+ms.author: deevij
+author: der5
 ms.reviewer: scottpolly
 reviewer: s-polly
 ms.topic: how-to

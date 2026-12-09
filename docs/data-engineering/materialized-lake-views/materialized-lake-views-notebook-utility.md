@@ -104,23 +104,6 @@ op = lakehouse.refreshMlv(
 )
 ```
 
-## Monitor refresh progress
-
-The `refreshMlv` API returns an operation handle that you can use to check the refresh status.
-
-```python
-op.status()
-```
-
-
-```python
-from notebookutils import lakehouse
-
-op = lakehouse.refreshMlv("sales_summary")
-
-print(op.status())
-```
-
 ## View run details and logs
 
 When you submit a refresh request, the notebook output includes a link to the associated run details page.
