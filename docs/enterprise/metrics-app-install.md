@@ -109,6 +109,7 @@ To install the app in a government cloud environment, use one of these links. Yo
 * [Microsoft 365 Government Community Cloud High (GCC High)](https://aka.ms/FabricUSGovHighCapacityUsageReport)
 * [Microsoft 365 Department of Defense (DoD)](https://aka.ms/FabricUSGovDodCapacityUsageReport)
 * [Power BI for China cloud](https://aka.ms/FabricMCCCapacityUsageReport)
+* [Partner Sovereign Cloud (BLEU)](https://aka.ms/FabricCapacityMetricsAppFrance)
 
 ### Considerations and limitations
 
