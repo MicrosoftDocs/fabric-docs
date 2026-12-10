@@ -40,6 +40,8 @@ The result should identify the selected database and the effective identity for 
 
 Paste the query, select the full statement, and select **Run**. Confirm that one row appears in the results grid, and review the messages area for warnings or errors.
 
+To start from a starter `CREATE` statement for a schema, table, view, procedure, or function, use a query template. For more information, see [Use query templates](query-templates.md).
+
 ## Work with statements
 
 The editor can run a selected statement or the current query text according to the controls shown in the released experience. To make scripts predictable:
@@ -172,6 +174,7 @@ The service can pause after idle time. An open editor tab doesn't guarantee that
 ## Related content
 
 - [Create a table](create-table.md).
+- [Use query templates](query-templates.md).
 - [Query Fabric HorizonDB](query.md).
 - [Monitor Fabric HorizonDB](monitor.md).
 - [Troubleshoot Fabric HorizonDB](troubleshoot.md).
