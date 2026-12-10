@@ -3,7 +3,7 @@ title: MongoDB CDC connector for Fabric event streams
 description: This file has the common content for configuring a Mongo Change Data Capture (CDC) connector for Fabric event streams and Real-Time hub. 
 ms.reviewer: xujiang2
 ms.topic: include
-ms.date: 12/07/2026
+ms.date: 12/10/2026
 author: xujxu
 ms.author: xujiang2
 ---
@@ -42,19 +42,18 @@ ms.author: xujiang2
 
 1. Enter the following information to configure the MongoDB CDC data source, and then select **Next**.
 
-    - **Databases**: Choose  **All (Default)** or **Enter database name(s)**. If you choose the latter, provide an optional comma-separated list of regular expressions that match the database names to monitor.
-    - **Collections**: Select **All (Default)** or **Enter collection name(s)**. If you choose the latter, provide a comma-separated list of regular expressions that match fully qualified namespaces (for example `dbName.collectionName`) of the MongoDB collections to monitor.
+    - **Databases**: Select **All (Default)** or **Enter database names**. If you choose **Enter database names**, provide a comma-separated list of regular expressions that match the database names to monitor.
+    - **Collections**: Select **All (Default)** or **Enter collection names**. If you choose **Enter collection names**, provide a comma-separated list of regular expressions that match fully qualified namespaces (for example `dbName.collectionName`) of the MongoDB collections to monitor.
 
 1. You can expand **Advanced settings** to access more configuration options for the MongoDB CDC source:
-   - **Snapshot mode**: Options are: 
-     - **initial (default)**: Specifies that the connector reads a snapshot when either no offset is found or if the oplog/change stream no longer contains the previous offset. 
-     - **initial_only**: The connector performs a database snapshot. After the snapshot completes, the connector stops, and doesn't stream event records for subsequent database changes.
-     - **no_data**: The connector captures the structure of all relevant tables, but it doesn't create READ events to represent the data set at the point of the connector’s start-up.
+   - **Snapshot mode**: Options are:
+     - `Initial` (default): Specifies that the connector reads a snapshot when either no offset is found or if the oplog/change stream no longer contains the previous offset.
+     - `InitialOnly`: The connector performs a database snapshot. After the snapshot completes, the connector stops, and doesn't stream event records for subsequent database changes.
+     - `NoData`: The connector captures the structure of all relevant collections, but it doesn't create READ events to represent the data set at the point of the connector’s start-up.
+   - **Connection options**: Select **Add** to specify more key-value options for the MongoDB connection string, such as `authSource` = `admin`. Each key must be unique.
 
-   You can also edit source name by selecting the **Pencil button** for **Source name** in the **Stream details** section to the right.
+   :::image type="content" source="media/mongodb-change-data-capture-connector/table.png" alt-text="Screenshot that shows the Databases, Collections, and Advanced settings for the MongoDB (CDC) source." lightbox="media/mongodb-change-data-capture-connector/table.png":::
 
-   :::image type="content" source="media/mongodb-change-data-capture-connector/table.png" alt-text="A screenshot of selecting Tables, Server ID, and Port for the MongoDB (CDC) connection." lightbox="media/mongodb-change-data-capture-connector/table.png":::
-    
 ### Stream or source details
 
 [!INCLUDE [stream-source-details](./stream-source-details.md)]
