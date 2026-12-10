@@ -677,8 +677,12 @@ items:
           href: plan/intelligence-how-to-create-paginated-reports.md
         - name: Export data and visuals
           href: plan/intelligence-how-to-export-data-visuals.md
-        - name: Use Super Filter
-          href: plan/intelligence-how-to-start-with-super-filters.md
+        - name: Create filters and slicers
+          items: 
+          - name: Super Filter overview
+            href: plan/intelligence-how-to-start-with-super-filters.md
+          - name: Add a date slider
+            href: plan/intelligence-super-filter/how-to-add-date-slider-filter.md
         - name: Set up context awareness
           href: plan/intelligence-how-to-configure-filter-context.md
         - name: Reading and editing modes
