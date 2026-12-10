@@ -1,8 +1,8 @@
 ---
 title: Best practices for improving data agent query generation
 description: Learn how to help a Fabric data agent understand your data and generate more accurate queries.
-ms.author: deevij
-author: der5
+ms.author: midesa
+author: midesa
 ms.reviewer: midesa
 ms.topic: how-to
 ms.date: 08/27/2026
@@ -21,7 +21,7 @@ Use the configuration that best matches the context you need to provide:
 | Define business rules, relationships, and guidance that apply across objects | Data source instructions |
 | Demonstrate the query pattern for a question | Example queries |
 
-For an overview of these settings, see [Data agent configurations](data-agent-configurations.md).
+For an overview of the context you can provide, see [Data agent context](data-agent-context.md).
 
 ## Use clear schema names
 
@@ -35,9 +35,9 @@ Select only the tables, columns, views, and functions needed for the questions t
 
 For example, if users ask about current customer orders, don't include archived staging tables or unrelated finance tables. When two selected objects contain similar data, explain which one is authoritative and when to use each one.
 
-## Describe schema objects (Preview)
+## Describe schema objects
 
-For large or ambiguous SQL schemas, use [schema object descriptions](data-agent-schema-object-descriptions.md) to explain what individual tables, columns, and other schema elements represent. Schema object descriptions are available only when the data agent uses the [preview runtime](data-agent-runtime.md#preview-runtime).
+For large or ambiguous SQL schemas, use [schema object descriptions](data-agent-schema-object-descriptions.md) to explain what individual tables, columns, and other schema elements represent.
 
 Descriptions are useful when:
 
@@ -59,7 +59,7 @@ Prioritize descriptions for objects that are difficult to infer. Avoid repeating
 
 ## Use data source instructions for rules across objects
 
-[Data source instructions](data-agent-configurations.md#data-source-instructions) provide query-generation guidance for a specific data source. Use them for context that spans multiple schema objects or defines how a query should be constructed, including:
+[Data source instructions](data-agent-context.md#data-source-instructions) provide query-generation guidance for a specific data source. Use them for context that spans multiple schema objects or defines how a query should be constructed, including:
 
 - Authoritative tables for a subject.
 - Join keys and required join paths.
@@ -127,7 +127,7 @@ Repeat this process as the schema and user questions evolve. For a structured te
 
 ## Next steps
 
-- [Data agent configurations](data-agent-configurations.md)
+- [Data agent context](data-agent-context.md)
 - [Add schema object descriptions to a data agent](data-agent-schema-object-descriptions.md)
 - [Fabric data agent runtime](data-agent-runtime.md)
 - [Example queries](data-agent-example-queries.md)
