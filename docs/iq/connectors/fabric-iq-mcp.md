@@ -49,8 +49,8 @@ Fabric IQ MCP respects your existing Fabric permissions. You don't need a worksp
 
 ## Client compatibility
 
-- The client must support Streamable HTTP and the required OAuth 2.0 flow.
-- Some clients require a single-tenant Microsoft Entra app registration.
+- The client must support Streamable HTTP and delegated OAuth 2.0 sign-in with Microsoft Entra ID. MCP transport support alone doesn't complete authentication.
+- The client must use a Microsoft Entra application for OAuth. Use the client's preregistered application if it provides one; otherwise, register an application for the client as described in [Authenticate](#authenticate).
 - Clients should call `tools/list` instead of hard-coding an assumed schema and should tolerate additive tools and fields.
 
 ## Fabric IQ MCP endpoint
@@ -101,6 +101,15 @@ Fabric IQ MCP uses delegated OAuth 2.0 authentication through Microsoft Entra ID
 
 All clients require the delegated `Item.Read.All` and `Item.Execute.All` permissions from the Power BI Service API. Service-principal and application-only authentication aren't supported.
 
+Choose the OAuth setup that matches your client:
+
+| Client's OAuth setup | What to do |
+| --- | --- |
+| Provides a preregistered Microsoft Entra application | Connect to the Fabric IQ MCP endpoint and sign in with your work or school account. You don't need to register another application. |
+| Doesn't provide a preregistered Microsoft Entra application | [Register a Microsoft Entra application](#clients-that-require-an-app-registration), provide its client ID to the client, and sign in with your work or school account. |
+
+The `Item.Read.All` and `Item.Execute.All` delegated permissions don't require administrator consent by default. Users can consent when tenant settings allow it. If your organization restricts user consent or requires approval, an Entra administrator must review and approve the application and its requested permissions. This applies to both OAuth setups. Admin consent doesn't grant users access to Power BI content they can't otherwise access. For the approval process, see [Configure the admin consent workflow](/entra/identity/enterprise-apps/configure-admin-consent-workflow) and [Grant tenant-wide admin consent](/entra/identity/enterprise-apps/grant-admin-consent).
+
 > [!NOTE]
 > The Power BI tenant setting **Users can use the Power BI Model Context Protocol server endpoints (preview)** controls the Power BI Model Authoring MCP experience. It doesn't apply to Fabric IQ MCP. Fabric IQ MCP is read-only, uses the signed-in user's existing Power BI and Fabric permissions, and isn't enabled or disabled by this setting.
 
@@ -126,18 +135,18 @@ The client acquires, stores, refreshes, and sends the bearer token at runtime.
 
 ### Clients that require an app registration
 
-If your MCP client doesn't provide a preregistered Microsoft Entra application with OAuth support, create your own app registration:
+If your MCP client doesn't provide a preregistered Microsoft Entra application, create an app registration for it. Use the redirect URI and client authentication method required by that client:
 
 1. In the Microsoft Entra admin center, go to **App registrations** and select **New registration**.
 1. Enter a name and select **Accounts in this organizational directory only** to create a single-tenant application.
 1. Under **Authentication**, add the redirect URI required by your MCP client.
 1. Under **API permissions**, select **Add a permission** > **APIs my organization uses** > **Power BI Service**.
 1. Select **Delegated permissions**, add `Item.Read.All` and `Item.Execute.All`, and then select **Add permissions**.
+1. If your client requires a client secret, create one under **Certificates & secrets**. Enter the secret in the client's credential settings, not in source control.
 1. Provide the application (client) ID and tenant ID to the MCP client if it requests them.
 1. Start the Fabric IQ MCP connection and complete the browser sign-in flow.
 
-> [!NOTE]
-> The `Item.Read.All` and `Item.Execute.All` permissions don't require administrator consent by default. Users can consent when tenant settings allow it. A tenant administrator can restrict user consent or require requests to use the admin approval workflow. Authentication permissions apply to the endpoint as a whole.
+Both permissions apply to the Fabric IQ MCP endpoint as a whole.
 
 ## Test your connection
 
@@ -264,8 +273,9 @@ Use the same value for `initialize`, `tools/list`, and `tools/call`. Clients tha
 
 | Symptom | Likely cause | What to check |
 | --- | --- | --- |
-| The browser sign-in doesn't open. | The client doesn't support automatic OAuth discovery, or it requires an app registration. | Check the client's OAuth setup and configure a single-tenant app registration if required. |
-| Authentication fails. | The token is missing, expired, has the wrong audience, lacks `Item.Read.All` or `Item.Execute.All` permissions, or requires approval under the tenant consent policy. | Reauthenticate and check the app registration, Power BI Service permissions, and tenant consent policy. |
+| The browser sign-in doesn't open. | The client doesn't support automatic OAuth discovery, or it requires an app registration. | Check whether the client provides an Entra OAuth application. If not, register one with the client's required redirect URI and configure its client ID. |
+| **Admin approval required** appears during sign-in. | Tenant consent policy prevents the user from approving the client application. | Ask an Entra administrator to review the application identity and requested permissions, then approve it through the tenant's consent process. Reconnect with your own account after approval. |
+| Authentication fails. | The OAuth client configuration, redirect URI, or token is invalid; the token might also be expired, have the wrong audience, or lack `Item.Read.All` or `Item.Execute.All`. | Check the client's OAuth configuration and redirect URI, reauthenticate, and verify the Power BI Service permissions. Resolve sign-in errors before checking report access. |
 | `tools/list` doesn't show the expected tools. | The server connection is stale. | Restart the connection and check the runtime tool list. |
 | Fabric IQ tools don't match the documented list. | The `X-Variants` header is missing or has an incorrect value. | Configure `X-Variants` as `Fabric.Routing.FabricIQ.V2`, and then reconnect. |
 | A known report or semantic model isn't found. | The caller lacks access, the item type isn't supported, or the name is ambiguous. | Verify Fabric access, use a more specific name, or provide a supported report or semantic model browser URL. |
