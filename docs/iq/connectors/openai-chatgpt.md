@@ -62,7 +62,7 @@ Open [Microsoft Fabric IQ in ChatGPT](https://chatgpt.com/plugins/plugin_asdk_ap
 
    :::image type="content" source="media/openai-chatgpt/open-fabric-iq-plugin.png" alt-text="Screenshot of the Microsoft Fabric IQ plugin page in ChatGPT with the Try in Chat option." lightbox="media/openai-chatgpt/open-fabric-iq-plugin.png":::
 
-1. Sign in with your Microsoft Entra work or school account when prompted.
+1. Sign in with your Microsoft Entra work or school account when prompted. If you see **Admin approval required**, see [Grant Microsoft Entra admin consent](#grant-microsoft-entra-admin-consent).
 1. Review and accept the requested delegated permissions if prompted.
 
 The published plugin includes the Fabric IQ skill, MCP connection configuration, and preregistered OAuth client configuration. You don't need to manually enter the MCP server URL or register an application for the native directory experience.
@@ -104,22 +104,10 @@ Each user completes these steps:
 
 1. Select **OAuth**, and then enter the application (client) ID and client secret from the Microsoft Entra application.
 1. Select **Connect**.
-1. Sign in with your Microsoft Entra work or school account.
+1. Sign in with your Microsoft Entra work or school account. If you see **Admin approval required**, see [Grant Microsoft Entra admin consent](#grant-microsoft-entra-admin-consent).
 1. Enable Microsoft Fabric IQ in a new conversation.
 
 On ChatGPT Business and Enterprise workspaces, an administrator might need to enable custom MCP servers or developer mode before members can add the connection.
-
-## Admin consent
-
-By default, the `Item.Read.All` and `Item.Execute.All` delegated permissions don't require administrator consent. Users can consent when tenant settings allow it.
-
-If your tenant blocks user consent, sign-in shows **Admin approval required**. A tenant administrator can grant consent for the whole tenant by opening the following URL and replacing the placeholders:
-
-```text
-https://login.microsoftonline.com/<tenant-id>/adminconsent?client_id=<app-client-id>
-```
-
-Tenant-wide consent allows users to sign in through the application. It doesn't grant access to Power BI reports, semantic models, or data beyond each user's existing permissions.
 
 ## Verify the connection
 
@@ -151,11 +139,53 @@ Build an interactive dashboard to analyze performance by various attributes, wit
 
 Other scenarios include writing an executive report with charts, assessing whether manufacturing plants meet Six Sigma standards, identifying line-level quality opportunities, and proposing an improvement strategy. Verify important findings against the cited Power BI content before you share or act on them.
 
+## Grant Microsoft Entra admin consent
+
+By default, the `Item.Read.All` and `Item.Execute.All` delegated permissions don't require administrator consent. Users can consent when tenant settings allow it.
+
+If your tenant blocks user consent, sign-in shows **Admin approval required**. An administrator with permission to grant tenant-wide consent, such as a Cloud Application Administrator, can review and approve the application. This Entra approval is separate from making the plugin available in a ChatGPT workspace.
+
+The published Microsoft Fabric IQ plugin uses this preregistered application:
+
+| Setting | Value |
+| --- | --- |
+| Enterprise application name | `ChatGPT` |
+| Application (client) ID | `e0476654-c1d5-430b-ab80-70cbd947616a` |
+
+Review the application identity and **all** permissions shown in the consent prompt before approving. The `ChatGPT` client application is also used for other ChatGPT integrations, so its consent and user-assignment settings aren't specific to Fabric IQ. Fabric IQ requires the delegated Power BI Service permissions `Item.Read.All` and `Item.Execute.All`; the sign-in flow also requests `offline_access`.
+
+### Approve during sign-in
+
+1. Start the Microsoft Fabric IQ plugin connection in ChatGPT and sign in with an Entra account authorized to grant consent in the intended tenant.
+1. Confirm that the application is `ChatGPT` with the client ID shown in the table. Review the requested permissions.
+1. If your organization approves the request, select the option to consent on behalf of your organization, and then accept.
+1. Have each user connect with their own work or school account. Don't share the administrator's connected account.
+
+### Approve without a ChatGPT account
+
+An authorized administrator can grant consent without signing in to ChatGPT:
+
+1. Replace `{your-tenant-id}` with the ID of the tenant whose users connect, and then open this URL:
+
+   ```text
+   https://login.microsoftonline.com/{your-tenant-id}/adminconsent?client_id=e0476654-c1d5-430b-ab80-70cbd947616a
+   ```
+
+1. Sign in with an account authorized to grant consent for that tenant. Verify the application identity and all requested permissions before selecting **Accept**.
+1. In the [Microsoft Entra admin center](https://entra.microsoft.com), go to **Entra ID** > **Enterprise apps** > **All applications**. Find `ChatGPT` by its client ID, open **Permissions**, and verify the tenant-wide grant.
+
+If the enterprise application already exists in your tenant, you can instead open **Permissions** and select **Grant admin consent**. See [Grant tenant-wide admin consent to an application](/entra/identity/enterprise-apps/grant-admin-consent).
+
+Tenant-wide consent lets users sign in through the application; it doesn't grant access to Power BI reports, semantic models, or data beyond each user's existing permissions. Administrators can require [user assignment](/entra/identity/enterprise-apps/assign-user-or-group-access-portal) on the enterprise application to restrict who can sign in. Because this is a shared `ChatGPT` application, review the effect on other integrations before changing its assignments.
+
+For a **custom MCP server**, use the client ID of the application your organization registered, **not** the published plugin's ID. If consent is required, grant it for that application by using the same Entra process.
+
 ## Troubleshoot the connection
 
 | Symptom | What to do |
 | --- | --- |
-| **Admin approval required** appears during sign-in. | Ask a tenant administrator to grant consent for the application. |
+| **Admin approval required** appears during sign-in. | Ask a Microsoft Entra administrator to [review and approve the correct application](#grant-microsoft-entra-admin-consent). The published plugin and a custom MCP server can use different client IDs. |
+| Sign-in is blocked after consent. | Ask your administrator to check enterprise application assignments, Conditional Access requirements, and Microsoft Entra sign-in logs for the account and tenant. |
 | The connection stops working after it was connected. | Disconnect and reconnect Microsoft Fabric IQ, and then complete sign-in again. |
 | The Microsoft sign-in flow doesn't start. | For a custom server, verify the endpoint, application ID, redirect URI, client secret, and OAuth selection. |
 | Fabric IQ tools don't appear. | Reconnect Microsoft Fabric IQ and confirm that it is enabled in the conversation. |
