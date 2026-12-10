@@ -14,7 +14,7 @@ ai-usage: ai-assisted
 
 Microsoft Fabric provides tools for advanced analytics, machine learning (ML), and AI model operationalization, all within a single unified platform. The Data Science workload is designed for data scientists and analysts to explore, prepare, and analyze data, build and track ML models, and operationalize AI workflows. Fabric IQ Data Agents, Operations Agents, and Copilot in Power BI enhance interaction with data through natural language, automation, and insight-driven actions.
 
-In this article, you'll learn about:
+In this article, you learn about:
 
 - AI agents for conversational analytics and operational automation  
 - Data science workflows for model training, tracking, and deployment  
@@ -26,7 +26,7 @@ AI agents in Microsoft Fabric help teams move from passive reporting to active d
 
 ### Data agent
 
-[Fabric Data Agents](../data-science/concept-data-agent.md) allow conversational Q&A over enterprise data using generative AI. Users can ask plain-English questions and get structured, secure, read-only answers without needing SQL, DAX, or KQL. Data Agents use Azure OpenAI Assistant APIs to identify relevant OneLake data sources, including Lakehouses, Warehouses, Power BI semantic models, KQL databases, and ontologies. You can [configure agents](../data-science/data-agent-configurations.md) with custom instructions, examples, and domain-specific guidance to improve response relevance.
+[Fabric Data Agents](../data-science/concept-data-agent.md) allow conversational Q&A over enterprise data using generative AI. You can ask plain-English questions and get structured, secure, read-only answers without needing SQL, DAX, or KQL. Data Agents use Azure OpenAI Assistant APIs to identify relevant OneLake data sources, including lakehouses, warehouses, Power BI semantic models, KQL databases, and ontologies. You can [configure agents](../data-science/data-agent-context.md) with custom instructions, examples, and domain-specific guidance to improve response relevance.
 
 Data Agents integrate with [Microsoft Foundry](../data-science/data-agent-foundry.md), [Copilot Studio](../data-science/data-agent-microsoft-copilot-studio.md), and [Microsoft 365 Copilot](../data-science/data-agent-microsoft-365-copilot.md) to extend capabilities from conversational analytics to AI workflows:
 

@@ -1,8 +1,6 @@
 ---
 title: Add a data source to Data Agent
 description: Get started with Data Agent by adding your Fabric data sources, and learn about how data agents allow you to curate an expert over your data. 
-ms.author: deevij
-author: der5
 ms.reviewer: shradha
 reviewer: shradha
 ms.topic: how-to
@@ -32,55 +30,55 @@ Data Agent supports the following data source categories:
 > A single Data Agent can use up to five data sources in any combination.
 
 # [SQL](#tab/sql)
-### Supported Artifacts
+### Supported items
 
-- **Lakehouse**—Delta Lake tables surfaced through the SQL Analytics Endpoint.
+- **Lakehouse**—Delta Lake tables surfaced through the SQL analytics endpoint.
 - **Data Warehouse**—Full Fabric warehouse with T-SQL surface area.
-- **SQL Database**—Fabric-native SQL databases.
+- **SQL database in Fabric**—Fabric-native SQL databases.
 - **Mirrored Databases**—External databases mirrored into Fabric (for example, Azure SQL, Cosmos DB, Snowflake).
 
-Every SQL source in Fabric comes with a **SQL Analytics Endpoint**, a high-performance, read-only T-SQL query surface over OneLake Delta data. Data Agent leverages a built-in **NL2SQL** service that:
+Every SQL source in Fabric comes with a **SQL analytics endpoint**, a high-performance, read-only T-SQL query surface over OneLake Delta data. Data Agent uses a built-in **NL2SQL** service that:
 
-1. Translates the user's natural language question into a T-SQL query using user provided selected schema, instructions, and example queries.
-2. Validates the generated query against the schema selection to ensure it only references approved tables and views.
-3. Executes the query through the SQL Analytics Endpoint and returns human-readable results.
+1. Translates your natural language question into a T-SQL query by using the schema you select, instructions, and example queries.
+1. Validates the generated query against the schema selection to ensure it only references approved tables and views.
+1. Executes the query through the SQL analytics endpoint and returns human-readable results.
 
 
 # [Eventhouse](#tab/kql)
-### Supported Artifacts
+### Supported items
 
 - **Eventhouse KQL Database**—Fabric's Real-Time Intelligence store for streaming, event-driven, and time-series data.
 
-Data Agent connects to the **Eventhouse KQL Database Endpoint**  and leverages Kusto's built-in **NL2KQL** enabling the following capabilities:
+Data Agent connects to the **Eventhouse KQL Database Endpoint** and uses Kusto's built-in **NL2KQL** to enable the following capabilities:
 
-1. The user's question is translated into a KQL query using the selected schema and any provided instructions or examples.
-2. The query is validated to confirm it only touches the approved schema entities.
-3. On approval, the query executes against the Kusto engine—optimized for low-latency, high-throughput analytical workloads.
+1. Your question is translated into a KQL query by using the selected schema and any provided instructions or examples.
+1. The query is validated to confirm it only touches the approved schema entities.
+1. On approval, the query runs against the Kusto engine, which is optimized for low-latency, high-throughput analytical workloads.
 
-# [Semantic Model](#tab/dax)
+# [Semantic model](#tab/dax)
 
-### Supported Artifacts
+### Supported items
 
 - **Power BI Semantic Models**—Published datasets containing tables, relationships, measures, calculated columns, and hierarchies.
 
 Every semantic model in Fabric exposes an **XMLA Endpoint**, which Data Agent uses to execute DAX queries. The built-in **NL2DAX** service:
 
 1. Translates natural language into a DAX query, leveraging the model's metadata (table descriptions, column synonyms, measure definitions, relationships).
-2. Validates the query against the selected schema.
-3. Executes via the XMLA Endpoint and returns formatted results.
+1. Validates the query against the selected schema.
+1. Executes via the XMLA Endpoint and returns formatted results.
 
 # [GQL (preview)](#tab/gql)
 
-### Supported Artifacts
+### Supported items
 
 - **Graph Model**—Fabric graph artifacts that define node and edge schemas.
 
 Graph Data Agent can run **GQL queries** and surface insights from your graph data sources in Fabric. To configure such an agent, add a graph model or graph queryset as your data source.
 
-When the data agent runs GQL against a graph data source, the underlying Fabric Graph artifact will perform the query execution, incurring [graph operation](../graph/overview.md#pricing-and-capacity-units) consumption.
+When the data agent runs GQL against a graph data source, the underlying Fabric graph item runs the query and incurs [graph operation](../graph/overview.md#pricing-and-capacity-units) consumption.
 
 # [Ontology (preview)](#tab/Ontology)
-### Supported Artifacts
+### Supported items
 
 - **Fabric Ontology**—A semantic layer that captures domain knowledge, entity definitions, and relationships.
 
@@ -88,8 +86,8 @@ After you configure an Ontology in Fabric, add it to a data agent as a context s
 
 Ontology provides semantic meaning but isn't the query execution endpoint. The underlying source executes the generated query by using the requesting user's permissions. For setup, configuration, permissions, and limitations, see [Use Ontology as context in Fabric data agent](data-agent-ontology-sources.md).
 
-# [Unstructured Data (preview)](#tab/unstructured-data)
-### Supported Artifacts
+# [Unstructured data (preview)](#tab/unstructured-data)
+### Supported items
 
 - **Azure AI Search Index**—Indexes built in Azure AI Foundry over unstructured content such as PDFs, text files, and other enriched documents.
 
@@ -98,59 +96,59 @@ Data Agent connects directly to your Azure AI Search index using a resource URL.
 
 ---
 
-## Configure Your Data Source
+## Configure your data source
 
 # [SQL](#tab/sql)
-### SQL Sources Supported Configurations
+### Supported configurations for SQL sources
 | Configuration | Supported | Details |
 |---|---|---|
-| Schema Selection | ✅ Yes | Select specific **Tables**, **Views**, and **Functions** to scope the agent. |
-| Agent Instructions | ✅ Yes | Guide the agent on when and how to route questions to this source. |
-| Data Source Instructions | ✅ Yes | Provide table descriptions, join logic, key column details, and business terminology to NL2SQL. |
-| Data Source Description | ✅ Yes | Description that helps the agent determine whether this data source is relevant to the user's question. |
-| [Schema Object Descriptions (Preview)](data-agent-schema-object-descriptions.md) | ✅ Yes | Provide business context for tables, columns, and other schema elements to improve SQL query generation. Available only on the [preview runtime](data-agent-runtime.md#preview-runtime). |
-| [Topics (Preview)](data-agent-topics.md) | ✅ Yes | Provide up to 1 million characters of topic-based instructions. The data agent retrieves relevant sections for NL2SQL. Available only on the [preview runtime](data-agent-runtime.md#preview-runtime). |
-| Example Queries | ✅ Yes | Supply natural-language/SQL pairs so the agent can learn complex query patterns. Top examples are automatically retrieved via vector similarity. |
+| Schema selection | ✅ Yes | Select specific **Tables**, **Views**, and **Functions** to scope the agent. |
+| Agent instructions | ✅ Yes | Guide the agent on when and how to route questions to this source. |
+| Data source instructions | ✅ Yes | Provide table descriptions, join logic, key column details, and business terminology to NL2SQL. |
+| Data source description | ✅ Yes | Description that helps the agent determine whether this data source is relevant to the user's question. |
+| [Schema object descriptions](data-agent-schema-object-descriptions.md) | ✅ Yes | Provide business context for tables, columns, and other schema elements to improve SQL query generation. |
+| [Topics](data-agent-topics.md) | ✅ Yes | Provide up to 1 million characters of topic-based instructions. The data agent retrieves relevant sections for NL2SQL. |
+| Example queries | ✅ Yes | Supply natural-language/SQL pairs so the agent can learn complex query patterns. Top examples are automatically retrieved via vector similarity. |
 
 # [Eventhouse](#tab/kql)
-### Eventhouse KQL Sources Supported Configurations
+### Eventhouse KQL sources supported configurations
 | Configuration | Supported | Details |
 |---|---|---|
-| Schema Selection | ✅ Yes | Select specific **Tables**, **Materialized Views**, **Functions**, and **Shortcuts** to scope the agent. |
-| Agent Instructions | ✅ Yes | Guide the agent on when and how to route questions to this source. |
-| Data Source Instructions | ✅ Yes | Provide context about tables, MVs, Functions, and Shortcuts to NL2KQL. |
-| Data Source Description | ✅ Yes | Description that helps the agent determine whether this data source is relevant to the user's question. |
-| Topics | ❌ No | Topics are supported only for SQL data sources that use NL2SQL on the preview runtime. |
-| Example Queries | ✅ Yes | Supply natural-language/KQL pairs to teach the agent complex aggregation and join patterns. |
+| Schema selection | ✅ Yes | Select specific **Tables**, **Materialized Views**, **Functions**, and **Shortcuts** to scope the agent. |
+| Agent instructions | ✅ Yes | Guide the agent on when and how to route questions to this source. |
+| Data source instructions | ✅ Yes | Provide context about tables, MVs, Functions, and Shortcuts to NL2KQL. |
+| Data source description | ✅ Yes | Description that helps the agent determine whether this data source is relevant to the user's question. |
+| Topics | ❌ No | Topics are supported only for SQL data sources that use NL2SQL. |
+| Example queries | ✅ Yes | Supply natural-language/KQL pairs to teach the agent complex aggregation and join patterns. |
 
 
-# [Semantic Model](#tab/dax)
-### Semantic Model Supported Configurations
+# [Semantic model](#tab/dax)
+### Semantic model supported configurations
 | Configuration | Supported | Details |
 |---|---|---|
-| Schema Selection | ✅ Yes* | Select tables to expose. Column-level control is available when **Prep for AI** is configured in Power BI. |
-| Agent Instructions | ✅ Yes | Guide the agent on when to choose the semantic model to answer questions. |
-| Data Source Instructions | ❌ No* | Instructions are managed through **Prep for AI** (AI Instructions and Verified Answers) on the semantic model side. Data Agent honors them when present. |
-| Data Source Description | ❌ No | Semantic Models do not support data source descriptions. |
-| Topics | ❌ No | Topics are supported only for SQL data sources that use NL2SQL on the preview runtime. |
-| Example Queries | ❌ No* | Not currently supported for semantic models. Use Verified Answers in Prep for AI to include example DAX queries. |
+| Schema selection | ✅ Yes* | Select tables to expose. Column-level control is available when **Prep for AI** is configured in Power BI. |
+| Agent instructions | ✅ Yes | Guide the agent on when to choose the semantic model to answer questions. |
+| Data source instructions | ❌ No* | Instructions are managed through **Prep for AI** (AI Instructions and Verified Answers) on the semantic model side. Data Agent honors them when present. |
+| Data source description | ❌ No | Semantic models don't support data source descriptions. |
+| Topics | ❌ No | Topics are supported only for SQL data sources that use NL2SQL. |
+| Example queries | ❌ No* | Not currently supported for semantic models. Use Verified Answers in Prep for AI to include example DAX queries. |
 
 *\*Semantic models are primarily configured through [Prep for AI in Power BI](/power-bi/create-reports/copilot-prepare-data-ai), which offers AI Data Schemas, AI Instructions, and Verified Answers.*
 
 # [GQL (preview)](#tab/gql)
-### Graph Model Supported Configurations
+### Graph model supported configurations
 
 | Configuration | Supported | Details |
 |---|---|---|
-| Schema Selection | ❌ No | Graph doesn't allow a user to scope their Agent on specific nodes and edges. |
-| Agent Instructions | ✅ Yes | Guide the agent on when and how to route questions to this source. |
-| Data Source Instructions | ✅ Yes | Passed to the NL2GQL engine to guide query generation. |
-| Data Source Description | ✅ Yes | Description that helps the agent determine whether this data source is relevant to the user's question. |
-| Topics | ❌ No | Topics are supported only for SQL data sources that use NL2SQL on the preview runtime. |
-| Example Queries | ✅ Yes | Passed to NL2GQL to teach complex graph traversal patterns. |
+| Schema selection | ❌ No | Graph doesn't let you scope your agent to specific nodes and edges. |
+| Agent instructions | ✅ Yes | Guide the agent on when and how to route questions to this source. |
+| Data source instructions | ✅ Yes | Passed to the NL2GQL engine to guide query generation. |
+| Data source description | ✅ Yes | Description that helps the agent determine whether this data source is relevant to the user's question. |
+| Topics | ❌ No | Topics are supported only for SQL data sources that use NL2SQL. |
+| Example queries | ✅ Yes | Passed to NL2GQL to teach complex graph traversal patterns. |
 
 # [Ontology (preview)](#tab/Ontology)
-### Ontology Supported Configurations
+### Ontology supported configurations
 
 | Configuration | Supported | Details |
 |---|---|---|
@@ -163,8 +161,8 @@ Data Agent connects directly to your Azure AI Search index using a resource URL.
 
 *\*These configurations apply only to the mounted underlying source in the data agent. They aren't written back to the Ontology, and availability depends on the underlying source type. For details, see [Use Ontology as context in Fabric data agent](data-agent-ontology-sources.md#supported-configurations-for-underlying-sources).*
 
-# [Unstructured Data (preview)](#tab/unstructured-data)
-### Unstructured Data Configurations
+# [Unstructured data (preview)](#tab/unstructured-data)
+### Unstructured data configurations
 | Setting | Details |
 |---|---|
 | Display Name | Custom name shown for the index in the agent experience. |
@@ -172,14 +170,14 @@ Data Agent connects directly to your Azure AI Search index using a resource URL.
 | Number of Documents | Control how many documents are retrieved per query (recommended: 3–20). |
 | Context / Description | Describe the index contents, key fields, and usage guidance to help routing. |
 | Agent Instructions | Guide how the agent interprets search results and composes the final answer. |
-| Topics | Not supported. Topics are available only for SQL data sources that use NL2SQL on the preview runtime. |
+| Topics | Not supported. Topics are available only for SQL data sources that use NL2SQL. |
 
 ---
 
 ## Learn more
 
 - [Data Agent concepts](/fabric/data-science/concept-data-agent)
-- [Data Agent configurations](/fabric/data-science/data-agent-configurations)
+- [Data agent context](data-agent-context.md)
 - [Configuration best practices](/fabric/data-science/data-agent-configuration-best-practices)
 - [End-to-end tutorial](/fabric/data-science/data-agent-end-to-end-tutorial)
 - [Connect Azure AI Search Index](/fabric/data-science/data-agent-ai-search-index)

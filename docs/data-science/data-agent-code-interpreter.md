@@ -10,7 +10,7 @@ ms.date: 05/26/2026
 
 # Enable the code interpreter tool (preview) for your data agent
 
-The code interpreter tool gives your data agent a secure, sandboxed Python environment for analyzing the data it retrieves. With the tool enabled, your data agent can go beyond querying your data sources and answer natural language questions that require data analysis, mathematical computations, or visualizations. For example, you can ask your data agent to  chart trends over time, detect correlations across columns, or combine results from multiple sources. The agent generates and runs the Python code on your behalf, and you can review the generated code, outputs, and Python visualizations directly in the run steps.
+The code interpreter tool gives your data agent a secure, sandboxed Python environment for analyzing the data it retrieves. When you enable the tool, your data agent can go beyond querying your data sources and answer natural language questions that require data analysis, mathematical computations, or visualizations. For example, you can ask your data agent to chart trends over time, detect correlations across columns, or combine results from multiple sources. The agent generates and runs the Python code on your behalf, and you can review the generated code, outputs, and Python visualizations directly in the run steps.
 
 [!INCLUDE [feature-preview](../includes/feature-preview-note.md)]
 
@@ -33,7 +33,7 @@ To add the code interpreter tool to your data agent:
 The code interpreter tool is now added to your data agent and ready to use.
 
 > [!WARNING]
-> The first time you use the code interpreter in an existing data agent chat, you may need to clear the thread before the agent picks up the new tool. Start a new chat or clear the existing thread to ensure the code interpreter is available.
+> The first time you use the code interpreter in an existing data agent chat, you might need to clear the thread before the agent picks up the new tool. Start a new chat or clear the existing thread to ensure the code interpreter is available.
 
 ## Enable the code interpreter tool with the SDK
 
@@ -82,9 +82,9 @@ After your data agent answers a question, you can use the run steps to see exact
 
 ## Use agent instructions
 
-You can't add instructions directly to the code interpreter tool, but you can use agent-level instructions to shape how and when your data agent calls it. For example, you can guide the agent on when to prefer the code interpreter over another tool, what context to include in the request, or how to format the final result. For more information, see [Configure your data agent](data-agent-configurations.md).
+You can't add instructions directly to the code interpreter tool, but you can use agent-level instructions to shape how and when your data agent calls it. For example, you can guide the agent on when to prefer the code interpreter over another tool, what context to include in the request, or how to format the final result. For more information, see [Data agent context](data-agent-context.md).
 
 ## Next steps
 
 - [Data agent concept](concept-data-agent.md)
-- [Data agent configurations](data-agent-configurations.md)
+- [Data agent context](data-agent-context.md)

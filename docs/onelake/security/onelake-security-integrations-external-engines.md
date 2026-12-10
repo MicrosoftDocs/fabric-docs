@@ -1,12 +1,12 @@
 ---
 title: Integrate a third-party engine with OneLake security (preview)
-description: Learn how to integrate your own query engine or application with OneLake security to enforce row-level and column-level access control.
+description: Learn how to integrate your query engine with OneLake security and migrate to the Get Principal Access Records API.
 ms.reviewer: aamerril # Product team ms alias(es)
 # author: Do not use - assigned by folder in docfx file
 # ms.author: Do not use - assigned by folder in docfx file
 ms.topic: how-to
 ms.custom:
-ms.date: 03/03/2026
+ms.date: 12/09/2026
 ai-usage: ai-assisted
 #customer intent: As a third-party engine developer, I want to integrate my query engine with OneLake security so that I can enforce row-level and column-level security when querying data stored in OneLake.
 ---
@@ -15,85 +15,117 @@ ai-usage: ai-assisted
 
 This article describes how third-party engine developers can integrate with OneLake security to query data from OneLake while enforcing row-level security (RLS) and column-level security (CLS). The integration uses the **authorized engine model**, where your engine reads data directly from OneLake and enforces security policies in its own compute layer.
 
+> [!IMPORTANT]
+> The legacy **Get authorized access for a principal** API (`securityPolicy/principalAccess`) is deprecated and will be completely disabled on **July 1, 2027**. Migrate all integrations to [Get Principal Access Records](/rest/api/fabric/core/onelake-data-access-security/get-principal-access-records) before that date. This migration requires updating authentication, request parameters, response processing, and caching. The [deprecated API contract](./authorized-access-for-principal-reference.md) remains available for existing integrations.
+
 > [!NOTE]
-> This feature is part of a Preview release and is provided for evaluation and development purposes only. It may change based on feedback and is not recommended for production use.
+> Get Principal Access Records is in preview. This article uses the new API throughout. For the current contract and preview status, see the [API reference](/rest/api/fabric/core/onelake-data-access-security/get-principal-access-records).
 
 ## Overview
 
-OneLake security defines fine-grained access control policies&mdash;including table-level, row-level, and column-level security&mdash;once in OneLake. Fabric engines like Spark and the SQL analytics endpoint enforce these policies at query time. However, OneLake security guarantees enforcement of fine-grained access control policies regardless of how the data is accessed. As a result, unauthorized external requests to read files from OneLake are blocked to ensure data isn't leaked.
+OneLake security defines fine-grained access control policies&mdash;including table-level, row-level, and column-level security&mdash;once in OneLake. Fabric engines like Spark and the SQL analytics endpoint enforce these policies at query time. OneLake blocks unauthorized external file reads so that users can't bypass these policies.
 
-The **authorized engine model** solves this problem. You register a dedicated identity (service principal or managed identity) that has full read access to the data and can also read the security metadata. Your engine uses this identity to:
+The **authorized engine model** lets you register a dedicated identity (service principal or managed identity) with unrestricted data access. Your engine uses this identity to:
 
 1. Read the raw data files from OneLake.
-1. Fetch the effective security policies for a given user by calling the [Get authorized access for a principal](./authorized-access-for-principal-reference.md) API.
-1. Apply the returned row and column filters in its own query execution layer.
-1. Return only the permitted data to the end user.
+1. Fetch the querying user's effective access by calling [Get Principal Access Records](/rest/api/fabric/core/onelake-data-access-security/get-principal-access-records).
+1. Enforce the returned access decisions, row constraints, and column constraints in its own query execution layer.
+1. Return only permitted data to the end user.
 
-This approach gives your engine full control over query planning and caching while keeping security enforcement consistent with what Fabric engines provide and putting the control of **authorization** in the user's hands.
+Your engine is responsible for enforcing the returned policies, including when it serves results from a cache.
+
+## Migrate from the deprecated API
+
+Complete the migration before **July 1, 2027**. After the legacy API is disabled, integrations that still call it can no longer retrieve access metadata through that endpoint. Don't fall back to returning unfiltered data if a request fails.
+
+| Area | Deprecated API | Get Principal Access Records |
+| --- | --- | --- |
+| Endpoint | OneLake DFS `securityPolicy/principalAccess`. | Fabric REST `principalDataAccessRecords`. |
+| Item identifier | `artifacts/{artifactId}` in the URL. | `items/{itemId}` in the URL. Use the same Fabric item ID. |
+| Token scope | `https://storage.azure.com/.default`. | `https://api.fabric.microsoft.com/.default`. Keep the storage token for OneLake data reads. |
+| Request parameters | JSON body on a GET request. | Query parameters on a GET request, with no request body. |
+| Target principal | Required `aadObjectId`. | `principalId`. Always specify the end user's object ID when querying on their behalf. If omitted, the API evaluates the caller. |
+| Root path | Required `inputPath`. | Optional `rootPath`: `Tables` or `Files`. If omitted, results cover the entire item. |
+| Table expansion | Per-table entries in the legacy response. | Use `rootPath=Tables&expandTables=true` for individual `ExpandedTable` entries. Otherwise, table entries can represent a table, schema, or root path. |
+| Page size | `maxResults`, default 500. | `pageSize`, default 500 and maximum 1,000. Larger values are clamped to the maximum. |
+| Continuation | `continuationToken` in the request body. | `continuationToken` in the query string; responses also provide `continuationUri`. |
+| Response paths | For example, `Tables/dbo/Customers`. | For example, `/Tables/dbo/Customers`. Update path comparisons. |
+| RLS and CLS | `rows` and `columns` on each table entry. | `rowsConstraint` and `columnConstraints` on `ExpandedTable` entries. Nonexpanded `Table` entries use grouped `rows` and `columns` collections with a different structure. |
+| Access decisions | `Permit` entries. | `Permit` and `Deny` entries, with a `type` discriminator. Don't treat every returned path as an access grant. |
+| Cache validation | Body-level `identityETag` and `metadataETag`. | A response-header `ETag` representing the computed access state. |
+
+Use the [new API reference](/rest/api/fabric/core/onelake-data-access-security/get-principal-access-records) as the source of truth for request and response definitions. Don't send legacy request fields or parse the new response with legacy models.
 
 ## Prerequisites
 
 Before you start integrating, make sure you have the following:
 
-- A **Microsoft Entra service principal or managed identity** that your engine uses to access OneLake. Only Microsoft Entra identities are supported.
-- **Workspace Member** (or higher) role for the engine identity in the target workspace. This grants the identity the necessary privileges to read data files and security metadata from OneLake.
-- A **Fabric item** (Eventhouse, lakehouse, mirrored database, or mirrored catalog) with [OneLake security enabled](./get-started-security.md).
-- OneLake security roles [configured](./create-manage-roles.md) on the item with any RLS or CLS policies you want to enforce.
-- The engine identity must have **unrestricted Read access** to the tables it reads. If RLS or CLS policies apply to the engine identity itself, API calls return errors.
+- A Microsoft Entra service principal or managed identity for your engine.
+- The **Service principals can call Fabric public APIs** tenant setting enabled for the engine's service principal. Ask a Fabric administrator to enable the setting and include the service principal in an allowed security group. Workspace membership alone doesn't enable app-only Fabric REST calls. For more information, see [Developer tenant settings](../../admin/service-admin-portal-developer.md#service-principals-can-call-fabric-public-apis).
+- The **Member** or **Admin** workspace role for the engine identity in the target workspace. This role lets the engine query another principal's effective access and read the raw data.
+- A Fabric item (eventhouse, lakehouse, mirrored database, or mirrored catalog) with [OneLake security enabled](./get-started-security.md).
+- OneLake security roles [configured](./create-manage-roles.md) on the item with the RLS or CLS policies you want to enforce.
+- Unrestricted read access for the engine identity to the tables it reads. RLS or CLS restrictions on that identity prevent it from reading all the data needed for enforcement.
+
+The API also lets workspace **Viewer** and **Contributor** identities query their own effective access. That capability doesn't give an identity the unrestricted data access required by the authorized engine model. For delegated calls, the API accepts `OneLake.Read.All` or `OneLake.ReadWrite.All`. For supported identities and permissions, see the [API reference](/rest/api/fabric/core/onelake-data-access-security/get-principal-access-records).
 
 ## Architecture
 
-The following diagram shows the high-level authorization flow for an authorized engine integration.
-
-```
-┌──────────────┐       ┌──────────────────┐       ┌───────────┐
-│  End user    │──1──▶│  3rd-party engine │──2──▶│  OneLake  │
-│  (query)     │       │(service principal)│◀──3──│  (data +  │
-│              │◀──6──│                   │──4──▶│  security)│
-└──────────────┘       └──────────────────┘       └───────────┘
-```
+The authorization flow separates OneLake data access from Fabric REST access-metadata requests:
 
 1. The end user submits a query to the third-party engine.
-1. The engine identity authenticates to OneLake and reads the raw data files (Delta parquet) using OneLake APIs.
-1. OneLake returns the requested data.
-1. The engine calls the `principalAccess` API, passing the end user's Microsoft Entra object ID, to get the user's effective access.
-1. The engine applies the returned access filters (table access, RLS predicates, CLS column lists) to the data in its own compute layer.
-1. The engine returns only the filtered, permitted results to the end user.
+1. The engine uses its service principal or managed identity to authenticate to OneLake and request the required data through OneLake APIs.
+1. OneLake returns the requested raw data to the engine, not to the end user.
+1. The engine uses the same identity with a Fabric API token to call Get Principal Access Records, passing the end user's Microsoft Entra object ID.
+1. The engine retrieves all pages of the user's effective access records from Fabric REST and enforces the returned table access decisions, RLS constraints, and CLS constraints on the data in its own compute layer.
+1. The engine returns only permitted results to the end user.
+
+The engine can plan data reads and access-metadata requests together, but it must authorize access before returning any data.
 
 ## Step 1: Set up the engine identity
 
-Your engine needs a Microsoft Entra identity that OneLake recognizes and trusts. This identity reads data files and security metadata on behalf of your engine.
+Your engine needs a Microsoft Entra identity to read data files and access metadata.
 
-1. **Create or identify a service principal or managed identity** in Microsoft Entra ID for your engine. For more information, see [Application and service principal objects in Microsoft Entra ID](/entra/identity-platform/app-objects-and-service-principals).
+1. Create or identify a service principal or managed identity in Microsoft Entra ID. For more information, see [Application and service principal objects in Microsoft Entra ID](/entra/identity-platform/app-objects-and-service-principals).
+1. Add the identity to the workspace **Member** role. For more information, see [Roles in workspaces](../../fundamentals/roles-workspaces.md).
+1. Ensure the identity has unrestricted read access to each table it queries. Don't apply RLS or CLS constraints to the engine identity.
 
-1. **Add the identity to the workspace Member role.** In the Fabric portal, go to the workspace settings and add the service principal to the **Member** role. This grants the identity:
-   - Read access to all data files in OneLake for items in that workspace.
-   - Access to read OneLake security role metadata through the authorized engine APIs.
-
-   For more information on workspace roles, see [Roles in workspaces](../../fundamentals/roles-workspaces.md).
-
-1. **Ensure the identity has unrestricted access.** The engine identity must have full Read access to each table it queries. If any OneLake security role applies RLS or CLS restrictions to the engine identity, data reads and API calls fail. The best practice is to not add the engine identity to any OneLake security roles that contain RLS or CLS constraints.
-
-> [!IMPORTANT]
-> You can revoke the engine's access at any time by removing it from the workspace role. Revoking access takes effect within approximately 2 minutes.
+You can revoke the engine's workspace access by removing it from the workspace role. Ensure your engine revalidates access rather than continuing to serve results from a stale cache.
 
 ## Step 2: Read data from OneLake
 
-With the engine identity configured, your engine can read data files directly from OneLake using the standard Azure Data Lake Storage (ADLS) Gen2 compatible APIs.
+Use the standard Azure Data Lake Storage (ADLS) Gen2 compatible APIs to read data files. Access OneLake data at:
 
-OneLake data is accessible at:
-
-```
+```text
 https://onelake.dfs.fabric.microsoft.com/{workspaceId}/{itemId}/Tables/{schema}/{tableName}/
 ```
 
-Your engine authenticates using a bearer token obtained through the Microsoft Entra OAuth 2.0 client credentials flow. Use the OneLake resource scope `https://storage.azure.com/.default` when requesting the token.
+For data reads, request a token with the scope `https://storage.azure.com/.default`. This token is separate from the Fabric API token used in the next step.
 
-### Sample: Authenticate and read data (Python)
+Read Delta tables with a Delta-aware reader that respects the transaction log. Don't build query results by reading every Parquet file in a table directory.
+
+For more information on OneLake APIs, see [OneLake access with APIs](../onelake-access-api.md).
+
+## Step 3: Fetch the user's effective access
+
+Call [Get Principal Access Records](/rest/api/fabric/core/onelake-data-access-security/get-principal-access-records) with a Fabric API token. Specify `principalId` explicitly so that the API evaluates the end user rather than the engine identity.
+
+For a table-oriented integration, request expanded tables:
+
+```http
+GET https://api.fabric.microsoft.com/v1/workspaces/{workspaceId}/items/{itemId}/principalDataAccessRecords?principalId={principalId}&rootPath=Tables&expandTables=true
+Authorization: Bearer <fabric-api-token>
+```
+
+This GET request has no body. `expandTables=true` is valid only when `rootPath` scopes the request to tables.
+
+### Sample: Fetch all access records (Python)
+
+The following example uses `azure-identity` and `requests` to authenticate as the engine's service principal and retrieve every page before making the records available for authorization. Supply credentials securely rather than embedding secrets in source code.
 
 ```python
+import requests
 from azure.identity import ClientSecretCredential
-from azure.storage.filedatalake import DataLakeServiceClient
 
 tenant_id = "<your-tenant-id>"
 client_id = "<your-service-principal-client-id>"
@@ -101,456 +133,167 @@ client_secret = "<your-service-principal-secret>"
 
 credential = ClientSecretCredential(tenant_id, client_id, client_secret)
 
-service_client = DataLakeServiceClient(
-    account_url="https://onelake.dfs.fabric.microsoft.com",
-    credential=credential
+workspace_id = "<workspace-id>"
+item_id = "<item-id>"
+user_object_id = "<end-user-entra-object-id>"
+
+token = credential.get_token("https://api.fabric.microsoft.com/.default").token
+url = (
+    f"https://api.fabric.microsoft.com/v1/workspaces/{workspace_id}/"
+    f"items/{item_id}/principalDataAccessRecords"
 )
+headers = {"Authorization": f"Bearer {token}"}
+params = {
+    "principalId": user_object_id,
+    "rootPath": "Tables",
+    "expandTables": "true",
+    "pageSize": 500
+}
 
-# Access a specific item in a workspace
-file_system_client = service_client.get_file_system_client("<workspace-id>")
-directory_client = file_system_client.get_directory_client("<item-id>/Tables/dbo/Customers")
+all_entries = []
+while True:
+    response = requests.get(url, headers=headers, params=params, timeout=30)
+    response.raise_for_status()
+    if response.status_code != 200:
+        raise RuntimeError(
+            f"Expected access records, received HTTP {response.status_code}"
+        )
 
-# List and read Delta parquet files
-for path in directory_client.get_paths():
-    if path.name.endswith(".parquet"):
-        file_client = file_system_client.get_file_client(path.name)
-        downloaded = file_client.download_file()
-        data = downloaded.readall()
-        # Process the parquet data with your engine
+    page = response.json()
+    all_entries.extend(page["value"])
+    continuation_token = page.get("continuationToken")
+    if not continuation_token:
+        break
+    params["continuationToken"] = continuation_token
 ```
 
-For more information on OneLake APIs, see [OneLake access with APIs](../onelake-access-api.md).
+This example retrieves metadata only; it doesn't authorize a query or apply filters. If any page fails, fail the query rather than using a partial result. For long-running requests, refresh expired tokens and follow the [Fabric REST API pagination guidance](/rest/api/fabric/articles/pagination).
 
-## Step 3: Fetch the user's effective access
+### Sample expanded-table response
 
-After reading the raw data, your engine must determine what the querying user is allowed to see. Call the **Get authorized access for a principal** API to get the user's effective access for the item.
-
-### API endpoint
+The response includes an `ETag` header for the computed access state:
 
 ```http
-GET https://onelake.dfs.fabric.microsoft.com/v1.0/workspaces/{workspaceId}/artifacts/{artifactId}/securityPolicy/principalAccess
+ETag: "ccaa9212-0f33-4a42-ae8c-9de28f112222"
 ```
-
-### Request body
 
 ```json
 {
-  "aadObjectId": "<end-user-entra-object-id>",
-  "inputPath": "Tables",
-  "maxResults": 500 //optional, default is 500
-}
-```
-
-| Parameter | Type | Required | Description |
-| --- | --- | --- | --- |
-| aadObjectId | string | Yes | The Microsoft Entra object ID of the end user whose access you want to check. |
-| inputPath | string | Yes | Either `Tables` or `Files`. Returns the user's access for the specified section of the item. For most query engines the inputPath will be `Tables`. |
-| continuationToken | string | No | Used to fetch continued results when the result set exceeds `maxResults`. |
-| maxResults | integer | No | Maximum items per page. Default is 500. |
-
-### Sample response (RLS only)
-
-```json
-{
-  "identityETag": "3fc4dc476ded773e4cf43936190bf20fa9480a077b25edc0b4bbe247112542f6",
-  "metadataETag": "\"eyJhciI6IlwiMHg4R...\"",
   "value": [
     {
-      "path": "Tables/dbo/Customers",
+      "type": "ExpandedTable",
+      "path": "/Tables/dbo/Customers",
       "access": ["Read"],
-      "rows": "SELECT * FROM [dbo].[Customers] WHERE [customerId] = '123'",
-      "effect": "Permit"
-    },
-    {
-      "path": "Tables/dbo/Employees",
-      "access": ["Read"],
-      "rows": "SELECT * FROM [dbo].[Employees] WHERE [address] = '123'",
-      "effect": "Permit"
-    },
-    {
-      "path": "Tables/dbo/EmployeeTerritories",
-      "access": ["Read"],
-      "effect": "Permit"
-    }
-  ]
-}
-```
-
-### Sample response (RLS and CLS)
-
-When column-level security is configured on a table, the response includes a `columns` array that lists only the columns the user is permitted to access. Columns not present in this array are hidden from the user.
-
-```json
-{
-  "identityETag": "79372bc169b00882d9abec3d404032131e96bc406e15c6766514723021e153eb",
-  "metadataETag": "\"eyJhciI6IlwiMHg4R...\"",
-  "value": [
-    {
-      "path": "Tables/dbo/Customers",
-      "access": ["Read"],
-      "columns": [
+      "effect": "Permit",
+      "columnConstraints": [
         {
-          "name": "address",
-          "columnEffect": "Permit",
-          "columnAction": ["Read"]
-        },
-        {
-          "name": "city",
-          "columnEffect": "Permit",
-          "columnAction": ["Read"]
-        },
-        {
-          "name": "contactTitle",
-          "columnEffect": "Permit",
-          "columnAction": ["Read"]
-        },
-        {
-          "name": "country",
-          "columnEffect": "Permit",
-          "columnAction": ["Read"]
-        },
-        {
-          "name": "fax",
-          "columnEffect": "Permit",
-          "columnAction": ["Read"]
-        },
-        {
-          "name": "phone",
-          "columnEffect": "Permit",
-          "columnAction": ["Read"]
-        },
-        {
-          "name": "postalCode",
-          "columnEffect": "Permit",
-          "columnAction": ["Read"]
-        },
-        {
-          "name": "region",
+          "name": "CustomerKey",
           "columnEffect": "Permit",
           "columnAction": ["Read"]
         }
       ],
-      "rows": "SELECT * FROM [dbo].[Customers] WHERE [customerID] = 'ALFKI'",
-      "effect": "Permit"
+      "rowsConstraint": "SELECT * FROM [dbo].[Customers] WHERE [CustomerKey] > 10"
     },
     {
-      "path": "Tables/dbo/Employees",
+      "type": "ExpandedTable",
+      "path": "/Tables/dbo/Employees",
       "access": ["Read"],
-      "rows": "SELECT * FROM [dbo].[Employees] WHERE [address] = '123'",
-      "effect": "Permit"
+      "effect": "Deny"
     }
   ]
 }
 ```
 
-### Understanding the response
-
-The response contains an array of `PrincipalAccessEntry` objects, each representing a table the user has access to. Tables not present in the response aren't accessible to the user.
-
-| Field | Type | Description |
-| --- | --- | --- |
-| `path` | string | The path to the table the user can access, for example `Tables/dbo/Customers`. |
-| `access` | string[] | The array of access types granted. Currently only `Read` is supported. |
-| `columns` | object[] | An array of column objects the user is permitted to access. Each object contains `name` (column name), `columnEffect` (`Permit`), and `columnAction` (`["Read"]`). If this field is absent, no CLS applies and all columns are permitted. If present, **only** the listed columns should be returned. |
-| `rows` | string | A T-SQL `SELECT` statement representing the row-level security filter. Only rows matching this predicate should be returned to the user. If this field is absent, no RLS applies and all rows are permitted. |
-| `effect` | string | The effect type. Currently always `Permit`. |
-
-> [!IMPORTANT]
-> The `rows` field contains a T-SQL expression that your engine must parse and apply as a filter predicate. The expression uses a `SELECT * FROM [schema].[table] WHERE ...` format. Your engine must extract the `WHERE` clause and apply it to the data being returned.
-
-### ETags for caching
-
-The response includes two ETag values that enable efficient caching:
-
-- **`identityETag`**: Represents the current state of the user's identity and group memberships. Cache the user's access result and reuse it until this ETag changes.
-- **`metadataETag`**: Represents the current state of the item's security configuration. Cache role metadata and reuse it until this ETag changes.
-
-Use these ETags with the `If-None-Match` request header to avoid re-fetching unchanged data. This improves performance for multi-user caches.
-
-### Sample: Fetch effective access (Python)
-
-```python
-import requests
-
-# Get a token for the OneLake DFS endpoint
-token = credential.get_token("https://storage.azure.com/.default").token
-
-workspace_id = "<workspace-id>"
-artifact_id = "<artifact-id>"
-user_object_id = "<end-user-entra-object-id>"
-
-url = (
-    f"https://onelake.dfs.fabric.microsoft.com/v1.0/"
-    f"workspaces/{workspace_id}/artifacts/{artifact_id}/"
-    f"securityPolicy/principalAccess"
-)
-
-headers = {
-    "Authorization": f"Bearer {token}",
-    "Content-Type": "application/json"
-}
-
-body = {
-    "aadObjectId": user_object_id,
-    "inputPath": "Tables"
-}
-
-response = requests.get(url, headers=headers, json=body)
-access_data = response.json()
-
-# The response contains the user's effective access
-for entry in access_data["value"]:
-    print(f"Table: {entry['path']}, Access: {entry['access']}")
-    if "columns" in entry:
-        col_names = [col["name"] for col in entry["columns"]]
-        print(f"  CLS permitted columns: {col_names}")
-    if "rows" in entry:
-        print(f"  RLS filter: {entry['rows']}")
-```
+The user can read only the permitted rows and columns of `Customers`. The `Employees` entry is a denial, not a grant. For nonexpanded table entries and folder entries, see the [response definitions](/rest/api/fabric/core/onelake-data-access-security/get-principal-access-records#definitions).
 
 ## Step 4: Apply security filters
 
-After fetching the user's effective access, your engine must apply the security policies to the data before returning results. This step is critical&mdash;your engine is responsible for correctly enforcing the policies.
+Your engine must enforce access decisions and constraints before returning data. The following guidance applies to the expanded-table response used in this walkthrough.
 
-### Table-level filtering
+### Table access
 
-Only return data from tables that appear in the `principalAccess` response. If a table isn't listed, the user has no access to it and no data should be returned.
+Retrieve every page before deciding access. Match the requested table to its returned path, including the leading `/`. Require a supported entry type, a `Permit` effect, and `Read` access. Don't grant access merely because a path appears in the response.
 
-```python
-# Build a set of accessible tables for the user
-accessible_tables = {entry["path"] for entry in access_data["value"]}
+If the table has no permitted read access, deny the query. Honor `Deny` entries. If your engine encounters an entry type, effect, or combination of records it can't safely interpret, fail the query rather than ignoring it or returning unfiltered data.
 
-# Before returning query results, verify the table is accessible
-def is_table_accessible(table_path: str) -> bool:
-    return table_path in accessible_tables
-```
+### Row-level security
 
-### Row-level security filtering
+When an expanded-table entry has a `rowsConstraint`, parse and enforce the complete T-SQL expression. Effective constraints can combine multiple `SELECT` statements with `UNION`; don't extract a `WHERE` clause through string splitting or assume that a single predicate represents the full policy.
 
-When a `rows` field is present in an access entry, your engine must parse the T-SQL predicate and apply it as a filter to the table's data. The `rows` value is a `SELECT` statement with a `WHERE` clause that defines which rows the user can see.
-
-> [!IMPORTANT]
-> If your engine cannot parse SQL statements, then queries against tables with a non-null `rows` property should fail with an error and return no data. This ensures that users are given access to only what they are allowed to see.
-
-For example, the following RLS filter:
+For example:
 
 ```sql
 SELECT * FROM [dbo].[Customers] WHERE [customerId] = '123' UNION SELECT * FROM [dbo].[Customers] WHERE [customerID] = 'ALFKI'
 ```
 
-Your engine should extract the predicates and apply them to filter the data:
+Use a parser and execution strategy that preserve the expression's semantics in your engine. For the syntax used to define OneLake RLS rules, see [Row-level security syntax reference](./row-level-security-syntax.md).
 
-```python
-import sqlparse
+If no row constraint applies to a permitted table, no row filtering is needed. If a constraint is present but can't be interpreted or enforced, fail the query and return no data.
 
-def extract_rls_predicates(rls_expression: str) -> list:
-    """
-    Parse the RLS T-SQL expression and extract WHERE clause predicates.
-    The expression may contain UNION of multiple SELECT statements.
-    """
-    predicates = []
-    statements = rls_expression.split(" UNION ")
-    for stmt in statements:
-        parsed = sqlparse.parse(stmt)[0]
-        where_seen = False
-        where_clause = []
-        for token in parsed.tokens:
-            if where_seen:
-                where_clause.append(str(token).strip())
-            if token.ttype is sqlparse.tokens.Keyword and token.value.upper() == "WHERE":
-                where_seen = True
-        if where_clause:
-            predicates.append(" ".join(where_clause))
-    return predicates
+### Column-level security
 
+For expanded-table entries, `columnConstraints` describes the permitted columns. Enforce each column's `columnEffect` and `columnAction`; don't treat a column name alone as an access grant. Column names are case-sensitive, and `*` represents all columns.
 
-def apply_rls_filter(dataframe, access_entry: dict):
-    """Apply RLS filtering to a dataframe based on the access entry."""
-    if "rows" not in access_entry:
-        return dataframe  # No RLS, return all rows
+If no column constraint applies to a permitted table, no column filtering is needed. When constraints apply, expose only permitted columns. Don't treat an empty or unsupported constraint as unrestricted access.
 
-    predicates = extract_rls_predicates(access_entry["rows"])
-    # Combine predicates with OR (UNION semantic)
-    combined_filter = " OR ".join(f"({p})" for p in predicates)
-    return dataframe.filter(combined_filter)
-```
+Apply RLS while the engine still has the columns needed to evaluate its expressions, then restrict the columns exposed to the user. A column needed internally to evaluate RLS must not become visible merely because the filter uses it.
 
 > [!IMPORTANT]
-> When the `rows` field is absent from an access entry, no RLS applies to that table and all rows should be returned. When the field is present, your engine must filter the data. Returning unfiltered data for a table with RLS is a security violation.
+> If access retrieval, policy interpretation, or enforcement fails, fail the query without returning data. Don't fall back to unfiltered data, including from cached results.
 
-### Column-level security filtering
+## Step 5: Validate caches and detect changes
 
-When CLS is configured on a table, the `principalAccess` response includes a `columns` array that explicitly lists the columns the user is permitted to access. Each column object contains:
+Use the response header `ETag` as an opaque validator for the computed access state. The new response doesn't expose the legacy `identityETag` and `metadataETag` fields. Don't use the new `ETag` as a substitute for either field individually.
 
-| Property | Type | Description |
-| --- | --- | --- |
-| `name` | string | The column name (case-sensitive). |
-| `columnEffect` | string | The effect applied to the column. Currently always `Permit`. |
-| `columnAction` | string[] | The actions permitted on the column. Currently only `Read` is supported. |
+Scope cached access records to the workspace, item, target principal, root path, and table-expansion options. Keep the complete paginated result together rather than treating an individual page as the user's full access.
 
-If the `columns` field is **absent** from an access entry, no CLS applies and all columns in the table are permitted. If the `columns` field is **present**, your engine must return only the listed columns.
+The API accepts quoted `ETag` values in `If-Match` and `If-None-Match` headers. For supported conditional-request behavior, see the [API reference](/rest/api/fabric/core/onelake-data-access-security/get-principal-access-records#request-header). Revalidate access before serving cached data, and refresh the complete access result when the computed state changes. Don't treat an API failure as confirmation that a cached policy is still valid.
 
-```python
-def get_permitted_columns(access_entry: dict) -> list | None:
-    """
-    Return the list of permitted column names for a table.
-    Returns None if no CLS applies (all columns are permitted).
-    """
-    if "columns" not in access_entry:
-        return None  # No CLS, all columns are permitted
+Security changes aren't necessarily visible immediately:
 
-    return [
-        col["name"]
-        for col in access_entry["columns"]
-        if col.get("columnEffect") == "Permit"
-        and "Read" in col.get("columnAction", [])
-    ]
+- OneLake security role changes take approximately 5 minutes to propagate.
+- Microsoft Entra group membership changes take approximately 1 hour to appear in OneLake.
+- Fabric engines can have additional caching layers.
 
-
-def apply_cls_filter(dataframe, access_entry: dict):
-    """Apply CLS filtering to a dataframe based on the access entry."""
-    permitted_columns = get_permitted_columns(access_entry)
-    if permitted_columns is None:
-        return dataframe  # No CLS, return all columns
-
-    # Only keep columns that are in the permitted list
-    return dataframe.select(permitted_columns)
-```
-
-> [!IMPORTANT]
-> When the `columns` field is absent from an access entry, no CLS applies and all columns should be returned. When the field is present, your engine must only return the listed columns. Returning hidden columns is a security violation.
-
-### Handling tables with no access
-
-If a user queries a table that doesn't appear in the `principalAccess` response, your engine must deny access. Don't fall back to returning unfiltered data.
-
-```python
-def query_table(table_path: str, user_access: dict):
-    """Query a table with OneLake security enforcement."""
-    # Find the user's access entry for this table
-    entry = next(
-        (e for e in user_access["value"] if e["path"] == table_path),
-        None
-    )
-
-    if entry is None:
-        raise PermissionError(
-            f"Access denied: user doesn't have permission to access {table_path}"
-        )
-
-    # Read the data from OneLake
-    data = read_table_from_onelake(table_path)
-
-    # Apply column-level security
-    data = apply_cls_filter(data, entry)
-
-    # Apply row-level security
-    data = apply_rls_filter(data, entry)
-
-    return data
-```
-
-## Step 5: Handle caching and change detection
-
-For production-grade integrations, especially engines with multi-user data caches, you need to handle changes to security policies and user group memberships.
-
-### Cache security metadata
-
-Use the `identityETag` and `metadataETag` values from the `principalAccess` response to determine when cached security information is stale:
-
-- **`identityETag`**: Changes when the user's group memberships or identity properties are updated. Cache the user's effective access keyed on `(userId, identityETag)`.
-- **`metadataETag`**: Changes when the OneLake security roles or policies on the item are updated. Cache role definitions keyed on `(artifactId, metadataETag)`.
-
-### Polling for changes
-
-Poll the `principalAccess` API periodically to detect changes. The API should be polled before query execution to ensure nothing has changed, rather than directly serving results from the cache. Use the `If-None-Match` header with the previously received `ETag` to minimize bandwidth:
-
-```python
-headers = {
-    "Authorization": f"Bearer {token}",
-    "Content-Type": "application/json",
-    "If-None-Match": f'"{cached_etag}"'
-}
-
-response = requests.get(url, headers=headers, json=body)
-
-if response.status_code == 304:
-    # Security hasn't changed, use cached data
-    pass
-elif response.status_code == 200:
-    # Security has changed, update cache
-    new_access_data = response.json()
-    update_cache(user_id, new_access_data)
-```
-
-### Latency considerations
-
-- Changes to OneLake security role definitions take approximately **5 minutes** to propagate.
-- Changes to user group memberships in Microsoft Entra ID take approximately **1 hour** to reflect in OneLake.
-- Some Fabric engines have their own caching layer, so might require extra time.
-
-Design your polling interval and cache TTL accordingly. A recommended approach is to poll every 5 minutes for security metadata changes and refresh user-specific access on each query or at a shorter interval.
-
-## Step 6: Handle pagination
-
-The `principalAccess` API supports pagination for items with many tables. When the response includes more entries than `maxResults`, the response contains a `continuationToken`.
-
-```python
-all_entries = []
-continuation_token = None
-
-while True:
-    body = {
-        "aadObjectId": user_object_id,
-        "inputPath": "Tables",
-        "maxResults": 500
-    }
-    if continuation_token:
-        body["continuationToken"] = continuation_token
-
-    response = requests.get(url, headers=headers, json=body)
-    data = response.json()
-    all_entries.extend(data["value"])
-
-    # Check for continuation token in response
-    continuation_token = data.get("continuationToken")
-    if not continuation_token:
-        break
-```
+Account for propagation latency when validating changes. An unchanged `ETag` doesn't remove that latency.
 
 ## Error handling
 
-Handle the following error scenarios in your integration:
+Handle failed requests before processing data or updating a policy cache. The Python example raises errors; a production integration should also report failures through its logging and monitoring.
 
-| HTTP status | Error code | Description | Recommended action |
-| --- | --- | --- | --- |
-| 200 | - | Success. | Process the response. |
-| 404 | ItemNotFound | The workspace or item doesn't exist, or the engine identity doesn't have access. | Verify the workspace ID and artifact ID. Confirm the engine identity has workspace Member access. |
-| 412 | PreconditionFailed | The provided ETag in `If-Match` doesn't match the current resource ETag. | Re-fetch the resource without the `If-Match` header to get the latest ETag. |
-| 429 | - | Rate limit exceeded. | Wait for the duration specified in the `Retry-After` header before retrying. |
+| Error or response | Recommended action |
+| --- | --- |
+| `ItemNotFound` | Verify the workspace and item IDs and the engine identity's access. |
+| `InsufficientPermissions` | Verify the caller's workspace role and the target `principalId`. A viewer or contributor can query only their own access. |
+| `FolderPathNotFound` or `InputPathInvalid` | Check `rootPath`. Only `Tables` and `Files` are accepted; wildcards aren't supported. |
+| `PreconditionFailed` | Refresh access metadata rather than using a stale ETag or stale cached access records. |
+| HTTP 429 | Wait for the number of seconds in `Retry-After` before retrying. Don't return unfiltered data while waiting. |
+| Other request, parsing, or enforcement failures | Fail the query and report the error. Don't authorize access from incomplete or invalid records. |
+
+For the error contract, see [Get Principal Access Records](/rest/api/fabric/core/onelake-data-access-security/get-principal-access-records#responses).
 
 ## Security best practices
 
-Follow these best practices to ensure a secure integration:
+Follow these practices for an authorized engine:
 
-- **Protect the engine identity credentials.** The service principal has elevated access to data in OneLake. Store credentials securely using services like Azure Key Vault.
-- **Don't expose raw data to end users.** Always apply the security filters returned by the `principalAccess` API before returning any data. Skipping enforcement is a security violation.
-- **Validate RLS predicates carefully.** Parse and apply the T-SQL `WHERE` clause predicates accurately. Incorrect parsing can lead to data leakage. If parsing errors or unsure syntax mapping occurs, fail the query with an RLS parsing error rather than showing partial or insecure results to the user.
-- **Handle missing tables as access denied.** If a table isn't present in the API response, the user doesn't have access. Never fall back to unfiltered data, OneLake security always uses deny by default.
-- **Audit access.** Log which users access which tables and what security policies were applied for compliance and troubleshooting.
-- **Poll for security changes.** Use ETags to detect changes and refresh cached policies promptly.
+- **Protect the engine identity credentials.** Store credentials securely, for example in Azure Key Vault.
+- **Keep token audiences separate.** Use a storage token for OneLake data reads and a Fabric API token for access-record requests.
+- **Always specify the target principal.** Omitting `principalId` evaluates the engine's access, not the end user's access.
+- **Enforce every applicable constraint.** Handle deny decisions, RLS, and CLS before returning results.
+- **Deny access by default.** Missing permissions, unsupported policies, and failed requests must not expose data.
+- **Revalidate cached access.** Don't serve stale results after access changes or failed validation.
+- **Audit access.** Log the target user, requested tables, and authorization outcome for troubleshooting and compliance.
 
 ## Limitations
 
-- The `principalAccess` API is in preview and may change based on feedback.
-- Only the `Read` access type and `Permit` effect are supported today.
-- The engine identity must have unrestricted root-level access. If RLS or CLS applies to the engine identity, API calls fail.
-- RLS predicates use T-SQL syntax. Your engine is responsible for parsing and applying the predicates correctly.
-- Security policy changes take approximately 5 minutes to propagate. User group membership changes take approximately 1 hour.
+Get Principal Access Records is in preview. The engine identity still needs unrestricted data access, and your engine must implement policy enforcement. The API returns access metadata; it doesn't filter raw files or query results for you.
+
+This walkthrough uses expanded-table entries. If you request nonexpanded table entries or folder entries, implement their distinct response structures rather than reusing the expanded-table logic.
 
 ## Related content
 
-- [Get authorized access for a principal API reference](./authorized-access-for-principal-reference.md)
+- [Get Principal Access Records API reference](/rest/api/fabric/core/onelake-data-access-security/get-principal-access-records)
+- [Deprecated Get authorized access for a principal API reference](./authorized-access-for-principal-reference.md)
 - [OneLake security integrations overview](./onelake-security-integrations-overview.md)
 - [OneLake security integrations reference](./onelake-security-integrations-reference.md)
 - [How OneLake security controls data access](./data-access-control-model.md)
