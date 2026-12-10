@@ -39,6 +39,7 @@ The following Data Factory item types are supported with outbound access protect
 - Dataflow Gen2 (with CI/CD)
 - Pipelines
 - Copy Jobs
+- dbt Job (preview)
 
 The next section explains how outbound access protection affects several common Data Factory scenarios.
 
@@ -108,6 +109,22 @@ When you allow a gateway, dataflows can connect to any data source accessible th
 | A | VNet/OPDG | VNet V1 | Blocked; only VNet V1 is an exception | Dataflow connects only to sources behind VNet V1 |
 | A | VNet/OPDG | OPDG O1 | Blocked; only OPDG O1 is an exception | Dataflow connects only to sources behind OPDG O1 |
 
+### dbt Job connections (preview)
+
+A dbt Job connects to its adapter target and, if the project is in GitHub, to the repository. Targets in the dbt Job's own workspace don't need a rule.
+
+#### dbt Job connections to Fabric targets
+
+| Source workspace | Destination workspace | Connector Type | Connector Setting | Result |
+|----|----|----|----|----|
+| A | B | Warehouse or Lakehouse | Connector blocked (no exceptions) | Connection to workspace B is blocked |
+| A | B | Warehouse | Connector blocked (only workspace B is allowed) | Connection is allowed only to warehouses in workspace B |
+| A | B | Lakehouse | Connector blocked (only workspace B is allowed) | Connection is allowed only to lakehouses in workspace B |
+
+#### dbt Job connections to external targets and GitHub
+
+For Snowflake, Azure SQL Database, or PostgreSQL, add the server as an endpoint exception to the Snowflake, SQL Server, or PostgreSQL connector. For a dbt project in GitHub, add the repository URL as an endpoint exception to the GitHub - Source control connector. Public and Git-based dbt packages are blocked even if the repository is allowed. Local packages aren't blocked.
+
 ## Considerations and limitations
 
 - Only the following Fabric connectors support workspace level granularity:
@@ -134,6 +151,8 @@ When you allow a gateway, dataflows can connect to any data source accessible th
 - **Pipeline activities**: The Teams activity and Office 365 Outlook activity don't support outbound access protection.
 
 - **Dataflows**: For dataflows, cross-workspace Data Warehouse destinations aren't supported.
+
+- **dbt Job packages:** When outbound access protection is enabled, dbt Job blocks public and Git-based dbt packages. Connection rules don't change this. Local packages aren't blocked.
 
 - **Lakehouses with default semantic models**: Workspace outbound access protection isn't supported for lakehouses with default semantic models. 
 

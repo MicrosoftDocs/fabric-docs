@@ -323,6 +323,8 @@ items:
       href: horizondb/connect-jupyter-notebook.md
     - name: Use the SQL editor
       href: horizondb/query-editor.md
+    - name: Use query templates
+      href: horizondb/query-templates.md
   - name: Federated Analytics
     items:
     - name: Overview

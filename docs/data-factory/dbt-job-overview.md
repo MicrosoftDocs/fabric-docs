@@ -68,6 +68,7 @@ To configure the Fusion engine, see [Configure dbt Fusion 2.0.0 in dbt Job (Prev
 
 - **No build caching**: The service compiles and executes a project fresh from the source. dbt artifacts from previous runs aren't available for recompilation.
 - **Adapter constraints**: Some partner adapters aren't yet supported in Fabric. See [the current supported adapters](#supported-adapters-and-runtime).
+- **Outbound access protection:** When workspace outbound access protection is enabled, connections to other workspaces and to external data sources need connection rules, and dbt Job blocks public and Git-based dbt packages. See [dbt Job connections](../security/workspace-outbound-access-protection-data-factory.md#dbt-job-connections-preview).
 - **Large project import**: You can't currently import dbt projects with more than 5,000 files. For larger projects, connect the project from GitHub to the dbt job for execution, or split it into smaller projects.
 - **GitHub project location**: When you run a dbt project from a GitHub repository, you must place the `dbt_project.yml` file in the root directory of the repository.
 - **GitHub authentication**: Connecting a dbt project from a GitHub repository currently supports authentication by using a classic personal access token (PAT) only.
