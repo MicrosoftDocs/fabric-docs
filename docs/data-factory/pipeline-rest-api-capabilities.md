@@ -160,7 +160,7 @@ After you've built your JSON, use your favorite base64 encoding tool, script, or
     "parts": [ 
       { 
         "path": "pipeline-content.json", 
-        "payload": "<Your Base64 encoded JSON payload>"
+        "payload": "<Your Base64 encoded JSON payload>",
         "payloadType": "InlineBase64" 
       } 
     ] 
@@ -232,7 +232,7 @@ Returns the pipeline item definition.
         "parts": [
             {
                 "path": "pipeline-content.json",
-                "payload": "<Base64 encoded payload>"
+                "payload": "<Base64 encoded payload>",
                 "payloadType": "InlineBase64"
             },
             {
