@@ -135,7 +135,7 @@ Review the application identity and **all** permissions shown in the consent pro
 
 An authorized administrator can grant consent without signing in to ChatGPT:
 
-1. Replace `{your-tenant-id}` with the ID of the tenant whose users will connect, and then open this URL:
+1. Replace `{your-tenant-id}` with the ID of the tenant whose users connect, and then open this URL:
 
    ```text
    https://login.microsoftonline.com/{your-tenant-id}/adminconsent?client_id=e0476654-c1d5-430b-ab80-70cbd947616a
@@ -184,8 +184,8 @@ Other scenarios include writing an executive report with charts, assessing wheth
 
 | Symptom | What to do |
 | --- | --- |
-| **Admin approval required** appears during sign-in. | Ask an Entra administrator to [review and approve the correct application](#grant-microsoft-entra-admin-consent). The published plugin and a custom MCP server can use different client IDs. |
-| Sign-in is blocked after consent. | Ask your administrator to check enterprise application assignments, Conditional Access requirements, and Entra sign-in logs for the account and tenant. |
+| **Admin approval required** appears during sign-in. | Ask a Microsoft Entra administrator to [review and approve the correct application](#grant-microsoft-entra-admin-consent). The published plugin and a custom MCP server can use different client IDs. |
+| Sign-in is blocked after consent. | Ask your administrator to check enterprise application assignments, Conditional Access requirements, and Microsoft Entra sign-in logs for the account and tenant. |
 | The connection stops working after it was connected. | Disconnect and reconnect Microsoft Fabric IQ, and then complete sign-in again. |
 | The Microsoft sign-in flow doesn't start. | For a custom server, verify the endpoint, application ID, redirect URI, client secret, and OAuth selection. |
 | Fabric IQ tools don't appear. | Reconnect Microsoft Fabric IQ and confirm that it is enabled in the conversation. |
