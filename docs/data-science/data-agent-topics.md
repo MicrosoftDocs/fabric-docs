@@ -1,5 +1,5 @@
 ---
-title: Use topics in a Fabric data agent (preview)
+title: Use topics in a Fabric data agent
 description: Learn how to use topics to provide large, topic-based instructions for NL2SQL in a Fabric data agent.
 ms.author: midesa
 author: midesa
@@ -9,14 +9,11 @@ ms.date: 08/31/2026
 ai-usage: ai-assisted
 ---
 
-# Use topics in a Fabric data agent (preview)
+# Use topics in a Fabric data agent
 
 By using topics, you can provide large, topic-based instructions that help a Fabric data agent generate SQL. Instead of sending all topic content with every question, the data agent searches the content and provides the NL2SQL tool with only the parts that are relevant to the question.
 
-Use topics when you have a large set of guidance that you can organize by subject. For example, you can create sections for sales, inventory, and customer retention, and then provide the business definitions and query guidance that apply to each subject.
-
-> [!NOTE]
-> Topics are in preview and are available only for SQL data sources on the [preview runtime](data-agent-runtime.md#preview-runtime).
+Use topics when you have a large set of guidance that you can organize by subject. For example, you can create separate topics for sales, inventory, and customer retention, and then provide the business definitions and query guidance that apply to each subject.
 
 ## Topics and data source instructions
 
@@ -33,43 +30,89 @@ You can use topics and data source instructions together. When a question requir
 
 ## Add topic-based instructions
 
-You can add up to 1 million characters of topic content to each supported SQL data source.
+You can add multiple topics to each supported SQL data source by writing instructions in the editor or importing Markdown (`.md`) files. Each data source supports up to 1 million characters of topic content.
 
 1. Open your Fabric data agent, and select a SQL data source.
 1. In the data source configuration, open **Data source topics**.
-1. Enter your topic-based instructions. Use Markdown headings to organize the content into distinct subjects.
+1. Write your topic-based instructions in the editor, or select **Insert from file** to import instructions from a Markdown (`.md`) file. Use Markdown headings to organize the content within each topic.
+1. Repeat for any additional topics you want to add to the data source.
 1. Save the data agent configuration.
 1. Test questions that map to individual topics and questions that require more than one topic.
 
-   :::image type="content" source="media/data-agent-topics/data-agent-topics.png" alt-text="Screenshot of the Data source topics editor showing Markdown topic instructions and an outline." lightbox="media/data-agent-topics/data-agent-topics.png":::
+   :::image type="content" source="media/data-agent-topics/data-agent-topics.png" alt-text="Screenshot of multiple data source topics and the editor showing Markdown instructions, Insert from file, and an outline." lightbox="media/data-agent-topics/data-agent-topics.png":::
 
 ## Structure topic content
 
-Use descriptive Markdown headings so the data agent can find the correct section for a question. Keep all guidance for a subject under the corresponding heading.
+Keep each topic focused on one subject, and use descriptive Markdown headings to organize its guidance. Include the definitions, organization-specific business logic, table relationships, and mappings the agent needs to answer variations of questions about that subject.
+
+The following example brings retention guidance together in one topic. The table names, business rules, and region mappings are illustrative. Replace them with your organization's definitions and schema.
 
 ```md
-## Customer retention
+# Customer retention
 
-Use the CustomerSubscription table for retention questions.
+## Description
 
-### Retained customers
+Use this topic for questions about retained customers, customer churn,
+renewals, and retention comparisons across regions.
 
-A customer is retained when IsActive is 1 and RenewalDate is after the reporting date.
+---
 
-### Churn rate
+## Tables and relationships
 
-Calculate churn rate as the number of subscriptions canceled during the period divided by the number of active subscriptions at the start of the period.
+- CustomerSubscription has one row per subscription, with CustomerId,
+  StartDate, CancellationDate, and PlanType.
+- Customer has one row per CustomerId, with CountryCode.
+- Join CustomerSubscription.CustomerId to Customer.CustomerId.
+- Count distinct CustomerId values, not subscriptions.
 
-## Inventory
+## Organization-specific business rules
 
-Use the InventorySnapshot table for current inventory questions.
+- Include only subscriptions where PlanType is 'Paid'. Exclude trials
+  and internal accounts, which use other PlanType values.
+- A subscription is active on a reporting date when StartDate is on or
+  before that date and CancellationDate is null or after that date.
+  CancellationDate is the effective cancellation date, not the request date.
+- A customer is active if they have at least one active paid subscription.
+- A customer who cancels one subscription but keeps another isn't churned.
 
-### Low-stock products
+## Reporting period and calculations
 
-A product is low in stock when QuantityOnHand is less than ReorderPoint.
+- Use the requested reporting start and end dates. If no period is given,
+  use the first and last dates of the last completed calendar month.
+- The starting cohort is customers active on the reporting start date.
+- Retained customers are members of that cohort who are also active on
+  the reporting end date.
+- Churned customers are members of that cohort who aren't active on
+  the reporting end date.
+- Retention rate = retained customers / starting cohort customers * 100.
+- Churn rate = churned customers / starting cohort customers * 100.
+- Return a null rate when the starting cohort is empty.
+- Exclude customers acquired after the start date from both rates.
+- These are customer-count metrics, not revenue retention metrics.
+
+## Region mappings
+
+- Use Customer.CountryCode, not billing currency, to assign regions.
+- Map US and CA to North America.
+- Map DE, FR, and GB to Europe.
+- Map AU, IN, and JP to Asia Pacific.
+- Group all other or missing country codes under Other or unknown.
+- Treat "NA" as North America, "EU" as Europe, and "APAC" as Asia Pacific.
+- Use the same region mapping for the starting cohort and retained counts.
+
+## Question variations
+
+- For "How many customers stayed?", return the retained customer count.
+- For "What percentage left?", return the churn rate.
+- For "Compare retention in EU and NA", calculate each region's rate
+  using its own starting cohort, not the global starting cohort.
+- For "Show monthly retention trends", calculate a separate starting
+  cohort and retention rate for each month.
+- For renewal or revenue retention questions, ask for the relevant
+  definition rather than substituting the customer retention rate.
 ```
 
-When a user asks about churn, the data agent can retrieve the customer retention guidance without sending the unrelated inventory guidance to NL2SQL.
+This structure keeps retention definitions and regional rules in the same topic, so the agent can retrieve the relevant guidance for different retention questions without including unrelated subjects.
 
 ## Review retrieved topics in run steps
 
@@ -88,7 +131,7 @@ After you test a question, review the **Open Data Source Topic** run step to see
 
 ## Related content
 
-- [Configure your data agent](data-agent-configurations.md)
+- [Data agent context](data-agent-context.md)
 - [Add and configure data sources in a Fabric data agent](data-agent-add-datasources.md)
 - [Fabric data agent runtime](data-agent-runtime.md)
 - [SQL sources in a Fabric data agent](data-agent-sql-sources.md)

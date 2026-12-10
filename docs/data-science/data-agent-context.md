@@ -1,21 +1,33 @@
 ---
-title: Data agent configurations
-description: Overview of the various configurations for the data agent.
-ms.author: deevij
-author: der5
+title: Data agent context
+description: Learn what context you can provide to Fabric data agents, including schema selection, instructions, descriptions, example queries, and topics.
+ms.author: midesa
+author: midesa
 ms.reviewer: midesa
 ms.topic: concept-article
-ms.date: 08/31/2026
+ms.date: 11/12/2026
 ai-usage: ai-assisted
 ---
 
-# Configure your data agent
+# Data agent context
 
-A data agent lets users interact with data through natural language. To improve the accuracy of results, add business context that shapes how the agent interprets questions and builds queries. This context helps you create customized solutions that reflect your organization's processes, scenarios, and business logic, so the insights the agent generates are both accurate and contextually relevant.
+A data agent uses context to interpret natural-language questions, select data sources, and generate queries. You can provide context through schema selection, instructions, descriptions, example queries, and topics. Use these inputs to explain your organization's terminology, business logic, and reporting rules so the agent can produce more accurate and relevant answers.
 
-This article describes the configurations you can use to enhance your data agent.
+Provide agent-level context for guidance that applies across data sources, and data source-level context for guidance specific to one source. This article describes each type of context and how the agent uses it.
 
-## Data agent schema selection
+## How to provide context
+
+You can provide context in three ways:
+
+- **Supply context manually.** Import supported files, copy and paste existing content, or use the inline editors in the data agent to write and edit context.
+- **Use Build agent with AI.** Describe what you want the agent to answer, explore your data with the assistant, and review its suggested context updates before applying them. For details, see [Build agent with AI](data-agent-creator-agent-overview.md).
+- **Use the context authoring Fabric skill.** Author context from a supported AI coding tool, such as a CLI, Visual Studio Code, or GitHub, by using the context authoring skill in [skills-for-fabric](https://github.com/microsoft/skills-for-fabric).
+
+## Types of context
+
+Use the following context types to guide how the data agent interprets questions, selects data sources, and generates queries.
+
+### Data agent schema selection
 
 Schema selection controls which objects in a data source the data agent can use to answer questions. The selected schema provides context for query generation and limits generated queries to approved objects.
 
@@ -32,7 +44,7 @@ Select only the objects that the data agent needs to answer its intended questio
 
 :::image type="content" source="./media/how-to-create-data-agent/data-agent-table-selection-and-search.gif" alt-text="Screenshot showing how to search, select a single table, and select multiple elements at once." lightbox="./media/how-to-create-data-agent/data-agent-table-selection-and-search.gif":::
 
-## Data agent instructions
+### Data agent instructions
 
 Data agent instructions guide the agent in generating accurate and relevant responses to user questions. These instructions can specify which data sources to prioritize, outline how to handle certain types of queries, and provide helpful terminology or context for interpreting user intent.
 
@@ -56,75 +68,81 @@ Use this recommended format to write effective agent-level instructions:
 // Set expectations for how the agent should format or present answers.
 // Example: "Present results as a short summary followed by a table of the supporting data."
 
-## Handling common topics
-// Provide special handling rules or context for frequently asked topics.
-// Example: "When asked about customers, use the 'ChurnModelScoring' Lakehouse to get customer details. Then, list any open support tickets"
 
 ```
 
 :::image type="content" source="media/how-to-create-data-agent/configuration-agent-instructions.png" alt-text="Screenshot of adding data agent level instructions to the data agent" lightbox="media/how-to-create-data-agent/configuration-agent-instructions.png":::
 
-## Data source instructions
+### Data source instructions
 
-Data source instructions are applied when the agent routes a question to a specific data source. These instructions provide the context needed to construct precise queries—whether in SQL, DAX, or KQL—so the agent can retrieve accurate information.
+The agent uses data source instructions when it routes a question to a specific data source. These instructions give the agent the context it needs to create precise queries in SQL, DAX, or KQL, so it can retrieve accurate information.
 
-This section should include data source–specific guidance, such as relevant tables, columns, relationships, and any query logic required to answer common or complex questions. The more context provided, the more effectively the agent can generate accurate and meaningful queries.
+Include general knowledge and requirements that the agent needs every time it queries this data source, such as data freshness, datetime handling, and important table relationships. Put topic-specific business definitions and query guidance in topics instead, and use schema object descriptions to explain individual tables and columns.
 
-Use the following template as a starting point:
+Use the following example as a starting point, and replace the details with requirements for your data source:
 
 ```md
 ## General knowledge
-// Share general background information the agent should consider when querying this data source.
+- Data is refreshed daily at 06:00 UTC. Don't describe results as real-time.
 
-## Table descriptions
-// Describe key tables and important columns within those tables.
+## Table relationships
+- Join tables by both TenantId and the record key. Record keys aren't unique
+  across tenants.
+- Orders.CustomerId references Customers.CustomerId within the same TenantId.
 
-## When asked about
-// Provide query-specific logic or table preferences for certain topics. 
-// Example: "When asked about shoe sales, always use the SalesProduct table."
+## Datetime requirements
+- Timestamp columns store UTC values unless noted otherwise.
+- Orders.OrderCreatedTime stores Pacific Standard Time (PST, UTC-08:00)
+  year-round, without daylight saving adjustments. Convert date boundaries
+  to PST before filtering this column.
 
+## Fiscal year
+- The fiscal year starts on July 1 and ends on June 30.
+- Fiscal years are named for the year they end. For example, FY2027 runs
+  from July 1, 2026, through June 30, 2027.
 ```
 
 :::image type="content" source="media/how-to-create-data-agent/configuration-data-source-instructions.png" alt-text="Screenshot of adding data source level instructions to the data agent" lightbox="media/how-to-create-data-agent/configuration-data-source-instructions.png":::
 
-## Data source description
+### Data source description
 
-Data source descriptions help creators provide high-level context about each data source so the data agent can intelligently route questions. A description should summarize what the data source contains, the types of questions it can answer, and any business-specific nuances that help distinguish it from other sources. The agent uses this information during its reasoning process to determine which source is the most relevant to a user's query.
+Data source descriptions provide high-level context that helps the data agent route questions. Summarize what the data source contains, the types of questions it can answer, and any business-specific nuances that distinguish it from other sources. The agent uses this information during its reasoning process to determine which source is the most relevant to a user's query.
 
 :::image type="content" source="media/how-to-create-data-agent/configuration-data-source-description.png" alt-text="Screenshot of adding data source descriptions to the data agent." lightbox="media/how-to-create-data-agent/configuration-data-source-description.png":::
 
 > [!NOTE]
 > The data agent also considers metadata such as the description, schema, and example queries to determine which data source to use when answering a particular question.
 
-## Data source example queries
+### Data source example queries
 
-Example queries, also known as few-shot examples, are used by data agent tools to improve the quality of generated queries. They allow creators to pass example query logic that the agent can reference when forming a response. When a data source is used, the corresponding tool automatically looks up the most relevant example queries for the user's question and passes the top three to the data agent tool. These examples are incorporated into the generation process, helping the agent produce more accurate and contextually appropriate query results.
+Example queries, also known as few-shot examples, provide concrete query patterns as context. Use them to demonstrate the tables, joins, filters, and calculations the agent should reference when generating queries.
+
+Example queries can be:
+
+- **Static queries.** Pair a sample question with a complete query to demonstrate the expected tables, joins, filters, and calculations. Static queries are available on the standard and preview runtimes.
+- **Query templates (preview).** Provide reusable query patterns for related questions with varying inputs, such as a region or reporting period. Templates help provide faster, more consistent answers and are available only on the [preview runtime](data-agent-runtime.md#preview-runtime).
+
+For details, see [Example queries](data-agent-example-queries.md).
 
 :::image type="content" source="media/how-to-create-data-agent/data-agent-adding-examples-sql.png" alt-text="Screenshot of adding example queries to the data agent" lightbox="media/how-to-create-data-agent/data-agent-adding-examples-sql.png":::
 
-## Schema object descriptions (Preview)
+### Schema object descriptions
 
 For SQL data sources, schema object descriptions provide business context for tables, columns, and other elements in a data source schema. The data agent uses these descriptions to interpret large or ambiguous schemas and understand what each element represents, which helps it generate more accurate queries.
 
-> [!NOTE]
-> Schema object descriptions are available only when your data agent uses the [preview runtime](data-agent-runtime.md#preview-runtime).
-
 :::image type="content" source="media/how-to-create-data-agent/data-agent-schema-object-descriptions.png" alt-text="Screenshot of editing a table description in the Schema object descriptions pane of a data agent." lightbox="media/how-to-create-data-agent/data-agent-schema-object-descriptions.png":::
 
-To learn how to add and manage descriptions, see [Add schema object descriptions (Preview)](data-agent-schema-object-descriptions.md).
+To learn how to add and manage descriptions, see [Add schema object descriptions](data-agent-schema-object-descriptions.md).
 
-## Topics (Preview)
+### Topics
 
 Topics provide large, topic-based instructions to NL2SQL. The data agent searches the instructions for content relevant to a user's question and sends only the matching sections to the NL2SQL tool.
 
 Use topics when your instructions are large, can be organized by subject, and apply only when a question relates to that subject. Use data source instructions instead for context and rules that you must send whenever the agent queries the data source.
 
-> [!NOTE]
-> Topics are available only for SQL data sources when your data agent uses the [preview runtime](data-agent-runtime.md#preview-runtime).
-
 :::image type="content" source="media/data-agent-topics/data-agent-topics.png" alt-text="Screenshot of the Data source topics editor showing Markdown topic instructions and an outline." lightbox="media/data-agent-topics/data-agent-topics.png":::
 
-To learn how to organize and add topic-based instructions, see [Use topics in a Fabric data agent (preview)](data-agent-topics.md).
+To learn how to organize and add topic-based instructions, see [Use topics in a Fabric data agent](data-agent-topics.md).
 
 ## Next steps
 

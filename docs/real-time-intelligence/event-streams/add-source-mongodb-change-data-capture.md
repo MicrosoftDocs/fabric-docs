@@ -4,7 +4,7 @@ description: Learn how to add MongoDB CDC source to an eventstream.
 ms.reviewer: xujiang2
 ms.topic: how-to
 ms.custom: sfi-image-nochange
-ms.date: 12/07/2026
+ms.date: 12/10/2026
 ms.search.form: Source and Destination
 author: xujxu
 ms.author: xujiang2

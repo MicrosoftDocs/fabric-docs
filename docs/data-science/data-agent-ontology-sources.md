@@ -70,7 +70,7 @@ Example queries pair a natural-language question with the expected source-native
 
 Add examples that represent questions users are likely to ask and verify that each query returns the expected result. The data agent retrieves relevant examples when it generates a query for the underlying source.
 
-Support for data source instructions, data source descriptions, and example queries depends on the underlying source type. For configuration support by data source, see [Add and configure data sources in a Fabric data agent](data-agent-add-datasources.md). For general guidance, see [Configure your data agent](data-agent-configurations.md).
+Support for data source instructions, data source descriptions, and example queries depends on the underlying source type. For configuration support by data source, see [Add and configure data sources in a Fabric data agent](data-agent-add-datasources.md). For general guidance, see [Data agent context](data-agent-context.md).
 
 ## Debug a response
 

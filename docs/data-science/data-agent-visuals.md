@@ -21,9 +21,9 @@ The Fabric data agent can return interactive visual responses, such as charts an
 ## How to generate visuals
 
 The Fabric data agent can generate a visualization as part of its response in the following scenarios:
-- The user explicitly requests a visual (for example, "create a bar chart of sales by region")
-- The user implicitly requests a visual (for example, "show me sales by region")
-- The agent infers the user would benefit from a visual based on the data or query (for example, "what are the sales trends over the past year?")
+- You explicitly request a visual (for example, "create a bar chart of sales by region").
+- You implicitly request a visual (for example, "show me sales by region").
+- The agent infers you would benefit from a visual based on the data or query (for example, "what are the sales trends over the past year?").
 
 ### Example questions to generate visuals
 
@@ -37,7 +37,7 @@ The agent determines the most appropriate chart type based on your question and 
 :::image type="content" source="media/data-agent-visuals/data-agent-visual.png" lightbox="media/data-agent-visuals/data-agent-visual.png" alt-text="Screenshot of a Data Agent chat interface. The user prompt reads 'Show revenue and profit by customer segment.' The agent provides a text response along with a multi-column bar chart.":::
 
 > [!TIP]
-> Hover over the chart to view tooltips with additional information.
+> Hover over the chart to view tooltips with more information.
 
 ## Supported data sources
 
@@ -57,26 +57,26 @@ The following visual types are currently supported:
    - Stacked area chart
 
 ## Customization
-Use agent instructions to guide the agent's use of visuals. For example, you can instruct the agent to always include a visual for certain types of questions, or to prefer specific chart types for certain data patterns. For more information, see [Data agent instructions](data-agent-configurations.md#data-agent-instructions).
+Use agent instructions to guide the agent's use of visuals. For example, you can instruct the agent to always include a visual for certain types of questions, or to prefer specific chart types for certain data patterns. For more information, see [Data agent instructions](data-agent-context.md#data-agent-instructions).
 
 The colors, font sizes, title, and labels are preset and currently can't be customized.
 
 > [!TIP]
-> Visuals are enabled by default. To avoid generating visuals or specify the behavior, use agent instructions to instruct the agent to avoid using visuals. For more information, see [Data agent instructions](data-agent-configurations.md#data-agent-instructions).
+> Visuals are enabled by default. To avoid generating visuals or specify the behavior, use agent instructions to instruct the agent to avoid using visuals. For more information, see [Data agent instructions](data-agent-context.md#data-agent-instructions).
 
 ## Limitations
 
-- The quality and type of visualization depends on the nature of the data returned by the underlying query.
-- Visuals currently support up to 200 rows of data. When a query returns more than 200 rows, only the first 200 are charted, so the visualization represents a truncated result set.
+- The quality and type of visualization depend on the nature of the data returned by the underlying query.
+- Visuals currently support up to 200 rows of data. When a query returns more than 200 rows, only the first 200 rows are charted, so the visualization represents a truncated result set.
 - Chart types are limited to the [Supported visual types](#supported-visual-types).
 - The colors, font sizes, title, and labels are preset and currently can't be customized.
-- These visuals are currently only supported in the data agent experience in Fabric and not in other clients like SDK, M365 Copilot, Teams, or Foundry. This limitation applies to the *rendered* chart image. The underlying visualization specification (chart type, axes, and aggregated data) is emitted in the assistant run's steps, so a client can reconstruct the chart from that specification.
+- These visuals are currently supported only in the data agent experience in Fabric and not in other clients like SDK, M365 Copilot, Teams, or Foundry. This limitation applies to the *rendered* chart image. The underlying visualization specification (chart type, axes, and aggregated data) is emitted in the assistant run's steps, so a client can reconstruct the chart from that specification.
     - When you consume a Fabric data agent through Microsoft 365 Copilot, you can use code interpreter to generate visualizations from the results returned by the data agent.
 
 ## Related content
 
 - [Data agent concepts](concept-data-agent.md)
-- [Data agent configurations](data-agent-configurations.md)
+- [Data agent context](data-agent-context.md)
 - [Consume a data agent from Microsoft 365 Copilot](data-agent-microsoft-365-copilot.md)
 - [How to create a Fabric data agent](how-to-create-data-agent.md)
 - [Best practices for improving data agent query generation](data-agent-configuration-best-practices.md)
