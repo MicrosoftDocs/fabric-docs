@@ -83,22 +83,6 @@ For more information about columns to include in your semantic model tables, see
 
 For information about enforcing data-access rules with object-level security (OLS) and row-level security (RLS), see [Integrate Direct Lake security](direct-lake-security-integration.md).
 
-### Add a calculated column
-
-You can add a DAX calculated column to a Direct Lake on OneLake table without changing the source Delta table or switching storage modes. Direct Lake on SQL doesn't support calculated columns.
-
-1. Open the OneLake semantic model in [web modeling](direct-lake-web-modeling.md#edit-a-semantic-model-in-direct-lake-mode) and switch to **Editing** mode, or [live edit it in Power BI Desktop](direct-lake-power-bi-desktop.md#live-edit-a-semantic-model-with-direct-lake).
-1. Select the Direct Lake table, then select **New column**.
-1. Enter a DAX expression in the formula bar and press **Enter**. For example, if your `Store` table has `City` and `State` columns, combine them into a single label:
-
-   ```dax
-   Store location = 'Store'[City] & ", " & 'Store'[State]
-   ```
-
-   Use `Store location` in a report slicer to filter by city and state together.
-
-Direct Lake on OneLake supports only **User Context** for the [Expression Context](/power-bi/transform-model/desktop-calculated-columns#expression-context) property. If you need a relationship key, create it in the source Delta table instead of using a calculated column. Also consider storing frequently used values in the Delta table if they're expensive to calculate and don't depend on the viewer.
-
 ## Direct Lake model metadata
 
 When you connect to a Direct Lake semantic model with the XMLA endpoint, the metadata looks like that of any other model. However, Direct Lake models show the following differences:
