@@ -3,7 +3,7 @@ title: Pricing for Fabric apps on capacity
 description: Understand pricing and capacity usage for Fabric Apps.
 ms.topic: concept-article
 ms.reviewer: mksuni
-ms.date: 11/20/2026
+ms.date: 12/10/2026
 ai-usage: ai-assisted
 ---
 
@@ -44,7 +44,7 @@ A Fabric app uses the following services:
 - [Telemetry](#telemetry)
 
 > [!IMPORTANT]
-> Site hosting (static hosting) and telemetry meters start billing on **January 1, 2027**. Until then, these meters have no additional charge. Existing charges for the other services continue to apply.
+> Telemetry meters start billing on **January 1, 2027**. Site hosting (static hosting) meters start billing on **February 1, 2027**. Until each start date, the corresponding meters have no additional charge. Existing charges for the other services continue to apply.
 
 ### SQL Database
 
@@ -101,8 +101,8 @@ OneLake storage and the read/write operations to serve content consume CUs.
 
 | Operation | What it covers | Billing meter | Type |
 | --- | --- | --- | --- |
-| **Requests** | Requests for your app's static content | Site hosting requests | Interactive |
-| **Data transfer** | Volume of static content served to users, measured in GB | Site hosting data transfer | Interactive |
+| **Requests** | Requests for your app's static content | Fabric App site hosting requests | Interactive |
+| **Data transfer** | Volume of static content served to users, measured in GB | Fabric App site hosting delivery | Interactive |
 
 These meters are separate from [OneLake storage and operations](#onelake-storage-static-content).
 
@@ -112,7 +112,7 @@ These meters are separate from [OneLake storage and operations](#onelake-storage
 
 | Operation | What it covers | Billing meter | Type |
 | --- | --- | --- | --- |
-| **Telemetry ingestion** | Volume of telemetry data ingested, measured in GB | Telemetry ingestion | Interactive |
+| **Telemetry ingestion** | Volume of telemetry data ingested, measured in GB | Fabric App telemetry Capacity Usage CU | Interactive |
 
 Telemetry queries have no additional charge. This meter doesn't apply to the built-in App Metrics charts.
 
