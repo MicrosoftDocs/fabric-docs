@@ -62,7 +62,7 @@ Open [Microsoft Fabric IQ in ChatGPT](https://chatgpt.com/plugins/plugin_asdk_ap
 
    :::image type="content" source="media/openai-chatgpt/open-fabric-iq-plugin.png" alt-text="Screenshot of the Microsoft Fabric IQ plugin page in ChatGPT with the Try in Chat option." lightbox="media/openai-chatgpt/open-fabric-iq-plugin.png":::
 
-1. Sign in with your Microsoft Entra work or school account when prompted.
+1. Sign in with your Microsoft Entra work or school account when prompted. If you see **Admin approval required**, see [Grant Microsoft Entra admin consent](#grant-microsoft-entra-admin-consent).
 1. Review and accept the requested delegated permissions if prompted.
 
 The published plugin includes the Fabric IQ skill, MCP connection configuration, and preregistered OAuth client configuration. You don't need to manually enter the MCP server URL or register an application for the native directory experience.
@@ -104,10 +104,40 @@ Each user completes these steps:
 
 1. Select **OAuth**, and then enter the application (client) ID and client secret from the Microsoft Entra application.
 1. Select **Connect**.
-1. Sign in with your Microsoft Entra work or school account.
+1. Sign in with your Microsoft Entra work or school account. If you see **Admin approval required**, see [Grant Microsoft Entra admin consent](#grant-microsoft-entra-admin-consent).
 1. Enable Microsoft Fabric IQ in a new conversation.
 
 On ChatGPT Business and Enterprise workspaces, an administrator might need to enable custom MCP servers or developer mode before members can add the connection.
+
+## Verify the connection
+
+Ask a question about a report or semantic model that you can access. If multiple sources might contain the requested data, include the report or semantic model name. For example:
+
+```text
+What was the scrap rate per plant in the last 30 days? Compare weekly trends for all plants for the last year.
+```
+
+A successful result verifies:
+
+- Microsoft Entra authentication.
+- Fabric IQ tool discovery and execution.
+- The signed-in user's access to the report or semantic model.
+
+ChatGPT can combine Fabric IQ tools to inspect the report and semantic model, generate a DAX query, execute it, and explain the returned result.
+
+:::image type="content" source="media/openai-chatgpt/manufacturing-analysis.png" alt-text="Screenshot of a Fabric IQ response in ChatGPT showing scrap rates by plant and a weekly trend chart." lightbox="media/openai-chatgpt/manufacturing-analysis.png":::
+
+### Explore advanced scenarios
+
+After Fabric IQ returns grounded data, ask ChatGPT to analyze or present the results for your audience. For example:
+
+```text
+Build an interactive dashboard to analyze performance by various attributes, with the goal of identifying trends, health, and opportunities to improve.
+```
+
+:::image type="content" source="media/openai-chatgpt/interactive-manufacturing-dashboard.png" alt-text="Screenshot of an interactive plant health dashboard that ChatGPT created from manufacturing data returned through Fabric IQ." lightbox="media/openai-chatgpt/interactive-manufacturing-dashboard.png":::
+
+Other scenarios include writing an executive report with charts, assessing whether manufacturing plants meet Six Sigma standards, identifying line-level quality opportunities, and proposing an improvement strategy. Verify important findings against the cited Power BI content before you share or act on them.
 
 ## Grant Microsoft Entra admin consent
 
@@ -149,36 +179,6 @@ If the enterprise application already exists in your tenant, you can instead ope
 Tenant-wide consent lets users sign in through the application; it doesn't grant access to Power BI reports, semantic models, or data beyond each user's existing permissions. Administrators can require [user assignment](/entra/identity/enterprise-apps/assign-user-or-group-access-portal) on the enterprise application to restrict who can sign in. Because this is a shared `ChatGPT` application, review the effect on other integrations before changing its assignments.
 
 For a **custom MCP server**, use the client ID of the application your organization registered, **not** the published plugin's ID. If consent is required, grant it for that application by using the same Entra process.
-
-## Verify the connection
-
-Ask a question about a report or semantic model that you can access. If multiple sources might contain the requested data, include the report or semantic model name. For example:
-
-```text
-What was the scrap rate per plant in the last 30 days? Compare weekly trends for all plants for the last year.
-```
-
-A successful result verifies:
-
-- Microsoft Entra authentication.
-- Fabric IQ tool discovery and execution.
-- The signed-in user's access to the report or semantic model.
-
-ChatGPT can combine Fabric IQ tools to inspect the report and semantic model, generate a DAX query, execute it, and explain the returned result.
-
-:::image type="content" source="media/openai-chatgpt/manufacturing-analysis.png" alt-text="Screenshot of a Fabric IQ response in ChatGPT showing scrap rates by plant and a weekly trend chart." lightbox="media/openai-chatgpt/manufacturing-analysis.png":::
-
-### Explore advanced scenarios
-
-After Fabric IQ returns grounded data, ask ChatGPT to analyze or present the results for your audience. For example:
-
-```text
-Build an interactive dashboard to analyze performance by various attributes, with the goal of identifying trends, health, and opportunities to improve.
-```
-
-:::image type="content" source="media/openai-chatgpt/interactive-manufacturing-dashboard.png" alt-text="Screenshot of an interactive plant health dashboard that ChatGPT created from manufacturing data returned through Fabric IQ." lightbox="media/openai-chatgpt/interactive-manufacturing-dashboard.png":::
-
-Other scenarios include writing an executive report with charts, assessing whether manufacturing plants meet Six Sigma standards, identifying line-level quality opportunities, and proposing an improvement strategy. Verify important findings against the cited Power BI content before you share or act on them.
 
 ## Troubleshoot the connection
 
