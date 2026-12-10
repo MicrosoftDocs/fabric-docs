@@ -25,7 +25,7 @@ To learn which regions support planning, see [Region availability for planning](
 > [!NOTE]
 > Planning in Fabric IQ is now available worldwide as part of the Microsoft Fabric SKU.
 >
-> Track and bill usage with newly introduced billing meters, now available in your billing setup. Review [user sessions](./resources/user-sessions-planning.md) to see how usage is tracked, and see [billing](./resources/billing-fabric-plan.md)to manage your meter settings
+> Track and bill usage with newly introduced billing meters, now available in your billing setup. Review [user sessions](./resources/user-sessions-planning.md) to see how usage is tracked, and see [billing](./resources/billing-fabric-plan.md) to understand consumption rates and billing reports.
 >
 > To learn about planning limitations, see [known limitations](overview-limitations.md).
 
