@@ -4,7 +4,7 @@ description: "Learn about how to develop Direct Lake semantic models."
 author: kgremban
 ms.author: kgremban
 ms.reviewer: monicacl
-ms.date: 09/02/2026
+ms.date: 11/25/2026
 ms.topic: concept-article
 ms.custom: fabric-cat
 ai-usage: ai-assisted
@@ -24,7 +24,8 @@ Use **Direct Lake on OneLake** when...
 * You use one or more Fabric items whose OneLake storage resolves to valid Delta tables, either natively or through shortcuts.
 * You need composite modeling with Import or DirectQuery tables.
 * You want to use [OneLake security](../onelake/security/get-started-onelake-security.md).
-* You need modeling features like calculated columns or calculated tables that reference Direct Lake tables (preview).
+* You need calculated columns on Direct Lake tables.
+* You need calculated tables that reference Direct Lake tables (preview).
 * You want consistent Direct Lake behavior without DirectQuery fallback (`DirectLakeOnly` mode). 
 
 Use **Direct Lake on SQL** when...
@@ -81,6 +82,22 @@ Tables should include columns for filtering, grouping, sorting, and summarizing,
 For more information about columns to include in your semantic model tables, see [Understand Direct Lake query performance](direct-lake-understand-storage.md).
 
 For information about enforcing data-access rules with object-level security (OLS) and row-level security (RLS), see [Integrate Direct Lake security](direct-lake-security-integration.md).
+
+### Add a calculated column
+
+You can add a DAX calculated column to a Direct Lake on OneLake table without changing the source Delta table or switching storage modes. Direct Lake on SQL doesn't support calculated columns.
+
+1. Open the OneLake semantic model in [web modeling](direct-lake-web-modeling.md#edit-a-semantic-model-in-direct-lake-mode) and switch to **Editing** mode, or [live edit it in Power BI Desktop](direct-lake-power-bi-desktop.md#live-edit-a-semantic-model-with-direct-lake).
+1. Select the Direct Lake table, then select **New column**.
+1. Enter a DAX expression in the formula bar and press **Enter**. For example, if your `Store` table has `City` and `State` columns, combine them into a single label:
+
+   ```dax
+   Store location = 'Store'[City] & ", " & 'Store'[State]
+   ```
+
+   Use `Store location` in a report slicer to filter by city and state together.
+
+Direct Lake on OneLake supports only **User Context** for the [Expression Context](/power-bi/transform-model/desktop-calculated-columns#expression-context) property. If you need a relationship key, create it in the source Delta table instead of using a calculated column. Also consider storing frequently used values in the Delta table if they're expensive to calculate and don't depend on the viewer.
 
 ## Direct Lake model metadata
 
