@@ -1,6 +1,11 @@
 {
     "redirections": [
       {
+        "source_path_from_root": "/docs/data-science/data-agent-configurations.md",
+        "redirect_url": "/fabric/data-science/data-agent-context",
+        "redirect_document_id": true
+      },
+      {
         "source_path_from_root": "/docs/data-science/read-write-power-bi.md",
         "redirect_url": "/fabric/data-science/read-write-power-bi-python",
         "redirect_document_id": false

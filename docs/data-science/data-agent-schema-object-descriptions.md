@@ -1,24 +1,20 @@
 ---
-title: Add schema object descriptions to a Microsoft Fabric data agent (preview)
+title: Add schema object descriptions to a Microsoft Fabric data agent
 description: Learn how to add descriptions for schema objects in a Fabric data agent.
-ms.author: deevij
-author: der5
+ms.author: midesa
+author: midesa
 ms.reviewer: midesa
 ms.topic: how-to
 ms.date: 08/21/2026
+ai-usage: ai-assisted
 ---
 
-# Add schema object descriptions to a data agent (preview)
+# Add schema object descriptions to a data agent
 
 Schema object descriptions give the data agent business context about tables, columns, and other elements in a data source schema. This context helps the agent distinguish between similarly named or ambiguous objects, understand the purpose of each object, and generate more accurate queries. Descriptions are especially useful for large schemas where object names alone don't clearly convey their meaning.
 
 Schema object descriptions are supported for SQL data sources, including lakehouses, warehouses, Fabric SQL databases, and mirrored databases.
 
-> [!NOTE]
-> Schema object descriptions are currently in public preview.
-
-> [!NOTE]
-> Schema object descriptions are available only when your data agent uses the [preview runtime](data-agent-runtime.md#preview-runtime).
 
 ## Add or edit a description
 
@@ -54,7 +50,7 @@ The tuple identifies the schema element by its path in the data source. To descr
 
 Use descriptions to explain business meaning that isn't evident from an object's name. Keep each description concise and specific.
 
-- For tables, describe the business entities or events represented, the table's level of detail, and its primary purpose.
+- For tables, describe the business entities or events that the table represents, the table's level of detail, and its primary purpose.
 - For columns, define the value's business meaning, format, unit, or expected values when they might be unclear.
 - For other schema elements, explain their role and when the data agent should use them.
 - Clarify abbreviations, internal terminology, and similarly named objects.
@@ -62,7 +58,7 @@ Use descriptions to explain business meaning that isn't evident from an object's
 
 ## Related content
 
-- [Data agent configurations](data-agent-configurations.md)
+- [Data agent context](data-agent-context.md)
 - [Fabric data agent runtime](data-agent-runtime.md)
 - [Example queries](data-agent-example-queries.md)
 - [Best practices for improving data agent query generation](data-agent-configuration-best-practices.md)
