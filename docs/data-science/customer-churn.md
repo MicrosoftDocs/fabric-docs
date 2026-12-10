@@ -429,7 +429,7 @@ with mlflow.start_run(run_name="rfc1_sm") as run:
     y_pred = rfc1_sm.predict(X_test)
     cr_rfc1_sm = classification_report(y_test, y_pred)
     cm_rfc1_sm = confusion_matrix(y_test, y_pred)
-    roc_auc_rfc1_sm = roc_auc_score(y_res, rfc1_sm.predict_proba(X_res)[:, 1])
+    roc_auc_rfc1_sm = roc_auc_score(y_test, rfc1_sm.predict_proba(X_test)[:, 1])
 ```
 
 Use Random Forest to train the model, with a maximum depth of eight, and with six features:
@@ -446,7 +446,7 @@ with mlflow.start_run(run_name="rfc2_sm") as run:
     y_pred = rfc2_sm.predict(X_test)
     cr_rfc2_sm = classification_report(y_test, y_pred)
     cm_rfc2_sm = confusion_matrix(y_test, y_pred)
-    roc_auc_rfc2_sm = roc_auc_score(y_res, rfc2_sm.predict_proba(X_res)[:, 1])
+    roc_auc_rfc2_sm = roc_auc_score(y_test, rfc2_sm.predict_proba(X_test)[:, 1])
 ```
 
 Train the model with LightGBM:
@@ -470,7 +470,7 @@ with mlflow.start_run(run_name="lgbm_sm") as run:
     accuracy = accuracy_score(y_test, y_pred)
     cr_lgbm_sm = classification_report(y_test, y_pred)
     cm_lgbm_sm = confusion_matrix(y_test, y_pred)
-    roc_auc_lgbm_sm = roc_auc_score(y_res, lgbm_sm_model.predict_proba(X_res)[:, 1])
+    roc_auc_lgbm_sm = roc_auc_score(y_test, lgbm_sm_model.predict_proba(X_test)[:, 1])
 ```
 
 ### View the experiment artifact to track model performance
