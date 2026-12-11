@@ -6,7 +6,7 @@ ms.reviewer: eloldag # Product team ms alias(es)
 # ms.author: Do not use - assigned by folder in docfx file
 ms.search.form: Shortcuts
 ms.topic: how-to
-ms.date: 07/31/2026
+ms.date: 12/10/2026
 ai-usage: ai-assisted
 #customer intent: As a data engineer, I want to create a OneLake shortcut to data in another Fabric item in my tenant so that I can access the data from my lakehouse or KQL database.
 ---
@@ -14,6 +14,9 @@ ai-usage: ai-assisted
 # Create a same-tenant OneLake shortcut
 
 In this article, you learn how to create a OneLake shortcut that points to data inside another Fabric item in your tenant.
+
+> [!NOTE]
+> Delegated OneLake shortcuts are currently in **public preview**. This preview applies only to the **Delegated identity** connection method, not the default **Pass-through** connection method. For more information, see [Microsoft Fabric preview information](../../fundamentals/preview.md).
 
 For an overview of shortcuts, see [OneLake shortcuts](../onelake-shortcuts.md). To create shortcuts programmatically, see [OneLake shortcuts REST APIs](/rest/api/fabric/core/onelake-shortcuts/create-shortcut?tabs=HTTP).
 
