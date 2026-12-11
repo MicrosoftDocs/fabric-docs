@@ -3,7 +3,7 @@ title: Fabric Apps project structure
 description: Learn about the folder layout, configuration files, and key components in a Fabric Apps project.
 ms.reviewer: mksuni
 ms.topic: concept-article
-ms.date: 06/02/2026
+ms.date: 11/13/2026
 ai-usage: ai-assisted
 ---
 
@@ -47,7 +47,7 @@ Data is disabled in the base scaffold. Enable it when your app needs persisted r
 npm run pack:add -- data-modeling
 ```
 
-The capability adds a starter entity and shared contract and enables the data service. For entity authoring and MSSQL dialect configuration, see [Define data models](data-models.md).
+The capability adds a starter entity and shared contract and enables the data service. For entity authoring and database dialect configuration, see [Define data models](data-models.md).
 
 ### Flat-template alternative
 
@@ -107,7 +107,7 @@ The configuration includes these key fields:
 | Field | Type | Default | Description |
 | --- | --- | --- | --- |
 | `enabled` | `boolean` | `false` | Enable the data service. |
-| `dialect` | `string` | — | Use `mssql` for a SQL database in Fabric. Required when Data is enabled. |
+| `dialect` | `string` | — | Use `mssql` for a SQL database in Fabric or `postgresql` for Fabric HorizonDB (PostgreSQL). Required when Data is enabled. See [Configure the database dialect](data-models.md#configure-the-database-dialect). |
 | `path` | `string` | — | Data package directory relative to the project root, such as `packages/data`. Flat templates can use `rayfin/data`. |
 | `buildCommand` | `string` | — | Build command for the configured data package. |
 

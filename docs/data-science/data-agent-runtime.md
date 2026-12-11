@@ -5,7 +5,7 @@ ms.author: midesa
 author: midesa
 ms.reviewer: jonburchel
 ms.topic: concept-article
-ms.date: 10/22/2026
+ms.date: 12/11/2026
 ai-usage: ai-assisted
 ---
 
@@ -31,6 +31,8 @@ The standard runtime is the GA runtime and is the default for new data agents. I
 
 - Built-in query-generation tools that translate natural-language questions into queries against supported data sources, including Lakehouse, Data Warehouse, SQL Database, Mirrored Database, Eventhouse KQL Database, and Power BI semantic model.
 - The core agent orchestration, planning, and routing logic.
+
+[Advanced DAX generation](data-agent-semantic-model-sources.md#how-data-agent-answers-questions-over-semantic-models) is generally available on the standard runtime. It reasons through semantic-model questions in multiple steps and uses instance value indexing to improve filters.
 
 The standard runtime supports the following context configurations:
 
@@ -59,8 +61,6 @@ The preview runtime includes the following updates. This list changes as new imp
 |---|---|---|
 | Templates for SQL query generation | [Templates (preview)](data-agent-example-queries.md#templates-preview) | Templates remain available only on the preview runtime. |
 | Improved datetime awareness | [Datetime awareness in NL2SQL (preview)](data-agent-sql-sources.md#datetime-awareness-preview) | Improves awareness of the user's time zone and handling of time zone conversions when generating SQL queries. |
-| More accurate complex question handling | [Advanced DAX generation (preview)](semantic-model-best-practices.md#advanced-dax-generation-preview) | DAX generation reasons across multiple steps, inspects results, resolves ambiguity, and refines its approach to answer complex questions more accurately. |
-| More reliable filter generation | [Advanced DAX generation (preview)](semantic-model-best-practices.md#advanced-dax-generation-preview) | DAX generation searches values within semantic model columns to identify the correct filter values and generate more reliable queries. |
 | Improved cross-source joins | [Ontology as context](data-agent-ontology-sources.md) | Improves responses to questions that require joining data across multiple sources within an Ontology. |
 | Larger query results | - | The data agent can return up to 1,000 rows from a query, up from 25. |
 

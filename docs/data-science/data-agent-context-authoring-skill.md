@@ -3,7 +3,7 @@ title: Context authoring skill for a Fabric data agent
 description: Learn about the context authoring skill for setting up context for a Fabric data agent.
 author: midesa
 ms.author: midesa
-ms.date: 11/17/2026
+ms.date: 12/11/2026
 ms.topic: overview
 ms.search.form: data agent
 ai-usage: ai-assisted
@@ -26,7 +26,7 @@ The context authoring skill helps you create context based on the configurations
 | Context type | Purpose | SQL | Semantic models |
 |---|---|---|---|
 | Schema object descriptions | Add business context to tables, columns, and other schema elements. | ✅ Yes | No |
-| Topics | Organize detailed guidance into topics that the data agent can retrieve when generating queries. | ✅ Yes | ✅ Yes |
+| Topics | Organize detailed guidance into topics that the data agent can retrieve when generating queries. | ✅ Yes | ✅ Yes, for topics saved directly on the model, not in the data agent. |
 | Example queries/ query templates | Pair natural-language questions with queries or query templates that demonstrate business logic and query patterns. | ✅ Yes | ✅ Yes |
 
 > [!NOTE]
@@ -67,12 +67,11 @@ Example prompts:
 
 ### Topics and descriptions
 
-Use topics to capture business definitions, calculation rules, and query guidance for SQL sources or semantic models. For SQL sources, use schema object descriptions to explain what tables and columns represent.
+For SQL sources, use topics to capture business definitions, calculation rules, and query guidance. Use schema object descriptions to explain what tables and columns represent. For semantic models, save topics directly on the model. For guidance authored in the data agent, use data source instructions instead.
 
 Example prompts:
 
 - "Draft a revenue topic for my sales data source. Use these business definitions to explain net revenue, returns, and discounts. Flag missing details instead of assuming calculation rules."
-- "Review the topics for my semantic model. Identify ambiguous business terms and suggest clarifications so the data agent can distinguish active customers from new customers."
 - "Draft schema object descriptions for the tables and columns in my SQL sales source. Explain each table's grain, key columns, and relationships using the schema and business glossary I provide."
 
 ## Related content

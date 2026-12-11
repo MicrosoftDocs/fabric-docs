@@ -3,7 +3,7 @@ title: Build agent with AI mode for data agent in Microsoft Fabric (preview)
 description: Learn how to use the build agent with AI mode to configure and refine data agent configurations with AI-assisted setup, schema exploration, and few-shot generation.
 author: msft-shreyas
 ms.author: shradha
-ms.date: 06/26/2026
+ms.date: 12/11/2026
 ms.topic: how-to
 ms.search.form: data agent
 ai-usage: ai-assisted
@@ -18,7 +18,7 @@ Use the **Build agent with AI** mode to explore your connected data source, disc
 :::image type="content" source="media/data-agent-creator-agent-overview/creator-agent-entry-point.png" alt-text="Screenshot of the Build agent with AI mode in the data agent ribbon that opens a creator assistant.":::
 
 > [!NOTE]
-> This feature is currently in preview and is available for **SQL and Eventhouse data sources only**. Build agent with AI mode doesn't work if you add any unsupported data sources to your data agent.
+> This feature is in preview and supports **SQL, Eventhouse, and Power BI semantic model sources**. Build agent with AI mode doesn't work if you add any unsupported data sources to your data agent.
 
 ## Prerequisites
 
@@ -28,7 +28,7 @@ Before using **Build agent with AI**, make sure you have the following items:
 - The data agent tenant setting enabled by your Fabric administrator. For more information, see [Configure Fabric data agent tenant settings](data-agent-tenant-settings.md).
 - A data agent with at least one attached supported data source. You can add more than one data source, but they must all be supported source types.
 - All relevant tables selected as input to the data agent.
-- Read permissions on the data source. Query history exploration also requires permission to view query history in that source.
+- Read permissions on the data source. Query history exploration also requires permission to view query history in that source. For semantic model source-configuration permissions, see [Requirements and temporary limitations](data-agent-semantic-model-sources.md#requirements-and-temporary-limitations).
 
 ## Configuration types
 
@@ -148,7 +148,7 @@ The build agent with AI mode proposes configuration changes through the chat exp
 - Data source selection (you must already attach a supported data source).
 - Schema selection.
 - Data agent description (used when publishing the data agent).
-- Semantic Models and Power BI's Prep for AI.
+- Model-level **Prep data for AI** settings in Power BI.
 - Ontology.
 - Graph.
 - Unstructured Data.

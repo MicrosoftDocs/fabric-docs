@@ -3,7 +3,7 @@ title: Create an app connected to a semantic model
 description: Learn how to use the data app template and a Fabric semantic model connector to create an analytical Fabric app.
 ms.reviewer: mksuni
 ms.topic: how-to
-ms.date: 09/15/2026
+ms.date: 11/14/2026
 ai-usage: ai-assisted
 ---
 
@@ -95,13 +95,15 @@ Keep the generated `version` value.
 
 ## Connect the template to the semantic model
 
-The template contains analytical components and agent guidance that you can reuse with the connector. Configure its data-access layer to create a `ConnectorsRayfinClient` and register the semantic model runtime:
+The template contains analytical components and agent guidance that you can reuse with the connector. Configure its data-access layer with `RayfinClient.create()`, `connectorsService()`, and the semantic model runtime:
 
 > [!IMPORTANT]
 > Use the connector client for semantic model queries. If the scaffold includes another semantic model client, replace calls to it instead of maintaining two data-access paths.
 
 ```typescript
-import { ConnectorsRayfinClient } from '@microsoft/rayfin-client';
+import { RayfinClient } from '@microsoft/rayfin-client';
+import { browserSession } from '@microsoft/rayfin-auth';
+import { connectorsService } from '@microsoft/rayfin-connectors';
 import { fabricSemanticModel } from '@microsoft/rayfin-connector-fabric-semanticmodel';
 import {
   connectorConfig,
@@ -112,26 +114,27 @@ type AppConnectorsSchema = {
   salesModel: SalesModelSchema;
 };
 
-export const client = new ConnectorsRayfinClient<
-  Record<string, never>,
-  Record<string, never>,
-  AppConnectorsSchema
->(
-  {
-    baseUrl: '<app-api-url>',
-    publishableKey: '<publishable-key>',
-    authStorage: true,
-    connectors: {
-      salesModel: connectorConfig,
+export function createClient(baseUrl: string, publishableKey: string) {
+  return RayfinClient.create({
+    baseUrl,
+    publishableKey,
+    auth: browserSession({ storage: true }),
+    services: {
+      connectors: connectorsService<AppConnectorsSchema>({
+        configs: { salesModel: connectorConfig },
+        runtime: { salesModel: fabricSemanticModel() },
+      }),
     },
-  },
-  {
-    salesModel: fabricSemanticModel(),
-  }
-);
+  });
+}
+
+export type AppClient = ReturnType<typeof createClient>;
+export const client = createClient('<app-api-url>', '<publishable-key>');
 ```
 
 Use the API URL and publishable key from your Fabric Apps project. Keep the template's existing Fabric sign-in flow.
+
+Add connector registration to the template's existing client to keep its runtime configuration.
 
 Submit DAX through the connector:
 
@@ -175,7 +178,8 @@ Before editing:
    measure, or column names.
 
 Requirements:
-- Use ConnectorsRayfinClient and fabricSemanticModel() for semantic model access.
+- Register connectorsService()
+  and fabricSemanticModel() on RayfinClient.create() with browserSession().
 - Call client.connectors.salesModel.executeQuery() for DAX queries.
 - Keep the existing Fabric sign-in flow. Don't add credentials, access tokens,
   another authentication flow, or direct calls to the Execute Queries REST API.
@@ -283,3 +287,4 @@ If a query fails:
 - [Create a semantic model app with GitHub Copilot](create-app-with-github-copilot.md)
 - [Authentication for Fabric Apps](authentication.md)
 - [Deploy a Fabric app to Fabric](deploy-app.md)
+- [Migrate from SDK 1.x to 2.x](migrate-sdk-2.md)

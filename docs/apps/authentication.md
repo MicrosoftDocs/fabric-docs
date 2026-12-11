@@ -3,7 +3,7 @@ title: Authentication for Fabric Apps
 description: Understand authentication concepts for Microsoft Fabric Apps, including the available sign-in methods, where each one applies, and how to enable them in your project.
 ms.reviewer: mksuni
 ms.topic: concept-article
-ms.date: 06/02/2026
+ms.date: 11/14/2026
 ai-usage: ai-generated
 ---
 
@@ -49,7 +49,7 @@ The same client instance that signs the user in automatically attaches their ide
 
 Sessions also raise change events, so your UI can react when a user signs in or signs out without reloading the page.
 
-For server-side integrations, use a separate client and memory-only `Auth` session per user (`authStorage: false` on `RayfinClient`, or `{ storage: false }` on `Auth`). Never share a mutable signed-in client across users. Destroy the auth instance when its request or user-specific scope ends.
+For server-side integrations, use a separate client and memory-only session per user. Configure `auth: browserSession({ storage: false, multiTabSync: false })` on `RayfinClient.create`, or `{ storage: false }` on a standalone `Auth` instance. Never share a mutable signed-in client across users. Call `client.dispose()` or destroy the standalone auth instance when its request or user-specific scope ends.
 
 ## Enable authentication in your project
 
@@ -104,7 +104,7 @@ Custom claims appear inside the session object and can be referenced from your d
 
 ## What the SDK provides
 
-When you use the `RayfinClient`, the authentication service is available on `client.auth`. At a conceptual level, it provides:
+Register `browserSession()` from `@microsoft/rayfin-auth` through the `auth` property of `RayfinClient.create()`. The authentication service is then available on `client.auth`. At a conceptual level, it provides:
 
 - **Sign-up and sign-in with email and password** during local development.
 - **Sign-in and sign-up through Fabric SSO** for deployed apps. The same call handles both new and returning users.
@@ -114,8 +114,11 @@ When you use the `RayfinClient`, the authentication service is available on `cli
 
 For the code that wires these features into a real app, see [Configure Fabric SSO authentication for your Fabric app](fabric-authentication.md). For callback and handoff allow list guidance, see [Configure authentication redirect URIs](configure-authentication-redirect-uris.md).
 
+For an externally managed Rayfin token, select `suppliedToken()` from `@microsoft/rayfin-client` instead. That adapter doesn't expose `client.auth`, acquire an Entra token, or perform Fabric sign-in.
+
 ## Related content
 
+- [Add dynamic claims to Fabric app authentication](dynamic-claims.md)
 - [Configure Fabric SSO authentication for your Fabric app](fabric-authentication.md)
 - [Configure authentication redirect URIs](configure-authentication-redirect-uris.md)
 - [Define data permissions](data-permissions.md)
