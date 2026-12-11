@@ -5,7 +5,7 @@ ms.author: deevij
 author: der5
 ms.reviewer: amjafari
 ms.topic: how-to
-ms.date: 05/20/2026
+ms.date: 12/11/2026
 ms.update-cycle: 180-days
 ms.collection: ce-skilling-ai-copilot
 ai-usage: ai-assisted
@@ -24,7 +24,7 @@ You don't need to create or supply an Azure OpenAI key or an access token to use
 
 - Data access runs under your Microsoft Entra ID user identity and your workspace/data permissions. The agent reads schemas and runs SQL/DAX/KQL only if you have access. While most data sources respect workspace permissions, Power BI semantic model interactions via data agents are governed by model-level Read permission and don't require workspace role membership.
 - To add a Power BI semantic model as a data source, you need Read permission on that model (Write isn't required). Read access is also sufficient to ask questions against sources you can access.
-    For more about semantic model permissions, see [Dataset and semantic model security](../admin/service-admin-portal-dataset-security.md). In data agent usage, Read permission is sufficient for querying; Write is required only for modifying the semantic model or enabling features such as Prep for AI.
+    For more about semantic model permissions, see [Dataset and semantic model security](../admin/service-admin-portal-dataset-security.md). Read permission is sufficient for querying. Configuring semantic model sources in the data agent preview initially requires Write permission on the model. Modifying the model or using **Prep data for AI** also requires Write permission.
 - If your organization uses a Power BI Premium per capacity (P1 or higher) capacity instead of an F SKU, make sure [Microsoft Fabric is enabled](../admin/fabric-switch.md) on that capacity.
 - Service principals and API tokens aren't required for the in-product chat experience. Any automation with service principals is a separate scenario and isn't covered here.
 
@@ -36,9 +36,9 @@ When workspace outbound access protection is enabled, data agent capabilities th
 
 ### Permissions for semantic models via data agents
 
-Interacting with Power BI semantic models through a Fabric data agent only requires Read permission on the semantic model. Workspace access (Member or Contributor roles) and Build permission aren't required for adding the model to the agent or asking questions through the agent. This exception applies only to data agent interactions; other entry points (for example, Analyze in Excel or direct report authorship) may still require Build permission.
+Adding a Power BI semantic model to a data agent or asking questions through the agent requires only Read permission on the model. Workspace access (Member or Contributor roles) and Build permission aren't required for these operations. This exception applies only to data agent interactions. Other entry points (for example, Analyze in Excel or direct report authorship) can still require Build permission.
 
-Write permission is only needed to modify the semantic model or use capabilities such as Prep for AI.
+The source-configuration preview initially requires Write permission on the semantic model. Write permission is also required to modify the model or use **Prep data for AI**. For preview setup and limitations, see [Configure semantic model sources](data-agent-semantic-model-sources.md#requirements-and-temporary-limitations).
 
 ### Cross-tenant data access
 
@@ -74,7 +74,7 @@ When you create a Fabric data agent for the first time, and provide a name, the 
 :::image type="content" source="./media/how-to-create-data-agent/change-datasource.png" alt-text="Screenshot showing how to add data sources." lightbox="./media/how-to-create-data-agent/change-datasource.png":::
 
 > [!NOTE]
-> You only need Read permission to add a Power BI semantic model as a data source. Build permission isn't required, and users don't need access to the workspace where the semantic model resides when using it via a data agent. Write permission is only needed to modify the semantic model or use capabilities such as Prep for AI.
+> You only need Read permission to add a Power BI semantic model as a data source. Build permission isn't required, and users don't need access to the workspace where the semantic model resides when using it via a data agent. The source-configuration preview initially requires Write permission on the model. Modifying the model or using **Prep data for AI** also requires Write permission.
 
 Once you add the data source, the **Explorer** on the left pane of the Fabric data agent page populates with the available tables in each selected data source. You can search for table elements, use the checkboxes to make individual elements available or unavailable to the AI, or select a parent-level item to make all elements available. When you select a parent-level item in the **Explorer**, all its child items are automatically selected and made available to the AI, as shown in the following section:
 
@@ -205,7 +205,7 @@ You can enhance response accuracy by providing example queries tailored to each 
 
 When you provide the AI with sample query/question pairs, it references these examples when it answers future questions. Matching new queries to the most relevant examples helps the AI incorporate business-specific logic, and respond effectively to commonly asked questions. This functionality enables fine-tuning for individual data sources, and ensures generation of more accurate SQL or KQL queries.
 
-Power BI semantic model data don't support adding sample query/question pairs at this time. However, for supported data sources such as lakehouse, warehouse, and KQL databases, providing more examples can significantly improve the AI's ability to generate precise queries when its default performance needs adjustment.
+Providing more examples can significantly improve the AI's ability to generate precise queries when its default performance needs adjustment.
 
 > [!TIP]
 > A diverse set of example queries enhances the ability of a Fabric data agent to generate accurate and relevant SQL/KQL queries. For KQL databases, NL2KQL can also use KQL user-defined functions (UDFs) that are available in your selected databases, so consider including example queries that reference UDFs.
@@ -214,12 +214,12 @@ To add or edit example queries, select the **Example queries** button to open th
 
 :::image type="content" source="./media/how-to-create-data-agent/data-agent-adding-examples.png" alt-text="Screenshot showing where you can edit the examples you provide to the AI." lightbox="./media/how-to-create-data-agent/data-agent-adding-examples.png":::
 
-This pane provides options to add or edit example queries for all supported data sources except Power BI semantic models and ontologies. For each data source, you can select **Add or Edit Example Queries** to input the relevant examples, as shown in the following screenshot:
+For SQL and KQL sources, select **Add or Edit Example Queries** in this pane to input the relevant examples, as shown in the following screenshot. For semantic model preview setup, follow [Add example queries to a semantic model source](data-agent-semantic-model-sources.md#add-example-queries). For Ontology, availability depends on the [supported underlying source configuration](data-agent-ontology-sources.md#supported-configurations-for-underlying-sources).
 
 :::image type="content" source="./media/how-to-create-data-agent/data-agent-adding-examples-sql.png" alt-text="Screenshot showing the SQL examples you provide to the AI." lightbox="./media/how-to-create-data-agent/data-agent-adding-examples-sql.png":::
 
 > [!NOTE]
-> The Fabric data agent only refers to queries that contain valid SQL/KQL syntax and that match the schema of the selected tables. The Fabric data agent doesn't use queries that haven't completed their validation. Make sure that all example queries are valid and correctly aligned with the schema to ensure that the Fabric data agent utilizes them effectively.
+> The Fabric data agent only refers to queries that contain valid SQL, KQL, or DAX syntax and that match the schema of the selected tables. The Fabric data agent doesn't use queries that didn't complete their validation. Ensure that all example queries are valid and correctly aligned with the schema to ensure that the Fabric data agent uses them effectively.
 
 ## Publish and share a Fabric data agent
 
