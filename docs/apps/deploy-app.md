@@ -16,6 +16,10 @@ Deploy a Fabric app to Fabric by signing in, running the CLI deployment flow, an
 
 - A Fabric Apps project with a `rayfin/rayfin.yml` configuration file. If you don't have a project yet, see [Create your first Fabric Apps project](create-app.md).
 - A Microsoft Entra ID account with access to a Fabric workspace.
+- For a Power BI Pro workspace, if your app uses its built-in PostgreSQL
+  database, ask a Fabric administrator to verify that the
+  **PostgreSQL database (preview)** tenant setting is enabled for the
+  deploying user. This setting is separate from the Fabric Apps tenant setting.
 
 ## Deploy your application
 
@@ -146,6 +150,14 @@ For targeted updates, use the subcommands:
 ### Deployment fails with 401 or 403 error
 
 Your session might have expired. Run `npx rayfin login` to reauthenticate, then retry `npx rayfin up`.
+
+### Deployment fails with PowerBIFeatureDisabled
+
+If a Fabric app item is created in a Power BI Pro workspace but its
+built-in PostgreSQL database isn't provisioned, check whether the
+**PostgreSQL database (preview)** tenant setting is enabled for the
+deploying user. After changing the setting, allow time for it to take
+effect before retrying the deployment.
 
 ### Database apply reports destructive changes
 
