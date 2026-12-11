@@ -17,7 +17,7 @@ items:
       - name: Connect to a Foundry Search Index
         href: ../data-agent-ai-search-index.md
       - name: Semantic model sources
-        href: ../semantic-model-best-practices.md
+        href: ../data-agent-semantic-model-sources.md
       - name: Ontology sources
         href: ../data-agent-ontology-sources.md
   - name: Configure your Fabric data agent

@@ -3,7 +3,7 @@ title: Troubleshoot Fabric Apps
 description: Common issues and solutions for Microsoft Fabric Apps, including deployment failures, authentication problems, database errors, and CLI issues.
 ms.reviewer: mksuni
 ms.topic: troubleshooting
-ms.date: 08/24/2026
+ms.date: 11/14/2026
 ai-usage: ai-generated
 ---
 
@@ -92,14 +92,22 @@ npx rayfin login --encryption-fallback-enabled
 
 **Solution:**
 
-Verify the `RayfinClient` configuration matches your backend:
+Verify that your existing client's runtime configuration matches the intended backend, and that its authentication adapter permits session persistence. The auth-only configuration has this shape:
 
 ```typescript
-const client = new RayfinClient({
-  baseUrl: import.meta.env.VITE_RAYFIN_API_URL ?? 'http://localhost:5168',
-  publishableKey: import.meta.env.VITE_RAYFIN_PUBLISHABLE_KEY,
-});
+import { RayfinClient } from '@microsoft/rayfin-client';
+import { browserSession } from '@microsoft/rayfin-auth';
+
+export function createClient(baseUrl: string, publishableKey: string) {
+  return RayfinClient.create({
+    baseUrl,
+    publishableKey,
+    auth: browserSession({ storage: true, persistSession: true }),
+  });
+}
 ```
+
+Apply these settings to your existing client, keeping its services and runtime configuration. In Universal App, use `await getRayfinClient()`. For a complete sign-in example, see [Configure Fabric SSO authentication for your Fabric app](fabric-authentication.md).
 
 ### Fabric SSO popup blocked
 
@@ -199,7 +207,9 @@ npx rayfin up db apply --force
 
 **Solution:**
 
-Configure Microsoft SQL Server:
+Set `services.data.dialect` to match the app's Fabric database: `mssql` for a SQL database in Fabric or `postgresql` for Fabric HorizonDB (PostgreSQL). See [Configure the database dialect](data-models.md#configure-the-database-dialect).
+
+For example, configure a SQL database in Fabric:
 
 ```yaml
 services:

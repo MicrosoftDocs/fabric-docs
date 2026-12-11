@@ -4,7 +4,7 @@ description: Get started with Data Agent by adding your Fabric data sources, and
 ms.reviewer: shradha
 reviewer: shradha
 ms.topic: how-to
-ms.date: 08/31/2026
+ms.date: 12/11/2026
 ms.search.form: Data Agent
 ai-usage: ai-assisted
 ---
@@ -126,14 +126,14 @@ Data Agent connects directly to your Azure AI Search index using a resource URL.
 ### Semantic model supported configurations
 | Configuration | Supported | Details |
 |---|---|---|
-| Schema selection | ✅ Yes* | Select tables to expose. Column-level control is available when **Prep for AI** is configured in Power BI. |
+| Schema selection | ✅ Yes | Select tables to expose. In the source-configuration preview, select tables and columns directly in the data agent. Before import, use the model's **Prep data for AI** schema for column-level control. |
 | Agent instructions | ✅ Yes | Guide the agent on when to choose the semantic model to answer questions. |
-| Data source instructions | ❌ No* | Instructions are managed through **Prep for AI** (AI Instructions and Verified Answers) on the semantic model side. Data Agent honors them when present. |
-| Data source description | ❌ No | Semantic models don't support data source descriptions. |
+| Data source instructions | ✅ Yes (preview) | Add model-specific DAX guidance directly in the data agent. Before import, the agent uses AI instructions from **Prep data for AI** instead. |
+| Data source description | ✅ Yes (preview) | Describe the model's contents and when the agent should select it. |
 | Topics | ❌ No | Topics are supported only for SQL data sources that use NL2SQL. |
-| Example queries | ❌ No* | Not currently supported for semantic models. Use Verified Answers in Prep for AI to include example DAX queries. |
+| Example queries | ✅ Yes (preview) | Add static DAX queries or parameterized query templates. A matching question runs the authored DAX directly, with parameter substitution for templates. |
 
-*\*Semantic models are primarily configured through [Prep for AI in Power BI](/power-bi/create-reports/copilot-prepare-data-ai), which offers AI Data Schemas, AI Instructions, and Verified Answers.*
+To configure a source in the data agent, the model must have no **Prep data for AI** settings, or you must import its supported settings first. Until import, the agent continues using the model's AI data schema, AI instructions, and verified answers. After import, it uses only the source configurations in the data agent; verified answers aren't imported or used by this agent. For permissions, limitations, and setup, see [Configure semantic model sources](data-agent-semantic-model-sources.md).
 
 # [GQL (preview)](#tab/gql)
 ### Graph model supported configurations
@@ -181,4 +181,4 @@ Data Agent connects directly to your Azure AI Search index using a resource URL.
 - [Configuration best practices](/fabric/data-science/data-agent-configuration-best-practices)
 - [End-to-end tutorial](/fabric/data-science/data-agent-end-to-end-tutorial)
 - [Connect Azure AI Search Index](/fabric/data-science/data-agent-ai-search-index)
-- [Add a Power BI semantic model](/fabric/data-science/data-agent-semantic-model)
+- [Add a Power BI semantic model](data-agent-semantic-model-sources.md)

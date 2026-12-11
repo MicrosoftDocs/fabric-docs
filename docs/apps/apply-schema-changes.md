@@ -3,7 +3,7 @@ title: Apply and verify schema changes in Fabric Apps
 description: Learn how to apply Rayfin entity changes to a Fabric app database and verify that the schema reached the server.
 ms.reviewer: mksuni
 ms.topic: how-to
-ms.date: 08/24/2026
+ms.date: 11/13/2026
 ai-usage: ai-generated
 ---
 
@@ -120,7 +120,9 @@ Run `npx rayfin up status`, and wait for the services to become healthy before y
 
 ### The data service has no dialect
 
-When `services.data.enabled` is `true`, configure `dialect: mssql` in `rayfin/rayfin.yml`.
+When `services.data.enabled` is `true`, set the dialect in `rayfin/rayfin.yml`. Use `mssql` for a SQL database in Fabric or `postgresql` for Fabric HorizonDB (PostgreSQL). See [Configure the database dialect](data-models.md#configure-the-database-dialect).
+
+For example, configure a SQL database in Fabric:
 
 ```yaml
 services:

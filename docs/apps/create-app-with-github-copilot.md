@@ -3,7 +3,7 @@ title: Create a semantic model app with GitHub Copilot
 description: Learn how to use GitHub Copilot, the data app template, and a Fabric semantic model connector to build and deploy an analytical Fabric app.
 ms.reviewer: mksuni
 ms.topic: tutorial
-ms.date: 09/15/2026
+ms.date: 11/14/2026
 ai-usage: ai-generated
 ---
 
@@ -64,9 +64,10 @@ Do the work yourself instead of only printing instructions:
 3. Run the version-matched npm install command printed by the connector command.
 4. Open and inspect the scaffolded project. Explain the data app template's DAX query,
    visualization, data grid, theme, and browser-validation patterns.
-5. Configure the template to use ConnectorsRayfinClient, the generated salesModel
-   schema, and the fabricSemanticModel() runtime. Don't retain or add a direct
-   Execute Queries REST API client.
+5. Configure the app's client with RayfinClient.create(), browserSession(),
+   and connectorsService() using the generated salesModel schema and
+   fabricSemanticModel() runtime. Preserve runtime configuration resolution.
+   Don't retain or add a direct Execute Queries REST API client.
 6. If authentication is required, run `npx rayfin login` and pause while I complete
    sign-in.
 7. Run the existing build and report any errors.
@@ -241,3 +242,4 @@ For other issues, see [Troubleshoot Fabric Apps](troubleshooting.md).
 - [Create a Fabric app with the Rayfin CLI](create-app-with-cli.md)
 - [Understand the Fabric Apps project structure](project-structure.md)
 - [Deploy a Fabric app to Fabric](deploy-app.md)
+- [Migrate from SDK 1.x to 2.x](migrate-sdk-2.md)
