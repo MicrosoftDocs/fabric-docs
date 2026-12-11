@@ -30,8 +30,9 @@ When you turn on this setting, Fabric sends the following information to Microso
 | Power BI workspace apps | Basic details only: name, web address, who has access, and workspace |
 | Power BI dashboards | Basic details only: name, web address, who has access, and workspace |
 | Power BI paginated reports (RDL) | Basic details only: name, web address, who has access, and workspace |
+| Fabric data agents | Basic details only: name, web address, who has access, and workspace |
 
-Power BI also shares information about how users interact with content when you turn on this setting. For example, Fabric reports which reports a user viewed. Microsoft 365 uses these signals to show recently accessed and recommended Fabric content on Office.com.
+Fabric also shares information about how users interact with content when you turn on this setting. For example, Fabric reports which reports a user viewed. Microsoft 365 uses these signals to show recently accessed and recommended Fabric content on Office.com.
 
 For the complete list of shared properties, see [Data shared with Microsoft 365](#data-shared-with-microsoft-365).
 
@@ -64,7 +65,7 @@ Turning off this setting doesn't block Fabric content from appearing in Microsof
 
 - **Fabric data agents in the Microsoft 365 Agent Store:** If your organization publishes Fabric data agents to the Microsoft 365 Agent Store, users with access can chat with that agent in Microsoft 365. The **Share Fabric data with your Microsoft 365** tenant setting doesn't affect this behavior. For more information, see [Use a Fabric data agent in Microsoft 365 Copilot](/fabric/data-science/data-agent-microsoft-365-copilot).
 
-- **Fabric IQ integrations with Microsoft Copilot:** Users can ask Microsoft 365 Copilot Chat questions about Power BI reports and semantic models they have permission to view, or use that data in Copilot Cowork workflows. In Cowork, users can request emails or schedule meetings triggered by the latest metrics, or produce deep analysis that combines Work IQ context (such as emails, Teams chats, and documents) with insights from Power BI data. The **Share Fabric data with your Microsoft 365** tenant setting doesn't affect either experience. Access to these Fabric IQ integrations requires Microsoft 365 admin approval. Microsoft 365 admins can also disable access to the Copilot Cowork agent for their organization. For more information, see [Fabric IQ in Microsoft 365 Copilot](/fabric/iq/connectors/microsoft-365-copilot-overview) and [Fabric IQ in Cowork](/fabric/iq/connectors/cowork-overview).
+- **Fabric IQ integrations with Microsoft Copilot:** Users can ask Microsoft 365 Copilot questions about Power BI reports and semantic models they have permission to view, or use that data in Copilot Cowork workflows. In Cowork, users can request emails or schedule meetings triggered by the latest metrics, or produce deep analysis that combines Work IQ context (such as emails, Teams chats, and documents) with insights from Power BI data. The **Share Fabric data with your Microsoft 365** tenant setting doesn't affect either experience. Access to these Fabric IQ integrations requires Microsoft 365 admin approval. Microsoft 365 admins can also disable access to the Copilot Cowork agent or the Fabric IQ Cowork plugin for their organization. For more information, see [Fabric IQ in Microsoft 365 Copilot](/fabric/iq/connectors/microsoft-365-copilot-overview).
 
 All of these experiences rely on the user being signed in and having permissions for the content. None of them rely on Fabric sending information to Microsoft 365 in the background.
 
@@ -76,9 +77,9 @@ Fabric and Microsoft 365 are separate cloud services that might be hosted in dif
 
 If your Fabric tenant's home geography doesn't directly align with your Microsoft 365 primary tenant's geography, Fabric doesn't share data through this setting until a Fabric admin enables cross-geography sharing. Enabling the main **Share Fabric data with your Microsoft 365 services** toggle alone isn't sufficient. The admin must also enable the second toggle, which is a sub-setting for sharing across geographies.
 
-This sub-setting controls only the movement of Fabric item data from your Fabric tenant's home geography to your Microsoft 365 primary tenant's geography for the purposes described in this article. It doesn't provide consent for Copilot-related processing in Fabric workloads or Microsoft Copilot. Those experiences have separate consent controls.
+This sub-setting controls only the movement of Fabric item data from your Fabric tenant's home geography to your Microsoft 365 primary tenant's geography for the purposes described in the setting and this article. It doesn't provide consent for Copilot-related processing in Fabric workloads or Microsoft Copilot. Those experiences have separate consent controls.
 
-Cross-geography consent is required even when Fabric and Microsoft 365 each use their product's default geography. The products' geographic boundaries aren't necessarily the same. Fabric requires explicit consent for sharing across those boundaries to maintain its compliance status.
+Cross-geography consent is required even when Fabric and Microsoft 365 are each deployed in their respective default geographies for your location. The products' geographic boundaries aren't necessarily the same. Fabric requires explicit consent for sharing across those boundaries to maintain its compliance status.
 
 For example, if your Fabric tenant's home geography is Brazil and your Microsoft 365 primary tenant's geography is Latin America (LATAM), the geographies don't match. A Fabric admin must enable the second toggle to consent to sharing Fabric item data from the smaller Brazil geography to the broader LATAM geography.
 
