@@ -253,7 +253,7 @@ SELECT dbo.hello_fabric('Fabric') AS Result;
 With the sample Python function, the query returns `Fabric`.
 
 > [!IMPORTANT]
-> If you are calling the same function on multiple rows in result sets, make sure you set the `max_batch_size` parameter in the Python function code.
+> If you're calling the same function on multiple rows in result sets, ensure you set the `max_batch_size` parameter in the Python function code.
 > This parameter is critical for query performance when the same function is invoked across hundreds or thousands of rows.
 > Processing multiple rows in a single batch reduces the overhead of individual function calls and can improve query execution time
 > by several orders of magnitude, depending on the workload.
