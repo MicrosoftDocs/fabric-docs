@@ -112,7 +112,7 @@ These meters are separate from [OneLake storage and operations](#onelake-storage
 
 | Operation | What it covers | Billing meter | Type |
 | --- | --- | --- | --- |
-| **Telemetry ingestion** | Volume of telemetry data ingested, measured in GB | Fabric App telemetry Capacity Usage CU | Interactive |
+| **Telemetry ingestion** | Volume of telemetry data ingested, measured in GB | Fabric App telemetry | Interactive |
 
 Telemetry queries have no additional charge. This meter doesn't apply to the built-in App Metrics charts.
 
