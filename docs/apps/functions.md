@@ -3,7 +3,7 @@ title: Use Functions in Fabric Apps
 description: Learn how to add server-side TypeScript functions to a Fabric app, run them locally, and deploy them to Microsoft Fabric.
 ms.reviewer: mksuni
 ms.topic: how-to
-ms.date: 09/25/2026
+ms.date: 11/14/2026
 ai-usage: ai-generated
 ---
 
@@ -13,15 +13,13 @@ Functions are TypeScript functions that run on the server inside your Fabric app
 
 Each function is registered with a name and exposed as a callable HTTP endpoint. Your React frontend calls the function through the typed Rayfin client, so you don't need to implement requests, routing, or token handling.
 
-> [!NOTE]
-> The commands in this article use a preview version of the Rayfin CLI.
-
 ## When to use a function
 
 Use a Rayfin Function to:
 
 - Call an external API with an application token. Examples include Azure AI Foundry, Azure DevOps, Fabric, Azure Storage, and Azure Key Vault.
 - Read or write the app's database with server-enforced row-level security.
+- Run arbitrary T-SQL against the app's database from trusted server-side code when the data service uses the `mssql` dialect.
 - Keep API keys, model deployment names, and other secrets out of client code.
 - Run orchestration, such as fan-out calls, aggregation, or AI prompting, close to the data.
 
@@ -150,12 +148,13 @@ Run a full `npx rayfin up` to apply the YAML authentication mode to an existing 
 
 ### Authentication paths used by deployed Functions
 
-Deployed Functions use two separate authentication paths:
+Deployed Functions use separate authentication paths:
 
 | Access path | Credential | Identity and permissions |
 | --- | --- | --- |
 | External connections through `ctx.Tokens.*` | Platform-provided resource token | Application identity and its permissions on the external resource |
 | Rayfin DB through `ctx.getDataClient()` | Invocation's Rayfin token | Caller's identity and permissions on the Rayfin DB |
+| Raw SQL through `ctx.sql` | Platform-authorized function invocation | App database identity; enforce caller authorization in your function |
 
 For current Fabric apps, the application identity is the owner of the BaaS item.
 
@@ -165,9 +164,72 @@ Declaring an audience or deploying Functions doesn't grant the app identity perm
 
 App sign-in and authorization to invoke a function are separate from the app identity's access to external resources.
 
-Rayfin DB access always uses the Rayfin token and preserves the caller's identity and database permissions. Setting `services.functions.auth.type: application` doesn't switch Rayfin DB access to the application identity.
+Entity operations through `ctx.getDataClient()` use the Rayfin token and preserve the caller's identity and database permissions. Setting `services.functions.auth.type: application` doesn't switch these operations to the application identity. Raw SQL uses a separate access path described in [Run SQL against the app database](#run-sql-against-the-app-database).
 
 For audience declarations, resource tokens, permissions, and local development behavior, see [Connect Functions to external resources](functions-connect-external-resources.md).
+
+## Run SQL against the app database
+
+Use `ctx.sql` in a function to run T-SQL against your app's built-in `mssql` database. To connect to an external SQL resource instead, use `ctx.Tokens.Sql` as described in [Connect Functions to external resources](functions-connect-external-resources.md).
+
+> [!IMPORTANT]
+> Raw SQL from Functions supports only the `mssql` dialect. For PostgreSQL apps, use `ctx.getDataClient()` for supported entity operations.
+
+Enable the Data and Functions services. Import `WithSql` from `@microsoft/fabric-user-data-functions` and annotate the function's context with `RayfinContext<...> & WithSql`. The deployment process uses this annotation to enable SQL access for the function.
+
+> [!WARNING]
+> Raw SQL runs with the app database identity, not the caller's entity permissions. It doesn't apply the entity `@role` rules or row policies used by `ctx.getDataClient()`. Authorize the caller and restrict the rows and operations in your function before issuing SQL. Never accept an arbitrary SQL statement from the frontend.
+
+The following example queries and updates the `dbo.Todos` table from [Define data models](data-models.md). Before using it, add authorization checks for the caller and requested records.
+
+Add the functions to `src/function_app.ts` in your Functions package. If the file already declares `udf`, reuse that instance and merge the imports:
+
+```typescript
+import {
+  UserDataFunctions,
+  type RayfinContext,
+  type SqlExecuteResult,
+  type SqlQueryResult,
+  type WithSql,
+} from '@microsoft/fabric-user-data-functions';
+
+const udf = new UserDataFunctions();
+
+udf.func(
+  'findTodos',
+  async (
+    ctx: RayfinContext<Record<string, never>> & WithSql,
+    title: string,
+  ): Promise<SqlQueryResult> => {
+    return ctx.sql.query(
+      'SELECT TOP (20) [id], [title] FROM [dbo].[Todos] WHERE [title] = @title',
+      { title },
+    );
+  },
+  [],
+);
+
+udf.func(
+  'renameTodo',
+  async (
+    ctx: RayfinContext<Record<string, never>> & WithSql,
+    id: string,
+    title: string,
+  ): Promise<SqlExecuteResult> => {
+    return ctx.sql.execute(
+      'UPDATE [dbo].[Todos] SET [title] = @title WHERE [id] = @id',
+      { id, title },
+    );
+  },
+  [],
+);
+```
+
+Use named parameters such as `@id` and `@title` for values. Don't concatenate user input into SQL. Keep table names, column names, and operations fixed or validate them against an allow list.
+
+`query()` returns `columns` metadata and positional `rows` arrays aligned with those columns. `execute()` returns `rowsAffected`. These methods differ by response shape, not permissions: `query()` isn't a read-only security boundary.
+
+Select only the columns you need and bound the number of rows. Queries that exceed the service's row or response-size limits fail rather than returning truncated results. SQL failures throw errors; handle expected failures explicitly and propagate unexpected ones.
 
 ## Run the app locally
 
@@ -230,6 +292,8 @@ For regional availability requirements and more details about user data function
 
 ## Related content
 
+- [Define dynamic authentication claims](dynamic-claims.md)
+- [Migrate from SDK 1.x to 2.x](migrate-sdk-2.md)
 - [Understand the Fabric Apps project structure](project-structure.md)
 - [Authentication for Fabric Apps](authentication.md)
 - [Connect Functions to external resources](functions-connect-external-resources.md)

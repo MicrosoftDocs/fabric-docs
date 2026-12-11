@@ -3,7 +3,7 @@ title: Connect Fabric Apps to Fabric data
 description: Learn how to add Fabric data connectors to a Fabric app and query a lakehouse, warehouse, SQL database in Fabric, or semantic model.
 ms.reviewer: mksuni
 ms.topic: how-to
-ms.date: 09/15/2026
+ms.date: 11/14/2026
 ai-usage: ai-assisted
 ---
 
@@ -26,7 +26,7 @@ For warehouse and SQL database in Fabric connectors, configure only the operatio
 
 ## Prerequisites
 
-- A Fabric Apps project created with `npm create @microsoft/rayfin@latest` or initialized with `npx rayfin init`.
+- A Fabric Apps project created with `npm create @microsoft/rayfin@latest` or initialized with a compatible Rayfin CLI.
 - A Fabric workspace that contains the item you want to connect to.
 - Permission to access the workspace and source item.
 - The workspace ID and item ID, which you can find in the Fabric URL or by using the connector search command.
@@ -79,7 +79,7 @@ Run the exact install command printed by the CLI. This keeps the connector packa
 > [!NOTE]
 > Schema discovery is best effort. The connector can be added even if discovery doesn't complete. If the CLI displays a discovery warning, resolve it before you define entities from the generated `metadata.json` file.
 
-SQL connector types (`fabric-sqlanalytics`, `fabric-warehouse`, and `fabric-sqldatabase`) default to **application** authentication in CLI 1.36.2. They access the source as the app identity, currently the app item owner. You can explicitly choose **delegated** authentication to use each signed-in caller's source permissions instead. Semantic models support delegated authentication only.
+SQL connector types (`fabric-sqlanalytics`, `fabric-warehouse`, and `fabric-sqldatabase`) default to **application** authentication. They access the source as the app identity, currently the app item owner. You can explicitly choose **delegated** authentication to use each signed-in caller's source permissions instead. Semantic models support delegated authentication only.
 
 A default warehouse and semantic model configuration resembles:
 
@@ -116,15 +116,15 @@ Keep the semantic model `version` value that the CLI generates.
 | `application` | Grant the app identity access to the source item and the required SQL permissions. App users still need app access and entity permissions. | SQL connectors that expose app-controlled access to shared source data. |
 | `delegated` | Each caller needs access to the source item and permission for the requested operation. Semantic model queries require the caller's applicable model permissions, including Build. | Per-user source authorization, or any semantic model connector. |
 
-For delegated SQL access in CLI 1.36.2, set `auth.type: delegated` on that connector in `rayfin/rayfin.yml` before deploying. CLI versions whose `connector add --help` exposes `--auth` can select it at creation time:
+For delegated SQL access, select the authentication mode when you add the connector:
 
 ```bash
 npx rayfin connector add --type fabric-warehouse --workspace-id <workspace-id> --item-id <warehouse-item-id> --name inventory --operations read --auth delegated
 ```
 
-The `--auth` flag isn't available in CLI 1.36.2; use the YAML setting with that release. Where the flag is supported, it accepts `application` or `delegated` only if the connector type supports that mode. Don't configure application authentication for a semantic model.
+The `--auth` flag accepts `application` or `delegated` only if the connector type supports that mode. Don't configure application authentication for a semantic model. To change an existing connector, set its `auth.type` in `rayfin/rayfin.yml` before deploying.
 
-Changing the mode doesn't grant source permissions. Developer sign-in and schema discovery use the developer's access and don't prove that the deployed runtime identity can access the source. Existing declarations aren't automatically migrated to the new default; keep `auth.type` explicit. After re-adding a connector, review the generated mode before deploying.
+Changing the mode doesn't grant source permissions. Developer sign-in and schema discovery use the developer's access and don't prove that the deployed runtime identity can access the source. Keep `auth.type` explicit in existing declarations. After re-adding a connector, review the generated mode before deploying.
 
 When you distribute the app, review which related items require per-user access. See [Share a Fabric app](share-app.md) for the sharing workflow and the effect of removing direct access.
 
@@ -182,11 +182,13 @@ Keep the connector name, schema property, and client configuration name consiste
 
 ## Configure the connectors client
 
-Add the connector schemas to `ConnectorsRayfinClient`. Semantic model connectors also require the `fabricSemanticModel()` runtime:
+Register connector schemas with `connectorsService()` on your existing `RayfinClient.create()` call. Semantic model connectors also require the `fabricSemanticModel()` runtime:
 
 ```typescript
 // src/lib/connectors.ts
-import { ConnectorsRayfinClient } from '@microsoft/rayfin-client';
+import { RayfinClient } from '@microsoft/rayfin-client';
+import { browserSession } from '@microsoft/rayfin-auth';
+import { connectorsService } from '@microsoft/rayfin-connectors';
 import { fabricSemanticModel } from '@microsoft/rayfin-connector-fabric-semanticmodel';
 
 import {
@@ -203,27 +205,32 @@ type AppConnectorsSchema = {
   salesModel: SalesModelSchema;
 };
 
-export const client = new ConnectorsRayfinClient<
-  Record<string, never>,
-  Record<string, never>,
-  AppConnectorsSchema
->(
-  {
-    baseUrl: '<app-api-url>',
-    publishableKey: '<publishable-key>',
-    authStorage: true,
-    connectors: {
-      inventory: inventoryConfig,
-      salesModel: salesModelConfig,
+export function createClient(baseUrl: string, publishableKey: string) {
+  return RayfinClient.create({
+    baseUrl,
+    publishableKey,
+    auth: browserSession({ storage: true }),
+    services: {
+      connectors: connectorsService<AppConnectorsSchema>({
+        configs: {
+          inventory: inventoryConfig,
+          salesModel: salesModelConfig,
+        },
+        runtime: { salesModel: fabricSemanticModel() },
+      }),
     },
-  },
-  {
-    salesModel: fabricSemanticModel(),
-  }
-);
+  });
+}
+
+export type AppClient = ReturnType<typeof createClient>;
+export const client = createClient('<app-api-url>', '<publishable-key>');
 ```
 
 Use the API URL and publishable key from your Fabric Apps project. Keep the app's existing sign-in flow. Creating the client doesn't sign in a user.
+
+Add a configuration for each connector in `AppConnectorsSchema`, along with any required runtime. Use your existing client so connectors share its authentication session and runtime configuration.
+
+`connectorsService` defaults to standalone execution in browsers and Node.js. For local Node scripts that use CLI middleware, set `host: { type: 'cli' }` inside `connectorsService`. Keep the standalone default for deployed Node.js apps. This setting doesn't change authentication or source permissions.
 
 ## Query connected data
 
@@ -283,3 +290,5 @@ Test the deployed app with the expected app users and runtime source identity. F
 - [Authentication for Fabric Apps](authentication.md)
 - [Deploy a Fabric app to Fabric](deploy-app.md)
 - [Rayfin CLI reference](cli-reference.md)
+- [Migrate from SDK 1.x to 2.x](migrate-sdk-2.md)
+- [Connect a Fabric app to Fabric IQ](fabric-iq-connector.md)
