@@ -1,10 +1,10 @@
 ---
 title: Choose a licensing option for Fabric Apps
-description: Determine which licensing option you need to create Fabric apps based on your existing licenses, app requirements, and billing model.
+description: Determine which licensing option you need to create or consume Fabric apps based on your existing licenses, app requirements, and billing model.
 ms.topic: concept-article
 ms.reviewer: mksuni
-ms.date: 10/25/2026
-ai-usage: ai-generated
+ms.date: 12/10/2026
+ai-usage: ai-assisted
 ---
 
 # Choose a licensing option for Fabric Apps
@@ -18,8 +18,8 @@ Use this article to identify an option that meets your requirements. For charges
 | Option | Entry point | Can you create an app? |
 | --- | --- | --- |
 | Fabric (Free) | Power BI or Fabric portal | No; access and consumption only |
-| Power BI Pro | Power BI portal | Yes, within Power BI Pro limits |
-| Fabric capacity or Fabric Free Trial | Fabric portal | Yes |
+| Power BI Pro | Power BI portal or [Power BI Desktop for Apps](create-app-power-bi-desktop.md) | Yes, within Power BI Pro limits |
+| Fabric capacity or Fabric Free Trial | Fabric portal or [Power BI Desktop for Apps](create-app-power-bi-desktop.md) | Yes |
 
 ## Fabric (Free)
 
@@ -33,7 +33,7 @@ A Power BI Pro license lets you create and publish Fabric apps from the Power BI
 
 To create an app with Pro, sign in to the Power BI portal and use a Pro workspace. You don't need to assign Fabric capacity. Follow [Create an app from the portal](create-app.md#create-an-app-from-portal) for the workspace selection and app creation steps.
 
-This creation option doesn't make Pro a baseline requirement for sharing or consuming the Fabric app item. For item sharing, capacity, and recipient access requirements, see [Share an app and access its dependencies](#share-an-app-and-access-its-dependencies).
+Consumers can use a Fabric (Free) or Power BI Pro license to access the Fabric app item in a Pro workspace. They don't need Pro solely because the app was created with Pro. For permissions and dependency licensing requirements, see [Share an app and access its dependencies](#share-an-app-and-access-its-dependencies).
 
 > [!NOTE]
 > If your Microsoft 365 E5 subscription includes Power BI Pro, you can use that entitlement for Fabric Apps.
@@ -65,19 +65,40 @@ For trial and capacity details, see [Try Microsoft Fabric for free](../fundament
 
 ## Share an app and access its dependencies
 
-Fabric apps are Fabric items. A Fabric (Free) license is sufficient to share or use the Fabric app item in the same tenant when its workspace has supported Fabric-enabled capacity. You need authority to share the app, and recipients need the appropriate item permissions. Licensing doesn't grant those permissions.
+Consumers need a Fabric (Free) or Power BI Pro license for either deployment option. They don't need their own capacity.
 
-Supported capacity includes Fabric (F) capacity, Fabric trial capacity, and existing Power BI Premium (P) capacity with Fabric enabled. Power BI Pro or Premium Per User (PPU) licenses alone don't provide Fabric capacity. The F64 threshold for viewing Power BI content with a Free license isn't a minimum capacity size for sharing the Fabric app item.
+| App deployment option | Consumer license | Capacity requirement |
+| --- | --- | --- |
+| Power BI Pro workspace | Fabric (Free) or Power BI Pro. | Microsoft-managed; no Fabric capacity assignment required. |
+| Fabric capacity workspace | Fabric (Free) or Power BI Pro. | Uses the workspace's assigned F, trial, or Fabric-enabled Premium P capacity. |
 
-Recipients don't need to purchase their own capacity or have Pro solely to use the Fabric app item. The app uses the capacity assigned to its workspace. See [Microsoft Fabric licenses and capacity](../enterprise/licenses.md#per-user-or-individual-licenses) for the general Fabric item licensing rules.
+- Consumers must be in the same tenant and have app permissions. You need sharing authority to grant access; a license alone doesn't grant permissions.
+- The F64 minimum for Free users viewing Power BI content doesn't apply to the Fabric app item. Dependencies have separate licensing requirements, as described below.
+
+For general licensing rules, see [Microsoft Fabric licenses and capacity](../enterprise/licenses.md#per-user-or-individual-licenses).
 
 ### Check dependency licensing separately
 
-For delegated authentication, users need the permissions and licenses required to access each dependency. Current semantic model connectors support delegated authentication only. For example, a user who accesses a semantic model in a Pro workspace on their own behalf needs an appropriate Power BI entitlement and permission to access that model. These requirements are for the dependency, not for the Fabric app item itself.
+Requirements differ for semantic models and data connectors.
 
-Supported SQL connectors can use application authentication. For those connections, review the app identity's access and the applicable licensing requirements rather than assuming each user needs a direct source grant. Application authentication isn't an alternative for semantic model connectors. See [Choose the source identity](connectors.md#choose-the-source-identity).
+#### Semantic models
 
-Sharing can grant permissions on selected related items, but it doesn't replace licensing requirements or grant access to items left unshared. For the authentication distinction and sharing authority checks, see [Share a Fabric app](share-app.md).
+If your app uses a semantic model, check the workspace combination:
+
+| App workspace | Semantic model workspace | Semantic model access |
+| --- | --- | --- |
+| Pro | Pro | Supported |
+| Pro | Fabric capacity | Supported |
+| Fabric capacity | Pro | Blocked |
+| Fabric capacity | Fabric capacity | Supported |
+
+Supported combinations still require the appropriate semantic model permissions and Power BI license. Sharing the app doesn't replace these requirements. See [Share a Fabric app](share-app.md).
+
+#### Data connectors
+
+Data connectors to a SQL database in Fabric, a lakehouse's SQL analytics endpoint, or a warehouse on Fabric capacity are supported even when the app is in a Pro workspace.
+
+The app builder needs access to configure the data sources. At runtime, application-authenticated connections require the app identity's source permissions; delegated connections require each caller's source permissions. See [Choose the source identity](connectors.md#choose-the-source-identity).
 
 ## Related content
 

@@ -21,7 +21,7 @@ You need permission to share the Fabric app. Granting access to a related item a
 
 Review these access requirements:
 
-- **Fabric item licensing:** A Fabric (Free) license is sufficient to share or use the Fabric app item when its workspace has supported Fabric-enabled capacity and you have the required permissions. Power BI Pro isn't a baseline requirement for the Fabric app item itself. Check licensing separately for Power BI dependencies that users access through delegated authentication. Sharing or approving an access request doesn't replace those requirements. See [Share an app and access its dependencies](licensing.md#share-an-app-and-access-its-dependencies).
+- **Licensing:** See [Fabric Apps licensing](licensing.md) for app consumer and dependency requirements.
 - **Fabric app access:** Users need permission to run and interact with the app. See [Fabric app item permissions](overview.md#item-permissions).
 - **Related item access:** For delegated authentication, each user needs access to the source items and permissions for the operations the app performs.
 - **App data policies:** Sharing doesn't replace authorization rules implemented in the app. See [Define data permissions](data-permissions.md).
