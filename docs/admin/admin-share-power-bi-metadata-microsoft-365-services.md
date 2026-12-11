@@ -31,6 +31,7 @@ When you turn on this setting, Fabric sends the following information to Microso
 | Power BI dashboards | Basic details only: name, web address, who has access, and workspace |
 | Power BI paginated reports (RDL) | Basic details only: name, web address, who has access, and workspace |
 | Fabric data agents | Basic details only: name, web address, who has access, and workspace |
+| Fabric ontologies | Basic details only: name, web address, who has access, and workspace |
 
 Fabric also shares information about how users interact with content when you turn on this setting. For example, Fabric reports which reports a user viewed. Microsoft 365 uses these signals to show recently accessed and recommended Fabric content on Office.com.
 
@@ -104,8 +105,6 @@ The **Share Fabric data with your Microsoft 365 services** tenant setting is on 
 1. Set the toggle to **Enabled** or **Disabled** as needed.
 
 Changes can take up to 24 hours to take effect.
-
-To allow sharing when your Fabric tenant's home geography and your Microsoft 365 primary tenant's geography don't align, set the second toggle to **Enabled**. Sovereign cloud customers must enable this toggle regardless of geography alignment. Both toggles must be enabled for sharing in these cases. Enabling the second toggle provides consent to move Fabric item data between these geographies for the purposes described in this article, not for Copilot-related processing.
 
 > [!NOTE]
 > You can see the second toggle only when the main sharing toggle is enabled.
