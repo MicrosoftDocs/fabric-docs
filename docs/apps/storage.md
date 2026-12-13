@@ -3,7 +3,7 @@ title: Store and manage files in Fabric Apps
 description: Learn how to configure storage folders, control file access, and upload, download, list, and delete files in a Fabric app.
 ms.reviewer: mksuni
 ms.topic: how-to
-ms.date: 11/05/2026
+ms.date: 11/14/2026
 ai-usage: ai-generated
 ---
 
@@ -35,8 +35,79 @@ For more information, see [OneLake tenant settings](../admin/service-admin-porta
 
 ## Enable storage
 
-Use GitHub Copilot or another coding agent with access to your project and terminal to configure storage.
-For example, use the following prompt:
+The following steps add a storage folder to a Universal App with an existing Data service. Keep the app's existing services and folders as you add the storage configuration.
+
+### Initialize the storage package
+
+From the project root, run:
+
+```bash
+npx rayfin storage init --path packages/storage
+```
+
+The command creates the Storage package, installs dependencies, registers a starter folder, and updates the build scripts. It validates the configuration without deploying. If the command reports that your client needs manual integration, follow [Configure the client](#configure-the-client).
+
+Merge the following settings into `rayfin/rayfin.yml`, rather than replacing its `services` section:
+
+```yaml
+services:
+  data:
+    enabled: true
+    path: packages/data
+    dialect: mssql
+  storage:
+    enabled: true
+    path: packages/storage
+```
+
+Paths are relative to the project root. If your project uses a different layout, keep its existing paths and build commands. Storage works with either Data dialect, so retain `postgresql` if your app uses it instead of `mssql`.
+
+### Declare and register the folder
+
+Create `packages/storage/rayfin/storage/Document.ts`:
+
+```typescript
+import { blob, mb, role, StorageObject } from '@microsoft/rayfin-core';
+
+@blob({
+  name: 'documents',
+  onConflict: 'error',
+  maxSize: mb(10),
+  allowedContentTypes: ['application/pdf'],
+})
+@role('authenticated', '*', {
+  policy: (claims, item) => claims.sub.eq(item.owner_id),
+})
+export class Document extends StorageObject {}
+```
+
+This folder accepts PDFs up to 10 MiB and restricts each signed-in user to their own files. The service sets `owner_id` automatically. Import storage declarations from `@microsoft/rayfin-core`.
+
+Add `Document` to the existing runtime array in `packages/storage/rayfin/storage/schema.ts`. A minimal registry looks like this:
+
+```typescript
+import { Document } from './Document.js';
+
+export const schema = [Document];
+```
+
+Add the folder to the existing array and keep any folders you still need, including the starter `Attachment`. Removing a folder from the array can delete its files when you apply the configuration.
+
+Add the matching browser-safe entry to `packages/frontend/src/lib/storage-schema.ts`:
+
+```typescript
+export type AppStorageSchema = {
+  documents: object;
+};
+```
+
+The key matches the folder name in `@blob({ name: 'documents' })`. The `object` type indicates that this folder has no custom metadata fields. Keep other entries in the map and use types rather than decorated folder classes in browser code.
+
+Next, [configure the client](#configure-the-client), then run the project's type-check and build before [applying the configuration](#apply-the-configuration).
+
+### Use a coding agent instead
+
+You can also use GitHub Copilot or another coding agent with project and terminal access:
 
 ```text
 Use Rayfin Storage to add a documents folder to my Fabric app.
@@ -96,9 +167,29 @@ Storage isn't supported with the Docker provider.
 ## Configure the client
 
 Connect storage to your app's existing client and retain its configuration and sign-in flow.
-The [setup prompt](#enable-storage) can help you configure the client for your project.
+Use the browser-safe folder map from [Declare and register the folder](#declare-and-register-the-folder).
 Sign-in and storage calls must use the same client session.
 Creating the client doesn't sign in a user.
+
+Add `storageService<AppStorageSchema>()` from `@microsoft/rayfin-storage` to the existing client's `services` map. Keep its `browserSession()` adapter from `@microsoft/rayfin-auth` and other service registrations:
+
+```typescript
+import { RayfinClient } from '@microsoft/rayfin-client';
+import { browserSession } from '@microsoft/rayfin-auth';
+import { storageService } from '@microsoft/rayfin-storage';
+import type { AppStorageSchema } from './storage-schema.js';
+
+export function createClient(baseUrl: string, publishableKey: string) {
+  return RayfinClient.create({
+    baseUrl,
+    publishableKey,
+    auth: browserSession({ storage: true }),
+    services: { storage: storageService<AppStorageSchema>() },
+  });
+}
+```
+
+Add this registration to `packages/frontend/src/lib/rayfin-client.ts`, or your existing client module. Keep its other services and runtime configuration.
 
 ## Work with files
 

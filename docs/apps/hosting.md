@@ -3,18 +3,19 @@ title: Static content hosting for Fabric Apps
 description: Learn how to configure, protect, and deploy static frontend applications alongside your Fabric Apps backend.
 ms.reviewer: mksuni
 ms.topic: how-to
-ms.date: 09/15/2026
+ms.date: 11/14/2026
 ai-usage: ai-generated
 ---
 
 # Static content hosting for Fabric Apps
 
-Fabric Apps includes a static content hosting service that builds, packages, and serves your frontend application alongside your backend APIs. When static hosting is enabled, the CLI deploys your built assets to Fabric and provides a hosting URL. You can require users to sign in and have permission to view the Fabric app, or you can allow anonymous access to the hosted assets.
+Fabric Apps includes a static content hosting service that builds, packages, and serves your frontend application alongside your backend APIs. When you enable static hosting, the CLI deploys your built assets to Fabric and provides a hosting URL. You can require users to sign in and have permission to view the Fabric app, or you can allow anonymous access to the hosted assets when tenant policy permits it.
 
 ## Prerequisites
 
 - A Fabric Apps project with a frontend application (for example, React, Vue, or vanilla TypeScript).
 - A build command that produces static output (for example, `npm run build`).
+- Tenant settings that permit the app's intended access. Your Fabric administrator manages these settings.
 
 ## How static hosting works
 
@@ -49,14 +50,14 @@ services:
 | `root` | No | Project root | Root directory of the frontend project, relative to the project root. |
 | `buildCommand` | No | — | Shell command to run before packaging (for example, `npm run build`). |
 | `indexDocument` | No | — | Default document to serve for directory requests (for example, `index.html`). |
-| `assetAccess` | No | `protected` for noninteractive deployments | Controls access to hosted assets. Use `protected` to require sign-in and permission to view the Fabric app, or use `public` to allow anonymous access. |
+| `assetAccess` | No | `protected` for noninteractive deployments | Controls access to hosted assets. Use `protected` to require sign-in and permission to view the Fabric app, or use `public` to allow anonymous access when tenant policy permits it. Tenant controls can further restrict access. |
 
 ## Configure access to hosted assets
 
 Set `assetAccess` to one of these values:
 
 - **`protected`** - Requires users to sign in and have permission to view the Fabric app before they can retrieve hosted assets.
-- **`public`** - Allows anyone with the hosting URL to retrieve hosted assets without signing in.
+- **`public`** - Allows anyone with the hosting URL to retrieve hosted assets without signing in, subject to tenant controls.
 
 Protected hosting controls access to the static files that Fabric Apps serves. It doesn't replace authentication and authorization in your application or APIs.
 
@@ -69,6 +70,29 @@ npx rayfin up
 ```
 
 The `npx rayfin up staticapp deploy` command updates content only. It doesn't apply a new `assetAccess` value.
+
+### Tenant controls (preview)
+
+Fabric administrators manage these controls in the [Fabric admin portal](https://app.fabric.microsoft.com/admin-portal), under **Tenant settings**. They aren't settings in `rayfin.yml`.
+
+> [!IMPORTANT]
+> These preview controls aren't available in every Fabric Apps environment. Check with your Fabric administrator before relying on a control to restrict access.
+
+| Tenant setting | Default | Effect when enforced |
+| --- | --- | --- |
+| **Allow public-facing Fabric apps (preview)** | Enabled | Permits builders to configure anonymous access to static assets. Turning it off requires sign-in for affected apps, including apps already configured as `public`. It doesn't grant access to app data. |
+| **Require authorized embedding for Fabric apps (preview)** | Disabled | Requires affected apps to run embedded in Fabric or in an authorized client that uses a Microsoft Entra app with delegated access to the Fabric app. Blocks standalone and public frontend access, regardless of the app's access setting. |
+| **Enforce a strict content security policy for static-hosted Fabric Apps (preview)** | Disabled | Applies a non-customizable Content-Security-Policy (CSP) to public, protected, and embedded apps. Restricts browser requests to the app's own backend and supported service endpoints, and blocks scripts and other content from outside sources. |
+
+Use **Apply to** to select the entire organization or specific security groups, with exclusions if needed.
+
+When you publish, the access policy applies to both you and the app owner. When users open the app, the policy applies to the app owner. Both the publisher and owner must meet the policy requirements.
+
+Tenant access controls only restrict the app's configured access. Allowing public-facing apps doesn't make a `protected` app public. Requiring authorized embedding takes precedence over allowing public-facing apps.
+
+Where these controls are enforced, a deployment can fail if its access setting conflicts with tenant policy. Changes also affect existing apps without a redeployment. Allow up to one hour for tenant-setting changes to take effect.
+
+For CSP compatibility checks and the admin configuration procedure, see [Content security policy for static-hosted Fabric apps](content-security-policy.md). Changing `assetAccess` doesn't bypass CSP.
 
 ### Example with a separate frontend directory
 
@@ -127,20 +151,100 @@ npx rayfin up staticapp deploy --verbose
 
 ## Authentication callback configuration
 
-When both static hosting and authentication are enabled, the Rayfin CLI automatically registers an authentication callback URI based on your hosting URL.
+When you enable static hosting, the Rayfin CLI automatically registers the hosting URL's bare origin in `allowedRedirectUris`. Fabric brokered authentication uses this origin for its browser handoff, even when you disable interactive authentication.
 
-For example, if your hosting URL is `https://example.webapp.com`, the CLI adds this callback URI:
+For example, if your hosting URL is `https://example.webapp.com`, the CLI adds this origin:
 
 ```yaml
 services:
   auth:
     allowedRedirectUris:
       - http://localhost:5173
-      - http://localhost:5173/auth/callback
-      - https://example.webapp.com/auth/callback
+      - https://example.webapp.com
 ```
 
-You don't need to configure the authentication callback URI manually—the CLI updates the configuration and pushes it during deployment.
+You don't need to register the hosting origin manually. The CLI updates the configuration and pushes it during deployment.
+
+## Share a specific app view with deep links
+
+When your app runs embedded in Fabric, use `@microsoft/rayfin-app-state-fabric` to preserve its selected view or filters in the Fabric URL. A recipient who opens the copied URL can return to the same view. The Fabric host owns the URL encoding and browser history; your app supplies a JSON-compatible state object.
+
+Install the package in the frontend workspace. Replace `<sdk-version>` with the exact version used by your other SDK packages. For a Universal App:
+
+```bash
+npm install "@microsoft/rayfin-app-state-fabric@<sdk-version>" --workspace @rayfin-app/frontend
+```
+
+For a flat project, omit `--workspace`.
+
+> [!NOTE]
+> Deep-link support rolls out per tenant. Call `isSupported()` before exposing state-sharing features. It returns `undefined` for unsupported hosts, including standalone hosting. In that case, keep using your app's own routing instead of attempting to write state through the Fabric host.
+
+### Restore and update view state
+
+Create one app-state client for the lifetime of your frontend. Restore launch state before the first render, and subscribe to external navigation such as browser Back and Forward.
+
+The following example restores a validated view name and returns a controller for user navigation. Pass your app's routing or component-state update function as `applyView`:
+
+```typescript
+import {
+  createFabricAppStateClient,
+  type FabricAppState,
+} from '@microsoft/rayfin-app-state-fabric';
+
+type View = 'overview' | 'details';
+
+function readView(state: FabricAppState | undefined): View {
+  return state?.view === 'details' ? 'details' : 'overview';
+}
+
+export async function initializeViewState(
+  applyView: (view: View) => void,
+) {
+  const appState = createFabricAppStateClient();
+  const capabilities = await appState.isSupported();
+  if (capabilities) {
+    const launchState = await appState.getLaunchState();
+    applyView(readView(launchState));
+  }
+  const unsubscribe = capabilities
+    ? appState.onStateChange((state) => {
+        applyView(readView(state));
+      })
+    : undefined;
+
+  return {
+    canShareState: capabilities !== undefined,
+    canUseHistory: capabilities?.canPush === true,
+    async updateView(view: View): Promise<void> {
+      applyView(view);
+      if (capabilities) {
+        await appState.setState({ view });
+      }
+    },
+    dispose(): void {
+      unsubscribe?.();
+      appState.dispose();
+    },
+  };
+}
+```
+
+Use `getLaunchStateSync()` when your first-render path can't await. If no state was seeded, use `getLaunchState()` for the asynchronous host fallback. On a supported host, an absent state restores your app's defaults. When support is unavailable, leave the app's current route unchanged, including any route restored after sign-in.
+
+Use `setState()` for user navigation so Back can return to the previous view. Use `replaceState()` for app-initiated normalization or high-frequency changes, such as dragging a filter slider. Each write replaces the whole state object, so merge fields before writing if you need to preserve them.
+
+The host's `canPush` capability indicates whether it can add history entries. A host can support shareable state without supporting Back and Forward. Don't expose history-dependent controls when `canPush` is `false`.
+
+Leave `targetOrigin` unset; the embedding host's origin isn't necessarily the Fabric portal origin shown in the address bar. Handle rejected writes explicitly, and call `dispose()` when the app is torn down.
+
+### Preserve the view through sign-in
+
+A shared link doesn't grant access to the app or its data. Preserve the requested app route when your authentication guard redirects to sign-in, and restore it after authentication. Validate return routes as same-origin app paths, reject the sign-in route itself, and don't save the sign-in route as deep-link state.
+
+Treat all launch and navigation state as untrusted input. Validate view names, record identifiers, and filters before they drive queries, and enforce authorization on the server. State is visible in URLs, copied links, browser history, screenshots, and logs. Never include secrets, tokens, or personal data.
+
+Keep state small and JSON-compatible. Use an opaque identifier for larger or sensitive server-side state. The host reports its encoded-size and nesting-depth limits through `isSupported()`; writes that exceed those limits fail instead of silently truncating the state.
 
 ## Deployment size limits
 
@@ -204,6 +308,14 @@ Before deploying, verify your static build works locally:
 
 ## Troubleshoot deployment issues
 
+### Tenant policy blocks deployment or access
+
+If deployment reports a conflict with tenant policy, ask your Fabric administrator to check the applicable settings for both the publisher and the app owner. Configure an access setting permitted by those policies rather than retrying the same deployment.
+
+If a public app starts requiring sign-in, check whether **Allow public-facing Fabric apps (preview)** was turned off. If standalone access is blocked, check **Require authorized embedding for Fabric apps (preview)** and open the app in Fabric or another authorized embedding client.
+
+If browser requests or external assets stop loading, follow [Check apps after enabling the policy](content-security-policy.md#check-apps-after-enabling-the-policy).
+
 ### Static folder not found
 
 If the CLI reports that the static folder doesn't exist:
@@ -237,3 +349,4 @@ The `npx rayfin up staticapp deploy` command requires an existing remote deploym
 - [Deploy to Fabric](deploy-app.md)
 - [Configure authentication](authentication.md)
 - [Create your first project](create-app.md)
+- [About tenant settings](../admin/about-tenant-settings.md)

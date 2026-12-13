@@ -3,7 +3,7 @@ title: Define data permissions
 description: Learn how to use the @role decorator to define authorization rules, row-level security, and field-level permissions for Fabric Apps.
 ms.reviewer: mksuni
 ms.topic: how-to
-ms.date: 06/02/2026
+ms.date: 11/14/2026
 ai-usage: ai-assisted
 ---
 
@@ -246,5 +246,6 @@ Admins can modify any resource, but only admins can delete.
 ## Next steps
 
 - [Configure authentication](authentication.md) to set up identity providers
+- [Add dynamic claims](dynamic-claims.md) to enforce server-derived account memberships or entitlements
 - [Query data with GraphQL](read-write-data-graphql.md) to test permission-protected queries
 - [CLI command reference](cli-reference.md) for schema generation commands

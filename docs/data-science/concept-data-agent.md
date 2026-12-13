@@ -5,7 +5,7 @@ ms.author: deevij
 author: der5
 ms.reviewer: amjafari
 ms.topic: concept-article
-ms.date: 05/11/2026
+ms.date: 12/11/2026
 ms.update-cycle: 180-days
 ms.collection: ce-skilling-ai-copilot
 ms.search.form: Fabric data agent Concepts
@@ -40,7 +40,7 @@ Here's how it works in detail:
 - Natural language to KQL (NL2KQL) for KQL databases. NL2KQL can use KQL user-defined functions (UDFs) when they're available in the selected databases. NL2KQL can run against Eventhouse KQL databases for both live and historical event or time-series data, and standard KQL time filters and time-series patterns are supported.
 - Microsoft Graph queries for organizational data accessible through Microsoft Graph.
 
-The selected tool generates a query based on the provided schema, metadata, and context that the agent underlying the Fabric data agent then passes.
+The selected tool generates a query based on the provided schema, metadata, and context. In the [semantic-model example-query preview](data-agent-semantic-model-sources.md#add-example-queries), a matching example runs the authored DAX directly instead, with parameter substitution for templates.
 
 **Query validation**: The tool performs validation to ensure the query is correctly formed and adheres to its own security protocols and RAI policies.
 
@@ -71,10 +71,10 @@ Configuring a Fabric data agent is similar to building a Power BI report—you s
 
 - **Data agent instructions**: Add instructions to guide the agent that underlies the Fabric data agent, in determining the best data source to answer specific types of questions. You can also provide custom rules or definitions that clarify organizational terminology or specific requirements. These instructions can provide more context or preferences that influence how the agent selects and queries data sources. For example, direct questions about **financial metrics** to a Power BI semantic model, assign queries involving **raw data exploration** to the lakehouse, and route questions requiring **log analysis** to the KQL database.
 
-- **Example queries**: Add sample question-query pairs to illustrate how the Fabric data agent should respond to common queries. These examples serve as a guide for the agent, which helps it understand how to interpret similar questions and generate accurate responses.
+- **Example queries**: Add sample question-query pairs for common questions. In preview, a match runs the authored query directly instead of generating a new query.
 
 > [!NOTE]
-> Adding sample query/question pairs isn't currently supported for Power BI semantic model data sources.
+> Power BI semantic-model example queries and query templates are available in preview. To configure them in the data agent, the model must have no Prep data for AI settings, or you must import its supported settings first. Verified answers aren't imported or automatically converted to examples. For permissions, setup, and import behavior, see [Configure semantic model sources](data-agent-semantic-model-sources.md).
 
 By combining clear AI instructions and relevant example queries, you can better align the Fabric data agent with your organization's data needs, ensuring more accurate and context-aware responses.
 

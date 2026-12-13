@@ -37,6 +37,8 @@ items:
     href: data-models.md
   - name: Connect to Fabric data
     href: connectors.md
+  - name: Connect to Fabric IQ
+    href: fabric-iq-connector.md
   - name: Schema changes
     href: apply-schema-changes.md
   - name: Data permission model
@@ -55,6 +57,8 @@ items:
   items:
   - name: Authentication overview
     href: authentication.md
+  - name: Define dynamic authentication claims
+    href: dynamic-claims.md
   - name: Configure Fabric SSO
     href: fabric-authentication.md
   - name: Configure authentication redirect URIs
@@ -73,6 +77,8 @@ items:
   items:
   - name: Configure hosting and access
     href: hosting.md
+  - name: Share a specific app view
+    href: hosting.md#share-a-specific-app-view-with-deep-links
   - name: Content security policy
     href: content-security-policy.md
   - name: Share and distribute
@@ -103,6 +109,8 @@ items:
     href: project-structure.md
   - name: Programming model (SDK)
     href: programming-model.md
+  - name: Migrate from SDK 1.x to 2.x
+    href: migrate-sdk-2.md
   - name: CLI command reference
     href: cli-reference.md
   - name: JavaScript SDK reference

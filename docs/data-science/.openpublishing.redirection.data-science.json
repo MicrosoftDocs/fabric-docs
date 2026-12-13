@@ -143,8 +143,13 @@
       },
       {
         "source_path_from_root": "/docs/data-science/data-agent-semantic-model.md",
-        "redirect_url": "/fabric/data-science/semantic-model-best-practices",
+        "redirect_url": "/fabric/data-science/data-agent-semantic-model-sources",
         "redirect_document_id": true
+      },
+      {
+        "source_path_from_root": "/docs/data-science/semantic-model-best-practices.md",
+        "redirect_url": "/fabric/data-science/data-agent-semantic-model-sources",
+        "redirect_document_id": false
       },
       {
         "source_path_from_root": "/docs/data-science/ai-services/how-to-use-openai-sdk-synapse.md",

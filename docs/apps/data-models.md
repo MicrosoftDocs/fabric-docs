@@ -3,7 +3,7 @@ title: Define data models for Fabric Apps
 description: Learn how to define data models using TypeScript decorators in Microsoft Fabric Apps, including entity definitions and relationships.
 ms.reviewer: mksuni
 ms.topic: how-to
-ms.date: 06/02/2026
+ms.date: 11/13/2026
 ai-usage: ai-assisted
 ms.search.form: Adding data models
 ---
@@ -18,6 +18,7 @@ For authorization and access control guidance, see [Define data permissions](dat
 
 - A Fabric Apps project created with `npm create @microsoft/rayfin@latest` or initialized with `npx rayfin init`.
 - Basic understanding of TypeScript classes and decorators.
+- For PostgreSQL, a Fabric administrator must opt your tenant into **Fabric HorizonDB Public Preview**.
 
 ## Define an entity
 
@@ -27,7 +28,7 @@ The default `blankapp` template creates a Universal App workspace with Data disa
 npm run pack:add -- data-modeling
 ```
 
-This step adds a starter entity and shared contract. Put entity classes in `packages/data/src/`, register them in `packages/data/src/index.ts`, and maintain their client-facing contracts in `packages/shared/src/index.ts`. The data service uses `services.data.path: packages/data` in `rayfin/rayfin.yml`. When you configure Data manually for Fabric, also set `enabled: true` and `dialect: mssql`.
+This step adds a starter entity and shared contract. Put entity classes in `packages/data/src/`, register them in `packages/data/src/index.ts`, and maintain their client-facing contracts in `packages/shared/src/index.ts`. The data service uses `services.data.path: packages/data` in `rayfin/rayfin.yml`. When you configure Data manually for Fabric, also set `enabled: true` and choose a [database dialect](#configure-the-database-dialect).
 
 Flat templates can instead keep entities in `rayfin/data/` and use `rayfin/data/schema.ts`. Follow your configured service paths rather than creating a second data folder. See [Project structure](project-structure.md).
 
@@ -46,7 +47,40 @@ export class Todo {
 }
 ```
 
-This entity generates a `Todo` table with columns for `id`, `title`, `description`, `createdAt`, and `updatedAt`.
+This entity generates a `Todos` table with columns for `id`, `title`, `description`, `createdAt`, and `updatedAt`.
+
+## Configure the database dialect
+
+Set `services.data.dialect` in `rayfin/rayfin.yml` for the app's built-in data service. The configuration accepts these values:
+
+| Fabric database | Configuration value |
+| --- | --- |
+| SQL database in Fabric | `mssql` |
+| Fabric HorizonDB (PostgreSQL) | `postgresql` |
+
+> [!IMPORTANT]
+> Fabric HorizonDB (PostgreSQL) requires a Fabric administrator to opt your tenant into **Fabric HorizonDB Public Preview**. Setting `dialect: postgresql` in your project doesn't enable the preview for your tenant. For more information, see [Fabric HorizonDB overview](/fabric/database/horizondb/overview).
+
+For Fabric HorizonDB (PostgreSQL), configure the data service as follows:
+
+```yaml
+services:
+  data:
+    enabled: true
+    dialect: postgresql
+    path: packages/data
+    buildCommand: npm run build
+```
+
+Use the full value `postgresql`, not `pg` or `postgres`. For a SQL database in Fabric, use `dialect: mssql`. Keep the `path` and `buildCommand` values appropriate for your project layout.
+
+The dialect controls the database schema generated from your entity decorators. For example, PostgreSQL uses `UUID` for `@uuid()`, `VARCHAR(n)` for `@text({ max: n })`, and `TEXT` for `@text()` without a maximum length. You don't need a separate set of entity classes for PostgreSQL.
+
+This setting configures the app's built-in data service, not a connection to an existing PostgreSQL database. Connections to existing Fabric items are a separate capability described in [Connectors](connectors.md).
+
+Choose the dialect before the app's database is created. Changing the configuration isn't a database migration and doesn't convert existing tables or data to another engine. For schema updates within the selected dialect, see [Apply and verify schema changes](apply-schema-changes.md).
+
+### Text field lengths
 
 > [!IMPORTANT]
 > Give persisted text fields an explicit maximum length appropriate for your data. On Microsoft SQL Server, text without `max` generates `NVARCHAR(MAX)`, which can prevent GraphQL metadata generation. The examples use bounded text, including owner and foreign key strings. See [Troubleshoot data model issues](troubleshooting.md#data-api-returns-an-internal-server-error-after-deployment).
@@ -75,7 +109,7 @@ Use these decorators to define field types:
 | Decorator | Type | Description |
 | ----------- | ------ | ------------ |
 | `@uuid()` | string | Unique identifier field. |
-| `@text({ max: n })` | string | Text field with an explicit maximum length for persisted MSSQL columns. |
+| `@text({ max: n })` | string | Text field with an explicit maximum length for persisted columns. |
 | `@int()` | number | Integer field. |
 | `@decimal()` | number | Decimal or numeric field. |
 | `@boolean()` | boolean | True or false field. |

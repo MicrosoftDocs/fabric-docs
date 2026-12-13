@@ -5,7 +5,7 @@ ms.author: midesa
 author: midesa
 ms.reviewer: midesa
 ms.topic: concept-article
-ms.date: 09/11/2025
+ms.date: 12/11/2026
 ai-usage: ai-assisted
 ---
 
@@ -36,7 +36,7 @@ The following table shows which data sources support standard example queries in
 | Lakehouse                   | ✅ Yes                   |
 | Warehouse                   | ✅ Yes                   |
 | Eventhouse KQL Databases     | ✅ Yes                   |
-| Semantic Models             | ❌ No                    |
+| Semantic models             | ✅ Yes (preview)         |
 | Ontology                    | ❌ No                    |
 
 Use the **run steps** view to debug which example queries the system retrieved and applied to a user's question. This view is especially useful for confirming that the right examples are being used and for diagnosing why the system generates certain results. If the wrong examples appear, try refining your questions or adding clearer, more targeted examples.

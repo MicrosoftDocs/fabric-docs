@@ -5,7 +5,7 @@ ms.author: deevij
 author: der5
 ms.reviewer: amjafari
 ms.topic: tutorial
-ms.date: 05/12/2026
+ms.date: 12/11/2026
 ms.update-cycle: 180-days
 ms.collection: ce-skilling-ai-copilot
 ai-usage: ai-assisted
@@ -13,7 +13,9 @@ ai-usage: ai-assisted
 
 # Fabric data agent example with the AdventureWorks dataset (preview)
 
-This article shows how to set up a data agent in Microsoft Fabric using a lakehouse as the example data source. We first create and populate a lakehouse, then create a Fabric data agent and add the lakehouse to it. If you already have a Power BI semantic model, ensure you have Read permission to interact with it through a data agent (Write permission is only required to modify the semantic model or use capabilities such as Prep for AI). For a warehouse, a KQL database, or an ontology, follow the same steps and select that source instead. Although this walkthrough uses a lakehouse, the pattern is the same for other sources; only the data source selection differs.
+This article shows how to set up a data agent in Microsoft Fabric with a lakehouse as the example data source. Create and populate a lakehouse, then create a Fabric data agent and add the lakehouse to it. For a warehouse, a KQL database, or an ontology, follow the same steps and select that source instead.
+
+If you use a Power BI semantic model, Read permission is sufficient to add it and ask questions. The source-configuration preview initially requires Write permission on the model. For setup and limitations, see [Configure semantic model sources](data-agent-semantic-model-sources.md#requirements-and-temporary-limitations).
 
 [!INCLUDE [feature-preview](../includes/feature-preview-note.md)]
 
@@ -96,7 +98,7 @@ Once the lakehouse is added as a data source, the **Explorer** pane on the left 
 
 ### Permissions for semantic models in data agents
 
-Users only need Read permission on a Power BI semantic model to add it to a data agent and ask questions through the agent. Workspace access (Member role) and Build permission aren't required for interaction via data agents. Write permission is needed only for modifying the semantic model or using capabilities such as Prep for AI.
+Users only need Read permission on a Power BI semantic model to add it to a data agent and ask questions through the agent. Access to the model's workspace and Build permission aren't required for these operations. The source-configuration preview initially requires Write permission on the model. Modifying the model or using **Prep data for AI** also requires Write permission.
 
 This permissions change applies only to interactions through data agents. Other access patterns (for example, Analyze in Excel or direct report authorship) follow standard Power BI permissions.
 

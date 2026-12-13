@@ -5,7 +5,7 @@ ms.author: deevij
 author: der5
 ms.reviewer: amjafari
 ms.topic: concept-article
-ms.date: 05/12/2026
+ms.date: 12/11/2026
 ms.update-cycle: 180-days
 ms.collection: ce-skilling-ai-copilot
 ai-usage: ai-assisted
@@ -60,7 +60,7 @@ For a user to successfully query through a Fabric data agent, they need the mini
 
 | Data source type | Minimum permission to query via data agent | Notes |
 | ---------------- | ------------------------------------------- | ----- |
-| Power BI semantic model | Read | Read is sufficient to query a semantic model via a Fabric data agent. Build/Write is only required to modify the model or use capabilities such as Prep for AI. Workspace access isn't required for interaction via a data agent. |
+| Power BI semantic model | Read | Read is sufficient for queries through a data agent. Build permission and access to the model's workspace aren't required for queries. The source-configuration preview initially requires Write permission on the model. |
 | Lakehouse | Read on the lakehouse item (and table access if enforced) | Write not required unless modifying data. |
 | Warehouse | Read (SELECT on relevant tables) | Higher permissions only for DML/DDL operations. |
 | KQL database | Reader role on the database | Higher roles only for management commands. |
@@ -69,9 +69,9 @@ For a user to successfully query through a Fabric data agent, they need the mini
 | Other supported sources | Query/read-level access | Must allow metadata + data retrieval. |
 
 > [!IMPORTANT]
-> Read permission on the semantic model is sufficient for queries initiated via a Fabric data agent. Build or workspace roles aren't required for these agent interactions. Build/Write is still required for model modifications or features that change the model (for example, Prep for AI).
+> Read permission on the semantic model is sufficient for queries through a Fabric data agent. Build permission and access to the model's workspace aren't required for these queries. Configuring a semantic model source in the data agent preview initially requires Write permission on the model. For setup and limitations, see [Configure semantic model sources](data-agent-semantic-model-sources.md#requirements-and-temporary-limitations).
 
-Follow least privilege: grant only the data source permissions required. For semantic models, grant Read when users only need to query through a data agent. Grant Build or broader workspace roles only when users must modify the model or use features such as Prep for AI.
+Follow least privilege: grant only the data source permissions required. For semantic models, grant Read when users only need to query through a data agent. Write permission is required for the source-configuration preview, model edits, and **Prep data for AI**. Other Power BI experiences can require Build permission; that requirement doesn't apply to queries through a data agent.
 
 > [!NOTE]
 > This permissions change applies only to interactions through Fabric data agents. Other entry points (for example, Analyze in Excel or direct report authorship) may still require Build permission.

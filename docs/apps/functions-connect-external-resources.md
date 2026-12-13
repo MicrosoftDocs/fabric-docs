@@ -3,7 +3,7 @@ title: Connect Functions to external resources
 description: Learn how Fabric Apps Functions use application authentication to connect to Fabric and Azure resources.
 ms.reviewer: mksuni
 ms.topic: how-to
-ms.date: 09/25/2026
+ms.date: 11/14/2026
 ai-usage: ai-generated
 ---
 
@@ -62,7 +62,7 @@ Token values have the `string` type. Declaring an audience registers its binding
 
 ### Specify the schema argument
 
-`RayfinContext` takes your app schema first. Use the same schema that you pass to `RayfinClient<AppSchema>` so the data client stays typed when you add audiences:
+`RayfinContext` takes your app schema first. Use the same schema that you pass to `createRayfinDataClient<AppSchema>()` so the data client stays typed when you add audiences:
 
 ```typescript
 async (ctx: RayfinContext<AppSchema, AudienceType.Sql>) => {
@@ -74,7 +74,7 @@ async (ctx: RayfinContext<AppSchema, AudienceType.Sql>) => {
 If a function needs audiences but doesn't access Rayfin DB, pass the default schema explicitly:
 
 ```typescript
-async (ctx: RayfinContext<Record<string, any>, AudienceType.Fabric>) => {
+async (ctx: RayfinContext<Record<string, never>, AudienceType.Fabric>) => {
   const token = ctx.Tokens.Fabric;
 };
 ```
@@ -123,7 +123,9 @@ App sign-in and authorization to invoke a function are separate from the app ide
 
 ### Rayfin DB identity
 
-Rayfin DB uses a separate authentication path. `ctx.getDataClient()` uses the invocation's Rayfin token, so database access preserves the caller's identity and database permissions. Application authentication for Functions doesn't switch Rayfin DB access to the application identity.
+Rayfin DB entity operations use a separate authentication path. `ctx.getDataClient()` uses the invocation's Rayfin token, so these operations preserve the caller's identity and database permissions. Application authentication for Functions doesn't switch these operations to the application identity.
+
+To run arbitrary T-SQL against the app's own `mssql` database, use `ctx.sql` rather than an external resource token. Raw SQL doesn't apply the entity authorization rules used by `ctx.getDataClient()`. See [Run SQL against the app database](functions.md#run-sql-against-the-app-database).
 
 ## Use a token with an Azure SDK
 

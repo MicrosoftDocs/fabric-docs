@@ -3,13 +3,13 @@ title: Manage function secrets
 description: Learn how to store, list, and access function secrets securely during local development and in Microsoft Fabric.
 ms.reviewer: mksuni
 ms.topic: how-to
-ms.date: 08/11/2026
+ms.date: 11/14/2026
 ai-usage: ai-generated
 ---
 
 # Manage function secrets
 
-Use secrets to provide sensitive configuration, such as personal access tokens and API keys, to your functions. Never hard-code secret values in source code or expose them to the frontend. Read them at runtime by calling `ctx.getSecret()`.
+Use secrets to provide sensitive configuration, such as personal access tokens and API keys, to your functions. Never hard-code secret values in source code or expose them to the frontend. Read declared secrets through typed properties on `ctx.Secrets`.
 
 ## Prerequisites
 
@@ -42,9 +42,17 @@ The command displays secret names and timestamps, but never displays secret valu
 
 ## Access a secret from a function
 
-Call `ctx.getSecret('NAME')` to retrieve a secret for the current invocation. The method returns `undefined` when the secret isn't configured, so handle optional secrets explicitly or provide an appropriate nonsecret default.
+Set a secret with the CLI before referencing it through `ctx.Secrets.NAME`. The CLI records its name in `rayfin.yml` and regenerates `src/secrets.generated.ts` in the Functions package selected by `services.functions.path`. Include that generated file in the Functions TypeScript compilation; don't edit it manually.
 
-The following function gets a file from a GitHub repository. Public repositories don't require a personal access token (PAT). For private repositories, the function adds the `GITHUB_PAT` secret to the request:
+Declared secrets have type `string`. An undeclared name causes a compile error. If a declared secret has no value, reading it throws an error; configure the value before calling the function.
+
+The following function accesses a GitHub repository with a personal access token (PAT). Declare its secret first:
+
+```powershell
+npx rayfin secret set GITHUB_PAT
+```
+
+Merge the following imports and function into the configured Functions entry point, reusing its existing `udf` instance. Grant the PAT only the necessary repository permissions, and authorize callers and requested repository paths before making requests. The PAT's permissions aren't the invoking user's permissions.
 
 ```typescript
 import {
@@ -63,15 +71,11 @@ udf.func(
     ref: string,
     ctx: RayfinContext,
   ): Promise<string> => {
-    const pat = ctx.getSecret('GITHUB_PAT');
     const headers: Record<string, string> = {
       Accept: 'application/vnd.github.raw+json',
       'User-Agent': 'rayfin-app',
+      Authorization: `Bearer ${ctx.Secrets.GITHUB_PAT}`,
     };
-
-    if (pat) {
-      headers.Authorization = `Bearer ${pat}`;
-    }
 
     const encodedPath = path
       .split('/')
@@ -99,16 +103,17 @@ The empty connections array indicates that the function doesn't declare an exter
 
 Provide secret values in the environment where the function runs:
 
-- **Local development:** Add secret values to the `Values` section of `rayfin/functions/local.settings.json`. The local Functions host reads function environment values from this file.
-- **Fabric:** Configure secrets for the deployed item in the Fabric portal.
+- **Local development:** Add secret values to the `Values` section of `local.settings.json` in your configured Functions package, such as `packages/functions` in Universal App or `rayfin/functions` in a flat template. The local Functions host loads these values into the process environment.
+- **Fabric:** Use `npx rayfin secret set <NAME>` for the active deployed item.
 
-Use the same secret name in each environment. For example, configure `GITHUB_PAT` locally and in Fabric, then read it with `ctx.getSecret('API_KEY')` in both environments.
+Use the same secret name in each environment. For example, configure `GITHUB_PAT` locally and in Fabric, then read `ctx.Secrets.GITHUB_PAT` in both environments. Functions use the configured secret value, or the environment variable during local development.
 
 > [!IMPORTANT]
-> Don't commit secret values in `rayfin/functions/local.settings.json` or any other file to source control. Store only nonsecret examples or placeholders in files that you commit.
+> Don't commit secret values in the Functions package's `local.settings.json` or any other file to source control. Store only nonsecret examples or placeholders in files that you commit.
 
 ## Related content
 
 - [Use Functions in Fabric Apps](functions.md)
 - [Programming model overview](programming-model.md)
 - [Deploy a Fabric app to Fabric](deploy-app.md)
+- [Migrate from SDK 1.x to 2.x](migrate-sdk-2.md)

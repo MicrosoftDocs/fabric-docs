@@ -57,6 +57,13 @@ When you make changes to an existing plan, delete a plan, or create a new plan, 
 
 Create a deployment pipeline to promote plan items from development to test and production workspaces. To learn more about deployment pipelines in Fabric, see [Introduction to deployment pipelines](/fabric/cicd/deployment-pipelines/intro-to-deployment-pipelines?tabs=new-ui).
 
+> [!IMPORTANT]
+> Multi-stage capacity billing
+>
+> When Dev, Test, and Prod workspaces each run on separate Fabric capacities, a user working across multiple stages can trigger separate capacity consumption in each environment rather than a single combined charge. Plan your capacity assignment across Dev, Test, and Prod stages accordingly.
+>
+> Review [user sessions](../resources/user-sessions-planning.md) to see how usage is tracked, and see [billing](../resources/billing-fabric-plan.md) to manage your meter settings.
+
 Fabric's lineage view helps you track item dependencies. When the plan and semantic model reside in the same workspace and deployment pipeline, deploy the semantic model to the target workspace at least once, either before or together with the plan. This step establishes the connection to the semantic model in the target workspace. For semantic models in other workspaces, follow the stand-alone or separate-pipeline scenarios in the next section.
 
 :::image type="content" source="../media/resources/cicd-planning/source-workspace-plan-item-lineage.png" alt-text="Screenshot of lineage view showing the plan connected to the semantic model in the source workspace." lightbox="../media/resources/cicd-planning/source-workspace-plan-item-lineage.png":::
