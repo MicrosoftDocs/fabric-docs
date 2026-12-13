@@ -12,9 +12,13 @@ PowerTable provides granular security controls to manage access to sheets, bookm
 
 Use the **Security** tab to configure these permissions. Select **Security** from the plan item toolbar.
 
+:::image type="content" source="../media/powertable-security/how-to-configure-security-overview/select-security.png" alt-text="Screenshot of a PowerTable plan item showing the Security button highlighted in the top toolbar next to Comments and Editing." lightbox="../media/powertable-security/how-to-configure-security-overview/select-security.png":::
+
 ## Who can access security settings
 
 You can manage security settings if you're the item owner, workspace admin, member, or an authorized workspace contributor. To learn more, see [Manage workspace security controls](../planning-how-to-manage-security.md#manage-workspace-security-controls).
+
+:::image type="content" source="../media/powertable-security/how-to-configure-security-overview/security-access.png" alt-text="Screenshot of the PowerTable Security page with Security access highlighted, showing the workspace contributor permission option set to Yes." lightbox="../media/powertable-security/how-to-configure-security-overview/security-access.png":::
 
 ## Understand security levels in PowerTable
 
@@ -57,6 +61,8 @@ To select a security model:
 
     * **Roles & Policies Security**: Use this model to configure database-level permissions, RLS, and CLS. To learn more, see [Configure RLS](how-to-configure-row-level-security.md) and [Configure CLS](how-to-configure-column-level-security.md).
 
+    :::image type="content" source="../media/powertable-security/how-to-configure-security-overview/select-security-model.png" alt-text="Screenshot of the PowerTable Security window with sql_db_powertable selected and the Manage Access (Legacy) and Roles & Policies Security options highlighted." lightbox="../media/powertable-security/how-to-configure-security-overview/select-security-model.png":::
+
 1. Select **Save Changes**.
 
 > [!IMPORTANT]
@@ -85,6 +91,8 @@ To configure sheet-level permissions:
 1. Under **Sheet Visibility**, select the required permission for each sheet.
 1. Select **Save Changes**.
 
+    :::image type="content" source="../media/powertable-security/how-to-configure-security-overview/configure-sheet-level-access.png" alt-text="Screenshot of the PowerTable Security window with the General tab open, showing Sheet Visibility permissions and Hidden selected for Dept source table." lightbox="../media/powertable-security/how-to-configure-security-overview/configure-sheet-level-access.png":::
+
 To learn how to create roles and assign them to users, see [Configure row-level security (RLS) in PowerTable](how-to-configure-row-level-security.md#create-a-role-and-attach-policies).
 
 ## Configure bookmark security
@@ -99,6 +107,8 @@ To configure bookmark security:
 1. Select **Save Changes**.
 
 To learn more about bookmarks, see [Save Analysis with Bookmarks](../planning-how-to-add-bookmark.md).
+
+:::image type="content" source="../media/powertable-security/how-to-configure-security-overview/bookmark-access.png" alt-text="Screenshot of the Security window with the Team Member role selected, Salary chosen under Bookmark Access, and the Save Changes button highlighted." lightbox="../media/powertable-security/how-to-configure-security-overview/bookmark-access.png":::
 
 ## Configure row-level security (RLS)
 
