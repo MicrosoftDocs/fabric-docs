@@ -22,7 +22,7 @@ In this article, you learn to:
 ## Prerequisites
 
 * Create a planning sheet and assign row and column dimensions.
-* The column dimension should be a standard date hierarchy. Ensure your date hierarchy fields use recognized formats across years, quarters, months, weeks, and days so time intelligence detects calendar periods accurately. To learn more about supported formats, see [supported date formats for time intelligence](../resources/best-practices/time-intelligence.md).
+* Use a standard date hierarchy for the column dimension. Ensure your date hierarchy fields use recognized formats across years, quarters, months, weeks, and days so time intelligence detects calendar periods accurately. To learn more about supported formats, see [supported date formats for time intelligence](../resources/best-practices/time-intelligence.md).
 * If planning doesn't automatically detect your assigned date fields, configure manual interval mapping. To learn more, see [configure time interval mapping for custom date fields](../resources/how-to-manually-map-time-intervals.md).
 
     :::image type="content" source="../media/planning-forecasting/planning-how-to-build-forecasts/prerequisite-date-hierarchy-columns.jpg" alt-text="Screenshot of a standard date hierarchy assigned to the column dimension data well in a planning sheet." lightbox="../media/planning-forecasting/planning-how-to-build-forecasts/prerequisite-date-hierarchy-columns.jpg":::
