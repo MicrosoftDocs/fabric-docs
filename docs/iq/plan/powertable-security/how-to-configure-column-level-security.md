@@ -54,12 +54,17 @@ Configure the following permissions separately for each column.
 Configure column access separately for each table in a database. For each table, choose whether the same permissions apply to all roles or whether you configure permissions for specific roles.
 
 1. On the **PowerTable** toolbar, select **Security**.
+
+    :::image type="content" source="../media/powertable-security/how-to-configure-column-level-security/select-security.png" alt-text="Screenshot of the PowerTable toolbar with the Security button highlighted above an employee details table." lightbox="../media/powertable-security/how-to-configure-column-level-security/select-security.png":::
+
 1. Under **PowerTable**, select the database.
 1. Select the **Column Access** tab.
 1. Under **Select Table**, select the table.
 1. Under **Access applies to**, choose how to apply the permissions:
    * **All Roles**: Apply the same column permissions to every role.
    * **Specific Roles**: Configure different column permissions for selected roles.
+
+    :::image type="content" source="../media/powertable-security/how-to-configure-column-level-security/select-column-access.png" alt-text="Screenshot of the Column Access tab for sql_db_powertable with Employee Details selected, All Roles chosen, and Read, Insert, and Update toggles per column." lightbox="../media/powertable-security/how-to-configure-column-level-security/select-column-access.png":::
 
 ### Configure access for all roles
 
@@ -70,9 +75,18 @@ Configure column access separately for each table in a database. For each table,
 ### Configure access for specific roles
 
 1. Select **Specific Roles**.
+
+    :::image type="content" source="../media/powertable-security/how-to-configure-column-level-security/specific-roles.png" alt-text="Screenshot of the Column Access tab with Specific Roles selected, showing the Item Baseline role's column permissions and the Add Specific Role button." lightbox="../media/powertable-security/how-to-configure-column-level-security/specific-roles.png":::
+
 1. Configure column permissions for the **Item Baseline** default role, if needed. This role appears by default and includes all permissions by default.
 1. To configure another role, select **Add Specific Role**, and then select the role.
+
+    :::image type="content" source="../media/powertable-security/how-to-configure-column-level-security/add-specific-role.png" alt-text="Screenshot of the Add Specific Role button highlighted with a dropdown listing Item Baseline and Team Member selected and Manager unselected." lightbox="../media/powertable-security/how-to-configure-column-level-security/add-specific-role.png":::
+
 1. Expand the role and turn permissions on or off for each column.
+
+    :::image type="content" source="../media/powertable-security/how-to-configure-column-level-security/team-member-role-configuration.png" alt-text="Screenshot of the expanded Team Member role in Column Access, with Read turned off for Salary and Performance Review, and Save Changes highlighted." lightbox="../media/powertable-security/how-to-configure-column-level-security/team-member-role-configuration.png":::
+
 1. Repeat these steps for each role that needs column restrictions.
 1. Select **Save Changes**.
 
@@ -108,18 +122,33 @@ PowerTable supports the following mask types:
 
 To mask a column:
 
-1. Open the **Edit Column** pane for the column, and then select the **Display** tab.
+1. Select **Edit** on the column header menu to open the **Edit Column** pane for the column.
 
+    :::image type="content" source="../media/powertable-security/how-to-configure-column-level-security/edit-column.png" alt-text="Screenshot of PowerTable with the Email column header menu open and the Edit option highlighted." lightbox="../media/powertable-security/how-to-configure-column-level-security/edit-column.png":::
+
+1. Select the **Display** tab.
 1. Under **Data Masking**, select a **Mask Type**.
+
+    :::image type="content" source="../media/powertable-security/how-to-configure-column-level-security/select-mask-type.png" alt-text="Screenshot of the PowerTable Edit Column pane for Email with the Display tab selected and the Mask Type list showing None, Full Mask, and Partial Mask." lightbox="../media/powertable-security/how-to-configure-column-level-security/select-mask-type.png":::
 
 1. If you select **Partial Mask**, select the **Position**, enter the number of characters to mask, and select the mask character.
 
+    :::image type="content" source="../media/powertable-security/how-to-configure-column-level-security/mask-character.png" alt-text="Screenshot of the PowerTable Edit Column pane for Email with Partial Mask, Position set to First, 10 characters, and the Character list open." lightbox="../media/powertable-security/how-to-configure-column-level-security/mask-character.png":::
+
 1. Select **Save**.
+
+    :::image type="content" source="../media/powertable-security/how-to-configure-column-level-security/result-masked-column.png" alt-text="Screenshot of a PowerTable employee grid with the Email column highlighted, showing each address partially masked with dots before the visible domain." lightbox="../media/powertable-security/how-to-configure-column-level-security/result-masked-column.png":::
 
 ### Understand how masked columns work
 
-* Users with **Allow Unmask** can reveal one value at a time. To reveal a value, select the eye icon in the cell, double-click the cell, or select the row, open **Manage Record**, and select the masked field. PowerTable doesn't reveal an entire column at once.
+* Users with **Allow Unmask** can reveal one value at a time. To reveal a value, select the eye icon in the cell, double-click the cell, or select the row, open **Manage Record** from the toolbar, and select the masked field. PowerTable doesn't reveal an entire column at once.
+
+    :::image type="content" source="../media/powertable-security/how-to-configure-column-level-security/unmask-value.png" alt-text="Screenshot of a PowerTable employee grid with masked Email values and one cell unmasked to show an email address, with its eye icon highlighted." lightbox="../media/powertable-security/how-to-configure-column-level-security/unmask-value.png":::
+
 * Users don't need **Allow Unmask** to update a masked value. When a user without **Allow Unmask** edits a masked cell, the editor opens empty and doesn't show the existing value. If the user doesn't enter a new value, PowerTable keeps the original value.
+
+    :::image type="content" source="../media/powertable-security/how-to-configure-column-level-security/update-masked-value.png" alt-text="Screenshot of a PowerTable employee grid with masked Email values and one Email cell open for editing, showing an empty editor." lightbox="../media/powertable-security/how-to-configure-column-level-security/update-masked-value.png":::
+
 * PowerTable blocks copying, keyword search, and **Find and Replace** on masked columns for all users, including users with **Allow Unmask**.
 * Masking controls how PowerTable displays a value, not how calculations use it. A formula column that uses a masked column calculates with the actual value. If the result is also sensitive, mask the formula column or turn off **Read** for it.
 
