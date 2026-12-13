@@ -1,49 +1,57 @@
 ---
-title: Preview Data in a Schema-Aware Eventstream (Preview)
+title: Preview data in a schema-aware eventstream (preview)
 description: Learn how to inspect rows, headers, metadata, and nested JSON and download selected events in a schema-aware Eventstream.
-ms.reviewer: xujiang1
+ms.reviewer: arindamc
 ms.topic: how-to
-ms.date: 09/07/2026
+ms.date: 12/12/2026
 ms.custom: schema-aware-eventstream, preview
 ms.search.form: Schema-aware Eventstream data preview
+ai-usage: ai-assisted
 ---
 
 # Preview data in a schema-aware eventstream (preview)
 
-The redesigned data preview in a schema-aware Eventstream helps you inspect
+The enhanced data preview in a schema-aware eventstream helps you inspect
 event payloads, headers, metadata, and nested JSON before you configure
 processing logic. You can also explore schematized, classified, and untyped
 events and download selected rows as JSON.
 
 > [!IMPORTANT]
-> Schema-aware Eventstreams are in **Preview**. For the existing data-preview
+> Schema-aware eventstreams are in **preview**. For the existing data-preview
 > experience, see
-> [Preview data in an Eventstream item](./preview-data.md).
+> [Preview data in an eventstream](./preview-data.md).
 
 ## Prerequisites
 
-- A schema-aware Eventstream. See
-  [Create a schema-aware Eventstream (Preview)](./create-schema-aware-eventstream.md).
+- A schema-aware eventstream. See
+  [Create a schema-aware eventstream (preview)](./create-schema-aware-eventstream.md).
 - Contributor or higher permissions on the workspace that contains the
-  Eventstream.
-- A source that is sending events to the Eventstream.
+  eventstream.
+- A source that is sending events to the eventstream.
 
 ## Open data preview
 
-1. Open the schema-aware Eventstream.
+1. Open the schema-aware eventstream.
 1. Select the source, stream, operator, or destination that you want to inspect.
 1. On the lower pane, select **Data preview**.
 
 The preview displays up to 200 events.
 
+Use the preview toolbar to select a time range: **1h**, **6h**, **12h**, or **Custom**.
+Select the refresh icon to refresh the preview. The **Last refreshed** value appears
+below the **Event type** pane.
+
+To see more rows at once, select the expand icon to the right of **View row details**.
+Data preview opens in a larger dialog, giving you more space to explore the grid.
+
 ## View row details
 
-1. In **Data preview**, select a row.
-1. On the preview toolbar or the row action, select **View row details**.
+1. In **Data preview**, select the checkbox for a row.
+1. On the preview toolbar, select **View row details**.
 
    :::image type="content" source="./media/preview-data-schema-aware/open-row-details.png" alt-text="Screenshot of a selected event row and the View row details button in Data preview." lightbox="./media/preview-data-schema-aware/open-row-details.png":::
 
-   A pop-up dialog opens with separate **Header** and **Payload** tabs.
+   The **Row details** dialog opens with separate **Header** and **Payload** tabs.
 
 1. Select **Payload** to inspect the complete event payload.
 
@@ -57,7 +65,8 @@ The preview displays up to 200 events.
 ## Explore nested JSON
 
 1. Find a preview column that contains a nested JSON object.
-1. On the nested column header, select the option to expand the column.
+1. On the nested column header, select **Expand objects**. The screenshots use
+   a column named `payload`.
 
    :::image type="content" source="./media/preview-data-schema-aware/expand-nested-json-click-header.png" alt-text="Screenshot of the Expand objects option on a nested payload column in Data preview." lightbox="./media/preview-data-schema-aware/expand-nested-json-click-header.png":::
 
@@ -68,14 +77,15 @@ The preview displays up to 200 events.
 
 1. Continue expanding to inspect deeper levels.
 
-   A breadcrumb above the grid shows the current level, such as L1, L2, or L3.
+   A breadcrumb above the grid shows the current level, starting at **L0 Events**.
+   For example, expanding `payload` adds **L1 payload**.
 
 1. To collapse the view or return to a previous level, select an earlier level
-   in the breadcrumb.
+   in the breadcrumb. Select **L0 Events** to return to the top-level event grid.
 
 ## Download selected events
 
-1. In **Data preview**, select the rows that you want to export.
+1. In **Data preview**, select the checkboxes for the rows that you want to export.
 1. On the preview toolbar, select **Download**.
 
 You download only the selected rows. The download uses JSON format.
@@ -84,9 +94,33 @@ You download only the selected rows. The download uses JSON format.
 
 ## Explore different event types
 
-A schema-aware Eventstream can contain schematized, classified, and untyped events. Use the event-type selection in **Data preview** to inspect the shape available for each event type.
+A schema-aware eventstream can contain schematized, classified, and untyped events.
+The **Event type** pane on the left side of **Data preview** lists the event types
+present in your data:
 
-For unschematized events with different shapes, configure a classifier and then select each detected event type in the preview. For more information, see [Classify unschematized events (Preview)](./process-events-with-classifier.md).
+- Schematized events are associated with registered schemas.
+- Classified events are grouped by a classifier or discriminator field.
+- Untyped events don't have an assigned registered schema or classified event type.
+
+The screenshots in this article show **Untyped events**. Schematized and classified
+events also appear in this pane when present.
+
+For an example showing classified events in the left pane, see
+[Classify events](./process-events-with-classifier.md#classify-events).
+
+Use the pane to filter the rows displayed in the preview:
+
+1. Expand an event category to see its event types.
+1. Select the checkboxes for the event types that you want to display. Clear the
+   checkboxes for the types that you want to hide.
+1. To inspect one event type, leave only that type selected.
+
+The grid shows only events that match your selections. This filters the preview;
+it doesn't add a filter operation to your eventstream.
+
+For unschematized events with different shapes,
+[identify and save a classifier](./process-events-with-classifier.md#classify-events).
+Then use **Classified events** in the **Event type** pane to inspect the detected types.
 
 ## Limits
 
@@ -99,7 +133,7 @@ For unschematized events with different shapes, configure a classifier and then 
 
 ## Related content
 
-- [Schema-aware Eventstreams overview (Preview)](./schema-aware-eventstreams-overview.md)
-- [Create a schema-aware Eventstream (Preview)](./create-schema-aware-eventstream.md)
-- [Classify unschematized events (Preview)](./process-events-with-classifier.md)
-- [Monitor an Eventstream](./monitor.md)
+- [Schema-aware eventstreams overview (preview)](./schema-aware-eventstreams-overview.md)
+- [Create a schema-aware eventstream (preview)](./create-schema-aware-eventstream.md)
+- [Classify unschematized events (preview)](./process-events-with-classifier.md)
+- [Monitor the status and performance of an eventstream](./monitor.md)
