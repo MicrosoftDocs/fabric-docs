@@ -3,7 +3,7 @@ title: Dataflow Gen2 refresh
 description: Explanation of what a dataflow refresh is, including on-demand and scheduled refresh.
 ms.reviewer: jeluitwi
 ms.topic: concept-article #Required; leave this attribute/value as-is.
-ms.date: 10/12/2026
+ms.date: 10/23/2026
 ms.custom: dataflows
 ai-usage: ai-assisted
 ---
@@ -24,7 +24,8 @@ A dataflow refresh can be triggered in one of two ways, either on-demand or by s
 Here are the prerequisites for refreshing a dataflow:
 
 - [Quickstart: Quickstart: Create your first dataflow to get and transform data](create-first-dataflow-gen2.md)
-- User who triggers the refresh must have member (or higher) access to the workspace, and access to all connections used by the dataflow  
+- The user or service principal that executes the refresh must have **Member** or **Admin** access to the workspace containing the dataflow and permission to use every connection referenced by the dataflow, including source and destination connections.
+- Workspace access doesn't grant permission to use connection credentials. For service principal setup, see [Required permissions](service-principals.md#required-permissions).
 
 ## On-demand refresh
 
@@ -33,6 +34,12 @@ To refresh a dataflow on-demand, select **Refresh** icon found in workspace list
 :::image type="content" source="media/concept-dataflow-refresh/refresh-dataflow-now.png" alt-text="Screenshot showing where to select refresh in the workspace list view.":::
 
 There are other ways an on-demand dataflow refresh can be triggered. When a dataflow publish completes successfully, an on-demand refresh is started. On-demand refresh can also be triggered via [a pipeline that contains a dataflow activity](dataflow-activity.md).
+
+### Refresh by using a service principal
+
+Dataflow Gen2 with CI/CD and Git integration supports refresh triggered by a service principal (SPN) through Fabric REST APIs. Grant the executing service principal access to both the workspace containing the dataflow and all connections used by the dataflow. These requirements also apply when the dataflow runs through a pipeline.
+
+SPN-triggered refreshes use standard compute, not fast copy. Service principal-triggered refresh through an on-premises data gateway requires the September 2026 release (version **3000.334**) or later. For setup, availability, and limitations, see [Refresh Dataflow Gen2 by using a service principal](service-principals.md#refresh-dataflow-gen2-by-using-a-service-principal).
 
 ## Scheduled refresh
 
@@ -81,6 +88,24 @@ A dataflow refresh can be stopped via cancel refresh feature or if a failure occ
 - Query is loading data to a data destination: Data written up to the point of cancellation is available.
 
 Not all queries in a dataflow are processed at the same time, for example, if a dataflow contains many queries or some queries depend on others. If a refresh is canceled before evaluation of a query that loads data to a destination began, there's no change to data in that query's destination.
+
+## Troubleshoot refresh failures
+
+Use the dataflow's [refresh history](dataflows-gen2-monitor.md) to identify the failure and follow the relevant guidance.
+
+### Gateway-related refresh failures
+
+If you experience refresh issues and the dataflow uses an on-premises data gateway, ensure the gateway is updated to the latest version. Ask your gateway administrator to follow [Update an on-premises data gateway](/data-integration/gateway/service-gateway-update), including updating all members if you use a gateway cluster.
+
+Retry the refresh after updating. For service principal-triggered refreshes, see [Troubleshoot gateway-based refresh](service-principals.md#troubleshoot-gateway-based-refresh).
+
+### Missing connection permissions or credentials
+
+If a refresh fails with a credentials or authorization error, check that the identity executing the refresh has permission to use every source and destination connection. Being a workspace member or the identity that starts a pipeline doesn't automatically grant access to these connections.
+
+Ask a connection owner to grant the executing identity access through **Manage connections and gateways** > **Manage users**. Also check that each connection's stored credentials are valid and have the required permissions on the data source or destination. For service principals, follow the [required permissions](service-principals.md#required-permissions).
+
+An API response of `202 Accepted` doesn't confirm that the refresh succeeded or that all connection permissions are present. Review the dataflow's [refresh history](dataflows-gen2-monitor.md) for the outcome and error details.
 
 ### Insufficient permissions for staging artifacts
 
