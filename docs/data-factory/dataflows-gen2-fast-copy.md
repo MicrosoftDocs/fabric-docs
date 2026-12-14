@@ -2,7 +2,7 @@
 title: Fast copy in Dataflow Gen2
 description: Learn about the fast copy feature in Dataflow Gen2 in Data Factory for Microsoft Fabric.
 ms.topic: how-to
-ms.date: 08/13/2026
+ms.date: 10/21/2026
 ms.reviewer: yexu
 ms.custom: dataflows, sfi-image-nochange
 ai-usage: ai-assisted
@@ -167,6 +167,7 @@ For how this runtime maps to Capacity Unit (CU) consumption, see [Dataflow Gen2 
 
 Here are the current limitations for fast copy:
 
+- Fast copy isn't supported when a service principal (SPN) triggers the dataflow refresh. Fast copy is disabled for these runs, which use standard compute instead. Don't enable **Require fast copy** for queries that you intend to refresh by using an SPN. This limitation concerns the refresh identity, not whether a source connection uses service principal authentication. See [Refresh Dataflow Gen2 by using a service principal](service-principals.md#refresh-dataflow-gen2-by-using-a-service-principal).
 - You need an on-premises data gateway version 3000.214.2 or newer to support fast copy.
 - Fixed schema isn't supported.
 - Schema-based destination isn't supported 
