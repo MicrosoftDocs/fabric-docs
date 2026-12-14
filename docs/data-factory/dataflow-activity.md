@@ -3,10 +3,11 @@ title: Dataflow activity
 description: Learn how to add a Dataflow activity to a pipeline and use it to run a Dataflow Gen2.
 ms.reviewer: xupxhou, miescobar
 ms.topic: how-to
-ms.date: 5/21/2026
+ms.date: 10/21/2026
 ms.custom:
   - pipelines
   - dataflows
+ai-usage: ai-assisted
 ---
 
 # Use the Dataflow activity to run a Dataflow Gen2
@@ -62,11 +63,11 @@ Inside the Dataflow parameters section you're able to enter the name of the para
 [!INCLUDE[save-run-schedule-pipeline](includes/save-run-schedule-pipeline.md)]
 
 >[!NOTE]
->To successfully run a Dataflow Gen2 (CI/CD), users must have:
-> - Member (or higher) access to the workspace, and
-> - Access to all connections used by the dataflow  
+>To successfully run a Dataflow Gen2 with CI/CD support, the executing user or service principal must have:
+> - **Member** or **Admin** access to the workspace containing the dataflow.
+> - Permission to use all connections that the dataflow uses, including source and destination connections and their stored credentials.
 >
->Not meeting these two requirements could result in run failures. 
+>Access to the pipeline or its workspace doesn't automatically grant either permission. Missing connection permissions can cause the dataflow refresh to fail even after the pipeline starts successfully. For SPN setup, availability, and limitations, see [Refresh Dataflow Gen2 by using a service principal](service-principals.md#refresh-dataflow-gen2-by-using-a-service-principal).
 
 ## Troubleshooting tips
 
