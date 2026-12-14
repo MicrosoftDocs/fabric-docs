@@ -86,7 +86,7 @@ Inline commands for managing Python libraries are disabled in notebook pipeline 
 > [!NOTE]
 >
 > The `%pip install` command can produce inconsistent results from run to run. Install libraries in an environment and use the environment in a pipeline instead.
-> The `%pip install` command isn't supported in High Concurrency mode.
+> The `%conda install` command isn't supported in High Concurrency mode.
 > In notebook reference runs, inline commands for managing Python libraries aren't supported. Remove these inline commands from the referenced notebook to ensure correct execution.
 
 Use `%pip` instead of `!pip`. The `!pip` command is an IPython built-in shell command with the following limitations:
