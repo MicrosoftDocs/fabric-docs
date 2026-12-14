@@ -193,5 +193,6 @@ If you want every scheduled run to perform a full refresh, you can turn off the 
 
 ## Related content
 
+* [Best practices for incremental refresh](./incremental-refresh-best-practices.md)
 * [Implement a medallion architecture with materialized lake views](./tutorial.md)
 * [Data quality in materialized lake views](./data-quality.md)
