@@ -90,6 +90,23 @@ Admin APIs remain accessible even for restricted workspaces, because the tenant-
 > * **Deployment pipelines:** If any workspace in a deployment pipeline is set to deny public access (restricted), deployment pipelines can't connect to that workspace. Configuring inbound restriction is blocked for any workspace that is assigned to a pipeline.
 > * **Item sharing:** Item sharing isn't supported. If items are already shared with users, those users can no longer access the items using the shared links.
 
+### OneLake catalog support
+
+Workspace-level private links don't restrict access to metadata in OneLake catalog. Metadata remains accessible from public networks, even if public access to the workspace is blocked. Tenant-level network restrictions still apply.
+
+Depending on your permissions, you can view metadata about workspaces, items, and the objects they contain, such as schemas and tables. You can't access the underlying data through the **Explore** tab or the Catalog Search REST API.
+
+#### [Fabric portal](#tab/fabric-portal-22)
+
+* Use the [**Explore** tab](../governance/onelake-catalog-explore.md) to browse and search for items and objects.
+* The [**Govern** tab](../governance/onelake-catalog-govern.md) isn't available when private links are enabled.
+
+#### [REST API](#tab/rest-apis-22)
+
+Use the [Catalog Search REST API (preview)](/rest/api/fabric/core/catalog/search) to search catalog metadata across workspaces.
+
+---
+
 ### Lakehouse support
 
 Create and manage Lakehouses in workspaces enabled with private links by using the Fabric portal or REST APIs.
@@ -403,7 +420,6 @@ Current limitations:
   - With tenant-level private links enabled, Activator supports ingesting events from KQL/Eventhouse, Power BI, and Real-Time Hub Fabric Events.
   - With workspace-level private links enabled, Activator supports ingesting events from KQL/Eventhouse and Real-Time Hub Fabric Events.
   - Activator doesn't support ingestion from Eventstream with private links enabled.
-- The **OneLake Catalog - Govern** tab isn't available when Private Link is activated.
 - Workspace monitoring isn't currently supported when a workspace-level private link is enabled for a workspace.
 - Power BI semantic models aren't supported in workspaces with workspace-level private links enabled.
    - Semantic model creation may be disabled.
