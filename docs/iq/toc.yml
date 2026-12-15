@@ -786,7 +786,23 @@ items:
 - name: Operations agent
   href: ../real-time-intelligence/operations-agent-tocs/toc.yml
 - name: Power BI semantic model
-  href: ../data-warehouse/semantic-model-toc/toc.yml
+  items:
+  - name: Semantic models
+    href: ../data-warehouse/semantic-models.md?toc=/fabric/iq/toc.json
+  - name: Create and configure
+    items:
+    - name: Create a semantic model
+      href: ../data-warehouse/create-semantic-model.md?toc=/fabric/iq/toc.json
+    - name: Configure AI Context
+      items:
+      - name: Context for AI agents
+        href: semantic-models/context-for-ai-agents.md
+      - name: Topics for semantic models
+        href: semantic-models/topics.md
+  - name: Manage a semantic model
+    href: ../data-warehouse/manage-semantic-model.md?toc=/fabric/iq/toc.json
+  - name: Create reports in the Power BI service
+    href: ../data-warehouse/reports-power-bi-service.md?toc=/fabric/iq/toc.json
 - name: Semantic views (preview)
   items:
   - name: Overview
