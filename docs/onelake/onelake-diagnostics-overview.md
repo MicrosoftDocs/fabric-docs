@@ -278,7 +278,7 @@ OneLake diagnostic events include `executingUPN` and `callerIpAddress`. To redac
 
 ### Fabric operations
 
-The `FabricWorkloadAccess` operation can appear as either a read or write in OneLake diagnostic logs. This operation grants temporary access to Fabric engines and is itself non-billable. However, engines can use this access to perform subsequent operations that may be billable. To identify those operations, refer to the engine-specific diagnostic logs, such as Spark logs.
+The `FabricWorkloadAccess` operation can appear as either a read or write in OneLake diagnostic logs. This operation grants temporary access to Fabric engines and is itself non-billable. However, engines can use this access to perform subsequent operations that might be billable. To identify those operations, refer to the engine-specific diagnostic logs, such as Spark logs.
 
 | Operation                              | Category |
 |----------------------------------------|----------|
