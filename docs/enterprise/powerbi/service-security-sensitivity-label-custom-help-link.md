@@ -1,8 +1,8 @@
 ﻿---
 title: Custom help link for sensitivity labels
 description: Learn how to create a custom help link for your sensitivity label menu.
-author: dknappettmsft
-ms.author: daknappe
+author: Petebro-MSFT
+ms.author: petebro
 ms.service: powerbi
 ms.subservice: powerbi-eim
 ms.topic: how-to

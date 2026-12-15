@@ -1,8 +1,8 @@
 ﻿---
 title: Sensitivity label audit schema
 description: Learn how changes to sensitivity labels are recorded and logged so that you can track them in the unified audit log or Power BI activity log. 
-author: dknappettmsft
-ms.author: daknappe
+author: Petebro-MSFT
+ms.author: petebro
 ms.service: powerbi
 ms.subservice: powerbi-eim
 ms.topic: reference

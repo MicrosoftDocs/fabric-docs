@@ -1,8 +1,8 @@
 ﻿---
 title: Power BI Security
 description: Learn how Power BI relates to Microsoft Entra ID and other Azure services. 
-author: dknappettmsft
-ms.author: daknappe
+author: Petebro-MSFT
+ms.author: petebro
 ms.service: powerbi
 ms.subservice: powerbi-admin
 ms.topic: concept-article
