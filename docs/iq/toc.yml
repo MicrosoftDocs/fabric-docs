@@ -833,6 +833,8 @@ items:
       href: connectors/microsoft-365-copilot-overview.md
     - name: Cowork
       href: connectors/cowork-overview.md
+    - name: Excel agent (preview)
+      href: connectors/excel-agent.md
     - name: Microsoft Copilot in Power BI and Fabric (preview)
       href: connectors/copilot-power-bi-fabric.md
     - name: Fabric data agents in Microsoft Copilot
