@@ -3,8 +3,8 @@ ms.service: fabric
 ms.subservice: data-engineering
 ms.custom: fmlv, materialized-lake-views
 ms.date: 07/01/2026
-author: SnehaGunda
-ms.author: sngun
+author: vsarad
+ms.author: vijaykris
 ms.reviewer: sairamyeturi, bsankaran, nijelsf, hgowrisankar
 title: View analytics for materialized lake view runs
 description: Use the Analytics tab on the Materialized lake views ribbon to see refresh trends, top error codes, and refresh-policy distribution as charts over the same runs shown on the Recent runs page.
