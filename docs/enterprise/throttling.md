@@ -1,8 +1,8 @@
 ---
 title: Understand capacity throttling and smoothing
 description: Learn how Microsoft Fabric capacity throttling works, including bursting, smoothing, overage protection, and the throttling stages for overloaded capacities.
-author: dknappettmsft
-ms.author: daknappe
+author: harieswar7
+ms.author: harieswar
 ms.topic: concept-article
 ai-usage: ai-assisted
 ms.date: 08/14/2026

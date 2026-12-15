@@ -1,8 +1,8 @@
 ---
 title: What is the Microsoft Fabric Capacity Metrics app?
 description: Learn how to evaluate your Microsoft Fabric capacity's health, by reading the metrics app.
-author: dknappettmsft
-ms.author: daknappe
+author: harieswar7
+ms.author: harieswar
 ms.topic: concept-article
 ms.date: 08/28/2026
 ai-usage: ai-assisted

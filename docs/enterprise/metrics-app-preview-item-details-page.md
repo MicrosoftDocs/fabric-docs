@@ -1,8 +1,8 @@
 ---
 title: Item Details Page in Fabric Capacity Metrics app preview
 description: Learn how to investigate the consumption and operation history of an item in the Fabric Capacity Metrics app preview report.
-author: dknappettmsft
-ms.author: daknappe
+author: harieswar7
+ms.author: harieswar
 ms.reviewer: atishghosh
 ms.topic: concept-article
 ms.date: 08/25/2026

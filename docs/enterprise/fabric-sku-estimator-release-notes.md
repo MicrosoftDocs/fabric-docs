@@ -1,8 +1,8 @@
 ---
 title: Fabric SKU Estimator (preview) Release notes
 description: Find information about Fabric SKU Estimator limitations, known issues, help resources, and other release notes.
-author: dknappettmsft
-ms.author: daknappe
+author: harieswar7
+ms.author: harieswar
 ms.reviewer: chmaneu
 ms.topic: release-notes
 ms.date: 05/27/2025

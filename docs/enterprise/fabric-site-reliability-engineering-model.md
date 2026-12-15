@@ -1,8 +1,8 @@
 ---
 title: Site reliability engineering (SRE) model
 description: Learn how the Microsoft Fabric site reliability engineering (SRE) model keeps the service reliable with safe deployment, monitoring, and rapid incident response.
-author: dknappettmsft
-ms.author: daknappe
+author: harieswar7
+ms.author: harieswar
 ms.topic: concept-article
 ms.date: 07/14/2026
 ai-usage: ai-assisted

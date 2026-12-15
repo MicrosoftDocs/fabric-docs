@@ -1,8 +1,8 @@
 ---
 title: Set Up Cross-Tenant Access for Providers
 description: What is cross-tenant access for providers?
-author: dknappettmsft
-ms.author: daknappe
+author: harieswar7
+ms.author: harieswar
 ms.reviewer: mesrivas, prlangad, wiassaf
 ms.topic: concept-article
 ROBOTS: NOINDEX

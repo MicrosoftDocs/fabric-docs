@@ -1,8 +1,8 @@
 ---
 title: Plan your capacity size
 description: Learn how to plan your Microsoft Fabric capacity size using the Microsoft Fabric capacity metrics app.
-author: dknappettmsft
-ms.author: daknappe
+author: harieswar7
+ms.author: harieswar
 ms.topic: how-to
 ms.date: 06/15/2026
 ---

@@ -1,8 +1,8 @@
 ---
 title: Fabric operations
 description: Understand the Microsoft Fabric operations.
-author: dknappettmsft
-ms.author: daknappe
+author: harieswar7
+ms.author: harieswar
 ms.topic: reference
 ms.custom:
 ms.date: 10/23/2026

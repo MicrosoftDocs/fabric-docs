@@ -1,8 +1,8 @@
 ---
 title: Understand the metrics app storage page
 description: Learn how to read the Microsoft Fabric Capacity metrics app's storage page.
-author: dknappettmsft
-ms.author: daknappe
+author: harieswar7
+ms.author: harieswar
 ms.topic: how-to
 ms.date: 03/23/2025
 ---
