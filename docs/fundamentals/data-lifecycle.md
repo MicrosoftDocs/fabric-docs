@@ -2,8 +2,8 @@
 title: End-to-end data lifecycle in Microsoft Fabric
 description: Learn how Microsoft Fabric's architecture unifies data ingestion, storage, preparation, analytics, and visualization into a single cohesive system.
 #customer intent: As a data professional, I want to understand the end-to-end data lifecycle in Microsoft Fabric so that I can effectively use its integrated capabilities.
-author: SnehaGunda
-ms.author: sngun
+author: anoopachuta-docs
+ms.author: anoopachuta
 ms.reviewer: fabragaMS
 ms.date: 02/10/2026
 ms.topic: concept-article

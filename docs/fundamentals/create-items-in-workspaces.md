@@ -1,8 +1,8 @@
 ---
 title: Create items in workspaces
 description: "Learn how to create an item inside a workspace to build your data solution."
-author: SnehaGunda
-ms.author: sngun
+author: anoopachuta-docs
+ms.author: anoopachuta
 ms.reviewer: yicw
 ms.topic: how-to
 ms.date: 02/10/2025

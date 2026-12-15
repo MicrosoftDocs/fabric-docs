@@ -1,8 +1,8 @@
 ---
 title: Visualize Your Workspace Monitoring in a Real-Time Dashboard or Power BI Report
 description: Learn how to load your monitoring data into Real-Time Dashboards and Power BI reports.
-author: SnehaGunda
-ms.author: sngun
+author: anoopachuta-docs
+ms.author: anoopachuta
 ms.reviewer: guregini, v-hzargari
 ms.topic: how-to
 ms.date: 03/05/2026

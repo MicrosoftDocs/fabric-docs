@@ -1,8 +1,8 @@
 ---
 title: Fabric trial capacity
 description: Understand how the Fabric trial capacity works. This includes starting a trial, ending a trial, and sharing a trial.
-author: SnehaGunda
-ms.author: sngun
+author: anoopachuta-docs
+ms.author: anoopachuta
 ms.reviewer: alpowers, mibruhje, oaladekomo
 ms.topic: concept-article
 ms.custom: fabric-cat

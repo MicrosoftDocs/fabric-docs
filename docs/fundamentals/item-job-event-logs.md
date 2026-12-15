@@ -2,8 +2,8 @@
 title: Monitor Fabric items with item job event logs
 description: Monitor job results for Fabric items with Item Job Event Logs. Analyze performance, identify failed jobs, and track trends using Eventhouse KQL database logs.
 #customer intent: As a data engineer, I want to analyze job performance and trends so that I can optimize resource usage in my Fabric workspace.
-author: SnehaGunda
-ms.author: sngun
+author: anoopachuta-docs
+ms.author: anoopachuta
 ms.reviewer: liul
 ms.date: 01/09/2026
 ms.topic: concept-article

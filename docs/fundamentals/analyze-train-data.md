@@ -2,8 +2,8 @@
 title: Analyze and train data in Microsoft Fabric
 description: Discover how Microsoft Fabric empowers data scientists with tools for ML model training, big data analysis, and AI workflows—all in one unified platform.
 #customer intent: As a data scientist, I want to use Fabric's Data Science workload to train and track machine learning models so that I can operationalize them efficiently within a unified platform.
-author: SnehaGunda
-ms.author: sngun
+author: anoopachuta-docs
+ms.author: anoopachuta
 ms.reviewer: fabragaMS
 ms.date: 02/24/2026
 ms.topic: concept-article

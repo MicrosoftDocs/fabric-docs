@@ -1,8 +1,8 @@
 ---
 title: Roles in workspaces in Microsoft Fabric
 description: Learn about the different roles you can assign to workspace users to grant access to read, write, edit, and more.
-author: SnehaGunda
-ms.author: sngun
+author: anoopachuta-docs
+ms.author: anoopachuta
 ms.reviewer: yicw, mesrivas
 ms.topic: concept-article
 ms.date: 04/24/2026

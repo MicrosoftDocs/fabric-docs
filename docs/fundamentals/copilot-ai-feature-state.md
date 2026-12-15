@@ -1,8 +1,8 @@
 ---
 title: Release Status of AI and Copilot in Fabric
 description: Learn about the release status of AI and Copilot features in Fabric
-author: SnehaGunda
-ms.author: sngun
+author: anoopachuta-docs
+ms.author: anoopachuta
 ms.reviewer: daengli, guptamaya, maghan
 ms.date: 06/19/2026
 ms.topic: overview
