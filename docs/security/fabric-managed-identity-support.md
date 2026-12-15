@@ -1,11 +1,12 @@
 ---
 title: Fabric managed identity support and limitations (preview)
-description: Check Fabric managed identity health, unsupported scenarios, quotas, and recovery considerations.
+description: Check Fabric managed identity region availability, health, unsupported scenarios, quotas, and recovery considerations.
 author: msmimart
 ms.author: yuturchi
 ms.reviewer: yuturchi
 ms.topic: overview
-ms.date: 12/09/2026
+ms.custom: references_regions
+ms.date: 12/10/2026
 ai-usage: ai-assisted
 
 #customer intent: As a data engineer, I want to understand Fabric managed identity support and limitations so that I can plan around them.
@@ -14,9 +15,26 @@ ai-usage: ai-assisted
 
 # Fabric managed identity support and limitations (preview)
 
-This article describes Fabric managed identity health, unsupported scenarios, and limitations.
+This article describes Fabric managed identity region availability, health, unsupported
+scenarios, and limitations.
 
 [!INCLUDE [feature-preview-note](../includes/feature-preview-note.md)]
+
+## Region availability
+
+Fabric managed identities are available in workspaces whose capacity is in one of the
+following regions:
+
+| Geography | Regions |
+|:---|:---|
+| Americas | Brazil South, Canada East, Central US, Mexico Central, North Central US, West US 2, West US 3 |
+| Europe | France Central, France South, Germany North, Italy North, Norway East, Norway West, Poland Central, Spain Central, Sweden Central, Switzerland North, Switzerland West, UK West |
+| Middle East | UAE North |
+| Africa | South Africa North, South Africa West |
+| Asia Pacific | Australia East, Australia Southeast, Central India, East Asia, Indonesia Central, Japan East, Japan West, Korea Central, Malaysia West, New Zealand North, South India, Southeast Asia, Taiwan North, Taiwan Northwest |
+
+Fabric managed identities aren't available in sovereign clouds. For Fabric workload
+availability by region, see [Fabric region availability](../admin/region-availability.md).
 
 ## Recover an unhealthy identity
 
