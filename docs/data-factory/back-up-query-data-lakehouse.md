@@ -52,8 +52,8 @@ Check the dataflow workspace, the connections, and the destination lakehouse sep
 | Add or edit a Backup action | You need permission to edit the dataflow (**Contributor** or higher in its workspace) and at least the **User** role on the connections you use. |
 | Select the lakehouse and create snapshot tables | Use a connection whose identity can access the target schema and write to the lakehouse (**Contributor** or higher in the lakehouse workspace). [Sharing a lakehouse](../data-engineering/lakehouse-sharing.md#sharing-and-permissions) grants read access, not write access. |
 | Run the dataflow, including **Save & run** | The user or service principal that [runs the refresh](dataflow-gen2-refresh.md#prerequisites) needs **Member** or **Admin** in the dataflow workspace and at least the **User** role on every source and destination connection. Workspace access alone doesn't grant connection access. |
-| Inspect a snapshot | To read the table in Lakehouse explorer, you need **ReadAll**. Alternatively, a **Viewer** with SQL read access to the table can query it through the SQL analytics endpoint. |
-| Delete a snapshot table | You need **Contributor** or higher in the lakehouse workspace. Permission to edit the dataflow alone doesn't let you delete tables in another workspace. |
+| Inspect a snapshot | Without OneLake security, use **ReadAll** to read the table in Lakehouse explorer. With OneLake security, a reader with **Read** on the lakehouse can use a [OneLake security role](../onelake/security/data-access-control-model.md#onelake-security-and-workspace-permissions) that grants **Read** on the snapshot table. Alternatively, query the table through the SQL analytics endpoint if you have SQL read access. |
+| Delete a snapshot table | In Lakehouse explorer, you need **Contributor** or higher in the lakehouse workspace. With OneLake security, you can also delete the table through a Spark notebook or the OneLake APIs with **Read** on the lakehouse and [**ReadWrite** on the table](../onelake/security/data-access-control-model.md#readwrite-permission). |
 
 For details, see [Roles in workspaces](../fundamentals/roles-workspaces.md) and [Workspace roles and permissions in a lakehouse](../data-engineering/workspace-roles-lakehouse.md).
 
@@ -183,7 +183,8 @@ If you don't have the required permissions or lose access after setup, check whi
 - **You can't edit the dataflow.** Ask the dataflow workspace admin to check your workspace role.
 - **The lakehouse or schema doesn't appear.** Check which connection you selected. Ask the lakehouse workspace admin to verify that the account used by the connection can access the schema and create tables.
 - **Refresh fails with a credentials or authorization error.** Check the failed activity in [refresh history](dataflows-gen2-monitor.md#refresh-history). Ask the connection owner to [restore access](data-source-management.md#add-users-to-a-data-source) for the identity that runs the refresh. If the stored credentials expired, ask the owner to update them. Confirm that the destination connection can still create tables, then retry the refresh.
-- **You can't read or delete a snapshot.** Ask the lakehouse admin to check your [permissions for that operation](#required-permissions). If you only need to inspect the data, request read access rather than permission to delete tables.
+- **You can't read a snapshot.** With OneLake security, **ReadAll** grants access through the `DefaultReader` role. If an admin removed that role or excluded the snapshot table, ask the admin to grant **Read** on the table through another OneLake security role.
+- **You can't delete a snapshot.** Check the [permissions for your deletion method](#required-permissions). If you have **ReadWrite** only on the snapshot table, use a Spark notebook or the OneLake APIs instead of Lakehouse explorer.
 
 ### The dataflow refresh for the backup fails
 
