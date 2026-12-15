@@ -1,8 +1,8 @@
 ---
 title: Recover or permanently delete items
 description: Learn how to set up item retention, recover deleted items, and permanently delete items by using the REST API as an administrator.
-author: dknappettmsft
-ms.author: daknappe
+author: naamatsafrir
+ms.author: naamatsafrir
 ms.reviewer: yuturchi, arthii
 ms.custom: admin-portal
 ms.topic: how-to
