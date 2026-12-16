@@ -2,10 +2,10 @@
 title: Extract event metadata in Eventstream
 description: Learn how to access and use system properties and custom properties from streaming sources in Microsoft Fabric Eventstream using the SQL operator.
 ms.reviewer: xujiang1
-ms.author: skommajosula
-author: skommajo
+ms.author: xujiang2
+author: xujxu
 ms.topic: how-to
-ms.date: 05/15/2026
+ms.date: 12/04/2026
 ---
 
 # Extract event metadata in eventstream
