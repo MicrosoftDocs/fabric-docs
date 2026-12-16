@@ -5,8 +5,8 @@ ms.service: fabric
 ms.subservice: data-engineering
 ms.topic: overview
 ms.date: 07/23/2026
-author: SnehaGunda
-ms.author: sngun
+author: vsarad
+ms.author: vijaykris
 ms.reviewer: milescole
 ai-usage: ai-assisted
 ---
