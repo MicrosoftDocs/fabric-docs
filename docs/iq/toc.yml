@@ -687,6 +687,8 @@ items:
             href: plan/intelligence-how-to-start-with-super-filters.md
           - name: Add a date slider
             href: plan/intelligence-super-filter/how-to-add-date-slider-filter.md
+          - name: Add a measure filter
+            href: plan/intelligence-super-filter/how-to-add-measure-filter.md
           - name: Add a custom multifilter
             href: plan/intelligence-super-filter/how-to-add-multifilter.md
         - name: Set up context awareness

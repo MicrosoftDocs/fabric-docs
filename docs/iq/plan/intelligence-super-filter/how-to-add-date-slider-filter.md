@@ -6,7 +6,7 @@ ms.date: 12/09/2026
 ms.topic: how-to
 ---
 
-# Super Filter: Add a date slider
+# Super filter: Add a date slider
 
 A date slider is a dual-ended range slider that you can use to drag start and end handles across a timeline.
 
