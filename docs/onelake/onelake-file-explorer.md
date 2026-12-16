@@ -32,7 +32,11 @@ To install:
 
    The storage location on your PC for the placeholders and any downloaded content is `%USERPROFILE%\OneLake - Microsoft\`.
 
-Once the application is installed and running, you can see your OneLake data in Windows File Explorer. OneLake appears as a unified node within Windows File Explorer, showing your accessible workspaces and items in a consolidated view.
+1. When you start the application, a **Select cloud** dialog appears. Select **Public** for most tenants, including US Government tenants, which are detected automatically. Select **Bleu** if your organization's tenant is in the Bleu cloud.
+
+   :::image type="content" source="media/onelake-file-explorer/select-cloud.png" alt-text="Screenshot of the Select cloud dialog in OneLake file explorer, with the cloud list expanded to show the Public and Bleu options.":::
+
+Once the application is running, you can see your OneLake data in Windows File Explorer. OneLake appears as a unified node within Windows File Explorer, showing your accessible workspaces and items in a consolidated view.
 
 Starting in version 1.0.13, the OneLake file explorer app notifies you when a new update is available. When a new version becomes available, you receive a Windows notification and the OneLake icon changes. Right-click on the OneLake icon in the Windows notification area. Select **Update Available** and follow steps to update.
 
