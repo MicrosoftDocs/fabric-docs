@@ -5,8 +5,8 @@ ms.reviewer: geguirgu
 ms.topic: how-to
 ai-usage: ai-assisted
 ms.date: 11/03/2026
-author: SnehaGunda
-ms.author: sngun
+author: galir
+ms.author: garezni
 ms.search.form: Explore Fabric capacity on-demand overview events
 ms.custom: references_regions
 ---
