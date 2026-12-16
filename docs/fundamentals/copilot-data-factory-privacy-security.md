@@ -1,8 +1,8 @@
 ---
 title: Copilot in Data Factory privacy and security
 description: Learn how Copilot in Data Factory in Microsoft Fabric keeps your data secure, adheres to privacy requirements, and supports responsible AI use.
-author: snehagunda
-ms.author: sngun
+author: anoopachuta-docs
+ms.author: anoopachuta
 ms.reviewer: guptamaya
 ms.topic: concept-article
 ms.date: 10/19/2026

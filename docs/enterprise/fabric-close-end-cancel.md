@@ -1,8 +1,8 @@
 ---
 title: Fabric and Power BI, end, close, cancel
 description: Learn how to end a Microsoft Fabric or Power BI trial, cancel a subscription, and close an account in Fabric and Power BI. 
-author: dknappettmsft
-ms.author: daknappe
+author: harieswar7
+ms.author: harieswar
 ms.topic: how-to
 ms.date: 06/23/2026
 ms.custom: licensing support

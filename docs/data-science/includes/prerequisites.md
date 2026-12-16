@@ -1,8 +1,8 @@
 ---
 title: Prerequisites
 description: Prerequisites to use data-science articles.
-author: sdgilley
-ms.author: sgilley
+author: diberry
+ms.author: diberry
 ms.topic: include
 ms.date: 01/10/2025
 ---

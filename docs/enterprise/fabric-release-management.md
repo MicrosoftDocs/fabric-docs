@@ -1,8 +1,8 @@
 ---
 title: Microsoft Fabric release management
 description: Learn about the Microsoft Fabric release management and deployment process.
-author: dknappettmsft
-ms.author: daknappe
+author: harieswar7
+ms.author: harieswar
 ms.topic: concept-article
 ms.date: 01/13/2025
 ---

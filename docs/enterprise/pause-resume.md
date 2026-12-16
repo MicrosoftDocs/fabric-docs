@@ -1,8 +1,8 @@
 ---
 title: Pause and resume your Fabric capacity
 description: Understand how to save money by using your capacity pause and resume feature.
-author: dknappettmsft
-ms.author: daknappe
+author: harieswar7
+ms.author: harieswar
 ms.topic: how-to
 ms.date: 04/20/2026
 ---

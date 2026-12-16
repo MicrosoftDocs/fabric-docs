@@ -1,8 +1,8 @@
 ---
 title: Delta Lake Table Format Interoperability
 description: Learn about Delta Lake table format interoperability in Microsoft Fabric.
-author: SnehaGunda
-ms.author: sngun
+author: anoopachuta-docs
+ms.author: anoopachuta
 ms.reviewer: dacoelho
 ms.date: 09/21/2026
 ms.topic: concept-article

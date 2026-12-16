@@ -1,8 +1,8 @@
 ---
 title: Azure Billing for Your Fabric Capacity
 description: Learn how to navigate your Azure bill for a Fabric capacity, including the invoice meters and how to reconcile your charges with your usage.
-author: dknappettmsft
-ms.author: daknappe
+author: harieswar7
+ms.author: harieswar
 ms.topic: concept-article
 ms.date: 10/13/2026
 ai-usage: ai-assisted

@@ -2,8 +2,8 @@
 title: Track and visualize data in Microsoft Fabric
 description: Discover how Microsoft Fabric integrates Power BI, Real-Time Intelligence, and Fabric IQ to transform data into actionable insights through analytics and visualization.
 #customer intent: As a business analyst, I want to create Power BI reports using semantic models so that I can provide structured and governed insights to my team.
-author: SnehaGunda
-ms.author: sngun
+author: anoopachuta-docs
+ms.author: anoopachuta
 ms.reviewer: fabragaMS
 ms.date: 05/11/2026
 ms.topic: concept-article

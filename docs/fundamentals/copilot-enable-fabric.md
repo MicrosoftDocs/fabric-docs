@@ -1,8 +1,8 @@
 ---
 title: Enable and configure Copilot in Microsoft Fabric
 description: Learn how to enable Copilot in Fabric and Power BI by configuring tenant settings, capacity settings, and workspace access for your organization.
-author: SnehaGunda
-ms.author: sngun
+author: anoopachuta-docs
+ms.author: anoopachuta
 ms.reviewer: shlindsay
 ms.topic: how-to
 ms.date: 08/10/2026

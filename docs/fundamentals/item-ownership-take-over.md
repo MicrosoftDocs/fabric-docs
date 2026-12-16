@@ -2,8 +2,8 @@
 title: Take ownership of Fabric items
 description: This article explains how to take ownership of Fabric items when current owner credentials are no longer valid or accessible.
 ms.reviewer: sakjai
-author: SnehaGunda
-ms.author: sngun
+author: anoopachuta-docs
+ms.author: anoopachuta
 ms.topic: how-to
 ms.date: 10/29/2026
 ai-usage: ai-assisted

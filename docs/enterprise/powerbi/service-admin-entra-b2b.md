@@ -1,8 +1,8 @@
 ---
 title: Distribute Power BI Content to External Guest Users with Microsoft Entra B2B
 description: "Learn how to share Power BI content with external guest users through Microsoft Entra B2B collaboration. Configure invitations, manage licensing, and enable secure external sharing."
-author: dknappettmsft
-ms.author: daknappe
+author: Petebro-MSFT
+ms.author: petebro
 ms.service: powerbi
 ms.subservice: powerbi-admin
 ms.topic: how-to

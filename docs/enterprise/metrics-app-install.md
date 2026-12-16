@@ -1,8 +1,8 @@
 ---
 title: Install the Microsoft Fabric capacity metrics app
 description: Learn how to install the Microsoft Fabric capacity metrics app.
-author: dknappettmsft
-ms.author: daknappe
+author: harieswar7
+ms.author: harieswar
 ms.topic: how-to
 ms.date: 08/14/2026
 ai-usage: ai-assisted

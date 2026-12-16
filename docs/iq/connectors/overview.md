@@ -6,7 +6,7 @@ ms.author: svredevoogd
 ms.service: fabric
 ms.subservice: iq
 ms.topic: overview
-ms.date: 11/25/2026
+ms.date: 12/09/2026
 ai-usage: ai-assisted
 ---
 
@@ -30,6 +30,7 @@ Choose an integration based on who provides the agent and where you want to work
 | --- | --- | --- |
 | [Microsoft 365 Copilot Chat](microsoft-365-copilot-overview.md) | Quick data answers and trends alongside context from email, files, and meetings. | Generally available. |
 | [Copilot Cowork](cowork-overview.md) | Multistep workflows that turn data insights into emails, documents, or scheduled tasks. | The Fabric IQ plugin is generally available. |
+| [Excel agent](excel-agent.md) | Grounded data answers usable in a workbook, and connected PivotTables built from natural-language requests without specifying field names. | Preview for [Microsoft 365 Insiders](/microsoft-365-apps/insider/). |
 | [Microsoft Copilot in Power BI and Fabric](copilot-power-bi-fabric.md) | Microsoft Copilot conversations without leaving Power BI or Fabric. | Preview. |
 | [Microsoft 365 Agent Builder](agent-builder-overview.md) | Agents with a defined business purpose and instructions, grounded in permitted Power BI data. | The Fabric capability is generally available. |
 | [Copilot Studio](/microsoft-copilot-studio/agents-experience/fabric-iq-connect) | Agents that use Fabric IQ as a connected tool. | See the Copilot Studio documentation for current availability. |
@@ -75,6 +76,7 @@ The required license depends on where you use Fabric IQ.
 | Copilot Chat in the Microsoft 365 Copilot app or web experience. | You need a Microsoft 365 Copilot Premium license. Copilot Chat usage is covered by the applicable license. |
 | Microsoft Copilot embedded in Power BI and Fabric. | Basic and Premium Copilot licenses are supported. Basic licenses provide Fabric IQ but not Work IQ grounding in organizational Microsoft 365 content. |
 | Copilot Cowork. | You need a Microsoft 365 Copilot Premium license. In addition, usage-based Cowork billing must be enabled for your account. |
+| Excel agent. | You need the Microsoft 365 Copilot license required by Excel agent. See [Excel agent licensing and controls](/copilot/manage/wordexcelppt-agents). Power BI content-access licensing applies separately. |
 | Microsoft 365 Agent Builder. | Makers and users need Microsoft 365 Copilot Premium licenses for the Fabric capability. Agent access and consumption follow your organization's licensing or usage-based billing configuration. |
 | Copilot Studio. | Building, testing, evaluating, and using agents can consume Copilot Credits. See [Copilot Studio usage-based billing](/microsoft-copilot-studio/agents-experience/billing-credit-overview). |
 | Microsoft Foundry. | Your Foundry project, deployed model, and agent services have their own costs. See the [Foundry integration prerequisites](/azure/foundry/agents/how-to/tools/fabric-iq#prerequisites). |
@@ -114,6 +116,7 @@ Every user needs permission and licensed access to the Power BI content they ask
 | Copilot Chat. | Microsoft 365 Copilot Premium licensing, the relevant Microsoft 365 and Fabric tenant settings including cross-geography processing for customers outside the US & EU. See [Copilot Chat prerequisites](microsoft-365-copilot-overview.md#prerequisites) and [tenant settings](microsoft-365-copilot-overview.md#tenant-settings). |
 | Microsoft Copilot in Power BI and Fabric. | Enable the Microsoft Copilot entry point and its required settings for the intended users. See [Prerequisites](copilot-power-bi-fabric.md#prerequisites). |
 | Copilot Cowork. | Microsoft 365 Copilot Premium licensing and usage-based billing, and the relevant Microsoft 365 and Fabric tenant settings. See [Cowork prerequisites](cowork-overview.md#prerequisites). |
+| Excel agent. | Excel agent access and Fabric data access in Microsoft Copilot. Connected PivotTables also require Build permission and the Excel live-connection tenant setting. See [Excel agent prerequisites](excel-agent.md#prerequisites). |
 | Microsoft 365 Agent Builder. |  Microsoft 365 Copilot Premium licensing, permission to create or edit agents, access to the Fabric capability, and the applicable licensing, sharing, and tenant settings. See [Prerequisites and availability](agent-builder-overview.md#prerequisites-and-availability). |
 | Fabric IQ MCP server. | A Microsoft Entra work or school account, a compatible MCP client, and delegated `Item.Read.All` and `Item.Execute.All` permissions. You don't need a workspace role or Build permission solely to connect. See [Prerequisites](fabric-iq-mcp.md#prerequisites) and [Authenticate](fabric-iq-mcp.md#authenticate). |
 
@@ -151,6 +154,7 @@ For details, see [Copilot Chat sensitivity labels](microsoft-365-copilot-overvie
 
 - [Fabric IQ in Microsoft 365 Copilot Chat](microsoft-365-copilot-overview.md).
 - [Fabric IQ in Copilot Cowork](cowork-overview.md).
+- [Fabric IQ in Excel agent](excel-agent.md).
 - [Microsoft Copilot in Power BI and Fabric](copilot-power-bi-fabric.md).
 - [Use Fabric IQ in Microsoft 365 Agent Builder](agent-builder-overview.md).
 - [Get started with the Fabric IQ MCP server](fabric-iq-mcp.md).

@@ -1,8 +1,8 @@
 ---
 title: Include file for creating a new tutorial digital twin builder
 description: Include file for creating a digital twin builder instance to support the digital twin builder (preview) tutorials in Real-Time Intelligence.
-author: baanders
-ms.author: baanders
+author: diberry
+ms.author: diberry
 ms.topic: include
 ms.date: 01/27/2026
 ---

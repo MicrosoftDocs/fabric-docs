@@ -1,8 +1,8 @@
 ﻿---
 title: Copilot and Agent admin settings
 description: Learn how administrators can configure Copilot and Agent admin settings in Fabric. Control AI access, data processing regions, storage policies, and Copilot capacities.
-author: snehagunda
-ms.author: sngun
+author: naamatsafrir
+ms.author: naamatsafrir
 ms.reviewer: guptamaya
 ms.custom:
   - tenant-setting

@@ -1,8 +1,8 @@
 ---
 title: On-demand Compute Page in Fabric Capacity Metrics app (preview)
 description: Learn how to read the Microsoft Fabric Capacity metrics app's on-demand compute page.
-author: dknappettmsft
-ms.author: daknappe
+author: harieswar7
+ms.author: harieswar
 ms.reviewer: sruikar
 ms.topic: concept-article
 ms.date: 11/06/2026

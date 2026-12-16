@@ -1,8 +1,8 @@
 ---
 title: Include file for recruiting new developer users of Fabric
 description: Include file for the note about recruitment.
-author: snehagunda
-ms.author: sngun
+author: diberry
+ms.author: diberry
 ms.reviewer: liul
 ms.topic: include
 ms.date: 01/30/2025

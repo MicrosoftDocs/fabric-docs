@@ -1,8 +1,8 @@
 ---
 title: "Monitoring Scenarios in the Capacity Metrics App Preview"
 description: Monitor Fabric capacity health and throttling by scenario. Find the right Capacity Metrics app preview pages and views, then drill from a capacity down to an item.
-author: dknappettmsft
-ms.author: daknappe
+author: harieswar7
+ms.author: harieswar
 ms.reviewer: atishghosh
 ms.topic: how-to
 ms.date: 08/28/2026

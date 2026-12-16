@@ -2,8 +2,8 @@
 title: Prepare and transform data in Microsoft Fabric
 description: Prepare and transform data effortlessly in Microsoft Fabric using low-code tools like Dataflow Gen2 or code-first options like Notebooks and User Data Functions.
 #customer intent: As a data analyst, I want to use Dataflow Gen2 to clean and transform raw data so that I can prepare it for analysis in a Lakehouse or Warehouse.
-author: SnehaGunda
-ms.author: sngun
+author: anoopachuta-docs
+ms.author: anoopachuta
 ms.reviewer: fabragaMS
 ms.date: 02/24/2026
 ms.topic: concept-article

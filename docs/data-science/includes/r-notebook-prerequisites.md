@@ -1,8 +1,8 @@
 ---
 title: Prerequisites
 description: Prerequisites to use for R articles.
-author: sdgilley
-ms.author: sgilley
+author: diberry
+ms.author: diberry
 ms.topic: include
 ms.date: 01/22/2024
 ---

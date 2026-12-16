@@ -1,8 +1,8 @@
 ---
 title: Include file for the Copilot note
 description: Include file for the note detailing Copilot.
-author: snehagunda
-ms.author: sngun
+author: diberry
+ms.author: diberry
 ms.topic: include
 ms.date: 01/17/2024
 ms.update-cycle: 180-days

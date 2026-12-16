@@ -1,8 +1,8 @@
 ﻿---
 title: Sensitivity label change enforcement 
 description: Learn how Power BI controls who can change or remove sensitivity labels on Power BI content.
-author: dknappettmsft
-ms.author: daknappe
+author: Petebro-MSFT
+ms.author: petebro
 ms.service: powerbi
 ms.subservice: powerbi-eim
 ms.topic: concept-article

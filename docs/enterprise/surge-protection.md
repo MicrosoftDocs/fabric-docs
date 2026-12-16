@@ -1,8 +1,8 @@
 ---
 title: Manage surge protection
 description: Surge protection helps you cap background compute consumption to limit Fabric capacity overuse. Learn how to enable, tune, and monitor it.
-author: dknappettmsft
-ms.author: daknappe
+author: harieswar7
+ms.author: harieswar
 ms.reviewer: pankar
 ms.topic: how-to
 ai-usage: ai-assisted
