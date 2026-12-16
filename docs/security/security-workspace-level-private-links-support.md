@@ -5,7 +5,7 @@ author: teddyberco
 ms.author: tebercov
 ms.reviewer: karthikeyana, wiassaf
 ms.topic: overview
-ms.date: 10/13/2026
+ms.date: 12/14/2026
 
 #customer intent: As a workspace admin, I want to get more information about how to use workspace-level private link in supported and unsupported scenarios.
 
@@ -153,11 +153,6 @@ Create and manage SQL databases in workspaces enabled with private links by usin
 - [SQL database REST API](/rest/api/fabric/sqldatabase/items)
 
 ---
-
-Current preview limitations for workspace private links in SQL database in Fabric:
-
-- A SQL database must exist in the workspace before setting up workspace-level private link.
-- You can't create a SQL database in a workspace that already has workspace-level private link enabled.
 
 ### SQL analytics endpoint support
 

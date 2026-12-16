@@ -1,8 +1,8 @@
 ---
 title: Microsoft Fabric for US Government GCC High customers
 description: Learn about eligibility, licensing, sign-in, API endpoints, and workload availability for Microsoft Fabric in the US Government GCC High cloud.
-author: SnehaGunda
-ms.author: sngun
+author: harieswar7
+ms.author: harieswar
 ms.topic: concept-article
 ms.date: 09/29/2026
 ms.custom: gcc

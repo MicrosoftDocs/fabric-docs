@@ -1,8 +1,8 @@
 ﻿---
 title: Power BI operated by 21Vianet in China
 description: Provides information about the Power BI service operated by 21Vianet in China, including feature parity details
-author: dknappettmsft
-ms.author: daknappe
+author: Petebro-MSFT
+ms.author: petebro
 ms.service: powerbi
 ms.subservice: powerbi-admin
 ms.topic: concept-article 

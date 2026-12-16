@@ -1,8 +1,8 @@
 ---
 title: Give Users Access to Workspaces
 description: "Learn how to give others access to workspaces, and how to modify their access."
-author: SnehaGunda
-ms.author: sngun
+author: anoopachuta-docs
+ms.author: anoopachuta
 ms.reviewer: 
 ms.topic: how-to
 ms.date: 06/10/2025

@@ -1,8 +1,8 @@
 ---
 title: Capacity overage in Microsoft Fabric
 description: Learn about capacity overage in Microsoft Fabric, including how it works, cost considerations, overage thresholds, and best practices.
-author: SnehaGunda
-ms.author: sngun
+author: harieswar7
+ms.author: harieswar
 ms.reviewer: pankar
 ms.topic: concept-article
 ms.date: 08/26/2026

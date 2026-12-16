@@ -1,8 +1,8 @@
 ---
 title: Understand On-demand Compute for Spark detail page
 description: Learn how to read the Microsoft Fabric Capacity Metrics app's On-demand Compute for Spark detail page.
-author: dknappettmsft
-ms.author: daknappe
+author: harieswar7
+ms.author: harieswar
 ms.topic: how-to
 ms.date: 03/24/2025
 no-loc: [Copilot]

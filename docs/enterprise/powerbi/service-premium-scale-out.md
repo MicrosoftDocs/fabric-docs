@@ -1,8 +1,8 @@
 ﻿---
 title: Power BI semantic model scale-out
 description: Learn how Power BI semantic model scale-out improves your Power BI performance by reducing semantic model query and refresh times
-author: dknappettmsft
-ms.author: daknappe
+author: Petebro-MSFT
+ms.author: petebro
 ms.service: powerbi
 ms.subservice: powerbi-premium
 ms.topic: concept-article

@@ -1,8 +1,8 @@
 ---
 title: Buy Fabric capacity Azure SKUs
 description: Learn how to buy Microsoft Fabric capacity through an Azure subscription or a Cloud Solution Provider (CSP) to run Fabric workloads in your organization.
-author: dknappettmsft
-ms.author: daknappe
+author: harieswar7
+ms.author: harieswar
 ms.topic: how-to
 ms.date: 11/19/2026
 ai-usage: ai-assisted

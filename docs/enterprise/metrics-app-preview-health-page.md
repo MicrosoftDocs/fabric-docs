@@ -1,8 +1,8 @@
 ---
 title: Health Page in Fabric Capacity Metrics app preview
 description: Learn how to use the Health page in the Fabric Capacity Metrics app preview report to assess capacity health, throttling states, and surge protection across regions.
-author: dknappettmsft
-ms.author: daknappe
+author: harieswar7
+ms.author: harieswar
 ms.reviewer: atishghosh
 ms.topic: concept-article
 ms.date: 08/25/2026

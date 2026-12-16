@@ -1,8 +1,8 @@
 ---
 title: Include file for the metrics app matrix default fields
 description: Include file that describes the default fields in the Fabric Capacity Metrics app matrix by item and operation visual.
-author: dknappettmsft
-ms.author: daknappe
+author: diberry
+ms.author: diberry
 ms.topic: include
 ms.date: 07/08/2026
 ---

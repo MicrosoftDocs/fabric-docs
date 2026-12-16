@@ -1,8 +1,8 @@
 ---
 title: Build Power BI Reports with Direct Lake Tables
 description: Learn how to build Power BI reports on top of semantic models with Direct Lake tables
-author: SnehaGunda
-ms.author: sngun
+author: anoopachuta-docs
+ms.author: anoopachuta
 ms.reviewer: zoedouglas
 ms.topic: how-to
 ms.date: 10/01/2025

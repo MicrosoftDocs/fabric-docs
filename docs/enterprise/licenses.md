@@ -1,8 +1,8 @@
 ---
 title: Understand Microsoft Fabric licenses and capacity
 description: Explore Microsoft Fabric licenses, tenants, capacities, and SKUs to plan deployment and collaboration. Learn key scenarios and choose the right option.
-author: dknappettmsft
-ms.author: daknappe
+author: harieswar7
+ms.author: harieswar
 ms.topic: concept-article
 ms.date: 06/15/2026
 ai-usage: ai-assisted

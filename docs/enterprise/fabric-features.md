@@ -1,8 +1,8 @@
 ---
 title: Features by SKU and Capacity
 description: See which Microsoft Fabric features are available by SKU and capacity type, and compare F SKUs and P SKUs to choose the right capacity for your needs.
-author: dknappettmsft
-ms.author: daknappe
+author: harieswar7
+ms.author: harieswar
 ms.topic: concept-article
 ms.date: 06/30/2026
 ai-usage: ai-assisted

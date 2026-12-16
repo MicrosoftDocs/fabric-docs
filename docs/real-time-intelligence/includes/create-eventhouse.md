@@ -1,8 +1,8 @@
 ---
 title: Include file for creating a new Tutorial eventhouse
 description: Include file for creating an eventhouse to support the end-to-end and Digital twin builder (preview) tutorials in Real-Time Intelligence.
-author: baanders
-ms.author: baanders
+author: diberry
+ms.author: diberry
 ms.topic: include
 ms.date: 12/03/2025
 ---

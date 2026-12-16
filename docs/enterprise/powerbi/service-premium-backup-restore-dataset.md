@@ -1,8 +1,8 @@
 ﻿---
 title: How to Back Up and Restore Power BI Premium Semantic Models
 description: Learn about the backup and restore feature for semantic models with a Power BI Premium or Premium Per User license.
-author: dknappettmsft
-ms.author: daknappe
+author: Petebro-MSFT
+ms.author: petebro
 ms.service: powerbi
 ms.subservice: powerbi-premium
 ms.topic: how-to

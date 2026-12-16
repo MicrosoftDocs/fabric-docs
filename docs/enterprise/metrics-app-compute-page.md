@@ -1,8 +1,8 @@
 ---
 title: Capacity Metrics app compute page
 description: Learn how to read the Microsoft Fabric Capacity Metrics app compute page to monitor capacity utilization, throttling, overages, and per-item usage.
-author: dknappettmsft
-ms.author: daknappe
+author: harieswar7
+ms.author: harieswar
 ms.topic: concept-article
 ms.custom: sfi-image-nochange
 ms.date: 06/24/2026

@@ -1,8 +1,8 @@
 ---
 title: Use Fabric Home to Find, Personalize, and Manage Content
 description: Learn how to quickly find content, search, filter, multitask with tabs, personalize settings, and get help in Fabric—boost productivity and get started now.
-author: SnehaGunda
-ms.author: sngun
+author: anoopachuta-docs
+ms.author: anoopachuta
 ms.topic: overview
 ms.date: 09/11/2026
 ai-usage: ai-assisted

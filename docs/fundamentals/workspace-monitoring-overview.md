@@ -1,8 +1,8 @@
 ---
 title: Workspace Monitoring Overview
 description: Learn how workspace monitoring in Microsoft Fabric collects logs and metrics for analyzing the usage, health, and performance of items in a workspace.
-author: SnehaGunda
-ms.author: sngun
+author: anoopachuta-docs
+ms.author: anoopachuta
 ms.topic: overview
 ms.date: 12/02/2026
 #customer intent: As a workspace admin I want to monitor my workspace to gain insights into the usage and performance of my workspace so that I can optimize my workspace and improve the user experience.

@@ -1,8 +1,8 @@
 ---
 title: Monitor a paused capacity
 description: Learn how to monitor a Microsoft Fabric paused capacity using the Microsoft Fabric Capacity Metrics app.
-author: dknappettmsft
-ms.author: daknappe
+author: harieswar7
+ms.author: harieswar
 ms.topic: how-to
 ms.date: 06/19/2025
 ---

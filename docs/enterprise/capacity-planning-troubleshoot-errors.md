@@ -1,8 +1,8 @@
 ---
 title: Troubleshooting guide - Diagnose and resolve "capacity limit exceeded" errors
 description: Troubleshoot and resolve capacity limit exceeded errors in Microsoft Fabric by confirming overload, checking throttling, and identifying the affected workspace and item. Learn how to prevent future errors - read the full guide. 
-author: dknappettmsft
-ms.author: daknappe
+author: harieswar7
+ms.author: harieswar
 ms.reviewer: cnovak 
 ms.topic: troubleshooting 
 ms.date: 07/10/2025 

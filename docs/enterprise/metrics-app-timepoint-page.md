@@ -1,8 +1,8 @@
 ---
 title: Understand the metrics app timepoint page
 description: Learn how to read the Microsoft Fabric Capacity Metrics app's explore page.
-author: dknappettmsft
-ms.author: daknappe
+author: harieswar7
+ms.author: harieswar
 ms.topic: how-to
 ms.date: 10/29/2026
 ai-usage: ai-assisted
