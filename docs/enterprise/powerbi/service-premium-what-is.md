@@ -1,8 +1,8 @@
 ﻿---
 title: What is Power BI Premium?
 description: Power BI Premium provides streamlined use and management of capacities for your organization.
-author: dknappettmsft
-ms.author: daknappe
+author: Petebro-MSFT
+ms.author: petebro
 ms.service: powerbi
 ms.subservice: powerbi-premium
 ms.topic: concept-article

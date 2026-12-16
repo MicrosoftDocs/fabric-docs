@@ -1,8 +1,8 @@
 ---
 title: Copilot consumption, usage, and billing in Fabric
 description: Learn how Copilot in Microsoft Fabric consumes capacity units (CUs), including token-based billing rates, usage monitoring, and cross-region processing.
-author: SnehaGunda
-ms.author: sngun
+author: anoopachuta-docs
+ms.author: anoopachuta
 ms.topic: concept-article
 ms.date: 05/22/2026
 ms.update-cycle: 180-days

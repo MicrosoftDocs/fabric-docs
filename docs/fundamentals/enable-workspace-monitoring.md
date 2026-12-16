@@ -1,8 +1,8 @@
 ---
 title: Configure workspace monitoring
 description: Configure workspace monitoring in Microsoft Fabric and start collecting workspace logs and metrics.
-author: SnehaGunda
-ms.author: sngun
+author: anoopachuta-docs
+ms.author: anoopachuta
 ms.topic: how-to
 ms.date: 09/04/2026
 ai-usage: ai-assisted

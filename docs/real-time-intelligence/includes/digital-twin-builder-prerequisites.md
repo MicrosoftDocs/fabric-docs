@@ -1,8 +1,8 @@
 ---
 title: Include file for the tutorial prerequisites digital twin builder
 description: Include file for the prerequisites for completing the digital twin builder (preview) tutorials in Real-Time Intelligence.
-author: baanders
-ms.author: baanders
+author: diberry
+ms.author: diberry
 ms.topic: include
 ms.date: 08/07/2025
 ---

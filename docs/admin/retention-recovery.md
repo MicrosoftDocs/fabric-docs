@@ -1,8 +1,8 @@
 ﻿---
 title: Retention and recovery in Fabric
 description: Learn how retention and recovery work for deleted workspaces and items in Fabric, including retention periods and what gets restored.
-author: dknappettmsft
-ms.author: daknappe
+author: naamatsafrir
+ms.author: naamatsafrir
 ms.reviewer: yuturchi, arthii
 ms.custom: admin-portal
 ms.topic: concept-article

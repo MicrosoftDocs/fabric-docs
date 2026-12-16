@@ -1,8 +1,8 @@
 ---
 title: Follow along in a notebook
 description: Steps to upload notebooks from GitHub to use with tutorials.
-author: sdgilley
-ms.author: sgilley
+author: diberry
+ms.author: diberry
 ms.topic: include
 ms.date: 01/22/2024
 ---

@@ -1,8 +1,8 @@
 ---
 title: IDEAS journey to a modern data platform with Fabric
 description: Learn how IDEAS uses Microsoft Fabric to build a modern data platform, consolidating data sources, enhancing analytics, and driving AI innovation.
-author: SnehaGunda
-ms.author: sngun
+author: anoopachuta-docs
+ms.author: anoopachuta
 ms.topic: concept-article
 ms.date: 03/31/2025
 ms.reviewer: asaxton

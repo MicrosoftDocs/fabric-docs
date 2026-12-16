@@ -1,8 +1,8 @@
 ---
 title: What is the Chargeback app?
 description: Learn how the Microsoft Fabric Chargeback app shows capacity admins which teams and workloads drive usage, so you can allocate costs based on actual consumption.
-author: dknappettmsft
-ms.author: daknappe
+author: harieswar7
+ms.author: harieswar
 ms.reviewer: kishanpujara
 ms.topic: concept-article
 ms.date: 12/03/2026

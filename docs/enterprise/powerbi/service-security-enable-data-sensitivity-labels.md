@@ -1,8 +1,8 @@
 ﻿---
 title: Enable sensitivity labels in Fabric and Power BI
 description: Learn how Fabric administrators can enable sensitivity labels in Fabric.
-author: dknappettmsft
-ms.author: daknappe
+author: Petebro-MSFT
+ms.author: petebro
 ms.service: powerbi
 ms.subservice: powerbi-eim
 ms.topic: how-to

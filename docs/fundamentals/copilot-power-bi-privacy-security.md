@@ -1,8 +1,8 @@
 ---
 title: Privacy, security, and responsible use for Copilot in Power BI
 description: Learn how Copilot in Power BI handles data privacy, security, and responsible AI use, including what data Copilot accesses in semantic models.
-author: SnehaGunda
-ms.author: sngun
+author: anoopachuta-docs
+ms.author: anoopachuta
 ms.reviewer: guptamaya
 ms.topic: concept-article
 ms.date: 05/26/2026

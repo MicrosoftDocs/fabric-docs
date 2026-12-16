@@ -1,8 +1,8 @@
 ---
 title: Start a Microsoft Fabric free trial with a personal email
 description: Learn how to create an account and start a Microsoft Fabric free trial by using a personal email address.
-author: SnehaGunda
-ms.author: sngun
+author: anoopachuta-docs
+ms.author: anoopachuta
 ms.reviewer: sngun
 ms.topic: how-to
 ms.date: 02/27/2026

@@ -1,8 +1,8 @@
 ---
 title: "Privacy, security, and responsible use of Copilot for Data Science"
 description: Learn about privacy, security, and responsible use of Copilot for Data Science in Microsoft Fabric.
-author: snehagunda
-ms.author: sngun
+author: anoopachuta-docs
+ms.author: anoopachuta
 ms.reviewer: guptamaya
 ms.topic: concept-article
 ms.date: 05/11/2025

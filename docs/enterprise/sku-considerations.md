@@ -1,8 +1,8 @@
 ---
 title: Stock Keeping Unit (SKU) considerations
 description: Learn about the considerations and limitations that each Fabric SKU has.
-author: dknappettmsft
-ms.author: daknappe
+author: harieswar7
+ms.author: harieswar
 ms.topic: concept-article
 ms.date: 12/18/2023
 ---

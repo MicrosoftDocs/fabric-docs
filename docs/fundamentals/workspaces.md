@@ -1,8 +1,8 @@
 ---
 title: Workspaces in Microsoft Fabric and Power BI
 description: Learn about workspaces, which are collections of items such as lakehouses, warehouses, and reports built to deliver key metrics for your organization.
-author: SnehaGunda
-ms.author: sngun
+author: anoopachuta-docs
+ms.author: anoopachuta
 ms.reviewer: yicw, mesrivas,liud
 ms.topic: concept-article
 ms.search.form: product-trident, Manage your workspace

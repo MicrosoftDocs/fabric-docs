@@ -2,8 +2,8 @@
 metadata:
   title: Frequently asked questions for Microsoft Fabric mirrored databases from Azure Cosmos DB
   description: This article answers frequently asked questions (FAQ) about mirrored Azure Cosmos DB databases in Microsoft Fabric.
-  author: seesharprun
-  ms.author: sidandrews
+  author: MichaelaIsaacs
+  ms.author: misaacs
   ms.reviewer: jmaldonado
   ms.subservice: data-warehouse
   ms.topic: faq

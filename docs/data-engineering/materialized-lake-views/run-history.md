@@ -3,8 +3,8 @@ ms.service: fabric
 ms.subservice: data-engineering
 ms.custom: fmlv, materialized-lake-views
 ms.date: 07/01/2026
-author: SnehaGunda
-ms.author: sngun
+author: vsarad
+ms.author: vijaykris
 ms.reviewer: sairamyeturi, bsankaran, nijelsf, hgowrisankar
 title: Recent runs of materialized lake views
 description: Monitor materialized lake view refreshes in Microsoft Fabric. Read the KPI strip, inspect the runs grid, and switch to the Analytics tab for trend, top errors, and refresh-policy distribution charts.

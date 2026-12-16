@@ -1,8 +1,8 @@
 ---
 title: Microsoft Fabric quotas
 description: Learn what counts against Microsoft Fabric capacity quotas, including capacity overage thresholds, and how to view and increase your quota.
-author: dknappettmsft
-ms.author: daknappe
+author: harieswar7
+ms.author: harieswar
 ms.topic: how-to
 ms.date: 11/20/2026
 ai-usage: ai-assisted

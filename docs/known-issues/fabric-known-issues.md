@@ -1,8 +1,8 @@
 ---
 title: Fabric known issues
 description: Identify issues that are affecting Microsoft Fabric.
-author: snehagunda
-ms.author: sngun
+author: diberry
+ms.author: diberry
 ms.reviewer: jessicamo
 ms.topic: troubleshooting    
 ms.date: 07/21/2025

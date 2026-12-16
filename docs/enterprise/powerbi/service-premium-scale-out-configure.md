@@ -1,8 +1,8 @@
 ﻿---
 title: Configure Power BI semantic model scale-out
 description: Learn how configure Power BI semantic model scale-out by using the Power BI REST API
-author: dknappettmsft
-ms.author: daknappe
+author: Petebro-MSFT
+ms.author: petebro
 ms.service: powerbi
 ms.subservice: powerbi-premium
 ms.topic: how-to
