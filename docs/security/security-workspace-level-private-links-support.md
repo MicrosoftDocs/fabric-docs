@@ -94,7 +94,7 @@ Admin APIs remain accessible even for restricted workspaces, because the tenant-
 
 Workspace-level private links don't restrict access to metadata in OneLake catalog. Metadata remains accessible from public networks, even if public access to the workspace is blocked. Tenant-level network restrictions still apply.
 
-Depending on your permissions, you can view metadata about workspaces, items, and the objects they contain, such as schemas and tables. You can't access the underlying data through the **Explore** tab or the Catalog Search REST API.
+Depending on your permissions, you can view metadata about workspaces, items, and the objects they contain, such as schemas and tables. Access to underlying data through the **Explore** tab remains subject to workspace network restrictions and data permissions. The Catalog Search REST API returns metadata only.
 
 #### [Fabric portal](#tab/fabric-portal-22)
 
