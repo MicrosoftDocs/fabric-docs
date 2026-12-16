@@ -6,12 +6,29 @@ ms.reviewer: harmeetgill # Product team ms alias(es)
 # ms.author: Do not use - assigned by folder in docfx file
 ms.topic: how-to
 ms.date: 03/13/2026
+ai-usage: ai-assisted
 #customer intent: As a OneLake file explorer user, I want to stay informed about app updates and easily access release notes so that I can take advantage of new features and improvements.
 ---
 
 # What's new in the latest OneLake file explorer?
 
 Continue reading for information on major updates to OneLake file explorer.
+
+## December 2026 update (v 1.2.0.0)
+
+This release includes the following updates.
+
+### Bleu cloud support with cloud selection
+
+OneLake file explorer now supports multiple clouds from a single installation package. When you start the app, a **Select cloud** dialog appears before sign-in. Select **Public** for most tenants, including US Government tenants, which are detected automatically. Select **Bleu** if your organization's tenant is in the Bleu cloud.
+
+### .NET 10 migration
+
+OneLake file explorer now runs on .NET 10, which improves security and keeps the app on a long-term supported framework.
+
+### Date and time fix for non-English regional settings
+
+Resolved an issue where OneLake timestamps weren't read correctly on PCs with non-English regional settings. File dates and times now display correctly in any Windows region format.
 
 ## September 2026 update (v 1.1.1.0)
 
