@@ -283,6 +283,7 @@ If a query fails:
 
 ## Related content
 
+- [Create an app with the eventhouse connector](eventhouse-connector.md)
 - [Connect Fabric Apps to Fabric data](connectors.md)
 - [Create a semantic model app with GitHub Copilot](create-app-with-github-copilot.md)
 - [Authentication for Fabric Apps](authentication.md)
