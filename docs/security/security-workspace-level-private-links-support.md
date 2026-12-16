@@ -96,14 +96,15 @@ Workspace-level private links don't restrict access to metadata in OneLake catal
 
 Depending on your permissions, you can view metadata about workspaces, items, and the objects they contain, such as schemas and tables. Access to underlying data through the **Explore** tab remains subject to workspace network restrictions and data permissions. The Catalog Search REST API returns only metadata.
 
+The [**Govern** tab](../governance/onelake-catalog-govern.md) isn't available when private links are enabled.
+
 #### [Fabric portal](#tab/fabric-portal-22)
 
-* Use the [**Explore** tab](../governance/onelake-catalog-explore.md) to browse and search for items and objects.
-* The [**Govern** tab](../governance/onelake-catalog-govern.md) isn't available when private links are enabled.
+* [Browse and search for items and objects in the Explore tab](../governance/onelake-catalog-explore.md)
 
 #### [REST API](#tab/rest-apis-22)
 
-Use the [Catalog Search REST API (preview)](/rest/api/fabric/core/catalog/search) to search catalog metadata across workspaces.
+* [Catalog Search REST API (preview)](/rest/api/fabric/core/catalog/search)
 
 ---
 
