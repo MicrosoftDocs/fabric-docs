@@ -861,6 +861,8 @@ items:
     items:
     - name: Fabric IQ MCP server
       href: connectors/fabric-iq-mcp.md
+    - name: Set up GitHub Copilot CLI for Fabric IQ
+      href: connectors/github-copilot-cli.md
     - name: Third-party AI assistants
       items:
       - name: ChatGPT
