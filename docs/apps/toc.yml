@@ -19,6 +19,8 @@ items:
     href: create-app-with-vs-code.md
   - name: Create an app connected to a semantic model
     href: data-apps-template.md
+  - name: Create an app with the eventhouse connector
+    href: eventhouse-connector.md
   - name: Create and deploy your first app with the CLI
     href: create-app-with-cli.md
   - name: Create Fabric apps with Power BI Desktop for Apps (preview)
