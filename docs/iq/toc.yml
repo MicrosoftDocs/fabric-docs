@@ -831,6 +831,10 @@ items:
       href: connectors/item-search.md
     - name: Governance and security
       href: connectors/governance.md
+    - name: Evaluations
+      items:
+      - name: Create and run evaluations with GitHub Copilot CLI
+        href: evaluations/github-copilot-cli.md
   - name: In Microsoft Copilot
     items:
     - name: Copilot Chat
