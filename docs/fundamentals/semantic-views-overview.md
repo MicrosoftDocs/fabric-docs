@@ -3,7 +3,7 @@ title: Semantic views (preview)
 description: Define business metrics once alongside your data in OneLake with semantic views. Reuse definitions across teams and tools, independently of compute.
 ms.reviewer: vvereen
 ms.topic: concept-article
-ms.date: 11/18/2026
+ms.date: 12/14/2026
 ms.search.form: Semantic views
 ai-usage: ai-assisted
 ---
@@ -115,7 +115,7 @@ The following considerations and limitations apply.
 
 ### Publish and manage views
 
-- **CI/CD:** Semantic views and their generated semantic models don't support CI/CD, including Git integration and deployment pipelines. You can't publish semantic views in a workspace connected to deployment pipelines, Git, or Power Platform solutions.
+- **CI/CD:** Semantic views and their generated semantic models don't support CI/CD, including Git integration and deployment pipelines.
 - **Workspace-level private links:** You can't publish a semantic view in a workspace with workspace-level private links enabled because publishing creates a Power BI semantic model, which isn't supported in those workspaces. You also can't enable workspace-level private links for a workspace that contains the generated model. For details, see [Supported scenarios and limitations for workspace-level private links](../security/security-workspace-level-private-links-support.md).
 - **Public API:** In this preview, publishing a semantic view through the Fabric public API with a third-party token isn't supported.
 - **Name conflicts:** Publishing fails if the workspace already contains an item with the target model name that isn't the generated model for this view.
