@@ -16,7 +16,7 @@ Dataflow Gen2 helps you shape and transform data with ease. It offers a low-code
 This pricing applies to all Fabric capacity SKUs (F2 and above). Pricing doesn't apply to Fabric trial capacities. For real-world CU consumption benchmarks across common scenarios, see [Dataflow Gen2 cost and performance benchmarks](dataflow-gen2-cost-performance-benchmarks.md).
 
 > [!NOTE]
-> The [consumption experience for shared queries](dataflow-gen2-my-queries-shared-queries.md#consume-a-shared-query) is currently in preview. In the future, Fabric will use a billing meter to charge for viewing shared query results through a share link.
+> The [consumption experience for shared queries](dataflow-gen2-my-queries-shared-queries.md#consume-a-shared-query) is currently in preview. In the future, Fabric uses a billing meter to charge for viewing shared query results through a share link.
 
 When you publish a dataflow, it creates a definition that runs during refresh. The Dataflow Gen2 engine uses that definition to plan and manage how queries run-across data sources, gateways, and compute engines. It builds tables in staging storage or sends them to your chosen destination, so you get reliable results without the heavy lifting.
 
