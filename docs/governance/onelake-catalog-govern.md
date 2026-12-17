@@ -5,10 +5,10 @@ author: sakjai
 ms.author: sakjai
 ms.reviewer: yaronc
 ms.topic: overview
-ms.date: 08/26/2026
+ms.date: 12/14/2026
 ms.custom:
 ai-usage: ai-assisted
-#customer intent: As a Fabric admin or data owner, I want a single place to govern and manage my organization's Fabric data estate so that I can gain insights, act on recommendations, and reach administrative experiences from one location.
+#customer intent: As a Fabric admin, data owner, or data editor, I want a single place to govern and manage my organization's Fabric data estate so that I can gain insights, act on recommendations, and reach administrative experiences from one location.
 ---
 # Govern and manage your Fabric data estate with the OneLake catalog
 
@@ -30,7 +30,9 @@ The All data estate view surfaces:
 * **Recommended Actions** to strengthen governance across the estate.
 * Governance health signals across domains and subdomains, capacities, workspaces, and item counts, as currently documented.
 
-The first time you open the **Govern** section, it might take a few moments for the insights and actions to appear. You can switch to the **My items** view to see the governance state of the items you own.
+The first time you open the **Govern** section, it might take a few moments for the insights
+and actions to appear. You can switch to the **My data estate** view to see the governance
+state of items you can edit.
 
 :::image type="content" source="./media/onelake-catalog-govern/onelake-catalog-govern-left-rail-navigation.png" alt-text="Screenshot showing how to switch between views." lightbox="./media/onelake-catalog-govern/onelake-catalog-govern-left-rail-navigation.png":::
 
@@ -78,37 +80,69 @@ Example of a recommended action card:
 
 The recommended actions vary depending on what the insights reveal.
 
-## My data view
+## My data estate view
 
-The **My items** view scopes governance to the items you own - the items that appear when you apply the **My items** filter in the [Explore section](./onelake-catalog-explore.md) (see [Considerations and limitations for exceptions](#considerations-and-limitations)).
+The **My data estate** view scopes governance to items you can edit: items you own and items
+you have Write permission to. Items you can only view aren't included (see
+[Considerations and limitations for exceptions](#considerations-and-limitations)).
 
-The **My data** view surfaces:
+The **My data estate** view surfaces:
 
-* **Governance Insights** scoped to the items you own.
-* **Recommended Actions** for a data owner's items.
-* Ownership-scoped governance signals, as currently documented.
+* **Governance Insights** scoped to items you can edit.
+* **Recommended Actions** for items you can edit.
+* Governance signals for the items you can edit.
 
-### Governance insights for your items
+### Governance insights for items you can edit
 
-In the **My items** view, the insights section shows high-level insights about the content you create in Fabric. Select **View more** to see all available insights.
+In the **My data estate** view, the insights section shows high-level insights about the content
+you can edit in Fabric, such as **Items you can edit by type** and **Items you can edit by
+last refresh date**. Select **View more** to see all available insights.
 
-These insights use data from the last successful refresh of your OneLake catalog governance report. The data refreshes automatically every time you open the **Govern** section. Select the **Refresh** button to make sure you have the latest data.
+These insights use data from the last successful refresh of your OneLake catalog governance
+report. The data refreshes automatically every time you open the **Govern** section. Select
+the **Refresh** button to ensure you have the latest data.
 
-:::image type="content" source="./media/onelake-catalog-govern/onelake-catalog-govern-tab-governance-status.png" alt-text="Screenshot showing the top governance insights for a data owner on the Govern section." lightbox="./media/onelake-catalog-govern/onelake-catalog-govern-tab-governance-status.png":::
+:::image type="content" source="./media/onelake-catalog-govern/onelake-catalog-govern-tab-governance-status.png" alt-text="Screenshot showing the top governance insights in the My data estate view on the Govern section." lightbox="./media/onelake-catalog-govern/onelake-catalog-govern-tab-governance-status.png":::
 
-Selecting **View more** opens a simplified report with more insights about your inventory, sensitivity label coverage, and curation state.
+Selecting **View more** opens the **My data estate** report, with more insights about the inventory
+of content you can edit, sensitivity label coverage, and curation state.
 
-:::image type="content" source="./media/onelake-catalog-govern/OneLake-catalog-govern-view-more-data-owners.png" alt-text="Screenshot showing the view more report for a data owner." lightbox="./media/onelake-catalog-govern/OneLake-catalog-govern-view-more-data-owners.png":::
+:::image type="content" source="./media/onelake-catalog-govern/OneLake-catalog-govern-view-more-data-owners.png" alt-text="Screenshot showing the My data estate report." lightbox="./media/onelake-catalog-govern/OneLake-catalog-govern-view-more-data-owners.png":::
 
-### Recommended actions for your items
+### Recommended actions for items you can edit
 
-The **Recommended Actions** section displays cards suggesting actions you can take to improve the governance posture of the items you own. Recommended actions in the **My items** view also include the ability to view all entities associated with a recommended action, including items, workspaces, and more, and open any of them with a single click.
+The **Recommended Actions** section displays cards suggesting actions you can take to improve
+the governance posture of items you can edit. Recommended actions in the **My data estate** view
+also include the ability to view all entities associated with a recommended action, including
+items, workspaces, and more, and open any of them with a single click.
 
-:::image type="content" source="./media/onelake-catalog-govern/onelake-catalog-govern-tab-recommended-actions.png" alt-text="Screenshot showing the recommended actions section for a data owner." lightbox="./media/onelake-catalog-govern/onelake-catalog-govern-tab-recommended-actions.png":::
+:::image type="content" source="./media/onelake-catalog-govern/onelake-catalog-govern-tab-recommended-actions.png" alt-text="Screenshot showing the recommended actions section in the My data estate view." lightbox="./media/onelake-catalog-govern/onelake-catalog-govern-tab-recommended-actions.png":::
 
-Example of a recommended action page for a data owner:
+Example of a recommended action page in the **My data estate** view:
 
-:::image type="content" source="./media/onelake-catalog-govern/onelake-catalog-govern-tab-recommended-actions-my-items.png" alt-text="Screenshot showing an example of a recommended action page in My items: review all related entities and open each one directly." lightbox="./media/onelake-catalog-govern/onelake-catalog-govern-tab-recommended-actions-my-items.png":::
+:::image type="content" source="./media/onelake-catalog-govern/onelake-catalog-govern-tab-recommended-actions-my-items.png" alt-text="Screenshot showing an example of a recommended action page in the My data estate view: review all related entities and open each one directly." lightbox="./media/onelake-catalog-govern/onelake-catalog-govern-tab-recommended-actions-my-items.png":::
+
+## Govern with AI agents by using Govern Skills
+
+Govern Skills bring the same governance insights to AI agents. They're part of
+[Skills for Fabric](../fundamentals/skills-for-fabric-overview.md), an open-source collection
+of skills for AI coding tools such as GitHub Copilot in Visual Studio Code. By using Govern
+Skills, you can ask an agent to check the governance health of your tenant, investigate
+issues, and get prioritized recommendations.
+
+Govern Skills follow the same governance areas as the Govern section:
+
+* **Health**: Find empty domains, workspaces that aren't assigned to a domain, inactive items,
+  and missing governance metadata.
+* **Protect**: Check sensitivity label coverage and domain default labels.
+* **Trust**: Check description, tag, and endorsement coverage.
+
+Tenant-wide checks require the **Fabric administrator** role. Data owners and editors
+without this role can't run these checks.
+
+The skills use the Fabric admin APIs and ask for your confirmation before they make changes,
+such as assigning workspaces to a domain in bulk. To get started, see
+[Install Skills for Fabric](../fundamentals/skills-for-fabric-install.md).
 
 ## Governance experiences in the Govern section
 
@@ -176,30 +210,55 @@ The Govern section also provides links to tools and resources relevant to your s
 
 ### Create custom reports
 
-To customize a report, create a copy of the report and modify the copy, or create a new report based on the autogenerated semantic model.
+To create a custom report:
+
+* **My data estate report:** Modify a copy of the report, or create a report based on its
+  autogenerated semantic model.
+* **Govern for Admins report:** Create a report based on its autogenerated semantic model
+  and save it outside the read-only **Admin monitoring** workspace.
 
 > [!IMPORTANT]
 > Don't modify the original autogenerated report or semantic model. Govern requires these artifacts to provide insights, and changes can cause the experience to stop working.
 
+> [!IMPORTANT]
+> When a new version of the Govern reports is deployed, custom content is deleted without
+> notice, in any workspace. Deleted content includes copies of the My data estate report and reports
+> built on the Govern semantic models. Keep a record of your customizations so you can
+> re-create them.
+
 ### Troubleshooting
 
-- For the *My items* view, if the data isn't refreshing as expected, check the notifications pane and the Monitor page to see if you can identify the cause. If refresh fails repeatedly, or if you can't figure out what's causing it to fail, try regenerating the report. To do so, close the Govern section, and delete the OneLake catalog governance report and its associated semantic model from your *My workspaces*. Then reopen the Govern section.
+- For the *My data estate* view, if the data isn't refreshing as expected, check the
+  notifications pane and the Monitor page to see if you can identify the cause. If refresh
+  fails repeatedly, or if you can't figure out what's causing it to fail, try regenerating
+  the report. To do so, close the Govern section, and delete the OneLake catalog governance
+  report and its associated semantic model from your *My workspaces*. Then reopen the Govern
+  section. If your organization uses Private Link with public access blocked, see
+  [Considerations and limitations](#considerations-and-limitations).
 
 ### Considerations and limitations
 
-The following list describes considerations and limitations when using the Govern section:
+The following limitations apply to the Govern section:
 
-* **Subitems** - Subitems such as tables aren't supported and don't appear in insights.
-* **Cross tenant** - The Govern section doesn't support cross-tenant scenarios or guest users.
-* **Private Link** - The Govern section isn't available when Private Link is activated.
-* ***View more* reports** - 
-  * Copilot functionality depends on organizational setup and the capacity the workspace is assigned with. The workspace (*admin monitoring workspace* for the estate view and *My workspaces* for the data owner view) should be allocated to the appropriate capacity in order to activate the Copilot button.
-  * Items of third-party workloads aren't included in the charts.
-* **Data refresh** - Because estate insights, recommended actions, and *view more* reports are based on admin monitoring storage that refreshes once a day, there could be gaps between the data reflected and the actual state. It takes a day to get an updated view of all the changes made in the organization.
-* ***Admin monitoring* workspace** - 
-  * If you reassign the *Admin monitoring* workspace or *My workspace* to another capacity, you might get an error when accessing the Govern section of the OneLake catalog. In such cases, ensure the newly assigned capacity has enough resources to run the semantic models and reports.
-  * All users viewing content in the admin monitoring workspace, including the estate report, must have a Power BI Pro license, unless the workspace is assigned to a capacity.
-  * The estate semantic model is read-only and can't be used with Fabric data agents.
+* **Coverage** - Insights don't include subitems, such as tables. *View more* charts don't
+  include items from third-party workloads. Cross-tenant scenarios and guest users aren't
+  supported.
+* **Private Link** -
+  * Tenant-level Private Link is supported. When you enable **Block Public Internet Access**,
+    only the **My data estate** report might fail to refresh. The **All data estate** view,
+    the **Govern for Admins** report, and **Domains** aren't affected.
+  * Workspace-level private links aren't supported.
+* **Reports** - You can't download either Govern report as a `.pbix` file. Custom reports
+  are deleted during version updates; see [Create custom reports](#create-custom-reports).
+* **Data freshness** - Estate insights, recommended actions, and *View more* reports use
+  daily refreshed admin monitoring data. Changes can take a day to appear.
+* **Copilot and capacity** - Copilot requires organizational setup and an appropriate capacity
+  for the report's workspace: *Admin monitoring* for the estate view or *My workspace* for the
+  **My data estate** view. After reassigning either workspace to another capacity, ensure it has
+  enough resources to run the semantic models and reports if Govern access errors occur.
+* **Admin report access** - Viewing content in the *Admin monitoring* workspace requires a
+  Power BI Pro license unless the workspace is assigned to a capacity. The estate semantic
+  model is read-only and can't be used with Fabric data agents.
 
 ## Related content
 
@@ -221,3 +280,5 @@ The following list describes considerations and limitations when using the Gover
 * [Sensitivity labels](information-protection.md)
 * [Data protection](protection-policies-overview.md)
 * [Use Microsoft Purview with Microsoft Fabric](microsoft-purview-fabric.md)
+* [Skills for Fabric overview](../fundamentals/skills-for-fabric-overview.md)
+* [Skills for Fabric on GitHub](https://github.com/microsoft/skills-for-fabric)
