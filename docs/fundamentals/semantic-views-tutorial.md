@@ -3,7 +3,7 @@ title: "Tutorial: Build a semantic view"
 description: Build a semantic view to analyze sales by region. Define tables, relationships, and DAX metrics, then query the results.
 ms.reviewer: vvereen
 ms.topic: tutorial
-ms.date: 10/20/2026
+ms.date: 12/14/2026
 ms.search.form: Semantic views
 ai-usage: ai-assisted
 #customer intent: As a data modeler, I want to define business logic over my lakehouse tables so that I can analyze sales by region.
@@ -31,7 +31,7 @@ In this tutorial, you learn how to:
 - A [Fabric-enabled workspace](create-workspaces.md) where you have the Contributor role or higher.
 - A [lakehouse with schemas enabled](../data-engineering/lakehouse-schemas.md#create-a-lakehouse-schema) that you have **Write** permission on. Create a new lakehouse named `lakehouse_sales` for this tutorial to avoid conflicts with existing tables.
 
-In this preview, use a workspace without deployment pipeline, Git, or Power Platform solution connections and without workspace-level private links enabled. Check the [workspace restrictions](semantic-views-overview.md#publish-and-manage-views) before preparing the sample data.
+In this preview, use a workspace without workspace-level private links enabled. Check the [workspace restrictions](semantic-views-overview.md#publish-and-manage-views) before preparing the sample data.
 
 ## Prepare the sample data
 
