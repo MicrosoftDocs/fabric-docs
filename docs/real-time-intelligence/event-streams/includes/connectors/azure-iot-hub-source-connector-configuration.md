@@ -4,14 +4,14 @@ description: This file has the common content for configuring an Azure IoT Hub c
 ms.reviewer: xujiang2
 ms.topic: include
 ms.custom: sfi-image-nochange
-ms.date: 12/07/2026
+ms.date: 12/17/2026
 ai-usage: ai-assisted
 author: xujxu
 ms.author: xujiang2
 ---
 
 ::: zone pivot="basic-features"
-1. On the **Connect** page, select **New connection**.
+1. On **Configure connection settings**, for **Choose feature level**, select **Basic**, and then select **New connection**.
 
     :::image type="content" source="./media/azure-iot-hub-source-connector/new-connection-button.png" alt-text="Screenshot that shows the Connect page with the link for a new connection highlighted." lightbox="./media/azure-iot-hub-source-connector/new-connection-button.png":::
 
@@ -50,7 +50,7 @@ ms.author: xujiang2
 
 1. For **Consumer group**, enter the name of the consumer group. The default consumer group for the IoT hub is **$Default**.
 
-1. For **Data format**, select a data format for the incoming real-time events that you want to get from your IoT hub. You can select from JSON, Avro, and CSV data formats. Then select **Connect**.
+1. For **Data format**, select a data format for the incoming real-time events that you want to get from your IoT hub. You can select `Avro`, `Json`, or CSV with a bar, comma, semicolon, space, or tab delimiter, with or without a header.
 
 ### Stream or source details
 
@@ -62,7 +62,7 @@ On the **Review + connect** screen, review the summary, and select **Add** (Even
 ::: zone-end
 
 ::: zone pivot="extended-features"
-1. On the **Connect** page, for **Feature level**, select **Extended features**.
+1. On **Configure connection settings**, for **Choose feature level**, select **Extended features**.
 
     :::image type="content" source="./media/azure-iot-hub-source-connector/extended-new-connection-button.png" alt-text="Screenshot that shows the Connect page the New connection link highlighted." lightbox="./media/azure-iot-hub-source-connector/extended-new-connection-button.png":::
 
@@ -96,7 +96,14 @@ On the **Review + connect** screen, review the summary, and select **Add** (Even
 
             :::image type="content" source="./media/azure-iot-hub-source-connector/extended-access-key-value.png" alt-text="Screenshot that shows the access key for an Azure IoT Hub." lightbox="./media/azure-iot-hub-source-connector/extended-access-key-value.png":::
 1. Now, on the **Connect** page of wizard, for **Consumer group**, enter the name of the consumer group. By default, `$Default` is selected, which is the default consumer group for the IoT Hub.
-1. For **Starting position**, select where in the stream to start reading records.
+1. For **Starting position**, select where the source starts reading events the first time it runs:
+    - `Earliest`: Starts from the oldest event that the IoT hub still retains.
+    - `Latest`: Reads only events that arrive after the source starts.
+    - `Custom Time`: Starts from the time that you enter for **Starting timestamp**.
+
+    After the first run, the source resumes from where it left off.
+
+1. If you selected `Custom Time`, for **Starting timestamp**, enter a UTC time in the format `yyyy-MM-ddTHH:mm:ss.sssZ`, for example `2026-12-01T08:00:00.000Z`. The source reads events that arrived in the IoT hub after this time.
 
 1. Then, select **Next** at the bottom of the page.
 
