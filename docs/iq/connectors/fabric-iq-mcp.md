@@ -230,7 +230,7 @@ Fabric IQ provides tools for working with Power BI reports and semantic models.
 | `ExecuteQuery` | Runs a DAX query against a semantic model. |
 
 > [!NOTE]
-> The `GetReportMetadata` tool provides report context to support DAX query generation. It isn't intended to return a complete inventory of a report. Some report pages, visuals, or other elements might not be included in the returned metadata.
+> The `GetReportMetadata` tool provides report context to support DAX query generation. It's not designed to return a complete inventory of a report. The returned metadata might not include some report pages, visuals, or other elements.
 
 An agent typically combines several tools to answer one question.
 
