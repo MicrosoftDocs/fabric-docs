@@ -831,6 +831,10 @@ items:
       href: connectors/item-search.md
     - name: Governance and security
       href: connectors/governance.md
+    - name: Evaluations
+      items:
+      - name: Create and run evaluations with GitHub Copilot CLI
+        href: evaluations/github-copilot-cli.md
   - name: In Microsoft Copilot
     items:
     - name: Copilot Chat
@@ -857,6 +861,8 @@ items:
     items:
     - name: Fabric IQ MCP server
       href: connectors/fabric-iq-mcp.md
+    - name: Set up GitHub Copilot CLI for Fabric IQ
+      href: connectors/github-copilot-cli.md
     - name: Third-party AI assistants
       items:
       - name: ChatGPT
