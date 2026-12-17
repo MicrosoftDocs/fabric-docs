@@ -989,6 +989,8 @@
                 href: cdc-copy-job-oracle.md
               - name: Copy job for SAP via ABAP Add-On 
                 href: copy-job-tutorial-sap-abap.md                
+              - name: Copy job for Oracle Fusion Cloud Applications (preview)
+                href: copy-job-tutorial-oracle-fusion-cloud.md
       - name: Copy activity
         href: copy-data-activity.md
         items:
