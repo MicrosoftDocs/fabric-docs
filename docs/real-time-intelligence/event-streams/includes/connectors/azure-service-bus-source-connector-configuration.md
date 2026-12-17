@@ -3,13 +3,13 @@ title: Azure Service Bus connector for Fabric eventstreams
 description: This file has the common content for configuring an Azure Service Bus connector for Fabric eventstreams and real-time hub. 
 ms.reviewer: xujiang2
 ms.topic: include
-ms.date: 12/07/2026
+ms.date: 12/17/2026
 author: xujxu
 ms.author: xujiang2
 ---
 
 
-1. On the **Connect** page, select **New connection**.
+1. On **Configure connection settings**, select **New connection**.
 
     :::image type="content" source="./media/azure-service-bus-source-connector/new-connection-button.png" alt-text="Screenshot that shows the Connect page with the link for a new connection highlighted." lightbox="./media/azure-service-bus-source-connector/new-connection-button.png":::
 
@@ -24,6 +24,13 @@ ms.author: xujiang2
 1. In the **Connection credentials** section, follow these steps:
 
     1. For **Connection name**, enter a name for the connection to the Service Bus queue or topic.
+
+    1. For **Data gateway**, select the appropriate option based on your Service Bus namespace network configuration:
+       - If your Service Bus namespace is public, select **(none)**.
+       - If your Service Bus namespace is in a private network and you want to connect through a streaming virtual network data gateway, select the streaming virtual network data gateway (prefixed with **[Streaming VNet]**). Select the refresh icon to get the newly created gateway listed.
+
+       > [!NOTE]
+       > If you select a data gateway, skip the test connection step in this connection creation wizard.
 
     1. For **Authentication kind**, confirm that **Shared Access Key** is selected.
 
@@ -52,7 +59,7 @@ ms.author: xujiang2
 
        :::image type="content" source="./media/azure-service-bus-source-connector/configure-service-bus-source.png" alt-text="Screenshot that shows topic information in the section for configuring an Azure Service Bus source." lightbox="./media/azure-service-bus-source-connector/configure-service-bus-source.png":::
 
-       If you selected **Queue**, enter the name of the queue.
+       If you selected **Queue**, for **Queue name**, enter the name of the queue.
 
 ### Stream or source details
 
