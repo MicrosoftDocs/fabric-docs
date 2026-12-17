@@ -697,6 +697,8 @@ items:
             href: plan/intelligence-super-filter/how-to-add-measure-filter.md
           - name: Add a custom multifilter
             href: plan/intelligence-super-filter/how-to-add-multifilter.md
+          - name: Add a play axis
+            href: plan/intelligence-super-filter/how-to-add-play-axis.md
           - name: Add a treemap filter
             href: plan/intelligence-super-filter/how-to-add-treemap-filter.md
         - name: Set up context awareness
