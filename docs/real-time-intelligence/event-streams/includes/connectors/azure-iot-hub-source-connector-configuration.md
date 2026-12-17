@@ -62,7 +62,7 @@ On the **Review + connect** screen, review the summary, and select **Add** (Even
 ::: zone-end
 
 ::: zone pivot="extended-features"
-1. On **Configure connection settings**, for **Choose feature level**, select **Extended features**.
+1. On **Configure connection settings**, for **Choose feature level**, select **Extended features**, and then select **New connection**.
 
     :::image type="content" source="./media/azure-iot-hub-source-connector/extended-new-connection-button.png" alt-text="Screenshot that shows the Connect page the New connection link highlighted." lightbox="./media/azure-iot-hub-source-connector/extended-new-connection-button.png":::
 
