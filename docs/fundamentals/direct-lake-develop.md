@@ -4,7 +4,7 @@ description: "Learn about how to develop Direct Lake semantic models."
 author: kgremban
 ms.author: kgremban
 ms.reviewer: monicacl
-ms.date: 09/02/2026
+ms.date: 11/25/2026
 ms.topic: concept-article
 ms.custom: fabric-cat
 ai-usage: ai-assisted
@@ -24,7 +24,8 @@ Use **Direct Lake on OneLake** when...
 * You use one or more Fabric items whose OneLake storage resolves to valid Delta tables, either natively or through shortcuts.
 * You need composite modeling with Import or DirectQuery tables.
 * You want to use [OneLake security](../onelake/security/get-started-onelake-security.md).
-* You need modeling features like calculated columns or calculated tables that reference Direct Lake tables (preview).
+* You need calculated columns on Direct Lake tables.
+* You need calculated tables that reference Direct Lake tables (preview).
 * You want consistent Direct Lake behavior without DirectQuery fallback (`DirectLakeOnly` mode). 
 
 Use **Direct Lake on SQL** when...

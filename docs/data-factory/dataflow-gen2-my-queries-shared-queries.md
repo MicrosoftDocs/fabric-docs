@@ -3,7 +3,7 @@ title: My Queries or Shared Queries
 description: Save and reuse Power Query M code in Dataflow Gen2 with My queries for personal use and shared queries (preview) for authoring and consumption.
 ms.reviewer: miescobar
 ms.topic: how-to
-ms.date: 09/08/2026
+ms.date: 12/16/2026
 ms.custom: dataflows
 ai-usage: ai-assisted
 ---
@@ -133,6 +133,9 @@ This workflow brings query logic into your existing dataflow for further authori
 ## Consume a shared query
 
 The consumption experience is a dedicated, viewer-style view of a shared query. Use it when you want to inspect the query results without opening the full Power Query editor or adding the query to another dataflow.
+
+> [!NOTE]
+> The consumption experience for shared queries is currently in preview. In the future, Fabric will use a billing meter to charge for viewing shared query results through a share link. For more information, see [Dataflow Gen2 pricing](pricing-dataflows-gen2.md).
 
 1. Open the share link provided by the query author.
 1. Review the query output in the consumption view.
