@@ -109,10 +109,11 @@ Transaction log usage for a database enabled for mirroring can continue to grow 
 
 ## Reseeding has automatically started
 
-Fabric Mirroring from Azure SQL Database can automatically reseed under certain conditions, at the individual table level or for the entire database. To learn more, [Automatic reseed for Fabric mirrored databases from Azure SQL Database](azure-sql-database-automatic-reseed.md).
+Fabric Mirroring from Azure SQL Database can automatically reseed under certain conditions, at the individual table level or for the entire database. To learn more, see [Automatic reseed for Fabric mirrored databases from Azure SQL Database](azure-sql-database-automatic-reseed.md).
 
 ## Related content
 
 - [Limitations of Microsoft Fabric Data Warehouse](../data-warehouse/limitations.md)
 - [FAQs for Mirroring Azure SQL Database in Microsoft Fabric](../mirroring/azure-sql-database-mirroring-faq.yml)
 
+- [Enhanced Monitoring error reference for Azure SQL Database mirroring](fabric-mirroring-enhanced-monitoring-errors.md)
