@@ -1,10 +1,12 @@
 ---
 title: Add Oracle Database CDC source to an eventstream (preview)
 description: Learn how to add an Oracle Database Change Data Capture (CDC) source to an eventstream.
-ms.reviewer: zhenxilin
+ms.reviewer: xujiang2
 ms.topic: how-to
 ms.custom: sfi-image-nochange
-ms.date: 03/20/2026
+ms.date: 12/17/2026
+author: xujxu
+ms.author: xujiang2
 ms.search.form: Source and Destination
 ai-usage: ai-assisted
 ---
@@ -24,10 +26,10 @@ The Oracle Database CDC source connector for Microsoft Fabric eventstream allows
 
 The Oracle Database CDC connector supports the following Oracle database versions:
 
-- Oracle Database 12c (12.1) and later
 - Oracle Database 19c
 - Oracle Database 21c
-- Oracle Autonomous Database
+- Oracle Database 23ai
+- Oracle Database 26ai
 
 ## Enable CDC in your Oracle Database
 
@@ -96,6 +98,19 @@ GRANT SELECT ON V_$LOG TO fabric_cdc;
 GRANT SELECT ON V_$LOGFILE TO fabric_cdc;
 GRANT SELECT ON V_$ARCHIVED_LOG TO fabric_cdc;
 GRANT SELECT ON V_$ARCHIVE_DEST_STATUS TO fabric_cdc;
+GRANT SELECT ON V_$LOG_HISTORY TO fabric_cdc;
+GRANT SELECT ON V_$LOGMNR_LOGS TO fabric_cdc;
+GRANT SELECT ON V_$LOGMNR_CONTENTS TO fabric_cdc;
+GRANT SELECT ON V_$LOGMNR_PARAMETERS TO fabric_cdc;
+GRANT SELECT ON V_$TRANSACTION TO fabric_cdc;
+GRANT SELECT ON V_$MYSTAT TO fabric_cdc;
+GRANT SELECT ON V_$STATNAME TO fabric_cdc;
+GRANT SELECT_CATALOG_ROLE TO fabric_cdc;
+GRANT EXECUTE_CATALOG_ROLE TO fabric_cdc;
+GRANT FLASHBACK ANY TABLE TO fabric_cdc;
+
+-- Required for the Shared snapshot locking mode
+GRANT LOCK ANY TABLE TO fabric_cdc;
 
 -- Grant LogMiner privileges
 GRANT EXECUTE ON DBMS_LOGMNR TO fabric_cdc;
@@ -108,6 +123,8 @@ GRANT SELECT ON <schema>.<table_name> TO fabric_cdc;
 ```
 
 Replace `<your_password>`, `<schema>`, and `<table_name>` with your actual values.
+
+If your database is a container database (CDB), connect to the CDB root and create a common user instead, such as `c##fabric_cdc`. Add `CONTAINER=ALL` to each grant except the `SELECT` grant on your tables, and also grant `SET CONTAINER` so that the connector can switch to the pluggable database (PDB). Run the `SELECT` grant on your tables in the PDB that contains them.
 
 ## Launch the Select a data source wizard
 

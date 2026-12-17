@@ -26,7 +26,7 @@ If you start with a CSV or Excel file, you must first import the data into a Fab
 
 Creating a Fabric SQL database also creates a companion SQL analytics endpoint with the same name. This behavior is expected.
 
-PowerTable connects *directly* to the Fabric SQL database, so you don't need to configure or use the SQL analytics endpoint when working with PowerTable.
+PowerTable connects *directly* to the Fabric SQL database.
 
 ## Do the names I choose for the Fabric SQL database and the plan item matter?
 
