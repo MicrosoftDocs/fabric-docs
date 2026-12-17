@@ -195,6 +195,8 @@ Alternatively, copy the report or semantic model URL from your browser's address
 
 :::image type="content" source="media/fabric-iq-mcp/report-url-result.png" alt-text="Screenshot of GitHub Copilot CLI resolving a Power BI report URL and summarizing the report." lightbox="media/fabric-iq-mcp/report-url-result.png":::
 
+The report metadata returned in this example might include only a subset of the report's pages and visuals.
+
 ### Run an end-to-end data test
 
 After discovery succeeds, ask a question that requires data from the item. For example:
@@ -226,6 +228,9 @@ Fabric IQ provides tools for working with Power BI reports and semantic models.
 | `GetSemanticModelSchema` | Retrieves schema information for a semantic model. |
 | `ValueSearch` | Searches a semantic model for specific stored values. |
 | `ExecuteQuery` | Runs a DAX query against a semantic model. |
+
+> [!NOTE]
+> The `GetReportMetadata` tool provides report context to support DAX query generation. It's not designed to return a complete inventory of a report. The returned metadata might not include some report pages, visuals, or other elements.
 
 An agent typically combines several tools to answer one question.
 
@@ -268,6 +273,7 @@ Use the same value for `initialize`, `tools/list`, and `tools/call`. Clients tha
 - Discovery, metadata, value-search, and query operations run under the signed-in user's Power BI permissions. There is no administrator-impersonation path.
 - A tool result can be incomplete or fail if the model doesn't expose the fields, measures, relationships, or values needed for the question.
 - Power BI service-side throttling applies to metadata and DAX operations. Rate-limit errors are retryable; clients should back off before retrying.
+- Long-running MCP requests and DAX queries might time out. If a request consistently times out, try narrowing the scope of the question or breaking complex analytical requests into smaller requests.
 
 ## Troubleshooting
 
