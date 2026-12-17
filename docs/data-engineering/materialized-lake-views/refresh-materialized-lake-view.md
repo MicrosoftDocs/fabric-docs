@@ -14,29 +14,6 @@ Each time a scheduled refresh runs for your materialized lake views, Fabric dete
 
 This article explains how optimal refresh works, what each strategy does, and how to switch to full refresh mode when needed.
 
-To review a saved definition with
-[Skills for Fabric](../../fundamentals/skills-for-fabric-install.md), replace
-the placeholders and use this prompt:
-
-```copilot
-Use Skills for Fabric. In workspace <workspace-name>, read
-<source-notebook-name> via the Notebook API. Find the full SQL definition for
-<schema-name>.<materialized-lake-view-name> in destination lakehouse
-<destination-lakehouse-name>, including data quality constraints. Show the
-cell and SQL; ask me to choose if several match.
-
-Resolve sources from notebook bindings and SQL references; qualify as needed.
-Check best practices, Delta format, CDF, append-only changes, and supported
-SQL. Explain blockers and suggest only changes that preserve results and data
-quality. Show revised SQL and explain edits. Flag unverified checks and when a
-full refresh is needed. Don't run the notebook or change items or settings.
-```
-
-> [!NOTE]
-> Optimal refresh isn't supported in the following scenarios:
-> - **PySpark definitions**: Optimal refresh applies only to MLVs defined with Spark SQL. PySpark-defined MLVs always use full refresh.
-> - **Non-Delta source tables**: Materialized lake views that use non-Delta tables as a source always perform a full refresh. Incremental and no-refresh strategies require Delta table sources.
-
 ## Benefits of optimal refresh
 
 By analyzing delta commits on source tables, optimal refresh can make smart decisions about how to process your data. Where possible, this can result in:
@@ -167,6 +144,8 @@ Incremental refresh works when your materialized lake view definition uses only 
 > [!NOTE]
 > Using unsupported constructs doesn't prevent you from creating a materialized lake view. It only means that Fabric uses a full refresh instead of an incremental refresh.
 
+Optimal refresh requires a Spark SQL definition and Delta source tables. Fabric always performs a full refresh for materialized lake views defined with PySpark or using non-Delta source tables.
+
 ## Full refresh
 
 Optimal refresh automatically falls back to full refresh when needed, so you don't normally need to force it. However, there are cases where you might want to trigger a full refresh manually—for example, to troubleshoot unexpected results or to reprocess data after a correction.
@@ -190,6 +169,26 @@ If you want every scheduled run to perform a full refresh, you can turn off the 
 1. Select **Manage** and turn off the **Optimal refresh** toggle.
 
    :::image type="content" source="./media/refresh-materialized-lake-view/full-refresh-option.png" alt-text="Screenshot that shows toggle to switch to full refresh mode." border="true" lightbox="./media/refresh-materialized-lake-view/full-refresh-option.png":::
+
+### Review a saved definition
+
+To review a saved definition with
+[Skills for Fabric](../../fundamentals/skills-for-fabric-install.md), replace
+the placeholders and use this prompt:
+
+```copilot
+Use Skills for Fabric. In workspace <workspace-name>, read
+<source-notebook-name> via the Notebook API. Find the full SQL definition for
+<schema-name>.<materialized-lake-view-name> in destination lakehouse
+<destination-lakehouse-name>, including data quality constraints. Show the
+cell and SQL; ask me to choose if several match.
+
+Resolve sources from notebook bindings and SQL references; qualify as needed.
+Check best practices, Delta format, CDF, append-only changes, and supported
+SQL. Explain blockers and suggest only changes that preserve results and data
+quality. Show revised SQL and explain edits. Flag unverified checks and when a
+full refresh is needed. Don't run the notebook or change items or settings.
+```
 
 ## Related content
 
