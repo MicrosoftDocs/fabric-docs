@@ -1,8 +1,8 @@
 ---
 title: Pricing for Dataflow Gen2
 description: This article provides details of the pricing model of Dataflow Gen2 for Data Factory in Microsoft Fabric.
-ms.reviewer: susabat
-ms.date: 11/03/2026
+ms.reviewer: miescobar
+ms.date: 12/16/2026
 ms.topic: concept-article
 ms.custom:
   - dataflows
@@ -14,6 +14,9 @@ ai-usage: ai-assisted
 Dataflow Gen2 helps you shape and transform data with ease. It offers a low-code interface and over 300 built-in data and AI transformations, all powered by the familiar Power Query experience you'll find in Excel, Power BI, Power Platform, and Dynamics 365. Dataflow Gen2 also supports Spark-backed transformation execution through mapping data flow (MDF) transforms for native and migrated workloads.
 
 This pricing applies to all Fabric capacity SKUs (F2 and above). Pricing doesn't apply to Fabric trial capacities. For real-world CU consumption benchmarks across common scenarios, see [Dataflow Gen2 cost and performance benchmarks](dataflow-gen2-cost-performance-benchmarks.md).
+
+> [!NOTE]
+> The [consumption experience for shared queries](dataflow-gen2-my-queries-shared-queries.md#consume-a-shared-query) is currently in preview. In the future, Fabric uses a billing meter to charge for viewing shared query results through a share link.
 
 When you publish a dataflow, it creates a definition that runs during refresh. The Dataflow Gen2 engine uses that definition to plan and manage how queries run-across data sources, gateways, and compute engines. It builds tables in staging storage or sends them to your chosen destination, so you get reliable results without the heavy lifting.
 
