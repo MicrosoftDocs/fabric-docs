@@ -128,6 +128,8 @@ items:
                 href: workspace-outbound-access-protection-allow-list-endpoint.md
               - name: Create an allow list using data connection rules
                 href: workspace-outbound-access-protection-allow-list-connector.md
+              - name: Create an allow list using outbound IP firewall rules (preview)
+                href: workspace-outbound-ip-firewall-rules.md
           - name: Scenarios by Fabric workload
             items:
               - name: Data Engineering
