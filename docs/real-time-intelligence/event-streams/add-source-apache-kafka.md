@@ -1,9 +1,11 @@
 ---
 title: Add Apache Kafka source to a Fabric eventstream
 description: Learn how to add an Apache Kafka topic as a source to an eventstream.
-ms.reviewer: xujiang1
+ms.reviewer: xujiang2
 ms.topic: how-to
-ms.date: 06/29/2026
+ms.date: 12/18/2026
+author: xujxu
+ms.author: xujiang2
 ms.search.form: Source and Destination
 ms.custom: references_regions
 #customer intent: I want to learn how to add an Apache Kafka topic as an event source to a Fabric eventstream. 

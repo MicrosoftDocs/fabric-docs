@@ -663,6 +663,8 @@ items:
             href: ../security/workspace-outbound-access-protection-real-time-events.md?context=/fabric/context/context-rti&pivots=fabric
       - name: Monitor and troubleshoot
         items:
+          - name: Business event error logs
+            href: ../real-time-hub/fabric-business-events-workspace-monitoring.md?context=/fabric/context/context-rti&pivots=fabric
           - name: Paused event configurations
             href: ../real-time-hub/fabric-events-paused-state.md?context=/fabric/context/context-rti&pivots=fabric
           - name: Events capacity consumption
