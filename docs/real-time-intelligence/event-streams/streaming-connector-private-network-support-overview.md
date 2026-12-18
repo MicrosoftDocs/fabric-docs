@@ -6,7 +6,7 @@ ms.author: xujiang2
 author: xujxu
 ms.topic: how-to
 ms.custom: sfi-image-nochange, sfi-ropc-nochange
-ms.date: 12/07/2026
+ms.date: 12/18/2026
 ms.search.form: Eventstream connector private network support
 ---
 
