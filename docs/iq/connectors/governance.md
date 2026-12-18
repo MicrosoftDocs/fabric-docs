@@ -155,7 +155,7 @@ On supported Fabric capacities, [surge protection](../../enterprise/surge-protec
 - **Capacity-level surge protection** rejects new background operations when configured thresholds are reached, helping preserve resources for interactive workloads. Because Fabric IQ queries are interactive, this isn't a direct limit on Copilot query volume.
 - **Workspace-level surge protection** limits workspace consumption and can block a workspace that exceeds its threshold. Blocking affects supported report and Copilot operations in that workspace, not just one source of queries.
 
-Surge protection isn't a guarantee against interactive delays or rejections, and workspace consumption thresholds are soft limits. Use it alongside query limits, model optimization, and capacity sizing rather than as a Copilot-specific spending cap.
+Surge protection isn't a guarantee against interactive delays or rejections. Fabric evaluates workspace consumption periodically, and operations already in progress can continue reporting usage after the configured threshold is reached. Use surge protection alongside query limits, model optimization, and capacity sizing rather than as a Copilot-specific spending control.
 
 ### Shared capacity versus customer-managed capacity
 

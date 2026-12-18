@@ -121,7 +121,7 @@ Use the top-left bookmarks to review high-level capacity activity:
 The top-right section aggregates consumption by item kind and workspace to identify the largest contributors:
 
 - **CU(s) by Item kind**: CU consumption by item kind. Expand an item kind to identify which operations consume the most CUs.
-- **CU(s) by workspace**: CU consumption by workspace. Use this information to identify high-consumption workspaces and help set workspace-level surge protection limits.
+- **CU(s) by workspace**: CU consumption by workspace. Use this information to identify high-consumption workspaces and help set workspace-level surge protection thresholds.
 
 The bottom section shows **CU consumption by item**. Hover over an item to review its consumption by operation.
 

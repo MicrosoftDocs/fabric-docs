@@ -744,6 +744,10 @@ items:
             href: vector-database-eventhouse-small-lang-model.md
           - name: "Tutorial: Use an eventhouse as a vector database with LLM embeddings"
             href: vector-database-eventhouse.md
+      - name: Ingestion Guidance
+        items:
+          - name: Streaming vs Batching
+            href: eventhouse-streaming-vs-batching.md
       - name: Get data in an eventhouse
         items:
           - name: Get data overview
