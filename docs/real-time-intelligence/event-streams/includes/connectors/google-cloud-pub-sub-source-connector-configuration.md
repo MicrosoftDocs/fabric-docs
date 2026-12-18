@@ -4,55 +4,63 @@ description: The include file has the common content for configuring Google Clou
 ms.reviewer: xujiang2
 ms.topic: include
 ms.custom: sfi-image-nochange
-ms.date: 12/07/2026
+ms.date: 12/18/2026
 author: xujxu
 ms.author: xujiang2
 ---
 
-1. On the **Connect** screen, under **Connection**, select **New connection**.
+1. On **Configure connection settings**, select **New connection**. If you already have a connection to your Google Cloud Pub/Sub subscription, select it from the **Connection** dropdown list, and then go to [Stream or source details](#stream-or-source-details).
 
     :::image type="content" source="media/google-cloud-pub-sub-source-connector/new-connection-link.png" alt-text="Screenshot that shows the Connect page for Google Cloud Pub/Sub." lightbox="media/google-cloud-pub-sub-source-connector/new-connection-link.png":::
 
-1. On the **Connection settings** screen, fill out the required information.
+1. In the **Connection settings** dialog, complete the following steps.
 
-   :::image type="content" source="media/google-cloud-pub-sub-source-connector/connect.png" alt-text="A screenshot of the Connection settings for the Google Cloud Pub/Sub source.":::
+    :::image type="content" source="media/google-cloud-pub-sub-source-connector/connect.png" alt-text="A screenshot of the Connection settings for the Google Cloud Pub/Sub source.":::
 
-1. For **Project ID**, enter the Project ID from your Google Cloud Console.
+    1. For **Project ID**, enter the project ID from your Google Cloud console.
 
-   :::image type="content" source="media/google-cloud-pub-sub-source-connector/project.png" alt-text="A screenshot of the Project ID in the Google Cloud Console.":::
+        :::image type="content" source="media/google-cloud-pub-sub-source-connector/project.png" alt-text="A screenshot of the Project ID in the Google Cloud Console.":::
 
-1. For **Subscription name**, open your Google Pub/Sub and select **Subscriptions**. You can find the Subscription ID in the list.
+    1. Enter a name for this cloud connection in **Connection name**.
+    1. For **Data gateway**, select the appropriate option based on your network configuration:
+        - If you connect to Google Cloud Pub/Sub over the public internet, select **(none)**.
+        - If you want to connect through a streaming virtual network data gateway, select the streaming virtual network data gateway (prefixed with **[Streaming VNet]**). Select the refresh icon to get the newly created gateway listed.
 
-   :::image type="content" source="media/google-cloud-pub-sub-source-connector/subscription.png" alt-text="A screenshot of a computer Description automatically generated.":::
+        > [!NOTE]
+        > If you select a data gateway, skip the test connection step in this connection creation wizard.
+    1. Confirm that **Subscription** is selected for **Authentication kind**.
+    1. For **Subscription ID**, enter the ID of the Pub/Sub subscription that the eventstream reads from. To find it, open Pub/Sub in your Google Cloud console and select **Subscriptions**. The subscription ID is shown in the list.
 
-1. **Service account key** is a JSON file that contains the credentials of your service account. Follow the next steps to generate the file in Google Cloud.
+        :::image type="content" source="media/google-cloud-pub-sub-source-connector/subscription.png" alt-text="A screenshot of the Subscriptions list in Google Cloud Pub/Sub.":::
 
-   1. Select **IAM & Admin** in your Google Cloud Console.
+    1. For **Service account key**, enter the content of the JSON key file of your Google Cloud service account. To generate the key file in Google Cloud, follow these steps:
 
-      :::image type="content" source="media/google-cloud-pub-sub-source-connector/iam.png" alt-text="A screenshot of selecting IAM & Admin in Google Cloud Console.":::
+        1. Select **IAM & Admin** in your Google Cloud console.
 
-   1. On the **IAM & Admin** page, under **Service Accounts**, select **CREATE SERVICE ACCOUNT**.
+            :::image type="content" source="media/google-cloud-pub-sub-source-connector/iam.png" alt-text="A screenshot of selecting IAM & Admin in Google Cloud Console.":::
 
-      :::image type="content" source="media/google-cloud-pub-sub-source-connector/create-account.png" alt-text="A screenshot of selecting Create service account.":::
+        1. On **IAM & Admin**, under **Service Accounts**, select **CREATE SERVICE ACCOUNT**.
 
-   1. After configuring, give your role appropriate **Owner** permission, and then select **Done**.
+            :::image type="content" source="media/google-cloud-pub-sub-source-connector/create-account.png" alt-text="A screenshot of selecting Create service account.":::
 
-      :::image type="content" source="media/google-cloud-pub-sub-source-connector/owner.png" alt-text="A screenshot of giving your role Owner permissions and then selecting Done.":::
+        1. After you configure the service account, grant it the **Owner** role, and then select **Done**.
 
-   1. On the **Service accounts** page, select your role and then select **Manage keys** under **Actions**.
+            :::image type="content" source="media/google-cloud-pub-sub-source-connector/owner.png" alt-text="A screenshot of giving your role Owner permissions and then selecting Done.":::
 
-      :::image type="content" source="media/google-cloud-pub-sub-source-connector/actions.png" alt-text="A screenshot of selecting Manage keys under Actions.":::
+        1. On **Service accounts**, select your service account, and then select **Manage keys** under **Actions**.
 
-   1. Under **ADD KEY**, select **Create new key**.
+            :::image type="content" source="media/google-cloud-pub-sub-source-connector/actions.png" alt-text="A screenshot of selecting Manage keys under Actions.":::
 
-      :::image type="content" source="media/google-cloud-pub-sub-source-connector/add-key.png" alt-text="A screenshot of selecting Create new key.":::
+        1. Under **ADD KEY**, select **Create new key**.
 
-   1. Download the JSON file, copy the JSON content, and enter it as **Service account key** on the Fabric **Connection settings** screen.
+            :::image type="content" source="media/google-cloud-pub-sub-source-connector/add-key.png" alt-text="A screenshot of selecting Create new key.":::
 
-      >[!IMPORTANT]
-      >This JSON file can be downloaded only once.
+        1. Download the JSON file, copy the JSON content, and enter it in **Service account key** in the **Connection settings** dialog.
 
-1. Select **Connect** on the **Connection settings** screen.
+            > [!IMPORTANT]
+            > You can download this JSON file only once.
+
+1. Select **Connect** in the **Connection settings** dialog.
 
 ### Stream or source details
 
