@@ -1,9 +1,9 @@
 ---
 title: Pricing for Fabric apps on capacity
-description: Understand per-user Power BI Pro pricing and capacity usage for Fabric apps on F SKU, trial, or Premium P SKU capacity.
+description: Understand pricing and capacity usage for Fabric Apps.
 ms.topic: concept-article
 ms.reviewer: mksuni
-ms.date: 10/27/2026
+ms.date: 12/10/2026
 ai-usage: ai-assisted
 ---
 
@@ -26,7 +26,7 @@ Use the pricing model that corresponds to the workspace or billing configuration
 
 ## How capacity billing works
 
-For capacity-backed Fabric apps, every operation that a Fabric app child service performs consumes CUs from the Fabric capacity assigned to your workspace.
+For capacity-backed Fabric apps, billable operations performed by a Fabric app child service consume CUs from the Fabric capacity assigned to your workspace.
 
 For this deployment path, your workspace must have Fabric F SKU capacity, an active Fabric trial capacity, or Power BI Premium P SKU capacity with Fabric enabled assigned. A Fabric user license alone doesn't provide capacity. During a trial, usage is subject to trial limits; continued use after the trial requires assigning the workspace to paid capacity.
 
@@ -34,12 +34,17 @@ CU consumption is tracked in the [Microsoft Fabric Capacity Metrics app](/fabric
 
 ## What consumes capacity
 
-A Fabric app uses four Fabric services that consume CUs:
+A Fabric app uses the following services:
 
 - [SQL Database](#sql-database)
 - [GraphQL API](#graphql-api)
 - [Fabric User Data Functions](#fabric-user-data-functions)
 - [OneLake storage (static content)](#onelake-storage-static-content)
+- [Site hosting (static hosting)](#site-hosting-static-hosting)
+- [Telemetry](#telemetry)
+
+> [!IMPORTANT]
+> Telemetry meters start billing on **January 1, 2027**. Site hosting (static hosting) meters start billing on **February 1, 2027**. Until each start date, the corresponding meters have no additional charge. Existing charges for the other services continue to apply.
 
 ### SQL Database
 
@@ -90,9 +95,32 @@ OneLake storage and the read/write operations to serve content consume CUs.
 | **OneLake Write** | Write operations when deploying or updating static content via `rayfin up` | OneLake Write Operations Capacity Usage CU | Background |
 | **OneLake Storage** | Storage of static content files in OneLake | OneLake Storage | Background |
 
+### Site hosting (static hosting)
+
+[Site hosting](hosting.md) serves your app's frontend files, such as HTML, CSS, and JavaScript. The service measures hosting usage by requests and data transferred.
+
+| Operation | What it covers | Billing meter | Type |
+| --- | --- | --- | --- |
+| **Requests** | Requests for your app's static content | Fabric App site hosting requests | Interactive |
+| **Data transfer** | Volume of static content served to users, measured in GB | Fabric App site hosting delivery | Interactive |
+
+These meters are separate from [OneLake storage and operations](#onelake-storage-static-content).
+
+### Telemetry
+
+[Application telemetry](app-metrics.md#collect-application-telemetry) uses Application Insights to collect events and diagnostic logs when you enable it for your app.
+
+| Operation | What it covers | Billing meter | Type |
+| --- | --- | --- | --- |
+| **Telemetry ingestion** | Volume of telemetry data ingested, measured in GB | Fabric App telemetry | Interactive |
+
+Telemetry queries have no additional charge. This meter doesn't apply to the built-in App Metrics charts.
+
 ## Related content
 
 - [Choose a licensing option for Fabric Apps](licensing.md)
+- [Static content hosting for Fabric Apps](hosting.md)
+- [App Metrics and application telemetry](app-metrics.md)
 - [Fabric operations](../enterprise/fabric-operations.md)
 - [Microsoft Fabric Capacity Metrics app](../enterprise/metrics-app.md)
 - [Deploy a Fabric Apps project to Fabric](deploy-app.md)

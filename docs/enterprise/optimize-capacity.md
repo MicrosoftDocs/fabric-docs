@@ -1,8 +1,8 @@
 ---
 title: "Evaluate and optimize your Microsoft Fabric capacity"
 description: "This article explains how to evaluate and optimize the load on your Microsoft Fabric capacities."
-author: dknappettmsft
-ms.author: daknappe
+author: harieswar7
+ms.author: harieswar
 ms.reviewer: pmahoney, pvenkat, alpowers, seanmirabile, scbradl, gilherau
 ms.topic: how-to
 ms.custom: fabric-cat

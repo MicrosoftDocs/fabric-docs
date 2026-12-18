@@ -1,15 +1,17 @@
 ---
 title: Azure Event Hubs connector for Fabric eventstreams
 description: This file has the common content for configuring an Azure Event Hubs connector for Fabric eventstreams and real-time hub.
-ms.reviewer: xujiang1
+ms.reviewer: xujiang2
 ms.topic: include
 ms.custom: sfi-image-nochange
-ms.date: 04/01/2026
+ms.date: 12/17/2026
+author: xujxu
+ms.author: xujiang2
 ---
 
 ::: zone pivot="basic-features"  
 
-1. On **Configure connection settings**, confirm that **Basic** is selected for the feature level, and then select **New connection**.
+1. On **Configure connection settings**, for **Choose feature level**, select **Basic**, and then select **New connection**. To use the event hub as a shortcut instead of copying its data, select **Event Hub shortcut**. For more information, see [Create an Azure Event Hubs shortcut](../../create-event-hubs-shortcut.md).
 
     :::image type="content" source="./media/azure-event-hubs-source-connector/new-connection-button.png" alt-text="Screenshot that shows the page for configuring a connection setting, with the link for a new connection highlighted." lightbox="./media/azure-event-hubs-source-connector/new-connection-button.png":::
 
@@ -36,7 +38,7 @@ ms.date: 04/01/2026
 
 1. For **Consumer group**, enter the name of the consumer group. The default consumer group for the event hub is **$Default**.
 
-1. For **Data format**, select a data format for the incoming real-time events that you want to get from your Azure event hub. You can select from JSON, Avro, and CSV (with header) data formats.  
+1. For **Data format**, select a data format for the incoming real-time events that you want to get from your Azure event hub. You can select `Avro`, `Json`, or CSV with a bar, comma, semicolon, space, or tab delimiter, with or without a header.
 
     :::image type="content" source="./media/azure-event-hubs-source-connector/consumer-group.png" alt-text="Screenshot that shows the area for entering a consumer group and data format." lightbox="./media/azure-event-hubs-source-connector/consumer-group.png":::
 
@@ -56,7 +58,7 @@ ms.date: 04/01/2026
 
 ::: zone pivot="extended-features"
 
-1. On **Configure connection settings**, for **Choose feature level**, select **Extended features**.
+1. On **Configure connection settings**, for **Choose feature level**, select **Extended features**. To use the event hub as a shortcut instead of copying its data, select **Event Hub shortcut**. For more information, see [Create an Azure Event Hubs shortcut](../../create-event-hubs-shortcut.md).
 
     :::image type="content" source="./media/azure-event-hubs-source-connector/extended-connect.png" alt-text="Screenshot that shows the page for configuring connection settings, with the option for extended features selected." lightbox="./media/azure-event-hubs-source-connector/extended-connect.png":::
 
@@ -126,6 +128,15 @@ ms.date: 04/01/2026
 1. For **Consumer group**, enter the name of the consumer group. The default consumer group for the event hub is **$Default**.
 
     :::image type="content" source="./media/azure-event-hubs-source-connector/extended-consumer-group.png" alt-text="Screenshot that shows the area for entering a consumer group for extended features." lightbox="./media/azure-event-hubs-source-connector/extended-consumer-group.png":::
+
+1. For **Starting position**, select where the source starts reading events the first time it runs:
+    - `Earliest`: Starts from the oldest event that the event hub still retains.
+    - `Latest`: Reads only events that arrive after the source starts.
+    - `Custom Time`: Starts from the time that you enter for **Starting timestamp**.
+
+    After the first run, the source resumes from where it left off.
+
+1. If you selected `Custom Time`, for **Starting timestamp**, enter a UTC time in the format `yyyy-MM-ddTHH:mm:ss.sssZ`, for example `2026-12-01T08:00:00.000Z`. The source reads events that arrived in the event hub after this time.
 
 ### Stream or source details
 

@@ -1,8 +1,8 @@
 ---
 title: Read and write data with Pandas
 description: Learn how to read and write lakehouse data in a notebook using Pandas, a popular Python library for data exploration and processing.
-ms.author: scottpolly
-author: s-polly
+ms.author: deevij
+author: der5
 ms.reviewer: scottpolly
 reviewer: s-polly
 ms.topic: how-to

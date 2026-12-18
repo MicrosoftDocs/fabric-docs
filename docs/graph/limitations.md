@@ -2,7 +2,7 @@
 title: Current Limitations of graph in Microsoft Fabric
 description: Understand the current limitations of graph in Microsoft Fabric, including data types, graph size, query constraints, GQL language support, and catalog and runtime reference.
 ms.topic: reference
-ms.date: 09/19/2026
+ms.date: 11/18/2026
 ms.reviewer: wangwilliam
 ai-usage: ai-assisted
 ---
@@ -64,9 +64,14 @@ Delta Lake partition columns have limited support as graph properties:
 - Generated partition columns aren't supported.
 - Complex and decimal partition column types (`Decimal`, `Binary`, `Array`, `Map`, and `Struct`) are dropped with a warning.
 
-### Schema changes
-
-Schema changes trigger a graph reload.
+### Incremental data updates
+Incremental data updates support additive changes only. Newly appended rows in the source Delta tables can add nodes and edges to an existing graph without reloading the entire graph.
+ 
+The following limitations apply:
+ 
+- Updates to existing source rows aren't applied to existing nodes, edges, or their properties through incremental updates.
+- Deletions from source tables aren't reflected in the graph through incremental updates.
+- Incremental data updates don't change the graph schema. Schema changes trigger a graph reload in most cases.
 
 ## Querying
 

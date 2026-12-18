@@ -37,7 +37,7 @@ Enabling on-demand billing for the **Data Warehouse** category is an online oper
 1. On the **Details** tab, expand the **On-demand billing** section.
 1. Find the **Data Warehouse** category and turn the toggle **On**.
 1. Select the **gear icon** next to the **Data Warehouse** toggle to open the spend-limit configuration.
-1. Enter a value in the **Spend limit** field, in CU-hours, that reflects your daily budget for the **Data Warehouse** category. If you don't set a value, the full category quota is the default.
+1. Enter a value in the **Spend limit** field, in CU hours, that reflects your daily budget for the **Data Warehouse** category. If you don't set a value, the full category quota is the default.
 1. Select **Apply**.
 
 After you enable on-demand billing, every workspace on the capacity that contains a warehouse, SQL analytics endpoint, or warehouse snapshot begins consuming compute separately from the base capacity. Existing workspaces with bursting are initialized with [smart default compute ceilings](on-demand-billing.md#smart-defaults-for-capacities-when-bursting-is-enabled) that approximate the throughput previously available. You can adjust workspace compute ceilings at any time; see the following sections.
@@ -46,11 +46,11 @@ For details on how spend limits are evaluated in the 24-hour rolling window and 
 
 ### Choose a starting spend limit
 
-The spend limit controls the maximum Data Warehouse CU-hours that can be consumed across the capacity over a rolling 24-hour window. Choose a starting value based on your expected usage and budget.
+The spend limit controls the maximum Data Warehouse CU hours that can be consumed across the capacity over a rolling 24-hour window. Choose a starting value based on your expected usage and budget.
 
 As a starting point:
-- **Align with your current capacity level:** Use your current Fabric SKU CU × 24 hours. For example, if your current capacity provides 512 CU, and you use it comfortably without throttling, 512 × 24 = 12,288 CU-hours.
-- **Plan for sustained use of a workspace ceiling:** Multiply the workspace compute ceiling by the number of hours you expect the workload to actively use that level of compute. For example, a 512-CU ceiling used for 12 hours represents up to 6,144 CU-hours.
+- **Align with your current capacity level:** Use your current Fabric SKU CU × 24 hours. For example, if your current capacity provides 512 CU, and you use it comfortably without throttling, 512 × 24 = 12,288 CU hours.
+- **Plan for sustained use of a workspace ceiling:** Multiply the workspace compute ceiling by the number of hours you expect the workload to actively use that level of compute. For example, a 512-CU ceiling used for 12 hours represents up to 6,144 CU hours.
 
 These calculations are planning estimates, not expected consumption. A workspace only consumes the compute its workloads actually use, and all Data Warehouse workspaces on the capacity contribute to the same spend limit.
 
@@ -81,11 +81,11 @@ The default applies only when a workspace contains at least one warehouse or SQL
 
 ## Set the compute ceiling for an existing workspace
 
-You can set a **Compute ceiling (CU)** for each existing workspace, measured in CUs. Based on the compute ceiling for each workspace, you then see the resulting calculated **Max daily usage (CU-hours)** and **Estimated max vnodes**.
+You can set a **Compute ceiling (CU)** for each existing workspace, measured in CUs. Based on the compute ceiling for each workspace, you then see the resulting calculated **Max daily usage (CU hours)** and **Estimated max vnodes**.
 
 | Column | What it tells you |
 |---|---|
-| **Max daily usage (CU-hours)** | The most a workspace could use in a day if it ran at its full ceiling for the entire 24-hour window (ceiling × 24). Actual usage is almost always lower. This value is also compared against your 24-hour compute limit so you can see how much of your budget a single workspace could theoretically consume. |
+| **Max daily usage (CU hours)** | The most a workspace could use in a day if it ran at its full ceiling for the entire 24-hour window (ceiling × 24). Actual usage is almost always lower. This value is also compared against your 24-hour compute limit so you can see how much of your budget a single workspace could theoretically consume. |
 | **Estimated max vNodes** | The estimated maximum number of vNodes available to the workspace at the set compute ceiling. |
 
 ### Change the ceiling for a workspace
@@ -138,10 +138,10 @@ Choose the method based on what you want to estimate.
 Use this method to estimate what your existing Data Warehouse workload might cost with on-demand billing.
 
 1. Use the [Fabric Capacity Metrics app](how-to-observe-utilization.md) to determine your recent **Data Warehouse** compute consumption in CU-seconds for the period you want to estimate.
-1. Divide that consumption by 3,600 to convert it to CU-hours, then multiply by the [regional pay-as-you-go price per CU-hour](../enterprise/on-demand-billing.md#billing-meters-and-pricing) and the Data Warehouse on-demand multiplier of 1.3.
+1. Divide that consumption by 3,600 to convert it to CU hours, then multiply by the [regional pay-as-you-go price per CU hour](../enterprise/on-demand-billing.md#billing-meters-and-pricing) and the Data Warehouse on-demand multiplier of 1.3.
 1. If you retain a paid Fabric capacity (F2 or higher) to serve workloads other than Fabric Data Warehouse, then add its provisioned-capacity cost. An F0 capacity has no provisioned-capacity charge.
 
-**Estimated Data Warehouse on-demand cost ≈ (Data Warehouse CU-seconds ÷ 3,600) × regional pay-as-you-go price per CU-hour × 1.3**
+**Estimated Data Warehouse on-demand cost ≈ (Data Warehouse CU-seconds ÷ 3,600) × regional pay-as-you-go price per CU hour × 1.3**
 
 **Estimated total cost ≈ retained provisioned-capacity cost + estimated Data Warehouse on-demand cost**
 
@@ -151,15 +151,15 @@ This estimate is for planning. Actual cost can change as workload usage changes.
 
 Use this method to project monthly Fabric Data Warehouse cost assuming the configured 24-hour compute limit is fully consumed each day.
 
-1. Start with the configured 24-hour compute limit in CU-hours.
+1. Start with the configured 24-hour compute limit in CU hours.
 1. Multiply by the number of days in the month.
-1. Multiply by your regional CU-hour price and the Data Warehouse multiplier of 1.3.
+1. Multiply by your regional CU hour price and the Data Warehouse multiplier of 1.3.
 
-**Projected monthly cost ≈ 24-hour compute limit × days in month × regional CU-hour price × 1.3**
+**Projected monthly cost ≈ 24-hour compute limit × days in month × regional CU hour price × 1.3**
 
-For example, for a 12,000 CU-hour limit over 30 days:
+For example, for a 12,000 CU hour limit over 30 days:
 
-**12,000 CU-hours × 30 × regional CU-hour price × 1.3**
+**12,000 CU hours × 30 × regional CU hour price × 1.3**
 
 This projection isn't a hard billing cap. Spend limits are checked periodically, and in-progress operations continue to completion and are charged after a limit is reached. Actual charges can be higher or lower than this projection. For details, see [On-demand spend limits](../enterprise/on-demand-billing.md#on-demand-billing-spend-limits).
 
@@ -185,7 +185,7 @@ For full setup steps and pool-management options, see [Custom SQL pools in Fabri
 
 ## Monitor Data Warehouse on-demand consumption
 
-For platform-wide monitoring (On-demand compute tab, all on-demand billing categories, quota status), see [Monitor and manage on-demand billing usage in Microsoft Fabric](../enterprise/on-demand-billing-monitor.md).
+For platform-wide monitoring (On-demand Compute tab, all on-demand billing categories, quota status), see [Monitor and manage on-demand billing usage in Microsoft Fabric](../enterprise/on-demand-billing-monitor.md).
 
 For Data Warehouse-specific monitoring at the pool level, use T-SQL to query the [queryinsights.sql_pool_insights](/sql/relational-databases/system-views/queryinsights-sql-pool-insights-transact-sql?view=fabric&preserve-view=true) view in the warehouse. The `current_workspace_capacity` column indicates whether a workspace pool is running on shared capacity (F SKU) or on on-demand billing. For on-demand pools, the column returns a string of the form `On-demand <n> CUs`, where `<n>` is the pool's currently allocated ceiling.
 

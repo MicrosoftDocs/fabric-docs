@@ -1,8 +1,8 @@
 ---
 title: Schedule Eventhouse Capacity for Real-Time Analytics Workloads
 description: Optimize Eventhouse capacity with a customizable schedule. Guarantee performance during peak hours and save costs during low activity periods. Learn more.
-author: spelluru
-ms.author: spelluru
+author: oronkaiser-msft-nonemu
+ms.author: oronkaiser
 ms.reviewer: tzgitlin
 ms.subservice: rti-eventhouse
 ms.topic: how-to

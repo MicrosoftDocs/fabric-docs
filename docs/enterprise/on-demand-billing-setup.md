@@ -45,13 +45,13 @@ For details about billing transitions, see [Transition behavior](on-demand-billi
 
 ## Set up spend limits
 
-Spend limits help protect against unexpected expenses by rejecting new operations when a billing category reaches its configured CU-hour threshold for the preceding rolling 24-hour window. A spend limit isn't a hard consumption or billing cap.
+Spend limits help protect against unexpected expenses by rejecting new operations when a billing category reaches its configured CU hour threshold for the preceding rolling 24-hour window. A spend limit isn't a hard consumption or billing cap.
 
 1. In **Capacity settings**, select the capacity.
 
 1. In the **On-demand billing** section, find the billing category. Select the **gear icon** next to the category toggle.
 
-1. Enter a value in the **Spend limit** field, measured in CU-hours.
+1. Enter a value in the **Spend limit** field, measured in CU hours.
 
 1. Select **Apply**.
 
@@ -66,7 +66,7 @@ Key considerations for spend limits:
 > [!NOTE]
 > The following limitations apply to on-demand billing limits:
 >
-> - VNet data gateways don't currently enforce the on-demand limit configured for a 24-hour period. Gateway uptime consumption, measured in CU-hours, can exceed that limit. As a workaround, run the gateway on an F2 or larger Fabric capacity and disable the serverless usage threshold.
+> - VNet data gateways don't currently enforce the on-demand limit configured for a 24-hour period. Gateway uptime consumption, measured in CU hours, can exceed that limit.
 
 ## Create an F0 capacity
 
@@ -89,8 +89,6 @@ After the F0 capacity is created, set category spend limits in the Fabric admin 
 > [!NOTE]
 >
 > - You can't turn off on-demand billing on an F0 capacity. To use provisioned CUs, upgrade to a paid SKU.
->
-> - Workspace monitoring isn't supported for workspaces assigned to an F0 capacity.
 >
 > - To run Spark workloads on an F0 capacity, explicitly enable [On-demand Billing for Spark](../data-engineering/configure-autoscale-billing.md) and configure the maximum CUs available to Spark. Spark doesn't use an on-demand billing category spend limit. The highest maximum CU value you can configure is determined by the available capacity quota for the subscription and region.
 

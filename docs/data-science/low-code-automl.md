@@ -3,8 +3,8 @@ title: Use AutoML (interface)
 description: Use the low-code AutoML interface in Fabric to automate the ML workflow
 ms.topic: overview
 ms.custom: sfi-image-nochange
-ms.author: scottpolly
-author: s-polly
+ms.author: deevij
+author: der5
 ms.date: 03/02/2026
 reviewer: s-polly
 ms.reviewer: scottpolly

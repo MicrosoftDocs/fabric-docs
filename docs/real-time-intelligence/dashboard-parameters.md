@@ -1,8 +1,8 @@
 ---
 title: Use parameters in Real-Time Dashboard queries
 description: Learn how to use every parameter type in Real-Time Dashboard KQL queries and search single-selection and multiple-selection filters.
-author: spelluru
-ms.author: spelluru
+author: oronkaiser-msft-nonemu
+ms.author: oronkaiser
 ms.reviewer: gabil
 ms.topic: how-to
 ms.subservice: rti-dashboard

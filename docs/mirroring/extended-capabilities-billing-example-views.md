@@ -1,8 +1,8 @@
 ---
 title: Views pricing example for Mirroring - Microsoft Fabric
 description: Walk through a worked pricing example for the Views extended capability in Mirroring for Microsoft Fabric, including cost estimation using the Fabric Capacity Metrics app.
-author: sbahadur
-ms.author: sbahadur
+author: MichaelaIsaacs
+ms.author: misaacs
 ms.service: fabric
 ms.subservice: mirroring
 ms.topic: overview

@@ -1,8 +1,8 @@
 ---
 title: Configure interactions in Real-Time Dashboards
 description: Learn how to configure and use cross-filters and drillthroughs to interact with data in Real-Time Dashboards in Microsoft Fabric.
-author: spelluru
-ms.author: spelluru
+author: oronkaiser-msft-nonemu
+ms.author: oronkaiser
 ms.reviewer: gabil
 ms.topic: how-to
 ms.subservice: rti-dashboard

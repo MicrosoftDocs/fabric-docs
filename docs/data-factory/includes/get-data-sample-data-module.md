@@ -1,8 +1,8 @@
 ---
 title: Sample data module in the get data experience
 description: Describes the Sample data module in the Fabric get data experience.
-author: whhender
-ms.author: whhender
+author: conxu-ms
+ms.author: conxu
 ms.reviewer: whhender
 ms.service: fabric
 ms.subservice: data-factory

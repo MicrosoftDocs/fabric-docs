@@ -2,8 +2,8 @@
 title: Multivariate Anomaly Detection with Isolation Forest
 description: Use SynapseML on Apache Spark for multivariate anomaly detection with Isolation Forest model.
 ms.topic: how-to
-ms.author: scottpolly
-author: s-polly
+ms.author: deevij
+author: der5
 ms.reviewer: scottpolly
 reviewer: s-polly
 ms.date: 07/23/2026

@@ -1,8 +1,8 @@
 ---
 title: "Tutorial: evaluate RAG performance in Fabric"
 description: Learn how to evaluate a retrieval-augmented generation system in Microsoft Fabric by benchmarking retrieval and answer quality.
-ms.author: scottpolly
-author: s-polly
+ms.author: deevij
+author: der5
 ms.reviewer: alsavelv
 ms.date: 08/31/2026
 ms.topic: tutorial

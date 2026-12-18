@@ -1,8 +1,8 @@
 ---
 title: Autologging in Fabric Data Science
 description: Automatically capture machine learning metrics and parameters by using autologging with MLflow.
-ms.author: scottpolly
-author: s-polly
+ms.author: deevij
+author: der5
 ms.reviewer: scottpolly
 reviewer: s-polly
 ms.topic: concept-article

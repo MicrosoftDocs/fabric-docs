@@ -24,7 +24,7 @@ Mirroring has these stages:
 1. The service captures and applies committed changes asynchronously.
 1. The SQL analytics endpoint exposes the mirrored data to authorized analytical consumers.
 
-For a Federated Analytics-enabled preview database, mirroring is automatic for eligible tables. Return to the workspace, locate the mirroring-related item associated with the PostgreSQL database, and open its status experience. Wait for the initial copy before querying the generated SQL analytics endpoint.
+For a Federated Analytics-enabled preview database, mirroring is automatic for eligible tables. To check mirroring status, open the HorizonDB database, select the **Replication** tab, and select **Monitor replication**. For details, see [Monitor Fabric HorizonDB mirroring](mirroring-monitor.md). Wait for the initial copy before querying the generated SQL analytics endpoint.
 
 New or changed tables can initialize independently. A table might be healthy, initializing, suspended, unsupported, or reseeding while the HorizonDB database remains available.
 

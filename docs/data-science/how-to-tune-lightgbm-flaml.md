@@ -2,8 +2,8 @@
 title: Perform hyperparameter tuning in Fabric
 description: Identify the best combination of hyperparameters for your chosen model with FLAML.
 ms.topic: how-to
-ms.author: scottpolly
-author: s-polly
+ms.author: deevij
+author: der5
 ms.reviewer: scottpolly
 reviewer: s-polly
 ms.date: 02/23/2026

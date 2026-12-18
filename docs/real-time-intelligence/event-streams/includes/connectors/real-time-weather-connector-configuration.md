@@ -1,9 +1,11 @@
 ---
 title: Add a real-time weather source to an eventstream
 description: Include file that provides the common content for configuring a real-time weather for Fabric event streams and real-time hub.
-ms.reviewer: zhenxilin
+ms.reviewer: xujiang2
 ms.topic: include
-ms.date: 12/11/2025
+ms.date: 12/07/2026
+author: xujxu
+ms.author: xujiang2
 ---
 
 1. Select a location on the map or search for a location to retrieve real-time weather data.

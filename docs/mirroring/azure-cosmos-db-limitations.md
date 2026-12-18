@@ -1,8 +1,8 @@
 ---
 title: "Limits and Quotas in Microsoft Fabric Mirrored Databases From Azure Cosmos DB"
 description: This article includes a list of limitations and quotas for Microsoft Fabric mirrored databases from Azure Cosmos DB.
-ms.reviewer: mjbrown, jmaldonado
-ms.date: 10/21/2026
+ms.reviewer: mjbrown
+ms.date: 12/08/2026
 ms.topic: limits-and-quotas
 ai-usage: ai-assisted
 ms.custom:
@@ -69,7 +69,7 @@ This article details the current limitations for Azure Cosmos DB accounts mirror
 
 - You can directly share the mirrored database in Fabric.
 
-- Azure Cosmos DB accounts with virtual networks or private endpoints are supported. The documented setup for accounts with network restrictions uses a virtual network data gateway connection, trusted-workspace network ACL bypass, OAuth authentication, and REST-based mirrored database creation. The Azure Cosmos DB connector runs in the Fabric Replicator service, not on the gateway. Ongoing mirroring data travels over an internal Microsoft network and doesn't use public endpoints. This traffic doesn't traverse your virtual network data gateway or your private endpoint. For more information, see [Configure mirroring for Azure Cosmos DB accounts with network restrictions](azure-cosmos-db-private-network.md).
+- Azure Cosmos DB accounts with virtual networks or private endpoints are supported. You can set up access either by allowing Fabric through the account firewall or by using a virtual network data gateway connection. Both approaches use a trusted-workspace network ACL bypass and OAuth authentication. The virtual network data gateway setup also uses REST-based mirrored database creation. In that setup, the Azure Cosmos DB connector runs in the Fabric Replicator service, not on the gateway. Ongoing mirroring data travels over an internal Microsoft network and doesn't traverse the public internet. This traffic doesn't traverse your virtual network data gateway or your private endpoint. For more information, see [Configure mirroring for Azure Cosmos DB accounts with network restrictions](azure-cosmos-db-private-network.md).
 
 - Data in OneLake doesn't support private endpoints, customer managed keys, or double encryption.
 
@@ -102,6 +102,22 @@ This article details the current limitations for Azure Cosmos DB accounts mirror
 - Fabric has existing limitations with T-SQL. For more information, see [T-SQL limitations](../data-warehouse/tsql-surface-area.md#limitations).
 
 [!INCLUDE[Cosmos DB Mirroring Limitations](cosmos-db/includes/mirroring-limitations.md)]
+
+<a id="data-warehouse-limitations"></a>
+
+## SQL analytics endpoint limitations
+
+- Tables created before November 18, 2025, use **varchar(8000)**. They upgrade to **varchar(max)** automatically at the next schema change. To upgrade sooner, stop and restart replication, which reseeds all tables.
+
+- The SQL analytics endpoint supports **varchar(max)** up to 2 MB for tables created after November 18, 2025.
+
+## Mirrored item limitations
+
+- To enable mirroring for an Azure Cosmos DB account in a workspace, you need either the **admin** or **member** role in your workspace.
+
+- Stopping replication disables mirroring completely.
+
+- Starting replication again reseeds all of the target warehouse tables. This operation effectively starts mirroring from scratch.
 
 ## Related content
 

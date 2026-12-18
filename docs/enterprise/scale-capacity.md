@@ -1,8 +1,8 @@
 ---
 title: Scale Your Capacity Size in Azure
 description: Scale a Microsoft Fabric capacity up or down in the Azure portal to adjust compute size, and learn how scaling affects billing and running jobs.
-author: dknappettmsft
-ms.author: daknappe
+author: harieswar7
+ms.author: harieswar
 ms.topic: how-to
 ms.date: 09/23/2026
 ai-usage: ai-assisted

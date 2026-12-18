@@ -1,10 +1,12 @@
 ---
 title: HTTP connector for Fabric event streams
 description: This file has the common content for configuring an HTTP connector for Fabric event streams and Real-Time hub. 
-ms.reviewer: zhenxilin
+ms.reviewer: xujiang2
 ms.topic: include
-ms.date: 06/29/2026
+ms.date: 12/07/2026
 ai-usage: ai-assisted
+author: xujxu
+ms.author: xujiang2
 ---
 
 You can select one of the **Example public APIs** to get started quickly with predefined headers and parameters, or select **Exit** to configure your own custom HTTP connector.

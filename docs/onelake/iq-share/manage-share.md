@@ -1,16 +1,16 @@
 ---
 title: Manage a Share with IQ Sharing
-description: Learn how data producers review recipients and configurations and manage the lifecycle of a Share through IQ Sharing.
+description: Learn how producers review recipients and configurations and manage the lifecycle of a Share through IQ Sharing.
 ms.reviewer: shivnarayanan
 ms.topic: how-to
-ms.date: 10/28/2026
+ms.date: 12/02/2026
 ai-usage: ai-assisted
-#customer intent: As a data producer, I want to manage a Share through IQ Sharing so that I can control recipients and access to shared data.
+#customer intent: As a producer, I want to manage a Share through IQ Sharing so that I can control recipients and access to shared items.
 ---
 
 # Manage a Share with IQ Sharing (preview)
 
-As a data producer, manage the **Share** you created with IQ Sharing. Use it to review shared items, manage recipients, and check acceptance status and expiration.
+As a producer, manage the **Share** you created with IQ Sharing. Use it to review shared items, manage recipients, and check acceptance status and expiration.
 
 > [!NOTE]
 > IQ Sharing is currently in preview. This preview is provided without a service-level agreement and isn't recommended for production workloads. Certain features might not be supported or might have constrained capabilities. For more information, see [Supplemental Terms of Use for Microsoft Azure Previews](https://azure.microsoft.com/support/legal/preview-supplemental-terms/).
@@ -61,24 +61,44 @@ You can also find your Shares in the OneLake catalog.
 
 1. Revoke the user or service principal.
 
-The recipient immediately loses access to the shared data. When the recipient refreshes the Share Subscription, Fabric deletes the corresponding shared items from the consumer workspace. As a result, downstream items that depend on the shared data, such as data agents and semantic models, might become unusable.
+The recipient immediately loses access to the shared items. When the recipient refreshes the Share Subscription, Fabric deletes the corresponding shared items from the consumer workspace. As a result, downstream items that depend on the shared data, such as data agents and semantic models, might become unusable.
 
 ## Share expiration
 
-Every Share requires an expiration date. The expiration configuration defines when access ends. After the expiration date, data consumers lose permission to the shared data. An expired Share can't be extended.
+Every Share requires an expiration date. The expiration configuration defines when access ends. After the expiration date, consumers lose access to the shared items. An expired Share can't be extended.
 
-## Add items
+## Manage shared data items
 
-Open the Share and add the items that you want to share. The items are added to the recipient's Share Subscription when the recipient refreshes the Share Subscription.
+Add or remove data items to control the scope of the Share.
 
-## Remove items
+### Add data items
 
-Open the Share and remove the items that you no longer want to share. The removed items no longer appear to the recipient after the recipient refreshes the Share Subscription.
+Open the Share and add the supported data items you want to share. Consumers refresh their Share Subscriptions to receive the added items.
+
+### Remove data items
+
+Open the Share and remove the data items you no longer want to share. Consumers refresh their Share Subscriptions to reflect the removed items.
+
+Before removing a lakehouse item, check whether a shared ontology depends on it. Removing a required source can disrupt the consumer ontology.
+
+## Manage shared ontologies
+
+Manage ontology definitions and their shared data source dependencies from the producer workspace.
+
+### Update an ontology definition
+
+Make definition changes in the producer ontology. Changes automatically appear in consumer ontologies, which are read-only.
+
+### Add a data source
+
+When you add a lakehouse data source to the producer ontology, explicitly add the lakehouse item to the existing Share. The lakehouse must reside in the same workspace as the producer ontology.
+
+Adding a binding doesn't automatically share the source or grant consumers access. Consumers refresh their Share Subscriptions to receive the newly included source item. You don't need to create a new Share.
 
 ## Delete a Share
 
 > [!WARNING]
-> Deleting a Share removes access to its shared content for all data consumers. Before you delete it, confirm the affected recipients.
+> Deleting a Share removes access to its shared content for all consumers. Before you delete it, confirm the affected recipients.
 
 ## Related content
 

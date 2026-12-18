@@ -1,7 +1,7 @@
 ---
 title: Use R for Apache Spark
 description: Overview of developing Spark applications using the R language.
-ms.author: lagayhar
+ms.author: deevij
 ms.reviewer: lagayhar 
 ms.topic: overview
 ms.date: 09/02/2026

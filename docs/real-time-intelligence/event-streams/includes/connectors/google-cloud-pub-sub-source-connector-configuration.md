@@ -1,10 +1,12 @@
 ---
 title: Google Cloud Pub/Sub connector for Fabric event streams
 description: The include file has the common content for configuring Google Cloud Pub/Sub connector for Fabric event streams and Real-Time hub.
-ms.reviewer: zhenxilin
+ms.reviewer: xujiang2
 ms.topic: include
 ms.custom: sfi-image-nochange
-ms.date: 04/01/2026
+ms.date: 12/07/2026
+author: xujxu
+ms.author: xujiang2
 ---
 
 1. On the **Connect** screen, under **Connection**, select **New connection**.

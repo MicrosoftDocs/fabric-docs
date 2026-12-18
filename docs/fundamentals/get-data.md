@@ -2,8 +2,8 @@
 title: Data ingestion options in Microsoft Fabric
 description: Learn how Microsoft Fabric simplifies data ingestion with connectors, APIs, and tools for real-time and batch processing. Discover the best strategy for your needs.
 #customer intent: As a data engineer, I want to understand how to use Eventstreams in Microsoft Fabric so that I can process and route real-time data efficiently.
-author: SnehaGunda
-ms.author: sngun
+author: anoopachuta-docs
+ms.author: anoopachuta
 ms.reviewer: fabragaMS
 ms.date: 02/18/2026
 ms.topic: concept-article

@@ -3,8 +3,8 @@ title: Hospital Operations Architecture With Real-Time Intelligence
 description: Optimize hospital operations with Microsoft Fabric Real-Time Intelligence—streamline EHR data, monitor patient flow, and enhance resource management.
 #customer intent: As a hospital administrator, I want to understand how to implement Microsoft Fabric Real-Time Intelligence for hospital operations so that I can optimize patient flow and resource allocation.
 ms.reviewer: bisiadele
-ms.author: spelluru
-author: spelluru
+ms.author: oronkaiser
+author: oronkaiser-msft-nonemu
 ms.topic: example-scenario
 ms.subservice: rti-core
 ms.date: 02/12/2026

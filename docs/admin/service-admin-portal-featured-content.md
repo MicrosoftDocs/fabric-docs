@@ -1,8 +1,8 @@
 ---
 title: Manage featured content
 description: Learn how to manage featured content in Power BI.
-author: msmimart
-ms.author: mimart
+author: naamatsafrir
+ms.author: naamatsafrir
 ms.custom:
   - admin-portal
 ms.topic: how-to

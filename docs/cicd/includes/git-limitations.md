@@ -2,7 +2,7 @@
 title: Include file for Git integration limitations
 description: Include file for the Git integration limitations. This file is referenced in this repo and also in an article in the Power BI repo.
 ms.topic: include
-ms.date: 11/01/2026
+ms.date: 12/06/2026
 ---
 
 ### General Git integration limitations
@@ -36,6 +36,7 @@ ms.date: 11/01/2026
 - Only cloud versions of GitHub are supported. On-premises isn't supported.
 - GitHub can't enforce [cross-geo validations](/fabric/admin/git-integration-admin-settings#users-can-export-items-to-git-repositories-in-other-geographical-locations-preview).
 - The total combined size of files to commit at once is limited to 50 MB. Therefore, if you have several items to commit, it might sometimes be necessary to separate them into a few separate commits. For more information about committing files, see our [troubleshooting guide](/fabric/cicd/troubleshoot-cicd#maximum-commit-size-exceeded).
+- Repositories that use the SHA-256 hash algorithm aren't supported. Only SHA-1 repositories are supported.
 
 ---
 

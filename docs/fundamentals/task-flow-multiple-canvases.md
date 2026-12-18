@@ -2,8 +2,8 @@
 title: Manage multiple task flow canvases in a workspace
 description: Learn how to create, rename, and delete task flow canvases, and how to add task flows to each canvas in a workspace.
 ms.reviewer: liud
-author: SnehaGunda
-ms.author: sngun
+author: anoopachuta-docs
+ms.author: anoopachuta
 ms.topic: how-to
 ms.date: 03/10/2026
 

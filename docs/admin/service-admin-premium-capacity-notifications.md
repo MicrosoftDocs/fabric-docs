@@ -1,8 +1,8 @@
 ﻿---
 title: Configure Power BI Premium capacity notifications
 description: Learn how you can configure email notifications for your Power BI Premium capacities in OneLake catalog Govern.
-author: msmimart
-ms.author: mimart
+author: naamatsafrir
+ms.author: naamatsafrir
 ms.topic: how-to
 ms.date: 11/02/2023
 LocalizationGroup: Premium

@@ -1,8 +1,8 @@
 ﻿---
 title: Compare Power BI semantic model scale-out replicas
 description: Learn how to compare Power BI semantic model replicas when using the Power BI semantic model scale-out feature
-author: dknappettmsft
-ms.author: daknappe
+author: Petebro-MSFT
+ms.author: petebro
 ms.service: powerbi
 ms.subservice: powerbi-premium
 ms.topic: how-to

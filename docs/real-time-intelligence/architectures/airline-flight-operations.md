@@ -2,8 +2,8 @@
 title: Airline flight operations reference architecture
 description: Reference architecture for building comprehensive airline flight operations analytics using Microsoft Fabric's real-time intelligence capabilities for flight monitoring, passenger management, and operational optimization. 
 ms.reviewer: bisiadele
-ms.author: v-hzargari
-author: hzargari-ms
+ms.author: oronkaiser
+author: oronkaiser-msft-nonemu
 ms.topic: example-scenario
 ms.subservice: rti-core
 ms.date: 02/12/2026

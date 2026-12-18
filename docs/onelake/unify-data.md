@@ -65,7 +65,7 @@ Different sources use these mechanisms differently, as shown in the following ta
 | Source pattern | Examples | What mirroring does |
 | --- | --- | --- |
 | Database mirroring (replication) | Azure Cosmos DB, Azure Database for PostgreSQL, Azure Database for MySQL (preview), Azure SQL Database, SQL Server, Oracle, SAP | Mirroring copies the catalog metadata and continuously replicates the data into OneLake as Delta tables. |
-| Metadata mirroring (shortcuts) | Azure Databricks, Snowflake, Dremio (preview) | Mirroring adds the catalog metadata to Fabric and uses shortcuts to reach the underlying data in place. |
+| Metadata mirroring (shortcuts) | Azure Databricks, Snowflake, Dremio | Mirroring adds the catalog metadata to Fabric and uses shortcuts to reach the underlying data in place. |
 
 In every case, mirroring adds the catalog metadata to Fabric. Whether it also copies the data depends on the source.
 

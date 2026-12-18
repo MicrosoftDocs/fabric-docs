@@ -3,9 +3,10 @@ title: Cosmos DB Database Limitations
 description: Learn about the current limitations and restrictions when using Cosmos DB databases in Microsoft Fabric phase.
 ms.reviewer: mjbrown
 ms.topic: concept-article
-ms.date: 10/29/2025
+ms.date: 12/08/2026
 ms.search.form: Databases Limitations
 ms.custom: references_regions
+ai-usage: ai-assisted
 ---
 
 # Limitations in Cosmos DB in Microsoft Fabric
@@ -36,11 +37,11 @@ This article lists current limitations for Cosmos DB in Microsoft Fabric.
 
 ## Private Link support
 
-- Private Link is not currently supported.
+- Private Link isn't supported at the Cosmos DB item level. Fabric supports [workspace-level private links](../../security/security-workspace-level-private-links-overview.md) and [tenant-level private links](../../security/security-private-links-overview.md).
 
 ## Authorization
 
-- Setting Fabric [item permissions](../../security/permission-model.md#item-permissions) is currently  supported. However, they will be applied to all Cosmos DB artifacts within the workspace.
+- You can set Fabric [item permissions](../../security/permission-model.md#item-permissions) on an individual Cosmos DB item. Item permissions on the mirrored item grant read access only. Anything beyond read requires a workspace role.
 
 ## Localization and accessibility
 
@@ -60,13 +61,7 @@ This article lists current limitations for Cosmos DB in Microsoft Fabric.
 
 ## Data
 
-- JSON strings greater than **8 kB** are truncated when queried from the mirrored SQL analytics endpoint. The query editor includes the following error message:
-
-  ```output
-  JSON text is not properly formatted. Unexpected character '"' is found at position  
-  ```
-
-  - This limitation is related to a similar limitation of the data warehouse feature. The current workaround is to create a shortcut of the mirrored database in Fabric Lakehouse and utilize a Spark notebook to query your data.
+- Documents within Cosmos DB have a 2 MB limit. String values up to 2 MB can be queried from the SQL analytics endpoint.
 
 ## Vector and full-text indexing and search
 

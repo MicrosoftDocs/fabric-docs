@@ -5,8 +5,8 @@ ms.reviewer: mbar
 ms.topic: how-to
 ms.subservice: rti-dashboard
 ms.date: 08/24/2026
-author: spelluru
-ms.author: spelluru
+author: oronkaiser-msft-nonemu
+ms.author: oronkaiser
 ai-usage: ai-assisted
 ---
 # Configure dashboard editor identity for a Real-Time Dashboard

@@ -5,8 +5,8 @@ ms.reviewer: geguirgu
 ms.topic: how-to
 ai-usage: ai-assisted
 ms.date: 11/03/2026
-author: SnehaGunda
-ms.author: sngun
+author: galir
+ms.author: garezni
 ms.search.form: Explore Fabric capacity on-demand overview events
 ms.custom: references_regions
 ---
@@ -124,7 +124,7 @@ The following example shows an event:
 }
 ```
 
-In this example, the category used 50 CU-hours (180,000,000 CU milliseconds) of its 100 CU-hour limit (360,000,000 CU milliseconds). To convert CU milliseconds to CU-hours, divide by 3,600,000.
+In this example, the category used 50 CU hours (180,000,000 CU milliseconds) of its 100 CU hour limit (360,000,000 CU milliseconds). To convert CU milliseconds to CU hours, divide by 3,600,000.
 
 ## Interpret the category limit
 

@@ -3,8 +3,8 @@ title: Healthcare Billing System Reference Architecture Guide
 description: Discover how to build a comprehensive healthcare billing system using Microsoft Fabric Real-Time Intelligence for EHR and RCM data processing and anomaly detection.
 #customer intent: As a healthcare IT administrator, I want to understand how to implement Microsoft Fabric Real-Time Intelligence for EHR and RCM data processing so that I can optimize our healthcare billing system.
 ms.reviewer: bisiadele
-ms.author: spelluru
-author: spelluru
+ms.author: oronkaiser
+author: oronkaiser-msft-nonemu
 ms.topic: example-scenario
 ms.subservice: rti-core
 ms.date: 02/12/2026

@@ -5,8 +5,8 @@ description: Use the operations agent performance dashboard in Fabric to monitor
 ms.reviewer: tessahurr
 ms.topic: how-to
 ms.date: 09/16/2026
-author: spelluru
-ms.author: spelluru
+author: oronkaiser-msft-nonemu
+ms.author: oronkaiser
 ms.search.form: Operations Agent Performance Dashboard
 ai-usage: ai-assisted
 ---

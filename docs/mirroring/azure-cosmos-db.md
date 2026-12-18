@@ -155,9 +155,9 @@ You can also mask sensitive data from non admin users using dynamic data masking
 >
 > Mirroring doesn't support customer managed keys (CMK) on OneLake.
 
-Fabric mirroring supports Azure Cosmos DB accounts with virtual networks or private endpoints. The documented setup for accounts with network restrictions uses a virtual network data gateway connection together with a trusted-workspace network ACL bypass. For accounts with private endpoints, this workflow keeps public network access disabled throughout setup and mirroring.
+Fabric mirroring supports Azure Cosmos DB accounts with virtual networks or private endpoints. You can set up access either by allowing Fabric through the account firewall or by using a virtual network data gateway connection. Both approaches use a trusted-workspace network ACL bypass. With the virtual network data gateway, accounts with private endpoints keep public network access disabled throughout setup and mirroring.
 
-The Azure Cosmos DB connector runs in the Fabric Replicator service, not on the gateway. Ongoing mirroring data travels over an internal Microsoft network and doesn't use public endpoints. This traffic doesn't traverse your virtual network data gateway or your private endpoint. Support for an account with a private endpoint doesn't mean that ongoing mirroring uses that endpoint. For detailed configuration instructions, including REST-based mirrored database creation, see [Configure mirroring for Azure Cosmos DB accounts with network restrictions](azure-cosmos-db-private-network.md).
+With the virtual network data gateway setup, the Azure Cosmos DB connector runs in the Fabric Replicator service, not on the gateway. Ongoing mirroring data travels over an internal Microsoft network and doesn't traverse the public internet. This traffic doesn't traverse your virtual network data gateway or your private endpoint. Support for an account with a private endpoint doesn't mean that ongoing mirroring uses that endpoint. For detailed configuration instructions for both approaches, see [Configure mirroring for Azure Cosmos DB accounts with network restrictions](azure-cosmos-db-private-network.md). For REST-based mirrored database creation, see the [virtual network data gateway path](azure-cosmos-db-private-network.md?pivots=gateway-path).
 
 ## Disaster recovery and replication latency
 

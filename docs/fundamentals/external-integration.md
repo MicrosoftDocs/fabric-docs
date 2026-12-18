@@ -2,8 +2,8 @@
 title: Integrate Microsoft Fabric with external systems
 description: Learn how Microsoft Fabric integrates with external systems to enable seamless data flow, real-time automation, and actionable insights across your organization.
 #customer intent: As a data analyst, I want to integrate Microsoft Fabric with Power Automate so that I can automate workflows triggered by real-time data conditions.
-author: SnehaGunda
-ms.author: sngun
+author: anoopachuta-docs
+ms.author: anoopachuta
 ms.reviewer: fabragaMS
 ms.date: 02/24/2026
 ms.topic: concept-article

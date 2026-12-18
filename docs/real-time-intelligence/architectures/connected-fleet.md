@@ -2,8 +2,8 @@
 title: Connected fleet data analytics reference architecture 
 description: Reference architecture for building comprehensive connected fleet analytics using Microsoft Fabric Real-Time Intelligence's real-time intelligence capabilities for vehicle monitoring, predictive maintenance, and operational optimization
 ms.reviewer: bisiadele
-ms.author: v-hzargari
-author: hzargari-ms
+ms.author: oronkaiser
+author: oronkaiser-msft-nonemu
 ms.topic: example-scenario
 ms.subservice: rti-core
 ms.date: 02/12/2026

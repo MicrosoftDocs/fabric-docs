@@ -2,7 +2,7 @@
 title: HowTo - Use Endpoint Resolution Service
 description: Learn how to configure and use the Endpoint Resolution Service for dynamic endpoint routing in your custom Fabric workload.
 
-ms.author: billmath
+ms.author: anoopachuta
 ms.topic: how-to
 ms.custom:
 ms.date: 02/12/2026

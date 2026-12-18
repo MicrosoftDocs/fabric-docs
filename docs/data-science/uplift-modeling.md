@@ -1,7 +1,7 @@
 ---
 title: 'Tutorial: Create, train, and evaluate an uplift model'
 description: This tutorial describes creation, training, and evaluation of uplift models and application of uplift modeling techniques.
-ms.author: lagayhar
+ms.author: deevij
 ms.reviewer: scottpolly
 ms.topic: tutorial
 ms.custom: sfi-image-nochange

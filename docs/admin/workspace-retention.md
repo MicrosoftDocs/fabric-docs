@@ -1,8 +1,8 @@
 ---
 title: Set up and manage workspace retention
 description: Learn how to set up workspace retention periods, restore deleted workspaces, and permanently delete workspaces as an administrator.
-author: dknappettmsft
-ms.author: daknappe
+author: naamatsafrir
+ms.author: naamatsafrir
 ms.reviewer: yuturchi, arthii
 ms.custom: admin-portal
 ms.topic: how-to

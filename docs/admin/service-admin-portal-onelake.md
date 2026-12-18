@@ -1,8 +1,8 @@
 ﻿---
 title: OneLake tenant settings
 description: Learn how to configure OneLake tenant settings as the Fabric administrator.
-author: msmimart
-ms.author: mimart
+author: naamatsafrir
+ms.author: naamatsafrir
 ms.custom:
   - tenant-setting
 ms.topic: how-to

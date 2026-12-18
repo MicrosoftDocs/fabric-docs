@@ -1,8 +1,8 @@
 ---
 title: Install the Chargeback app
 description: Learn how to install the Microsoft Fabric Chargeback app from AppSource so you can distribute capacity costs based on actual usage across your organization.
-author: dknappettmsft
-ms.author: daknappe
+author: harieswar7
+ms.author: harieswar
 ms.reviewer: kishanpujara
 ms.topic: install-set-up-deploy
 ms.date: 08/04/2026

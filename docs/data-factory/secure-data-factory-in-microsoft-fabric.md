@@ -1,8 +1,8 @@
 ---
 title: Secure Your Data Factory in Microsoft Fabric Deployment
 description: Learn how to secure Data Factory in Microsoft Fabric, with best practices for protecting your deployment.
-author: msmbaldwin
-ms.author: mbaldwin
+author: conxu-ms
+ms.author: conxu
 ms.topic: best-practice
 ms.custom: horz-security
 ms.date: 08/13/2026

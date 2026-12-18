@@ -1,8 +1,8 @@
 ---
 title: Connect to the Microsoft Fabric Release Plan report
 description: How to get and install the Microsoft Fabric Release Plan template app, and how to connect to data.
-author: SnehaGunda
-ms.author: sngun
+author: anoopachuta-docs
+ms.author: anoopachuta
 ms.reviewer: alpowers
 ms.topic: how-to
 ms.date: 05/22/2025

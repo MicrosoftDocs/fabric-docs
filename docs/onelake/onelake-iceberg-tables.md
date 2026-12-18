@@ -5,7 +5,7 @@ ms.reviewer: mahi # Product team ms alias(es)
 # author: Do not use - assigned by folder in docfx file
 # ms.author: Do not use - assigned by folder in docfx file
 ms.topic: how-to
-ms.date: 7/30/2026
+ms.date: 12/15/2026
 ai-usage: ai-assisted
 #customer intent: As a OneLake user, I want to learn how to use table format virtualization to read Iceberg tables across Fabric workloads, or read Fabric (Delta Lake) tables using Apache Iceberg readers.
 ---
@@ -291,6 +291,14 @@ These limitations apply when you virtualize an Iceberg table as Delta Lake.
     **Workaround:**
 
     If you need to move your Iceberg table to another location to use this feature, use the tool that originally wrote the Iceberg table to write a new Iceberg table in the desired location.
+
+* **Iceberg metadata file paths must be consistent**
+
+    All absolute file paths within an Iceberg table's metadata must use the same fully qualified domain name (FQDN) and the same table path prefix. Many Iceberg readers, including this OneLake feature, require consistent path locations. If the paths are mixed, clients interpret the table as having metadata files in different locations.
+
+    **Workaround:**
+
+    When you write to an Iceberg table in OneLake, consistently use either the friendly workspace and item names or the workspace and item GUIDs in your paths. Don't mix the two formats across writes to the same table.
 
 * **Iceberg table folders must contain only one set of metadata files**
 

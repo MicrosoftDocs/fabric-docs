@@ -1,8 +1,8 @@
 ---
 title: Secure Your Cosmos DB Database
 description: Learn how to secure Cosmos DB in Microsoft Fabric, with best practices for protecting your database and its data.
-author: msmbaldwin
-ms.author: mbaldwin
+author: markjbrown
+ms.author: mjbrown
 ms.reviewer: mjbrown
 ms.topic: best-practice
 ms.date: 08/13/2026

@@ -3,8 +3,10 @@ title: Rayfin CLI reference
 description: Complete command reference for the Rayfin CLI, including project scaffolding, remote deployment, and configuration management.
 ms.reviewer: mksuni
 ms.topic: reference
-ms.date: 09/25/2026
+ms.date: 11/16/2026
 ai-usage: ai-assisted
+ms.custom: msecd-doc-authoring-1030
+#customer intent: As an app developer, I want to find the Rayfin CLI commands and options so that I can configure and deploy a Fabric app.
 ---
 
 # Rayfin CLI reference
@@ -41,7 +43,7 @@ npm create @microsoft/rayfin@latest my-app --workspace <workspace name>
 
 ## Command reference
 
-Commands and flags can vary by CLI version. This reference calls out version-dependent behavior; use `npx rayfin <command> --help` to check the options available in your installed version.
+Use `npx rayfin <command> --help` to check command syntax and available options.
 
 ## Top-level commands
 
@@ -105,6 +107,8 @@ npx rayfin init my-app --project-name my-app --services db,storage --auth-method
 
 The `connector` command group manages external Fabric data sources.
 
+The eventhouse connector (preview) uses the `eventhouse` type and targets a Fabric KQL database. Use a CLI release that supports eventhouse connector creation and matching connector packages. See [Create an app with the eventhouse connector](eventhouse-connector.md).
+
 ### `rayfin connector types`
 
 Lists connector types that you can add to a project.
@@ -133,6 +137,8 @@ Searches Fabric sources that the signed-in identity can add as connectors.
 
 When neither workspace option is supplied, the command searches the workspaces recorded for the current project deployment.
 
+For Eventhouse, use the KQL database item ID, not the parent eventhouse item ID. Confirm the available types with `rayfin connector types` in the installed release.
+
 ### `rayfin connector add --type <type>`
 
 Adds a connector declaration and scaffolds its project files.
@@ -144,14 +150,18 @@ Adds a connector declaration and scaffolds its project files.
 | `--workspace-id <id>` | Fabric workspace ID. |
 | `--item-id <id>` | Fabric item ID. |
 | `--operations <ops>` | Comma-separated subset of allowed operations. |
-| `--auth <type>` | On CLI versions that expose this flag, select `application` or `delegated`, subject to the connector type's allowed modes. See the version note below. |
+| `--auth <type>` | Select `application` or `delegated`, subject to the connector type's allowed modes. |
 | `-v, --verbose` | Enable verbose output. |
 | `-y, --yes` | Automatically accept confirmations. |
 | `--json` | Emit JSON output. |
 
-In CLI 1.36.2, SQL connector types (`fabric-sqlanalytics`, `fabric-warehouse`, and `fabric-sqldatabase`) default to `auth.type: application`. Set `auth.type: delegated` explicitly in `rayfin/rayfin.yml` for caller-based source access. Semantic models remain delegated-only.
+SQL connector types (`fabric-sqlanalytics`, `fabric-warehouse`, and `fabric-sqldatabase`) default to `auth.type: application`. Use `--auth delegated` for caller-based source access, or set `auth.type: delegated` explicitly in `rayfin/rayfin.yml`. Semantic models support delegated authentication only.
 
-The `--auth` creation flag isn't present in CLI 1.36.2. Check `npx rayfin connector add --help` before using it; use the YAML setting on versions without the flag. Application mode requires source permissions for the app identity, currently the app item owner; delegated mode requires source permissions for each caller. See [Choose the source identity](connectors.md#choose-the-source-identity).
+Application mode requires source permissions for the app identity, currently the app item owner; delegated mode requires source permissions for each caller. See [Choose the source identity](connectors.md#choose-the-source-identity).
+
+For the eventhouse connector, run `connector add --type eventhouse` with the KQL database item ID. The command reads the Query URI from Fabric and writes `additionalPayload` with `queryServiceUri`, `database`, and an empty `queries` map in `rayfin/rayfin.yml`. Add the saved queries by hand. If you run the command again with the same name, it keeps the saved queries. See [Create an app with the eventhouse connector](eventhouse-connector.md).
+
+Eventhouse supports application authentication only. Its queries run as the app owner, not the viewer. Delegated authentication and workspace identity aren't supported in this preview.
 
 ### `rayfin connector list`
 
@@ -202,6 +212,8 @@ Invokes an operation on a configured connector.
 | `--output-file <path>` | Write the complete result to a file. |
 | `--max-inline-bytes <bytes>` | Result-size threshold for writing a file; defaults to 1 MiB. |
 | `--json` | Emit JSON output. |
+
+For Eventhouse, the `executeQuery` input identifies a saved `queryId` and supplies its declared parameter values. It doesn't accept arbitrary KQL or a caller-selected cluster or database. `executeCommand` is limited to supported saved metadata commands; it doesn't enable writes. See [Eventhouse capabilities and limitations](connectors.md#eventhouse-capabilities-and-limitations).
 
 ### `rayfin connector remove <name>`
 

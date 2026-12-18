@@ -38,6 +38,8 @@ items:
             href: azure-sql-database-troubleshoot.md
           - name: Automatic reseed
             href: azure-sql-database-automatic-reseed.md
+          - name: Enhanced Monitoring error reference
+            href: fabric-mirroring-enhanced-monitoring-errors.md
   - name: Mirroring Azure SQL Managed Instance
     items:
       - name: Mirrored database from Azure SQL Managed Instance

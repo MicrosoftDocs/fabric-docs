@@ -43,15 +43,15 @@ When you enable on-demand billing:
 
 You can provide a compute ceiling for each workspace in the **On-demand billing** settings page for Fabric Data Warehouse.
 
-- You set a 24-hour compute limit for the **Data Warehouse** on-demand billing category, measured in CU-hours. The 24-hour compute limit, referred to in this article as the spend limit, is measured over a rolling 24-hour window.
+- You set a 24-hour compute limit for the **Data Warehouse** on-demand billing category, measured in CU hours. The 24-hour compute limit, referred to in this article as the spend limit, is measured over a rolling 24-hour window.
 - You can set a default compute ceiling for **new and migrated workspaces**, measured in CUs. 
 - You can set a **Compute ceiling (CU)** for each existing workspace, measured in CUs. 
-    - Based on the compute ceiling for each workspace, you then see the resulting calculated **Max daily usage (CU-hours)** and **Estimated max vnodes**.
+    - Based on the compute ceiling for each workspace, you then see the resulting calculated **Max daily usage (CU hours)** and **Estimated max vnodes**.
 - For information about how Microsoft Fabric handles workloads that meet these limits, see [On-demand spend limits](../enterprise/on-demand-billing.md#on-demand-billing-spend-limits).
 
-| Limit | Level | Units | Minimum | Maximum | 
+| Limit | Level | Units | Minimum | Maximum |
 |:--|:--|:--|:--|:--|
-| 24-hour compute limit | **Data Warehouse** billing category of capacity | CU-hours | 0 | Subscription quota limit | 
+| 24-hour compute limit | **Data Warehouse** billing category of capacity | CU hours | 0 | Subscription quota limit |
 | Compute ceiling | Workspace | Concurrent CU | 25 | 24-hour compute limit |
 
 :::image type="content" source="media/on-demand-billing/workspace-compute-ceilings.png" alt-text="Screenshot from the Fabric portal showing the On-demand billing (Preview) page, the 24-hour compute limit, the New and migrated workspaces CU setting, and the Existing workspaces table." lightbox="media/on-demand-billing/workspace-compute-ceilings.png":::
@@ -72,18 +72,18 @@ Enabling on-demand billing for the **Data Warehouse** category is an online oper
 
 To get started and for steps to enable on-demand billing, see [Configure on-demand billing for Fabric Data Warehouse (preview)](configure-on-demand-billing.md#enable-on-demand-billing-for-fabric-data-warehouse).
 
-For general spend limit behavior (rolling 24-hour window, evaluation cadence, defaults, and maximums), see [On-demand spend limits](../enterprise/on-demand-billing.md#on-demand-billing-spend-limits). For CU vs. CU-hours concepts, see [CU vs. CU-hours](../enterprise/on-demand-billing.md#cu-vs-cu-hours).
+For general spend limit behavior (rolling 24-hour window, evaluation cadence, defaults, and maximums), see [On-demand spend limits](../enterprise/on-demand-billing.md#on-demand-billing-spend-limits). For CU vs. CU hours concepts, see [CU vs. CU hours](../enterprise/on-demand-billing.md#cu-vs-cu-hours).
 
 ## Capacity spend limit and workspace compute ceiling
 
 You can think of the capacity spend limit as *fuel budget* and the workspace compute ceiling as *speed*:
 
-- **Capacity spend limit** defines *how long* compute can be consumed over a 24-hour window (CU-hours).
+- **Capacity spend limit** defines *how long* compute can be consumed over a 24-hour window (CU hours).
 - **Workspace compute ceiling** defines *how much* compute a workspace can use at any moment (peak CU).
     - A **higher** workspace compute ceiling allows more concurrent compute. More work completes in a given window. However, the workspace can burn through its share of the 24-hour compute limit more quickly.
     - A **lower** workspace compute ceiling lowers peak concurrency and caps how quickly the workspace can consume its share of the 24-hour compute limit. Queries might queue when demand spikes.
 
-The workspace compute ceiling prevents noisy neighbor scenarios like one workspace overwhelming the others. The compute ceiling defines the maximum throughput (in CU) that an existing workspace can use at any point in time. The compute ceiling isolates peak throughput, not budget. Actual consumption from all Data Warehouse workspaces on the capacity contributes to the same 24-hour compute limit. If that shared limit is reached, new Data Warehouse operations across the capacity are rejected until CU-hours become available in the rolling 24-hour window.
+The workspace compute ceiling prevents noisy neighbor scenarios like one workspace overwhelming the others. The compute ceiling defines the maximum throughput (in CU) that an existing workspace can use at any point in time. The compute ceiling isolates peak throughput, not budget. Actual consumption from all Data Warehouse workspaces on the capacity contributes to the same 24-hour compute limit. If that shared limit is reached, new Data Warehouse operations across the capacity are rejected until CU hours become available in the rolling 24-hour window.
 
 For example, a workspace with a compute ceiling of 300 CU can never exceed 300 CU of concurrent compute, regardless of demand from other workspaces or overall system load. Setting a high workspace compute ceiling doesn't cost you anything unless you use it. You only pay for the CU you actually consume - not for the ceiling you configured. Set the ceiling high enough to meet the workspace’s performance and concurrency requirements, while considering how quickly the workspace could consume the shared Data Warehouse spend limit. Start with the recommended or smart-default value, monitor actual usage, and adjust as needed. 
 
@@ -91,36 +91,36 @@ For example, a workspace with a compute ceiling of 300 CU can never exceed 300 C
 
 | Scenario | Ceiling | Actual load | 24-hour compute limit (assumed) |24-hour compute consumed |
 |---|---|---|---|---|
-|Steady usage, ceiling fully used | 512 CU | 512 CU sustained | 12,288 CU-h | 12,288 CU-h over 24 hours |
-|Headroom without cost | 512 CU | ≤ 256 CU | 12,288 CU-h | ≤ 6,144 CU-h |
-|Aggressive burst | 12,288 CU | 12,288 CU | 12,288 CU-h | ~12,288 CU-h in ~1 h; New queries are rejected until enough earlier consumption ages out of the rolling 24-hour window |
+|Steady usage, ceiling fully used | 512 CU | 512 CU sustained | 12,288 CUhrs | 12,288 CUhrs over 24 hours |
+|Headroom without cost | 512 CU | ≤ 256 CU | 12,288 CUhrs | ≤ 6,144 CUhrs |
+|Aggressive burst | 12,288 CU | 12,288 CU | 12,288 CUhrs | ~12,288 CUhrs in ~1 h; New queries are rejected until enough earlier consumption ages out of the rolling 24-hour window |
 
 In every case, you pay only for actual CU consumption, never for the configured workspace ceiling. Extra headroom doesn't incur a charge by itself; it allows a workspace to consume more concurrent compute when workload demand exists.
 
 ### Multi-workspace setup
 
-When you enable on-demand billing on a capacity, total daily usage is the sum of actual CU-hour consumption across workspaces. For example, consider the following scenario of independent workloads that require bursts of high activity CU consumption:
+When you enable on-demand billing on a capacity, total daily usage is the sum of actual CU hour consumption across workspaces. For example, consider the following scenario of independent workloads that require bursts of high activity CU consumption:
 
 | Workspace | Ceiling | Actual load | 24-hour compute consumed |
 |---|---|---|---|
-| WS-A | 256 CU | 256 CU for 1 h | 256 CU-h |
-| WS-B | 128 CU | 128 CU for 2 h | 256 CU-h |
-| WS-C | 64 CU  | Idle           | 0 CU-h |
-| WS-D | 64 CU  | Idle           | 0 CU-h |
-| **Combined** | **512 CU** (if all peaked at once) | — | **512 CU-h** |
+| WS-A | 256 CU | 256 CU for 1 h | 256 CUhrs |
+| WS-B | 128 CU | 128 CU for 2 h | 256 CUhrs |
+| WS-C | 64 CU  | Idle           | 0 CUhrs |
+| WS-D | 64 CU  | Idle           | 0 CUhrs |
+| **Combined** | **512 CU** (if all peaked at once) | — | **512 CUhrs** |
 
-Total daily usage is the sum of actual CU-hour consumption, which accounts for both the compute level and runtime. It isn't the sum of runtimes or configured ceilings.
+Total daily usage is the sum of actual CU hour consumption, which accounts for both the compute level and runtime. It isn't the sum of runtimes or configured ceilings.
 In the same example, on a different business day based on sustained peak activity you can consume more 24-hour compute as shown in the following table:
 
 | Workspace | Ceiling | Actual load | 24-hour compute consumed |
 |---|---|---|---|
-| WS-A | 256 CU | 256 CU sustained| 6,144 CU-h |
-| WS-B | 128 CU | 128 CU sustained | 3,072 CU-h |
-| WS-C | 64 CU  | 64 CU sustained  | 1,536 CU-h |
-| WS-D | 64 CU  | 64 CU sustained  | 1,536 CU-h |
-| **Combined** | **512 CU** | 512 CU sustained | **12,288 CU-h over ~24 h** |
+| WS-A | 256 CU | 256 CU sustained| 6,144 CUhrs |
+| WS-B | 128 CU | 128 CU sustained | 3,072 CUhrs |
+| WS-C | 64 CU  | 64 CU sustained  | 1,536 CUhrs |
+| WS-D | 64 CU  | 64 CU sustained  | 1,536 CUhrs |
+| **Combined** | **512 CU** | 512 CU sustained | **12,288 CUhrs over ~24 h** |
 
-At this sustained consumption rate, the workloads would consume 12,288 CU-hours over 24 hours. Because the limit is evaluated over a rolling 24-hour window, this isn't a calendar-day reset.
+At this sustained consumption rate, the workloads would consume 12,288 CU hours over 24 hours. Because the limit is evaluated over a rolling 24-hour window, this isn't a calendar-day reset.
 
 ### Compute ceiling for new and migrated workspaces
 
@@ -163,9 +163,9 @@ The following table shows the smart default workspace ceiling applied on each Fa
 
 ## Billing rate
 
-On-demand billing for Data Warehouse uses a 1.3× multiplier on the standard pay-as-you-go (PAYG) rate for Data Warehouse compute in the shared capacity model. In other words, one CU-hour of Data Warehouse consumption charged through on-demand billing costs 1.3 times what the same CU-hour would cost on a Fabric capacity. For current per-CU pricing in your region, see the [Fabric pricing page](https://azure.microsoft.com/pricing/details/microsoft-fabric/).
+On-demand billing for Data Warehouse uses a 1.3× multiplier on the standard pay-as-you-go (PAYG) rate for Data Warehouse compute in the shared capacity model. In other words, one CU hour of Data Warehouse consumption charged through on-demand billing costs 1.3 times what the same CU hour would cost on a Fabric capacity. For current per-CU pricing in your region, see the [Fabric pricing page](https://azure.microsoft.com/pricing/details/microsoft-fabric/).
 
-The multiplier reflects the flexibility on-demand billing provides, including per-workspace guardrails, without bursting or smoothing. You continue to pay only for actual CU consumption. The multiplier is applied to the CU-hours you consume, not to the configured workspace ceiling.
+The multiplier reflects the flexibility on-demand billing provides, including per-workspace guardrails, without bursting or smoothing. You continue to pay only for actual CU consumption. The multiplier is applied to the CU hours you consume, not to the configured workspace ceiling.
 
 ## Workload groups and custom SQL pools
 

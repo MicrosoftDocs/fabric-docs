@@ -2,12 +2,12 @@
 title: Add an Azure Event Hubs Source to an Eventstream
 description: Add an Azure Event Hubs source to your Microsoft Fabric eventstream with this how-to guide. Configure the connector, preview data, and publish in minutes.
 #customer intent: As a data engineer, I want to add an Azure Event Hubs source to my Microsoft Fabric eventstream so that I can ingest real-time event data into my streaming pipeline.
-ms.reviewer: xujiang1
+ms.reviewer: xujiang2
 ms.topic: how-to
 ms.custom: sfi-image-nochange
-ms.date: 04/01/2026
-author: skommajo
-ms.author: skommajosula
+ms.date: 12/07/2026
+author: xujxu
+ms.author: xujiang2
 ms.search.form: Source and Destination
 ai-usage: ai-assisted
 zone_pivot_group_filename: real-time-intelligence/event-streams/zone-pivot-groups.json

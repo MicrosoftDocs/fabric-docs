@@ -1,7 +1,7 @@
 ---
 title: Billing for Extended Capabilities in Mirroring
 description: Learn about billing timelines, pricing model, metering, and what is billed for extended capabilities in Mirroring for Microsoft Fabric.
-ms.date: 03/11/2026
+ms.date: 11/19/2026
 ms.topic: overview
 ai-usage: ai-assisted
 ms.reviewer: sbahadur
@@ -9,7 +9,7 @@ ms.reviewer: sbahadur
 
 # Billing for extended capabilities in mirroring
 
-Extended capabilities in mirroring for Microsoft Fabric are optional and billed based on usage. Core mirroring compute remains free.
+Extended capabilities in mirroring for Microsoft Fabric are optional and billed based on usage. For core mirroring compute and storage charges, including F0, see [Cost of mirroring](overview.md#cost-of-mirroring).
 
 [!INCLUDE [Extended capabilities billing start note](includes/extended-capabilities-billing-start-note.md)]
 
@@ -38,7 +38,7 @@ Extended capabilities use the DataMovementIncrementalCopy meter and follow the s
 
 | What you're billed for | What you're not billed for |
 |---|---|
-| Incremental replication work when changes occur.<br>Compute used to process inserts, updates, and deletes.<br>Iterations that fail due to user errors. | Any mirror with CDF or Views not enabled.<br>Storage for mirrored data.<br>Idle time with no changes.<br>Empty iterations.<br>Iterations that fail due to system errors. |
+| Incremental replication work when changes occur.<br>Compute used to process inserts, updates, and deletes.<br>Iterations that fail due to user errors. | Idle time with no changes.<br>Empty iterations.<br>Iterations that fail due to system errors. |
 
 ## Billing scope and metering
 

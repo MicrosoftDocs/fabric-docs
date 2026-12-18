@@ -1,11 +1,11 @@
 ---
 title: Fabric Job Events Source in Eventstream
 description: Fabric job events let you capture and route job activity in real time. Learn how to add a Fabric job event source to an eventstream and start streaming.
-ms.reviewer: xujiang1
+ms.reviewer: xujiang2
 ms.topic: how-to
-ms.date: 04/02/2026
-author: skommajo
-ms.author: skommajosula
+ms.date: 12/07/2026
+author: xujxu
+ms.author: xujiang2
 ms.search.form: Source and Destination
 ---
 

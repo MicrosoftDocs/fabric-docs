@@ -1,8 +1,8 @@
 ---
 title: Workspace admin settings
 description: Learn how to configure workspace tenant settings as a Fabric admin.
-author: msmimart
-ms.author: mimart
+author: naamatsafrir
+ms.author: naamatsafrir
 ms.custom:
   - tenant-setting
 ms.topic: concept-article

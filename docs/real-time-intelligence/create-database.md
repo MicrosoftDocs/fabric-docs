@@ -5,8 +5,8 @@ ms.reviewer: tzgitlin
 ms.topic: how-to
 ms.subservice: rti-eventhouse
 ms.date: 11/05/2026
-author: spelluru
-ms.author: spelluru
+author: oronkaiser-msft-nonemu
+ms.author: oronkaiser
 ms.search.form: KQL Database
 ms.custom: msecd-doc-authoring-1030
 ai-usage: ai-assisted

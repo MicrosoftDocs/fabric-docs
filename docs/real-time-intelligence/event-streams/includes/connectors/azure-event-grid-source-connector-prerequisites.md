@@ -2,7 +2,10 @@
 title: Azure Event Grid connector - prerequisites
 description: The include file has prerequisites for using an Azure Event Grid connector for Fabric eventstreams and real-time hub.
 ms.topic: include
-ms.date: 04/01/2026
+ms.date: 12/07/2026
+author: xujxu
+ms.author: xujiang2
+ms.reviewer: xujiang2
 ---
 
 ## Prerequisites
@@ -10,7 +13,6 @@ ms.date: 04/01/2026
 - Create or have an Event Grid namespace with [managed identity](/azure/event-grid/event-grid-namespace-managed-identity) enabled.
 - A workspace that's not **My workspace**, operating in a Fabric capacity or trial license mode, is required.
 - If you have Member (or higher) permissions, no extra setup is needed. If you don't have Member permissions, ask a colleague with Member access to assign Contributor access to the Event Grid service principal before you add the source:
-
   1. In the workspace, open the [Manage access](../../../../fundamentals/give-access-workspaces.md) pane.
   1. Select **Add people or groups**.
   1. Enter the Event Grid namespace name and choose the matching service principal.

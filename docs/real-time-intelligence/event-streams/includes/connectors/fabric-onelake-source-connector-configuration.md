@@ -1,9 +1,11 @@
 ---
 title: Fabric OneLake events connector for Fabric event streams
 description: The include files has the common content for configuring Fabric OneLake events connector for Fabric event streams and Real-Time hub. 
-ms.reviewer: robece
+ms.reviewer: xujiang2
 ms.topic: include
-ms.date: 04/02/2026
+ms.date: 12/07/2026
+author: xujxu
+ms.author: xujiang2
 ---
 
 1. On the **Connect** page, for **Event types**, select the event types that you want to monitor.

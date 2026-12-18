@@ -1,8 +1,8 @@
 ---
 title: Manage workspaces
 description: Learn how to find, review, and manage workspaces from the Govern section of the OneLake catalog.
-author: mimart
-ms.author: mimart
+author: naamatsafrir
+ms.author: naamatsafrir
 ms.reviewer: yuturchi
 ms.topic: how-to
 ms.date: 09/08/2026
@@ -130,6 +130,9 @@ Users who try to create new items after reaching this limit receive an error dur
 
 > [!NOTE]
 > If specific item types have lower limits, those limits still apply. For item-specific limits, review the documentation for that item type.
+
+> [!NOTE]
+> A soft-deleted item still counts toward the workspace item limit during its retention period. Once the item is permanently deleted, it no longer counts toward the limit.
 
 
 ## Reassign a workspace to a different capacity

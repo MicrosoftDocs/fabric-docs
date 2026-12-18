@@ -1,8 +1,8 @@
 ﻿---
 title: Fabric region availability
 description: Learn about Microsoft Fabric region availability, including details about the workloads and features supported in each region and how home region impacts access.
-author: msmimart
-ms.author: mimart
+author: naamatsafrir
+ms.author: naamatsafrir
 ms.custom:
   - references_regions
 ms.topic: overview
@@ -31,7 +31,7 @@ The following table lists all Azure regions where Power BI or Fabric is availabl
 | Geography    | Region               | Power BI | All Fabric<br> workloads | Unavailable Fabric features |
 |--|--|:--:|:--:|--|
 | Americas     | Brazil South         | ✅ | ✅ |  |
-| Americas     | Canada Central       | ✅ | ✅ |  |
+| Americas     | Canada Central       | ✅ | ✅ | Not available: <br> [Observability in Fabric](../fundamentals/enable-workspace-monitoring.md) |
 | Americas     | Canada East          | ✅ | ✅ |  |
 | Americas     | Chile Central        | ✅ | ❌ | Power BI only region |
 | Americas     | Mexico Central       | ✅ | ✅ |  |
@@ -39,7 +39,7 @@ The following table lists all Azure regions where Power BI or Fabric is availabl
 | Americas     | US - East US         | ✅ | ✅ |Not available:  <br> [Operations agent (preview)](../real-time-intelligence/operations-agent.md) <br> [Observability in Fabric](../fundamentals/enable-workspace-monitoring.md)|
 | Americas     | US - East US 2       | ✅ | ✅ |  |
 | Americas     | US - North Central US| ✅ | ✅ |  |
-| Americas     | US - South Central US| ✅ | ✅ | Not available: <br> [Digital twin builder (preview)](../real-time-intelligence/digital-twin-builder/overview.md) <br> [Operations agent](../real-time-intelligence/operations-agent.md) <br> [Schema  Registry (preview)](../real-time-intelligence/schema-sets/schema-registry-region-availability.md)  |
+| Americas     | US - South Central US| ✅ | ✅ | Not available: <br> [Digital twin builder (preview)](../real-time-intelligence/digital-twin-builder/overview.md) <br> [Operations agent](../real-time-intelligence/operations-agent.md) |
 | Americas     | US - West US         | ✅ | ✅ |  |
 | Americas     | US - West US 2       | ✅ | ✅ |  |
 | Americas     | US - West US 3       | ✅ | ✅ |  |
@@ -82,10 +82,10 @@ The following table lists all Azure regions where Power BI or Fabric is availabl
 | Asia Pacific | Japan West           | ✅ | ✅ | Not available: <br> [Digital twin builder (preview)](../real-time-intelligence/digital-twin-builder/overview.md) |
 | Asia Pacific | Korea Central        | ✅ | ✅ |  |
 | Asia Pacific | Korea South          | ✅ | ❌ | Power BI only region |
-| Asia Pacific | Malaysia West        | ✅ | ✅ | Not available: <br> [Fabric App (preview)](../apps/overview.md) |
+| Asia Pacific | Malaysia West        | ✅ | ✅ |  |
 | Asia Pacific | New Zealand North    | ✅ | ✅ |  |
-| Asia Pacific | Taiwan North         | ✅ | ✅ | Not available: <br> [Fabric App (preview)](../apps/overview.md) |
-| Asia Pacific | Taiwan Northwest     | ✅ | ✅ | Not available: <br> [Fabric App (preview)](../apps/overview.md) |
+| Asia Pacific | Taiwan North         | ✅ | ✅ | Not available: <br> [Fabric App (preview)](../apps/overview.md) <br> [Observability in Fabric](../fundamentals/enable-workspace-monitoring.md) |
+| Asia Pacific | Taiwan Northwest     | ✅ | ✅ | Not available: <br> [Fabric App (preview)](../apps/overview.md) <br> [Observability in Fabric](../fundamentals/enable-workspace-monitoring.md) |
 
 <!-- TODO: Confirm the Geography values for Taiwan North and Taiwan Northwest when Azure lists these regions. -->
 

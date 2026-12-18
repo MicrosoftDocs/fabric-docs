@@ -1,10 +1,12 @@
 ---
 title: Add Fabric workspace item event source to an eventstream
 description: Learn how to add Fabric workspace item event source to an eventstream. This feature is currently in preview.
-ms.reviewer: xujiang1
+ms.reviewer: xujiang2
 ms.topic: how-to
-ms.date: 03/18/2025
+ms.date: 12/07/2026
 ms.search.form: Source and Destination
+author: xujxu
+ms.author: xujiang2
 ---
 
 # Add Fabric workspace item events to an eventstream 

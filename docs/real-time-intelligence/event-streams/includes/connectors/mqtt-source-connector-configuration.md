@@ -1,9 +1,11 @@
 ---
 title: MQTT connector for Fabric event streams
 description: The include files has the common content for configuring a Message Queuing Telemetry Transport (MQTT) connector for Fabric event streams and Real-Time hub. 
-ms.reviewer: zhenxilin
+ms.reviewer: xujiang2
 ms.topic: include
-ms.date: 04/23/2026
+ms.date: 12/07/2026
+author: xujxu
+ms.author: xujiang2
 ---
 
 

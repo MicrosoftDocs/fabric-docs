@@ -1,8 +1,8 @@
 ---
 title: Organizational visuals
 description: Learn about admin organizational visual capabilities and how to customize Power BI visuals based on the needs of your organization.
-author: billmath
-ms.author: billmath
+author: naamatsafrir
+ms.author: naamatsafrir
 ms.topic: how-to
 ms.date: 09/01/2026
 ms.custom: sfi-image-nochange

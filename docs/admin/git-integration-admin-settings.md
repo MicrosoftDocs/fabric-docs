@@ -1,8 +1,8 @@
 ---
 title: Git integration admin settings
 description: Learn about what the feature switches affecting Git integration do and how to use them.
-author: billmath
-ms.author: billmath
+author: naamatsafrir
+ms.author: naamatsafrir
 ms.topic: how-to
 ms.date: 10/07/2026
 ai-usage: ai-assisted

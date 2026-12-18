@@ -18,7 +18,7 @@ Fabric Apps provides these capabilities:
 
 - **Data models to APIs** – Decorate TypeScript classes with `@entity()`, `@text()`, `@uuid()`, and other decorators. Fabric Apps generates database schemas and GraphQL endpoints automatically.
 - **Server-side functions** - Run TypeScript logic on the server and call it from your frontend through the typed client. Access app data, work with secrets, and call external APIs. See [Use Functions in Fabric Apps](functions.md).
-- **Bring your own data with connectors** - Add typed access to an existing lakehouse, warehouse, SQL database in Fabric, or semantic model. Supported operations depend on the connector. See [Connect Fabric Apps to Fabric data](connectors.md).
+- **Bring your own data with connectors** - Add typed access to an existing lakehouse, warehouse, SQL database in Fabric, or semantic model. Supported operations depend on the connector. See [Connect Fabric Apps to Fabric data](connectors.md). To run saved, parameterized KQL queries against a KQL database, see [Create an app with the eventhouse connector (preview)](eventhouse-connector.md).
 - **File storage** - Define typed folders, control access with authenticated policies, and upload, download, list, and delete files in Fabric. See [Store and manage files](storage.md).
 - **Type-safe clients** – The client SDK validates queries and mutations before they reach the backend, catching errors during development.
 - **Built-in authentication** – Session management, token handling, and authentication flows are included. Configure Fabric SSO for deployed applications or use email and password during local development.
@@ -39,18 +39,6 @@ Workspace requirements depend on your app's licensing option:
 - For the Power BI Pro experience, use a Pro workspace. You don't need to assign Fabric capacity. The [Power BI Pro limits](licensing.md#power-bi-pro-limits) apply.
 
 For licensing requirements, see [Choose a licensing option for Fabric Apps](licensing.md). To create an app with either option, follow [Create an app from the portal](create-app.md#create-an-app-from-portal).
-
-### Tenant admin settings
-
-A Fabric tenant administrator must enable the Fabric Apps workload before users can create items.
-
-1. Sign in to the [Fabric admin portal](https://app.fabric.microsoft.com/admin-portal).
-1. Navigate to **Tenant settings**.
-1. Under **Fabric Apps**, toggle the setting to **Enabled**.
-1. Choose whether to enable for the entire organization or specific security groups.
-1. Select **Apply**.
-
-Changes might take a few minutes to propagate.
 
 ## How it works
 
@@ -150,12 +138,12 @@ Fabric Apps is ideal for:
 
 Fabric Apps might not be suitable for:
 
-- Applications requiring complex multi-step transactions or stored procedures.
+- Applications requiring complex multistep transactions or stored procedures.
 - Apps requiring sign-in providers other than Fabric SSO after deployment.
 
 ## Security responsibilities
 
-**Fabric provides:** Fabric Single Sign on (Microsoft Entra ID), row-level security via `@role` decorators, HTTPS, PKCE, and workspace and item-level permissions.
+**Fabric provides:** Fabric single sign-on (Microsoft Entra ID), row-level security via `@role` decorators, HTTPS, PKCE, and workspace and item-level permissions.
 
 **You're responsible for:**
 

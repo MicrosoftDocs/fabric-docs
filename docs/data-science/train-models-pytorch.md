@@ -1,8 +1,8 @@
 ---
 title: Train models with PyTorch in Microsoft Fabric
 description: Learn how to train models with the PyTorch framework in Microsoft Fabric for applications like computer vision and natural language processing.
-ms.author: scottpolly
-author: s-polly
+ms.author: deevij
+author: der5
 ms.reviewer: scottpolly
 reviewer: s-polly
 ms.topic: how-to

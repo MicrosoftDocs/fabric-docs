@@ -1,9 +1,9 @@
 ---
 title: How to train models with Apache Spark MLlib
-author: s-polly
+author: der5
 description: Use Apache Spark MLlib to create a predictive analytics model with logistic regression. Explore feature engineering, training, and ROC evaluation in Fabric.
 #customer intent: As a Microsoft Fabric user, I want to train a logistic regression model in a PySpark notebook, so that I can perform predictive analysis without setting up Spark locally.
-ms.author: scottpolly
+ms.author: deevij
 ms.custom: dev-focus
 ms.date: 05/13/2026
 ms.reviewer: scottpolly

@@ -1,8 +1,8 @@
 ---
 title: Microsoft Fabric Workload Development Kit overview
 description: Learn about building a Fabric workload.
-author: billmath  
-ms.author: billmath
+author: gsaurer  
+ms.author: gesaur
 ms.topic: overview
 ms.date: 05/07/2026
 ---

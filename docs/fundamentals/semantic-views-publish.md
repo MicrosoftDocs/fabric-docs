@@ -3,7 +3,7 @@ title: Publish a semantic view
 description: Publish a semantic view, inspect the generated model, and resolve errors before retrying.
 ms.reviewer: vvereen
 ms.topic: how-to
-ms.date: 11/18/2026
+ms.date: 12/14/2026
 ms.search.form: Semantic views
 ai-usage: ai-assisted
 ---
@@ -20,7 +20,7 @@ Publish a semantic view to create or update its read-only Direct Lake on OneLake
 - **Write** permission on the lakehouse and the Contributor role or higher in its workspace.
 
 > [!IMPORTANT]
-> In this preview, you can't publish semantic views in a workspace connected to deployment pipelines, Git, or Power Platform solutions, or one with workspace-level private links enabled. See [Publish and manage views](semantic-views-overview.md#publish-and-manage-views).
+> In this preview, you can't publish semantic views in a workspace with workspace-level private links enabled. See [Publish and manage views](semantic-views-overview.md#publish-and-manage-views).
 
 ## Publish a view
 

@@ -2,8 +2,8 @@
 title: Internet Service Provider (ISP) Analytics Reference Architecture
 description: Discover the ISP analytics reference architecture using Microsoft Fabric to process over 1TB/hour of data for intelligent network operations and customer analytics.
 #customer intent: As an ISP network administrator, I want to understand how to implement Microsoft Fabric Real-Time Intelligence for high-volume router log processing so that I can monitor network performance in real time.
-author: spelluru
-ms.author: spelluru
+author: oronkaiser-msft-nonemu
+ms.author: oronkaiser
 ms.reviewer: bisiadele
 ms.topic: example-scenario
 ms.custom: 

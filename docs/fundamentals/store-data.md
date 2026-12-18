@@ -2,8 +2,8 @@
 title: Data storage options in Microsoft Fabric
 description: Discover how Microsoft Fabric's OneLake unifies all your data storage needs with a single, multicloud, multi-region data lake. Learn how it simplifies analytics.
 #customer intent: As a data engineer, I want to understand how to store and organize data in OneLake so that I can manage all my analytics data in a unified platform.
-author: SnehaGunda
-ms.author: sngun
+author: anoopachuta-docs
+ms.author: anoopachuta
 ms.reviewer: fabragaMS
 ms.date: 02/24/2026
 ms.topic: concept-article

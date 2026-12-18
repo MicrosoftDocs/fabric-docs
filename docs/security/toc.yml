@@ -12,11 +12,24 @@ items:
   - name: Power BI security
     href: power-bi-security.md     
   - name: Permission model
-    href: permission-model.md  
+    href: permission-model.md
+  - name: Microsoft Entra Privileged Identity Management
+    href: security-privileged-identity-management.md
   - name: Workspace identity
     href: workspace-identity.md
   - name: Authenticate with workspace identity
     href: workspace-identity-authenticate.md
+  - name: Fabric managed identity (preview)
+    href: fabric-managed-identity-overview.md
+    items:
+    - name: Permission model
+      href: fabric-managed-identity-permissions.md
+    - name: Create and manage a managed identity
+      href: fabric-managed-identity-create.md
+    - name: Grant access to resources
+      href: fabric-managed-identity-use.md
+    - name: Support and limitations
+      href: fabric-managed-identity-support.md
   - name: Governance and compliance documentation
     href: ../admin/index.yml
   - name: Admin documentation
@@ -141,10 +154,14 @@ items:
                 href: workspace-outbound-access-protection-mirrored-catalogs-snowflake-database.md
               - name: OneLake
                 href: workspace-outbound-access-protection-onelake.md
-              - name: Semantic models
-                href: workspace-outbound-access-protection-semantic-models.md
-              - name: Power BI reports
-                href: workspace-outbound-access-protection-power-bi-reports.md
+              - name: Power BI
+                items:
+                  - name: Semantic models
+                    href: workspace-outbound-access-protection-semantic-models.md
+                  - name: Power BI reports
+                    href: workspace-outbound-access-protection-power-bi-reports.md
+                  - name: Paginated reports
+                    href: workspace-outbound-access-protection-paginated-reports.md
               - name: Real-Time Intelligence
                 items:
                   - name: Activator

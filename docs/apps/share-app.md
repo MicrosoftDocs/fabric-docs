@@ -3,7 +3,7 @@ title: Share a Fabric app
 description: Learn how to share a Fabric app, review access to related items, handle access requests, and help users find and use your app.
 ms.reviewer: mksuni
 ms.topic: how-to
-ms.date: 11/07/2026
+ms.date: 12/15/2026
 ai-usage: ai-assisted
 ---
 
@@ -21,7 +21,7 @@ You need permission to share the Fabric app. Granting access to a related item a
 
 Review these access requirements:
 
-- **Fabric item licensing:** A Fabric (Free) license is sufficient to share or use the Fabric app item when its workspace has supported Fabric-enabled capacity and you have the required permissions. Power BI Pro isn't a baseline requirement for the Fabric app item itself. Check licensing separately for Power BI dependencies that users access through delegated authentication. Sharing or approving an access request doesn't replace those requirements. See [Share an app and access its dependencies](licensing.md#share-an-app-and-access-its-dependencies).
+- **Licensing:** See [Fabric Apps licensing](licensing.md) for app consumer and dependency requirements.
 - **Fabric app access:** Users need permission to run and interact with the app. See [Fabric app item permissions](overview.md#item-permissions).
 - **Related item access:** For delegated authentication, each user needs access to the source items and permissions for the operations the app performs.
 - **App data policies:** Sharing doesn't replace authorization rules implemented in the app. See [Define data permissions](data-permissions.md).
@@ -43,7 +43,13 @@ An app can use different authentication modes for different connections. Review 
 
 1. Open the Fabric app in the service and select **Share**.
 1. Specify the people you want to grant access to.
-1. Review the app permissions and the related items presented by the sharing experience. Related items can include semantic models, lakehouses, warehouses, and SQL databases in Fabric that aren't child items of the app.
+1. Review the app permissions and the related items presented by the sharing experience. For delegated connections, these can include:
+
+   - Semantic models.
+   - SQL analytics endpoints for lakehouses.
+   - Warehouses.
+   - SQL databases in Fabric that aren't child items of the app.
+
 1. Review the available permissions for each item. Baseline permissions inherent to access are preselected. Select any additional permissions needed for the operations users perform, without granting more access than they need.
 1. Review items you can't share and items you choose not to share. If recipients don't already have the required access, arrange for someone with sharing authority on those items to grant it.
 1. Choose whether to send an email notification, and then complete sharing.
@@ -57,6 +63,18 @@ The sharing experience indicates what you're authorized to share, what you can't
 For the app and related items selected for sharing, Fabric grants direct access with the selected permissions. Recipients might already have access through an existing direct grant or another access path. Review their effective permissions instead of assuming that a new app share is their only source of access.
 
 If you choose to send a notification, recipients receive an email with a link to the Fabric app in the service. This link opens the app within the Fabric or Power BI experience, rather than directly at its separate deployed URL.
+
+### Where sharing stops
+
+When you share a Fabric app directly, the grant covers the app and the related items you select in **Share**. It doesn't automatically grant access to other items that those related items depend on. If an operation requires the signed-in user to have access to another item, ask someone with sharing authority on that item to grant the required permissions separately. For an application-authenticated connection, check the app identity's source permissions rather than the recipient's.
+
+For example, when you share the app and grant access to a related Direct Lake semantic model, the app share doesn't itself grant the recipient access to the underlying lakehouse. If the model's data connection uses single sign-on (SSO), the recipient needs the required source permissions. If the connection uses a fixed identity with SSO disabled, Direct Lake checks that identity's source permissions for queries instead. The recipient still needs access to query the model, but doesn't need a separate lakehouse grant just to query it through that connection. For details, see [Integrate Direct Lake security](../fundamentals/direct-lake-security-integration.md#connection-configuration).
+
+### Verify access as a recipient
+
+1. Sign in as a recipient and open the shared app. To verify what the share itself grants, use a recipient account without preexisting access to the items you're testing.
+1. Run a specific operation in the app, such as loading data from the Direct Lake semantic model. Opening the app alone doesn't confirm that the recipient can use its data. A successful model query also doesn't prove the recipient has direct access to the lakehouse.
+1. If the operation fails with a permissions error, check which identity each connection uses. In the Direct Lake example, check the recipient's permissions on the model, then check the source permissions of the identity the model uses to query the lakehouse. After the required permissions are in place, repeat the same operation as the same recipient.
 
 ### Understand direct access before you remove it
 
@@ -113,11 +131,14 @@ Keep the Fabric app's access requirements in mind when choosing this approach. U
 
 ## Considerations and limitations
 
-- **Links and notifications:** Copy the address-bar URL to share a service-side link, or send a notification through **Share**. Don't assume the notification contains the separate deployed app URL.
+- **Links and notifications:** Sharing notifications and access request approvals link to the app in the Fabric service. To send someone the deployed app's URL instead, select **Open** from the app's toolbar in Fabric, then copy the URL from your browser's address bar.
 - **Application authentication:** The sharing experience doesn't present application-authenticated source items for per-user grants. Check the app identity's source permissions and the app's data policies if a connection fails.
-- **Delegated authentication:** An unshared related item can prevent a function from working even when the app opens. Resolve the user's access to that item instead of repeatedly sharing only the app.
-- **Lakehouse access:** For delegated access to a lakehouse through its SQL analytics endpoint, app sharing grants permissions on the endpoint but doesn't grant **Read** permission on the parent lakehouse. As a workaround, someone with sharing authority on the parent lakehouse must separately grant **Read** permission to app recipients who don't already have it.
-- **Rayfin versions and deployed configuration:** Authentication defaults and supported configuration options can differ by CLI and SDK version. Existing connector declarations aren't automatically migrated to a newer default. Review the deployed authentication mode, keep connector packages aligned with the CLI, and follow the version-specific guidance in [Connect Fabric Apps to Fabric data](connectors.md).
+- **Delegated authentication:** A recipient can open the app even if they don't have access to all the data it uses. Check the app's lineage for items that **Share** doesn't offer or that you left unshared. Ask someone with sharing authority on each required item to grant the recipient the permissions needed for the operation.
+- **Large group propagation:** When you grant app access or delegated related-item access through a security group, especially a large group, access might not take effect immediately for all recipients. On an initial visit, a recipient might need to wait for membership and permission changes to propagate across Fabric and Microsoft Entra ID, and in some cases sign out and sign back in. For broad guidance, see [Share items in Microsoft Fabric](../fundamentals/share-items.md), [Give users access to workspaces](../fundamentals/give-access-workspaces.md), and [Fix problems with dynamic membership groups in Microsoft Entra ID](/entra/identity/users/groups-troubleshooting).
+- **Lakehouse access:** **Share** can offer the lakehouse's SQL analytics endpoint, but it doesn't offer the parent lakehouse itself. For delegated access through the endpoint, someone with sharing authority on the parent lakehouse must separately grant **Read** to recipients who don't already have it. Check the endpoint access mode for any additional permissions the operation requires.
+- **SQL analytics endpoint access mode:** The endpoint's access mode is separate from the app connection's authentication mode. **User's identity access mode** checks OneLake security permissions for the identity connecting to the endpoint: the signed-in user for delegated authentication or the app identity for application authentication. **Delegated identity access mode** uses SQL permissions to control table access. Sharing the app doesn't configure OneLake security roles. If OneLake security roles are required, manage membership separately for the connecting identity. See [Access modes in SQL analytics endpoint](../onelake/security/sql-analytics-endpoint-onelake-security.md#access-modes-in-sql-analytics-endpoint).
+- **Delegated SQL writes:** For a SQL database in Fabric that isn't a child item of the app, the read permissions granted through app sharing don't authorize writes. If the connection requires the database item's **Write** permission, a direct grant is an API-level operation that the app and database sharing dialogs don't offer. The grant gives full administrative and data access to the database. It isn't a SQL statement permission or permission to call an API. See [Authorization in SQL database in Microsoft Fabric](../database/sql/authorization.md#fabric-access-controls).
+- **Deployed connector configuration:** Review each connector's deployed authentication mode and keep its packages aligned with the CLI. Sharing the app doesn't change its connector declarations. For source identity and permissions, see [Connect Fabric Apps to Fabric data](connectors.md).
 - **Generated code and variable behavior:** A failed prompt-driven operation, inconsistent output, or an app runtime error doesn't by itself prove an access problem. Use a repeatable operation with the same signed-in user and inspect the actual authentication, authorization, or runtime error before changing permissions. Granting broader access isn't a fix for unrelated generated-code or runtime faults.
 - **Inside and outside the service:** Test both the service-side experience and the separate deployed app when you support both. Sign-in, hosting, redirect configuration, and app code affect these experiences independently of direct item grants.
 - **Managed apps and companion experiences:** A managed Fabric app can have child services, including a SQL database in Fabric. A separate frontend or companion application can depend on that managed app, but its deployment, hosting, and authentication are configured separately. A Fabric-side access change can affect a companion application's functionality without changing that application's own configuration. Don't assume that sharing a Fabric app manages every companion experience or grants direct access to all child items.

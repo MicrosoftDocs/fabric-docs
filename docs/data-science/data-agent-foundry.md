@@ -1,8 +1,8 @@
 ---
 title: Consume a data agent in Microsoft Foundry (preview)
 description: Learn how to consume a data agent in Microsoft Foundry (preview).
-ms.author: scottpolly
-author: s-polly
+ms.author: deevij
+author: der5
 ms.topic: how-to
 ms.reviewer: scottpolly
 ms.date: 10/14/2026

@@ -121,6 +121,7 @@ When you're finished, delete the eventstream, User Data Function, and Activator 
 
 ## Related content
 
+- [Connect a local AI agent to Activator triggers (preview)](activator-trigger-driven-agents.md)
 - [What is Fabric Activator?](activator-introduction.md)
 - [What are Fabric User Data Functions?](../../data-engineering/user-data-functions/user-data-functions-overview.md)
 - [Eventstream sources and destinations](../event-streams/add-manage-eventstream-sources.md)

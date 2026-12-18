@@ -2,7 +2,7 @@
 title: Full Text Indexing And Search in Cosmos DB Database
 description: Query data using "best matching 25" scoring in Cosmos DB in Fabric.
 ms.topic: concept-article
-ms.date: 07/16/2025
+ms.date: 12/08/2026
 ---
 
 # Full text indexing and search in Cosmos DB in Fabric
@@ -80,9 +80,9 @@ Defining multiple text paths is easily done by adding another element to the `fu
 ```
 
 > [!IMPORTANT]
-> Wild card characters (`*`, `[]`) aren't currently supported in the full text policy or full text index.
+> Wildcard characters (`*`, `[]`) aren't currently supported in the full text policy or full text index.
 
-For more information and examples of settings a full text policy, see [full text indexing policy samples](sample-indexing-policies.md#full-text-indexing-policy).
+For more information and examples of how to configure a full text policy, see [full text indexing policy samples](sample-indexing-policies.md#full-text-indexing-policy).
 
 #### Multi-language support
 
@@ -211,7 +211,7 @@ ORDER BY RANK
 ```
 
 > [!IMPORTANT]
-> `FULLTEXTSCORE` can only be used in the `ORDER BY RANK` clause and not projected in the `SELECT` statement or in a `WHERE` clause.
+> Use `FULLTEXTSCORE` in `ORDER BY RANK`, in a `WHERE` clause, or as an argument to `RRF`. You can also project it in `SELECT` when the query has a matching `ORDER BY RANK` expression. For more information, see [FULLTEXTSCORE](/cosmos-db/query/fulltextscore).
 
 #### Fuzzy Search
 

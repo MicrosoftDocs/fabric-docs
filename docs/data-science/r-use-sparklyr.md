@@ -1,7 +1,7 @@
 ---
 title: Use sparklyr
 description: How to use sparklyr, an R interface to Apache Spark.
-ms.author: lagayhar
+ms.author: deevij
 ms.reviewer: scottpolly
 ms.topic: how-to
 ms.date: 08/31/2026

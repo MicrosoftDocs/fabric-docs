@@ -2,7 +2,7 @@
 title: Data Types in Fabric Data Warehouse
 description: Learn about the T-SQL data types supported by the SQL analytics endpoint and Fabric Data Warehouse in Microsoft Fabric.
 ms.reviewer: jovanpop, procha
-ms.date: 06/11/2026
+ms.date: 12/01/2026
 ms.topic: concept-article
 ms.search.form: SQL Analytics Endpoint overview, Warehouse overview # This article's title should not change. If so, contact engineering.
 ---
@@ -10,7 +10,7 @@ ms.search.form: SQL Analytics Endpoint overview, Warehouse overview # This artic
 
 **Applies to:** [!INCLUDE [fabric-se-dw](includes/applies-to-version/fabric-se-and-dw.md)]
 
-Tables in [!INCLUDE [product-name](../includes/product-name.md)] support a subset of T-SQL data types for persisted storage. This article describes the data types that are supported when creating tables that store data in a Warehouse. It does not describe all data types that can be used in T-SQL queries, variables, parameters, or expressions.
+Tables in [!INCLUDE [product-name](../includes/product-name.md)] support a subset of T-SQL data types for persisted storage. This article describes the data types that are supported when creating tables that store data in a Warehouse. It does not describe all data types that can be used in T-SQL queries, variables, parameters, expressions, or functions.
 
 - For more information on table creation, see [Tables](tables.md).
 - The supported data types of Warehouse are different from the [supported data types of SQL database in Fabric](../database/sql/limitations.md#column-level).
@@ -23,7 +23,7 @@ Tables in [!INCLUDE [product-name](../includes/product-name.md)] support a subse
 [!INCLUDE [fabric-dw](includes/fabric-dw.md)] supports a subset of T-SQL data types. Each offered data type is based on the SQL Server data type of the same name. For more information, to the reference article for each in the following table.
 
 > [!NOTE]  
-> The following supported and unsupported data types apply to tables and other persisted objects in Fabric Data Warehouse. Some unsupported types can still be used in queries, variables, parameters, and stored procedure logic.
+> The following supported and unsupported data types apply to tables and other persisted objects in Fabric Data Warehouse. Some unsupported types can still be used in queries, variables, parameters, and the logic of stored procedures and user-defined functions.
 
 | **Category** | **Supported data types** |
 |---|---|

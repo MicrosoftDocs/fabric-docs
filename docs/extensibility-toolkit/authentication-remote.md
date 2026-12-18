@@ -2,7 +2,7 @@
 title: Authenticate Remote Endpoints
 description: Learn how to implement authentication and authorization for remote endpoints in your Fabric workload using SubjectAndAppToken format and OAuth 2.0 flows.
 
-ms.author: billmath
+ms.author: anoopachuta
 ms.topic: how-to
 ms.custom:
 ms.date: 02/12/2026

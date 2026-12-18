@@ -249,5 +249,7 @@ items:
     href: /rest/api/fabric/core/onelake-data-access-security
   - name: OneLake security integrations reference
     href: ./security/onelake-security-integrations-reference.md
-  - name: Authorized access for a principal API reference
+  - name: Get Principal Access Records API reference
+    href: /rest/api/fabric/core/onelake-data-access-security/get-principal-access-records
+  - name: Authorized access for a principal API reference (deprecated)
     href: ./security/authorized-access-for-principal-reference.md

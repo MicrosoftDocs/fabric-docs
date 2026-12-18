@@ -2,10 +2,11 @@
 title: Public APIs Capabilities for Dataflow Gen2 in Fabric Data Factory
 description: Use the dataflow public APIs to manage your data integration through operations including dataflow CRUD (Create, Read, Update, and Delete), scheduling, and monitoring.
 ms.reviewer: conxu
-ms.date: 06/19/2026
+ms.date: 10/21/2026
 ms.topic: concept-article
 ms.custom:
   - dataflows
+ai-usage: ai-assisted
 ---
 
 # Public APIs capabilities for Dataflow Gen2 in Fabric Data Factory
@@ -28,7 +29,7 @@ Use the APIs for dataflows in Fabric Data Factory in various scenarios:
 To use the APIs for dataflows in Fabric Data Factory effectively, understand the key concepts and components:
 
 - **Endpoints**: The API endpoints provide access to various dataflow operations, such as creating, updating, and deleting dataflows.
-- **Authentication**: Secure access to the APIs using authentication mechanisms like OAuth or API keys.
+- **Authentication**: Authenticate API requests with Microsoft Entra access tokens. For service principal-triggered refresh, use an application token rather than a delegated user token.
 - **Requests and Responses**: Understand the structure of API requests and responses, including the required parameters and expected output.
 - **Rate Limits**: Be aware of the rate limits imposed on API usage to avoid exceeding the allowed number of requests.
 
@@ -56,8 +57,9 @@ When working with dataflows, it's important to understand the lifecycle of a dat
 To use the Dataflow Gen2 public APIs, you need:
 
 - A [Microsoft Fabric workspace](../fundamentals/create-workspaces.md) with at least a Contributor role.
-- A Microsoft Entra ID token with the scopes `Workspace.ReadWrite.All` and `Item.ReadWrite.All`. See [Obtain an authorization token](#obtain-an-authorization-token) for details.
+- A Microsoft Entra access token. For delegated user access, request the scopes required by the operation, such as `Workspace.ReadWrite.All` and `Item.ReadWrite.All` for item management. For service principal-triggered refresh, see [Service principal](#service-principal).
 - The workspace ID where you want to create or manage dataflows.
+- For refresh, the executing identity must have **Member** or **Admin** access to the workspace that contains the dataflow and access to all its source and destination connections. For service principals, configure the tenant setting and connection permissions described in [Required permissions](service-principals.md#required-permissions).
 
 ## Get started with public APIs for dataflows
 
@@ -72,6 +74,7 @@ The following table summarizes all available Dataflow Gen2 API operations:
 | Update dataflow | PATCH | `/v1/workspaces/{workspaceId}/items/{itemId}` |
 | Update dataflow with definition | POST | `/v1/workspaces/{workspaceId}/items/{itemId}/updateDefinition` |
 | Delete dataflow | DELETE | `/v1/workspaces/{workspaceId}/items/{itemId}` |
+| Run on-demand execute, including service principal-triggered refresh | POST | `/v1/workspaces/{workspaceId}/dataflows/{dataflowId}/jobs/execute/instances` |
 | Run on-demand refresh | POST | `/v1/workspaces/{workspaceId}/items/{itemId}/jobs/instances?jobType=Refresh` |
 | Run on-demand publish | POST | `/v1/workspaces/{workspaceId}/items/{itemId}/jobs/instances?jobType=Publish` |
 | Get job instance | GET | `/v1/workspaces/{workspaceId}/items/{itemId}/jobs/instances/{jobInstanceId}` |
@@ -87,6 +90,7 @@ This section covers the following topics:
 - [Update dataflow](#update-dataflow)
 - [Update dataflow with definition](#update-dataflow-with-definition)
 - [Delete dataflow](#delete-dataflow)
+- [Refresh by using a service principal](#refresh-by-using-a-service-principal)
 - [Run on-demand dataflow job (refresh)](#run-on-demand-dataflow-job-refresh)
 - [Run on-demand dataflow publish job](#run-on-demand-dataflow-publish-job)
 - [Get dataflow job instance](#get-dataflow-job-instance)
@@ -97,15 +101,22 @@ This section covers the following topics:
 You need a bearer token for all REST API calls. Get it by using one of these options:
 
 - [MSAL.NET](#msalnet)
+- [Service principal](#service-principal)
 - [Fabric portal](#fabric-portal)
 
 #### MSAL.NET
 
 [Fabric API quickstart - Microsoft Fabric REST APIs](/rest/api/fabric/articles/get-started/fabric-api-quickstart)
 
-Use MSAL.NET to acquire a Microsoft Entra ID token for the Fabric service with the following scopes: `Workspace.ReadWrite.All`, `Item.ReadWrite.All`. For more information about token acquisition with MSAL.NET, see [Token Acquisition - Microsoft Authentication Library for .NET](/entra/msal/dotnet/acquiring-tokens/overview).
+For delegated user access, use MSAL.NET to acquire a Microsoft Entra token with the scopes required by the API operation. The item-management examples use `Workspace.ReadWrite.All` and `Item.ReadWrite.All`. For more information about token acquisition with MSAL.NET, see [Token Acquisition - Microsoft Authentication Library for .NET](/entra/msal/dotnet/acquiring-tokens/overview).
 
 Paste the Application (client) ID you copied earlier into the **ClientId** variable.
+
+#### Service principal
+
+For service principal-triggered refresh, acquire an application access token with the [OAuth 2.0 client credentials flow](/entra/identity-platform/v2-oauth2-client-creds-grant-flow) and the scope `https://api.fabric.microsoft.com/.default`. Use the token in the `Authorization: Bearer <access-token>` request header.
+
+Delegated user scopes aren't used for application-only authentication. The service principal still needs the [tenant, workspace, and connection permissions](service-principals.md#required-permissions) required for refresh. A token alone doesn't grant those permissions. For other API operations, check the supported identities on the operation's REST API reference page.
 
 #### Fabric portal
 
@@ -435,6 +446,23 @@ Headers:
 200 OK
 ```
 
+### Refresh by using a service principal
+
+For Dataflow Gen2 with CI/CD and Git integration, use [Run On Demand Execute](/rest/api/fabric/dataflow/background-jobs/run-on-demand-execute) to trigger a refresh with a service principal. First, configure the [required permissions](service-principals.md#required-permissions) and get a [service principal access token](#service-principal).
+
+The following request runs a dataflow without parameter overrides:
+
+```http
+POST https://api.fabric.microsoft.com/v1/workspaces/{workspaceId}/dataflows/{dataflowId}/jobs/execute/instances
+Authorization: Bearer <access-token>
+```
+
+For a parameterized dataflow, supply the `executionData` payload described in the API reference. Use the dataflow ID and the ID of the workspace that contains it, not the ID of a pipeline or the pipeline's workspace.
+
+The API returns `202 Accepted` with a `Location` header for monitoring the job and a `Retry-After` header. Wait for the indicated interval before polling the job status. Acceptance isn't confirmation of a successful refresh: a run can still fail if the service principal can't use a required connection.
+
+SPN-triggered refreshes use standard compute instead of fast copy. Review [availability and refresh limitations](service-principals.md#refresh-dataflow-gen2-by-using-a-service-principal), including gateway compatibility, before using this authentication method.
+
 ### Run on-demand dataflow job (refresh)
 
 Triggers an on-demand refresh for the specified dataflow. Send a POST request with `jobType=Refresh` as a query parameter. Include the `DataflowName`, `OwnerUserPrincipalName`, and `OwnerUserObjectId` in the `executionData` payload. Returns `202 Accepted` with a `jobInstanceId` for tracking.
@@ -586,11 +614,10 @@ Retry-After: 60
 
 ## Current limitations
 
-- **Service principal authentication** isn't supported.
+- Dataflow Gen2 with CI/CD and Git integration supports service principal-triggered refresh, subject to the [availability, permissions, and limitations](service-principals.md#refresh-dataflow-gen2-by-using-a-service-principal) described in the service principal guidance.
 - **"Get Item"** and **"List Item Access Details"** don't return the correct information if you filter on dataflow item type.
 - When you don't specify the type, the API returns the **Dataflow Gen2 (CI/CD, preview)**—the new Dataflow Gen2 with CI/CD and Git support.
 - You can't author a data destination (writing a query's output to a lakehouse or warehouse table) through the definition API. Add the destination in the portal by using **Add data destination**; a dataflow defined purely through the API can stage and transform data but doesn't persist to a destination.
-- You can invoke **Run APIs**, but the actual run never succeeds.
 
 ## Related content
 

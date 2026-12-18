@@ -53,8 +53,8 @@ landingContent:
             url: data-agent-end-to-end-tutorial.md
           - text: Get started with Fabric data agents
             url: how-to-create-data-agent.md
-          - text: Configure a data agent
-            url: data-agent-configurations.md
+          - text: Data agent context
+            url: data-agent-context.md
       - linkListType: how-to-guide
         links:
           - text: Fabric data agent tenant settings

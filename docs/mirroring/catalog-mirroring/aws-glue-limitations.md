@@ -13,8 +13,6 @@ ai-usage: ai-assisted
 
 This article lists current limitations and considerations with AWS Glue catalog mirroring in Microsoft Fabric.
 
-[!INCLUDE [feature-preview-note](../../includes/feature-preview-note.md)]
-
 ## Limitations and considerations
 
 - You can only mirror tables in the Apache Iceberg table format from AWS Glue. If you select a non-Iceberg table (for example, a Hive, CSV, JSON, or plain Parquet table cataloged in AWS Glue), the process doesn't mirror that table, and you might see an error in your mirrored item. Make sure the tables you select are Iceberg tables.

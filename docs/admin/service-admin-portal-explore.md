@@ -1,8 +1,8 @@
 ---
 title: Tenant settings for Explore
 description: Learn how to configure Explore tenant settings in Fabric.
-author: msmimart
-ms.author: mimart
+author: naamatsafrir
+ms.author: naamatsafrir
 ms.custom:
   - tenant-setting
 ms.topic: concept-article

@@ -2,11 +2,11 @@
 title: Google Cloud Pub/Sub in Fabric Eventstream
 description: Google Cloud Pub/Sub source lets you stream real-time events into a Fabric eventstream. Learn how to configure and connect Pub/Sub to capture, transform, and route events.
 #customer intent: As a data engineer, I want to add Google Cloud Pub/Sub as a source to my Fabric eventstream so that I can capture and route real-time events to destinations in Fabric.
-ms.reviewer: zhenxilin
+ms.reviewer: xujiang2
 ms.topic: how-to
-ms.date: 04/01/2026
-author: skommajo
-ms.author: skommajosula
+ms.date: 12/07/2026
+author: xujxu
+ms.author: xujiang2
 ms.search.form: Source and Destination
 ---
 

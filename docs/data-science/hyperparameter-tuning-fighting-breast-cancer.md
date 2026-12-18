@@ -2,8 +2,8 @@
 title: "Tutorial: Hyperparameter tuning - fighting breast cancer"
 description: Identify the best combination of hyperparameters for your chosen classifiers with SynapseML in Microsoft Fabric.
 ms.topic: tutorial
-ms.author: scottpolly
-author: s-polly
+ms.author: deevij
+author: der5
 ms.reviewer: scottpolly
 reviewer: s-polly
 ms.date: 05/13/2026

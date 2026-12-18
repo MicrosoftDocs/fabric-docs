@@ -1,8 +1,8 @@
 ---
 title: Operation list
 description: This article provides a list of all the operations available in Fabric.
-author: msmimart
-ms.author: mimart
+author: naamatsafrir
+ms.author: naamatsafrir
 ms.topic: reference
 ms.date: 11/12/2026
 ms.custom: msecd-doc-authoring-1032
@@ -54,6 +54,7 @@ To audit OneLake data access and storage operations, use [OneLake diagnostics](.
 | Auto bind user credentials to   git | :::no-loc text="AutoBindGitCredentials"::: | Auto bind existing user credentials for a git provider to a   git connection |
 | Binded Power BI semantic model to gateway | :::no-loc text="BindToGateway"::: |   |
 | Binded monikers to Power BI datasources | :::no-loc text="BindMonikersToDatasources"::: |   |
+| Blocked artifact as admin | :::no-loc text="BlockedArtifactAsAdmin"::: | A tenant administrator successfully placed a block on a previously unblocked artifact. |
 | Branch Out in Git | :::no-loc text="BranchOutInGit"::: | Branch out in Git is a workspace activity which is generated when a new workspace is created, which is connected to a newly forked git   branch based on the git branch that is connected to the origin workspace. |
 | Browsed PostgreSQL database objects | :::no-loc text="PgSQLDbObjectExplorer"::: | Generated when a user browses PostgreSQL database schema objects through Object Explorer. The audit log records caller identity, operation result, and the affected PostgreSQL database artifact. |
 | Cancel Datamart Batch | :::no-loc text="CancelDatamartBatch"::: |   |
@@ -634,6 +635,7 @@ To audit OneLake data access and storage operations, use [OneLake diagnostics](.
 | Trial License Extension | :::no-loc text="TrialLicenseExtension"::: | Extend user trials by user list or tenant  |
 | Unassign warehouse server alias | :::no-loc text="UnassignWarehouseServerAlias"::: | A workspace administrator unassigned the server alias from a Fabric Warehouse workspace.  |
 | Unassign Workspace From Alm Pipeline | :::no-loc text="UnassignWorkspaceFromAlmPipeline"::: |   |
+| Unblocked artifact as admin | :::no-loc text="UnblockedArtifactAsAdmin"::: | A tenant administrator successfully removed an existing block from a previously blocked artifact. |
 | Undelete blob | :::no-loc text="UndeleteBlob"::: | OneLake operation. Restore a soft deleted blob. |
 | Undo Git | :::no-loc text="UndoGit"::: | Undo Git is an item activity, which is generated when users undo changes done to item.  |
 | Unfollow Goal | :::no-loc text="UnfollowGoal"::: |   |
@@ -800,6 +802,25 @@ To audit OneLake data access and storage operations, use [OneLake diagnostics](.
 | Read/list audited ontology resources; retrieve the definition, TMDL, or public ontology model |:::no-loc text="ReadArtifact"::: | |
 | Update a namespace, expression, or rule; replace/clear the ontology definition; apply a script; clear/detach entity-type data sources; replace the public ontology model |:::no-loc text="UpdateArtifact"::: | |
 | Delete a namespace, expression, or rule in Ontology |:::no-loc text="DeleteArtifact"::: | |
+| Read IQPlaybook section | :::no-loc text="ReadIQPlaybookSection"::: | GET: Read a section's description and the visible items directly under it. |
+| Read IQPlaybook group | :::no-loc text="ReadIQPlaybookSectionGroup"::: | GET: Read a group, or list the groups in a section. |
+| Created or updated IQPlaybook group | :::no-loc text="UpsertIQPlaybookSectionGroup"::: | PUT: Create a group or update its description. |
+| Renamed IQPlaybook group | :::no-loc text="RenameIQPlaybookSectionGroup"::: | PUT: Rename a group within its section. |
+| Reordered IQPlaybook groups | :::no-loc text="ReorderIQPlaybookSectionGroups"::: | PATCH: Change the order of the groups in a section. |
+| Deleted IQPlaybook group | :::no-loc text="DeleteIQPlaybookSectionGroup"::: | DELETE: Delete a group and all the context in it. |
+| Created or replaced IQPlaybook context | :::no-loc text="UpsertIQPlaybookContext"::: | PUT: Add context or replace existing context. This can be an uploaded package or a reference. |
+| Read IQPlaybook context | :::no-loc text="ReadIQPlaybookContext"::: | GET: Read context, and its content if requested. |
+| Downloaded IQPlaybook context | :::no-loc text="DownloadIQPlaybookContext"::: | GET: Download context as a ZIP package. It's logged only after the download finishes. |
+| Updated IQPlaybook context summary | :::no-loc text="UpdateIQPlaybookContextSummary"::: | PATCH: Update only the summary of context. |
+| Deleted IQPlaybook context | :::no-loc text="DeleteIQPlaybookContext"::: | DELETE: Delete context and all related data stored for it. |
+| Uploaded IQPlaybook reference context | :::no-loc text="UploadIQPlaybookContext"::: | POST: Add a reference to a source, such as Work IQ or Foundry IQ, as context. |
+| Read IQPlaybook section role assignments | :::no-loc text="ReadIQPlaybookSectionRoleAssignments"::: | GET: List the User and Curator roles assigned directly on a section. |
+| Created IQPlaybook section role assignment | :::no-loc text="CreateIQPlaybookSectionRoleAssignment"::: | POST: Give a user or group a role on a section. |
+| Updated IQPlaybook section role assignment | :::no-loc text="UpdateIQPlaybookSectionRoleAssignment"::: | PATCH: Change a user's or group's role on a section. |
+| Deleted IQPlaybook section role assignment | :::no-loc text="DeleteIQPlaybookSectionRoleAssignment"::: | DELETE: Remove a user's or group's role from a section. |
+| Created or updated IQPlaybook section | :::no-loc text="UpsertIQPlaybookSection"::: | PUT: Create a section or update its description. |
+| Renamed IQPlaybook section | :::no-loc text="RenameIQPlaybookSection"::: | PUT: Rename a section. |
+| Deleted IQPlaybook section | :::no-loc text="DeleteIQPlaybookSection"::: | DELETE: Delete a section, and optionally everything under it. |
 
 ## Considerations and limitations
 

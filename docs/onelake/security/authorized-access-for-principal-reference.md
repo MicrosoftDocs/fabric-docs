@@ -1,16 +1,22 @@
 ---
-title: Get authorized access for a principal
-description: Learn the API details for the get authorized access for a principal API.
+title: Get authorized access for a principal (deprecated)
+description: Reference the deprecated Get authorized access for a principal API, disabled July 1, 2027, and migrate to Get Principal Access Records.
 ms.reviewer: aamerril # Product team ms alias(es)
 # author: Do not use - assigned by folder in docfx file
 # ms.author: Do not use - assigned by folder in docfx file
 ms.topic: how-to
 ms.custom:
-ms.date: 02/11/2026
+ms.date: 12/09/2026
+ai-usage: ai-assisted
 #customer intent: As a Fabric user, I want to learn how to create and manage OneLake security so that I can control access to specific folders in my lakehouse and ensure data security.
 ---
 
-# Get authorized access for a principal
+# Get authorized access for a principal (deprecated)
+
+> [!WARNING]
+> This API is deprecated and will be completely disabled on **July 1, 2027**. Migrate all integrations to [Get Principal Access Records](/rest/api/fabric/core/onelake-data-access-security/get-principal-access-records) before that date. This page retains the legacy API contract for existing integrations; don't use it for new integrations.
+>
+> Migration requires changes to authentication, request parameters, response processing, and caching, not just the endpoint URL. Follow [Migrate from the deprecated API](./onelake-security-integrations-external-engines.md#migrate-from-the-deprecated-api). The replacement API is also in preview.
 
 - Service:
     - Core

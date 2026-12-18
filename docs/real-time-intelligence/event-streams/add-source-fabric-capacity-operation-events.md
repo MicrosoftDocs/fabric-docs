@@ -1,11 +1,11 @@
 ---
 title: Fabric Capacity Operation Source in Fabric Eventstream
 description: Fabric capacity operation events can be added as a source to your eventstream in Microsoft Fabric. Follow these steps to configure, connect, and publish your eventstream.
-ms.reviewer: sruikar
+ms.reviewer: xujiang2
 ms.topic: how-to
-ms.date: 08/21/2026
-author: sruikar
-ms.author: sruikar
+ms.date: 12/07/2026
+author: xujxu
+ms.author: xujiang2
 ms.search.form: Source and Destination
 ---
 

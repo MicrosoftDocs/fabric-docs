@@ -1,8 +1,8 @@
 ---
 title: 'Microsoft Fabric Capacity Planning Guide: Plan Your First Deployment'
 description: Learn how to plan Microsoft Fabric capacity for your first deployment. Discover strategies for budgeting, scaling, and optimizing your analytics solution.
-author: dknappettmsft
-ms.author: daknappe
+author: harieswar7
+ms.author: harieswar
 ms.reviewer: cnovak
 ms.topic: troubleshooting
 ms.custom:

@@ -2,8 +2,8 @@
 title: Hyperparameter tuning in Fabric
 description: Identify the best combination of hyperparameters for your chosen classifiers.
 ms.topic: overview
-ms.author: scottpolly
-author: s-polly
+ms.author: deevij
+author: der5
 ms.reviewer: scottpolly
 reviewer: s-polly
 ms.date: 02/23/2026

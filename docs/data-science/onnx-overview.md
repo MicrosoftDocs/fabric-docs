@@ -2,8 +2,8 @@
 title: ONNX inference on Spark
 description: Use SynapseML to build a LightGBM model, convert it to ONNX format, and then perform inference on Spark in Microsoft Fabric.
 ms.topic: how-to
-ms.author: scottpolly
-author: s-polly
+ms.author: deevij
+author: der5
 ms.reviewer: scottpolly
 reviewer: s-polly
 ms.date: 05/13/2026

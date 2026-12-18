@@ -1,9 +1,11 @@
 ---
 title: Solace PubSub+ connector for Fabric event streams
 description: The include file has the common content for configuring a Solace PubSub+ connector for Fabric event streams and Real-Time hub. 
-ms.reviewer: xujiang1
+ms.reviewer: xujiang2
 ms.topic: include
-ms.date: 04/03/2026
+ms.date: 12/07/2026
+author: xujxu
+ms.author: xujiang2
 ---
 
 

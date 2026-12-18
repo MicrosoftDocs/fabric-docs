@@ -1,8 +1,8 @@
 ﻿---
 title: Using Autoscale with Power BI Premium
 description: Learn how to configure an Azure subscription to use with Autoscale and then enable Autoscale in the Power BI Admin portal.
-author: dknappettmsft
-ms.author: daknappe
+author: Petebro-MSFT
+ms.author: petebro
 ms.service: powerbi
 ms.subservice: powerbi-premium
 ms.topic: how-to

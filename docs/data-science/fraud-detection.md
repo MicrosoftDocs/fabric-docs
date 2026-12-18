@@ -1,7 +1,7 @@
 ---
 title: 'Tutorial: Create, evaluate, and score a fraud detection model'
 description: This tutorial shows the data science workflow for building a model that detects credit card fraud.
-ms.author: lagayhar
+ms.author: deevij
 ms.reviewer: scottpolly
 ms.topic: tutorial
 ms.custom: sfi-image-nochange

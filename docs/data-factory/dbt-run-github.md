@@ -36,6 +36,8 @@ Before you start, make sure you have:
 
 Fabric uses the PAT to securely read your dbt project from GitHub.
 
+If **Block outbound public access** is enabled in the workspace that contains the dbt Job, add the repository URL as an endpoint exception to the GitHub - Source control connector. For more information, see [dbt Job connections](../security/workspace-outbound-access-protection-data-factory.md#dbt-job-connections-preview).
+
 ## Connect and run a GitHub dbt project
 
 To run a dbt project from GitHub in Fabric, follow these steps:

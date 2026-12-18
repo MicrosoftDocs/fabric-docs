@@ -2,8 +2,8 @@
 title: Interpretability - Tabular SHAP explainer
 description: Use Kernel SHAP to explain a tabular classification model trained on the Adult Census Income dataset in a Microsoft Fabric notebook with SynapseML.
 ms.topic: how-to
-ms.author: scottpolly
-author: s-polly
+ms.author: deevij
+author: der5
 ms.reviewer: scottpolly
 reviewer: s-polly
 ms.date: 05/13/2026

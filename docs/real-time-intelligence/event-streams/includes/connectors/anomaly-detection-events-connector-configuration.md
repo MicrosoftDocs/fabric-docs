@@ -1,9 +1,11 @@
 ---
 title: Anomaly detection events for Fabric event streams
 description: This file contains common steps for configuring anomaly detection events for Fabric event streams and the Real-Time Hub.
-ms.reviewer: zhenxilin
+ms.reviewer: xujiang2
 ms.topic: include
-ms.date: 03/31/2026
+ms.date: 12/07/2026
+author: xujxu
+ms.author: xujiang2
 ---
 
 1. On the **Connect** page, for **Event types**, only **Microsoft.Fabric.AnomalyEvents.AnomalyDetected** is currently supported.

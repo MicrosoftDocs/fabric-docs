@@ -5,7 +5,7 @@ author: teddyberco
 ms.author: tebercov
 ms.reviewer: karthikeyana, wiassaf
 ms.topic: overview
-ms.date: 10/13/2026
+ms.date: 12/14/2026
 
 #customer intent: As a workspace admin, I want to get more information about how to use workspace-level private link in supported and unsupported scenarios.
 
@@ -90,6 +90,24 @@ Admin APIs remain accessible even for restricted workspaces, because the tenant-
 > * **Deployment pipelines:** If any workspace in a deployment pipeline is set to deny public access (restricted), deployment pipelines can't connect to that workspace. Configuring inbound restriction is blocked for any workspace that is assigned to a pipeline.
 > * **Item sharing:** Item sharing isn't supported. If items are already shared with users, those users can no longer access the items using the shared links.
 
+### OneLake catalog support
+
+Workspace-level private links don't restrict access to metadata in OneLake catalog. Even if you block public access to a workspace, metadata about the workspace, its items, and objects such as schemas and tables remains accessible from public networks. User permissions and tenant-level network restrictions still apply.
+
+Workspace-level network restrictions and data permissions apply to data previews in the **Explore** tab. The Catalog Search REST API returns only metadata.
+
+The [**Govern** tab](../governance/onelake-catalog-govern.md) isn't available when private links are enabled.
+
+#### [Fabric portal](#tab/fabric-portal-22)
+
+* [Browse and search for items and objects in the Explore tab](../governance/onelake-catalog-explore.md)
+
+#### [REST API](#tab/rest-apis-22)
+
+* [Catalog Search REST API (preview)](/rest/api/fabric/core/catalog/search)
+
+---
+
 ### Lakehouse support
 
 Create and manage Lakehouses in workspaces enabled with private links by using the Fabric portal or REST APIs.
@@ -153,11 +171,6 @@ Create and manage SQL databases in workspaces enabled with private links by usin
 - [SQL database REST API](/rest/api/fabric/sqldatabase/items)
 
 ---
-
-Current preview limitations for workspace private links in SQL database in Fabric:
-
-- A SQL database must exist in the workspace before setting up workspace-level private link.
-- You can't create a SQL database in a workspace that already has workspace-level private link enabled.
 
 ### SQL analytics endpoint support
 
@@ -370,7 +383,7 @@ Data agents can connect to any data source that supports workspace-level private
 Current limitations: 
 - Any private link limitations that apply to a data source also apply when a Data Agent connects to that source. These limitations are inherent to the item types themselves, and not a limitation of Data Agents.
 - Cross-region private-link access for SQL sources is also not supported.
-- Private links are not supported for external integrations such as AI Foundry or Microsoft 365.
+- Private links aren't supported for integrations with Microsoft Copilot and Microsoft Copilot Studio.
 
 ## Supported and unsupported management tools
 
@@ -403,7 +416,6 @@ Current limitations:
   - With tenant-level private links enabled, Activator supports ingesting events from KQL/Eventhouse, Power BI, and Real-Time Hub Fabric Events.
   - With workspace-level private links enabled, Activator supports ingesting events from KQL/Eventhouse and Real-Time Hub Fabric Events.
   - Activator doesn't support ingestion from Eventstream with private links enabled.
-- The **OneLake Catalog - Govern** tab isn't available when Private Link is activated.
 - Workspace monitoring isn't currently supported when a workspace-level private link is enabled for a workspace.
 - Power BI semantic models aren't supported in workspaces with workspace-level private links enabled.
    - Semantic model creation may be disabled.

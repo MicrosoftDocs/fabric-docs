@@ -6,8 +6,8 @@ ms.topic: how-to
 ms.collection: ce-skilling-ai-copilot
 ms.subservice: rti-dashboard
 ms.date: 08/27/2026
-author: hzargari-ms
-ms.author: v-hzargari
+author: oronkaiser-msft-nonemu
+ms.author: oronkaiser
 ---
 
 # Live refresh in Real-Time Dashboard

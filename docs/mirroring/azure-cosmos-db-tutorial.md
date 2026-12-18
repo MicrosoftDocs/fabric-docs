@@ -1,8 +1,8 @@
 ---
 title: "Tutorial: Configure Microsoft Fabric Mirrored Databases From Azure Cosmos DB"
 description: Learn how to configure a mirrored database from Azure Cosmos DB in Microsoft Fabric.
-author: seesharprun
-ms.author: sidandrews
+author: MichaelaIsaacs
+ms.author: misaacs
 ms.reviewer: jmaldonado
 ms.date: 10/22/2025
 ms.topic: tutorial

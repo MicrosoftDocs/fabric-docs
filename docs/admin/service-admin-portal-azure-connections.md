@@ -1,8 +1,8 @@
 ---
 title: Manage Azure connections
 description: Learn how to manage your organization's Fabric connections to Azure services.
-author: msmimart
-ms.author: mimart
+author: naamatsafrir
+ms.author: naamatsafrir
 ms.custom:
   - admin-portal
 ms.topic: how-to

@@ -1,8 +1,8 @@
 ---
 title: Configure workspace monitoring
 description: Configure workspace monitoring in Microsoft Fabric and start collecting workspace logs and metrics.
-author: SnehaGunda
-ms.author: sngun
+author: anoopachuta-docs
+ms.author: anoopachuta
 ms.topic: how-to
 ms.date: 09/04/2026
 ai-usage: ai-assisted
@@ -22,6 +22,8 @@ To enable workspace monitoring, meet all the following conditions:
 - The [Workspace admins can turn on monitoring for their workspaces](../admin/service-admin-portal-audit-usage.md#workspace-admins-can-turn-on-monitoring-for-their-workspaces) tenant setting is enabled. A Fabric administrator manages this setting.
 
 * The [Users can create Fabric items](../admin/fabric-switch.md) tenant setting is enabled for you. If this setting is disabled at the tenant level, workspace admins can't enable workspace monitoring. The **Monitoring** option appears unavailable in **Workspace settings**. You won't see any error, but as the prerequisites aren't met, the monitoring eventhouse database isn't created, and monitoring remains inactive.
+
+* The [Allow monitoring data collection](../admin/fabric-switch.md) tenant setting likewise must be enabled. Without it, data will not flow into the monitoring eventhouse. 
 
 * You're an admin for the workspace.
 

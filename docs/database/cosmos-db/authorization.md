@@ -3,7 +3,7 @@ title: Authorization in Cosmos DB Database
 description: Learn how authentication works using data plane roles for Cosmos DB databases in Microsoft Fabric.
 ms.reviewer: mjbrown
 ms.topic: concept-article
-ms.date: 07/14/2025
+ms.date: 12/08/2026
 ---
 
 # Authorization in Cosmos DB in Microsoft Fabric
@@ -20,7 +20,7 @@ First, Cosmos DB in Fabric has item-level permissions with three well-defined ro
 
 | | Capability |
 | --- | --- |
-| **Read** | Connect to the database, read items, query items, read change feed, list containers, list containers, read throughput,  and read metadata |
+| **Read** | Connect to the database, read items, query items, read change feed, list containers, read throughput, and read metadata |
 | **ReadAll** | Same capability as **Read**, and additionally read mirrored data directly from OneLake files |
 | **Write** | Same capability as **ReadAll** and additionally create container, delete container, create item, delete item, modify item |
 

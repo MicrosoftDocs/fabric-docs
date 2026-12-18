@@ -1,10 +1,12 @@
 ---
 title: Add PostgreSQL Database CDC source to an eventstream
 description: Learn how to add a PostgreSQL Database Change Data Capture (CDC) source to an eventstream in Microsoft Fabric to stream database changes in real time.
-ms.reviewer: zhenxilin
+author: xujxu
+ms.author: xujiang2
+ms.reviewer: xujiang2
 ms.topic: how-to
 ms.custom: sfi-image-nochange
-ms.date: 06/10/2026
+ms.date: 12/07/2026
 ms.search.form: Source and Destination
 
 #customer intent: As a data engineer, I want to add a PostgreSQL Database CDC source to an eventstream so that I can stream database changes in real time for analytics and downstream processing.
