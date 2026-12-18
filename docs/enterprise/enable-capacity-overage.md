@@ -46,7 +46,7 @@ When you create a new Fabric capacity, capacity overage is on by default. You ca
 1. Create the capacity.
 
 > [!IMPORTANT]
-> Your actual charges can exceed the rolling 24-hour overage threshold. Fabric evaluates overage periodically, and operations already in progress continue to run, so charges can accrue beyond the threshold before throttling begins.
+> Fabric evaluates processed overage at regular intervals. When an evaluation shows that the rolling 24-hour threshold has been reached, Fabric stops applying capacity overage to additional usage and normal capacity throttling resumes. Operations already in progress continue to completion. Because active operations can continue reporting consumption, processed overage can exceed the configured threshold and charges can include that additional overage.
 
 ## Enable and configure capacity overage after capacity creation
 

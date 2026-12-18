@@ -2,9 +2,12 @@
 title: "Fabric Eventstream: Supported Data Formats"
 description: Learn how Fabric Eventstream supports JSON, CSV, Avro, and text-based formats for event ingestion, transformation, and routing to various destinations.
 #customer intent: As a data engineer, I want to understand the data formats supported by Fabric Eventstream so that I can ensure compatibility with my event payloads.
+author: AliciaLiMicrosoft
+ms.author: ali
 ms.reviewer: ali
-ms.date: 09/02/2026
+ms.date: 12/18/2026
 ms.topic: concept-article
+ai-usage: ai-assisted
 ---
 
 # Data formats supported by Fabric Eventstream 
@@ -47,6 +50,10 @@ Supported JSON structures include:
 } 
 ``` 
 
+To work with nested fields, use the **Manage fields** transformation to select and rename fields, and the **Expand** transformation to flatten arrays. For more information, see [Process event data by using the event processing editor](./process-events-using-event-processor-editor.md).
+
+In a schema-aware eventstream, Data preview expands nested objects up to five levels deep. For more information, see [Preview data in a schema-aware eventstream](./preview-data-schema-aware.md#explore-nested-json).
+
 #### JSON Arrays 
 
 ##### Arrays of objects or values.
@@ -69,6 +76,8 @@ Supported JSON structures include:
 
 Eventstream can natively interpret all these JSON formats. You can transform these events and route them to any destination. 
 
+Eventstream treats JSON property names as case-sensitive. Properties whose names differ only by letter case (for example, `Temp` and `temp`) or by leading or trailing whitespace are kept as separate fields.
+
 ### Avro 
 
 Avro is a binary serialization format. Fabric Eventstream supports Avro event payloads in several forms: 
@@ -81,7 +90,12 @@ Avro is a binary serialization format. Fabric Eventstream supports Avro event pa
     - Event payloads are encoded using standard Avro binary encoding.
     - Each event includes a schema identifier.
     - The schema is resolved at runtime from Confluent Schema Registry.
+    - For setup and data preview details, see [Add Confluent Cloud for Apache Kafka source](./add-source-confluent-kafka.md).
+- Binary Avro with Eventstream schema registry (upcoming).
 - Other Avro formats (pass-through only) to custom endpoint.
+
+> [!NOTE]
+> In this article, we discuss event payload formats. The Fabric Schema Registry uses the Avro schema format to define event schemas. The schema format is different from the encoding of your event payloads, so your events don't need to be Avro-encoded to use a schema. For more information, see [Schema Registry in Fabric Real-Time Intelligence](../schema-sets/schema-registry-overview.md).
 
 The following table summarizes the Avro format support across different destinations:
 
@@ -89,19 +103,22 @@ The following table summarizes the Avro format support across different destinat
 |-------------------------------|------------------------|-------------------------------|---------------------------------------|-----------------|
 | Avro OCF | Yes | Yes | Yes | Yes |
 | Avro with schema in Confluent Schema Registry | Yes | Yes | Yes | Yes |
+| Binary Avro with Eventstream schema registry (upcoming) | Upcoming | Upcoming | Upcoming | Upcoming |
 | Other format of Avro | No | No | No | Yes |
 
 ### CSV 
 A text file with comma-separated values (,). See [RFC 4180: Common Format and MIME Type for Comma-Separated Values (CSV) Files](https://www.ietf.org/rfc/rfc4180.txt).
+
+When you add an Azure Event Hubs or Azure IoT Hub source, select CSV as the data format. Then set the delimiter and specify whether the first row is a header.
 
 #### With header: 
 
 The first row contains column names. 
 
 ```
-Id, name, temperature
-  1,Alice,72 
-  2,Bob,68
+Id,name,temperature
+1,Alice,72
+2,Bob,68
 ```
 
 #### Without header: 
@@ -115,7 +132,7 @@ No column names; data starts immediately.
 
 ### Direct ingestion text formats (Eventhouse only) 
 
-In addition to JSON, Eventstream can read events payload in the following text file formats (except for Event Hubs and IOT hub source). Use direct ingestion to route these events to Eventhouse. You can also consume these events directly from a custom endpoint. The Eventstream operator can't parse these events, and Eventstream can't send these events to Lakehouse or Activator.
+In addition to JSON, Eventstream can read event payloads in the following text file formats. Event Hubs and IoT Hub sources don't support these formats. Those sources support only JSON, CSV, and Avro. Use direct ingestion to route these events to Eventhouse. You can also consume these events directly from a custom endpoint. The Eventstream operator can't parse these events, and Eventstream can't send these events to Lakehouse or Activator.
 
 The supported text formats for direct ingestion are: 
 
@@ -126,7 +143,7 @@ The supported text formats for direct ingestion are:
 | SCsv | `.scsv` | A text file with semicolon-separated values (;). |
 | SOHsv | `.sohsv` | A text file with SOH-separated values. (SOH is ASCII codepoint 1; this format is used by Hive on HDInsight.) |
 | TSV | `.tsv` | A text file with tab-separated values (\t). |
-| TSVE | `.tsv` | A text file with tab-separated values (\t). A backslash character (\) is used for escaping. |
+| TSVE | `.tsv` | A text file with tab-separated values (`\t`). A backslash character (`\`) is used for escaping. |
 | TXT | `.txt` | A text file with lines delimited by \n. Empty lines are skipped. |
 
 ### Pass-through to custom endpoint (any format) 

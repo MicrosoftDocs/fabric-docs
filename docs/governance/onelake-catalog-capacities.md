@@ -95,7 +95,7 @@ To create a new capacity, follow these steps:
 
 ## Manage capacities with the actions menu
 
-From either the **Manage capacities** page or a capacity's details page, use the actions menu to perform basic capacity management tasks. For example, pause or resize a capacity, reassign workspaces, configure surge protection, or set capacity overage limits. The actions available depend on the capacity type and your permissions.
+From either the **Manage capacities** page or a capacity's details page, use the actions menu to perform basic capacity management tasks. For example, pause or resize a capacity, reassign workspaces, configure surge protection, or set capacity overage thresholds. The actions available depend on the capacity type and your permissions.
 
 To select an action, follow these steps:
 
@@ -175,7 +175,7 @@ Surge protection helps protect your capacities from unexpected spikes in backgro
 
 ### Set a capacity overage limit
 
-Set a capacity overage limit to control how much overage a capacity can accrue. For steps, see [Enable capacity overage in Microsoft Fabric](../enterprise/enable-capacity-overage.md).
+Use **Set a capacity overage limit** to configure the rolling 24-hour overage threshold that determines when Fabric stops applying capacity overage to additional usage and normal capacity throttling resumes. The action is currently labeled **Set a capacity overage limit** in the OneLake catalog. For steps, see [Enable capacity overage in Microsoft Fabric](../enterprise/enable-capacity-overage.md).
 
 ### Delete a capacity
 
