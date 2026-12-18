@@ -1,9 +1,9 @@
 ---
 title: Apache Kafka connector - Prerequisites
 description: This file contains prerequisites for configuring Apache Kafka connector for Fabric event streams and Real-Time hub. 
-ms.reviewer: xujiang1
+ms.reviewer: xujiang2
 ms.topic: include
-ms.date: 12/04/2026
+ms.date: 12/18/2026
 author: xujxu
 ms.author: xujiang2
 ---
