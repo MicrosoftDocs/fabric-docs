@@ -4,7 +4,9 @@ description: Learn how eventstreams can help you capture, transform, and route r
 ms.reviewer: xujiang1
 ms.topic: concept-article
 ms.custom: sfi-image-nochange
-ms.date: 09/02/2026
+ms.date: 12/04/2026
+author: xujxu
+ms.author: xujiang2
 ms.search.form: Eventstream Overview
 ai-usage: ai-assisted
 ---
@@ -41,7 +43,7 @@ Eventstreams provide source connectors to fetch event data from various sources.
 
 You can also use an [Azure Event Hubs shortcut (preview)](event-hubs-shortcuts-overview.md) to make a customer-owned event hub the default stream of an eventstream, without copying its data into Eventstreams. Shortcuts have separate approval, topology, and networking requirements.
 
-If a built-in connector isn't available for your source, use a custom stream connector (preview) to upload a Kafka Connect source connector plugin. Upload the package from Real-Time hub or a custom stream connector item in your workspace, and then configure the connector and add it to an eventstream. For more information, see [Add a custom stream connector to an eventstream](./add-custom-stream-connector.md).
+If a built-in connector isn't available for your source, use a custom stream connector (preview) to bring your own Kafka Connect source connector plugin. Upload the package to a custom stream connector item, and then add the connector to an eventstream like a built-in connector. For more information, see [Custom stream connector overview](./custom-connector-overview.md).
 
 ## Process events
 

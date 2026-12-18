@@ -97,6 +97,22 @@ items:
             href: event-streams/manage-event-hubs-shortcuts.md
           - name: Troubleshoot shortcuts
             href: event-streams/troubleshoot-event-hubs-shortcuts.md
+      - name: Custom stream connector (preview)
+        items:
+          - name: Overview
+            href: event-streams/custom-connector-overview.md
+          - name: End-to-end workflow
+            href: event-streams/custom-connector-end-to-end-workflow.md
+          - name: Kafka Connect architecture
+            href: event-streams/custom-connector-kafka-connect-overview.md
+          - name: Design guidance and limitations
+            href: event-streams/custom-connector-design-guide-limitations.md
+          - name: Develop and deploy with the starter kit
+            href: event-streams/custom-connector-develop-deploy-starter-kit.md
+          - name: Upload and manage
+            href: event-streams/custom-connector-upload-manage.md
+          - name: Add to an eventstream
+            href: event-streams/add-custom-stream-connector.md
       - name: Add source connectors to eventstreams
         items:
           - name: Add and manage an event source
@@ -137,8 +153,6 @@ items:
             href: event-streams/add-source-confluent-kafka.md
           - name: Cribl
             href: event-streams/add-source-cribl.md
-          - name: Custom stream connector (preview)
-            href: event-streams/add-custom-stream-connector.md
           - name: Custom endpoint
             href: event-streams/add-source-custom-app.md
           - name: Fabric capacity overview events
