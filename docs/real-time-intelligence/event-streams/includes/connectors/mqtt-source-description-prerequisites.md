@@ -1,9 +1,9 @@
 ---
 title: Description and prerequisites for MQTT source
 description: The include file provides description, a note, and prerequisites for using a Message Queueing Transport Telemetry (MQTT) source in an eventstream or in Real-Time hub. 
-ms.reviewer: zhenxilin
+ms.reviewer: xujiang2
 ms.topic: include
-ms.date: 12/04/2026
+ms.date: 12/18/2026
 author: xujxu
 ms.author: xujiang2
 ai-usage: ai-assisted
