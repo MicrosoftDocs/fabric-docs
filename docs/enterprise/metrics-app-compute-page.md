@@ -110,7 +110,7 @@ The throttling chart displays the following elements:
 * **Background rejection** - Background operations get rejected when *24 hours Background %* smoothing crosses the *Background rejection* threshold.
 
 > [!NOTE]
-> When capacity overage is enabled, Fabric continues processing eligible overage until an evaluation shows that the configured rolling 24-hour overage threshold has been reached. Fabric then stops applying capacity overage to additional usage, and normal capacity throttling resumes. This state is represented as **No interactive delay (capacity overage billed)**, **No interactive rejection (capacity overage billed)** and **No background rejection (capacity overage billed)** in the throttling charts. For more information, see [Capacity overage overview](capacity-overage-overview.md).
+> While capacity overage is actively preventing throttling, the throttling charts show **No interactive delay (capacity overage billed)**, **No interactive rejection (capacity overage billed)**, and **No background rejection (capacity overage billed)**. Fabric continues processing eligible overage until an evaluation shows that the configured rolling 24-hour overage threshold has been reached. Fabric then stops applying capacity overage to additional usage, and normal capacity throttling resumes. For more information, see [Capacity overage overview](capacity-overage-overview.md).
 
 Filters applied to the page in the [Multimetric ribbon chart](#multimetric-ribbon-chart) affect this chart's display as follows:
 

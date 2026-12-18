@@ -167,7 +167,7 @@ Use the following steps to enable workspace-level surge protection:
 1. Go to **OneLake catalog** > **Govern** > **Capacities**, and select the **Fabric Capacity**.
 1. Under **Surge protection**, set automatic detection to monitor all workspaces in a capacity and block those that reach the configured CU consumption threshold.
 1. **Workspace consumption:** Toggle it **On** or **Off**. When set to **On**, the following two properties appear:
-   - **Rejection Threshold**: The percentage of the capacity's total CU consumption that a single workspace can use during the rolling 24-hour evaluation window before Fabric blocks applicable new operations for that workspace. For example, an F2 SKU provides 2 CU seconds per second, meaning 48 CU hours per day. A 5% rejection threshold represents 2.4 CU hours per day.
+   - **Rejection Threshold**: The percentage of the capacity's total provisioned CU availability that a single workspace can use during the rolling 24-hour evaluation window before Fabric blocks applicable new operations for that workspace. For example, an F2 SKU provides 2 CU seconds per second, meaning 48 CU hours per day. A 5% rejection threshold represents 2.4 CU hours per day.
    - **Block**: When CU consumption by a single workspace reaches the rejection threshold, that workspace enters a **Blocked** state and rejects new operation requests. You can block the workspace indefinitely or for a specified period (in hours).
 
    :::image type="content" source="media/surge-protection/surge-protection-settings.png" alt-text="Screenshot of the Surge protection settings panel with the Workspace consumption toggle, Rejection threshold, and Block duration options." lightbox="media/surge-protection/surge-protection-settings.png":::
