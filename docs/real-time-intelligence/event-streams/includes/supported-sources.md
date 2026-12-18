@@ -3,7 +3,7 @@ title: Sources Supported by Fabric Eventstreams
 description: This file has the list of sources supported by Fabric eventstreams.
 ms.reviewer: xujiang1
 ms.topic: include
-ms.date: 05/25/2026
+ms.date: 12/13/2026
 ---
 
 | Source          | Description |
@@ -16,6 +16,7 @@ ms.date: 05/25/2026
 | [Anomaly Detection events (preview)](../add-source-anomaly-events.md) | You can ingest data from an Anomaly detector into Fabric by using eventstreams. |
 | [Custom endpoint (that is, custom app in standard capability)](../add-source-custom-app.md) | The custom endpoint feature allows your applications or Kafka clients to connect to eventstreams by using a connection string. This connection enables the smooth ingestion of streaming data into eventstreams. |
 | [Azure IoT Operations](/azure/iot-operations/connect-to-cloud/howto-configure-fabric-real-time-intelligence) | Configure Azure IoT Operations to send real-time data directly to Fabric Real-Time Intelligence by using an eventstream custom endpoint. This capability supports Microsoft Entra ID or Simple Authentication and Security Layer (SASL) authentication.  |
+| [Custom stream connector (preview)](../custom-connector-overview.md) | You can upload your own Kafka Connect source connector to Fabric and add it to an eventstream, to ingest data from sources that don't have a built-in connector. |
 | [Sample data](../add-source-sample-data.md) | You can choose **Bicycles**, **Yellow Taxi**, **Stock Market**, **Buses**, **S&P 500 companies stocks**, or **Semantic Model Logs** as a sample data source to test the data ingestion while setting up an eventstream. |
 | [Real-time weather](../add-source-real-time-weather.md) | You can add a real-time weather source to an eventstream to stream real-time weather data from various locations. |
 | [Azure SQL Database Change Data Capture (CDC)](../add-source-azure-sql-database-change-data-capture.md) | You can use the Azure SQL Database CDC source connector to capture a snapshot of the current data in an Azure SQL database. The connector then monitors and records any future row-level changes to this data. With DeltaFlow (Preview), you can transform raw CDC events into analytics-ready streams. |

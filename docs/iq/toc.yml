@@ -693,6 +693,8 @@ items:
             href: plan/intelligence-super-filter/how-to-add-date-slider-filter.md
           - name: Add a calendar filter
             href: plan/intelligence-super-filter/how-to-add-calendar-filter.md
+          - name: Add a hierarchy filter
+            href: plan/intelligence-super-filter/how-to-add-hierarchy-filter.md
           - name: Add a measure filter
             href: plan/intelligence-super-filter/how-to-add-measure-filter.md
           - name: Add a custom multifilter

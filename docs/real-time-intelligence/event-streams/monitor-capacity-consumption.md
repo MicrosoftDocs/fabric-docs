@@ -3,7 +3,9 @@ title: Microsoft Fabric Eventstreams Capacity Consumption
 description: Learn how to monitor capacity consumption for Microsoft Fabric eventstreams.
 ms.reviewer: xujiang1
 ms.topic: concept-article 
-ms.date: 09/16/2026
+ms.date: 12/04/2026
+author: xujxu
+ms.author: xujiang2
 ms.search.form: Monitor eventstreams capacity consumption
 ---
 
@@ -36,7 +38,7 @@ Five operation types define eventstream usage. The following table provides info
 - The CU consumption of built-in eventstream connectors charges for computing resources when pulling real-time data from sources. It excludes Azure Event Hubs, Azure IoT Hub, custom endpoints, and Custom Stream Connectors. Data from Azure Event Hubs and Azure IoT Hub is pulled via the eventstream processor.
 - Connector CU consumption correlates with throughput. When throughput increases, the number of vCores increases (autoscales). Increased vCores results in higher CU consumption. Currently, connector autoscaling isn't available, so only one vCore is used per connector source.
 
-<sup>4</sup> **Eventstream Custom Stream Connector Per vCore Hour** is charged for each vCore while the [Custom Stream Connector](add-custom-stream-connector.md) is running. The consumption rate is 2.261 CU hours per vCore hour.
+<sup>4</sup> **Eventstream Custom Stream Connector Per vCore Hour** is charged for each vCore while the [Custom Stream Connector](custom-connector-overview.md) is running. The consumption rate is 2.261 CU hours per vCore hour.
 
 ## Storage billing
 
