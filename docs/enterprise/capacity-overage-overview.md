@@ -11,7 +11,11 @@ ai-usage: ai-assisted
 
 # Capacity overage in Microsoft Fabric
 
-Capacity overage is an opt-in feature that pays for eligible excess capacity usage, up to a rolling 24-hour threshold that the capacity admin sets. It helps prevent throttling during temporary demand above the provisioned SKU. The configured threshold isn't a hard spending cap. Because Fabric evaluates overage periodically and operations already in progress continue to run, your charges can exceed the threshold.
+Capacity overage is an opt-in feature that pays for eligible excess capacity usage, up to a rolling 24-hour threshold that the capacity admin sets. It helps prevent throttling during temporary demand above the provisioned SKU.
+
+Fabric evaluates processed overage at regular intervals. When an evaluation shows that the configured threshold has been reached, Fabric stops applying capacity overage to additional usage, and normal capacity throttling resumes. Operations already in progress continue to completion.
+
+The threshold helps capacity admins manage additional consumption and spending while preserving work already in progress. Because Fabric evaluates processed overage periodically and active operations can continue reporting consumption, processed overage can exceed the configured threshold within the rolling 24-hour window. Charges can include that additional overage.
 
 This feature acts as a safety net that keeps your capacity running while you take action to prevent further throttling. When you enable it, capacity overage charges at three times the pay-as-you-go rate, but only for usage that exceeds your current capacity and would otherwise trigger throttling. By enabling capacity overage, you ensure that workloads continue uninterrupted during unexpected demand spikes or small regular overloads. This approach complements good capacity management practices rather than replacing them.
 
@@ -58,13 +62,15 @@ Microsoft Fabric provides several methods to track when capacity overage activat
 | **Trigger point** | Activates when interactive delay threshold percentage exceeds 100% (that is, when your smoothed usage for the next 10 minutes exceeds 100% capacity). |
 | **What gets billed** | Any cumulative carry forward at the point interactive delay threshold percentage exceeds 100%. |
 | **No performance boost** | Doesn't increase SKU size or available resources; it only prevents throttling. Size the SKU for sustained load. |
-| **Spending threshold** | Set a 24‑hour CU hours threshold. After you reach the threshold, capacity overage stops and throttling resumes until usage rolls out of the window or you increase the threshold. The threshold isn't a hard cap. For more information, see [Understand the overage threshold](#understand-the-overage-threshold). |
+| **Spending threshold** | Set a 24‑hour CU hours threshold. When an evaluation shows that the threshold has been reached, Fabric stops applying capacity overage to additional usage and normal throttling resumes until usage rolls out of the window or you increase the threshold. Operations already in progress continue to completion. For more information, see [Understand the overage threshold](#understand-the-overage-threshold). |
 | **Surge protection interaction** | Capacity overage doesn't override surge protection; both features work together to manage load. |
-| **Self-managing behavior** | Fully automated; starts when usage reaches the threshold and stops when usage drops below the threshold. |
+| **Self-managing behavior** | Fully automated; capacity overage starts processing eligible excess usage when the capacity would otherwise enter throttling. It stops applying to additional usage when the rolling overage threshold is reached and becomes available again as older usage leaves the rolling window. |
 
 ## Understand the overage threshold
 
-The overage threshold you configure is a **spending threshold, not a hard spending cap**. Fabric evaluates processed overage at regular intervals. When your capacity reaches the threshold, there can be a short delay before throttling begins, and operations that are already running continue to run. As a result, your actual overage charges can exceed the threshold you set.
+The overage threshold is a rolling 24-hour spending control. Fabric evaluates processed overage at regular intervals. When an evaluation shows that the configured threshold has been reached, Fabric stops applying capacity overage to additional usage and normal capacity throttling resumes. Operations already in progress continue to completion, preserving work already underway.
+
+Because Fabric evaluates processed overage periodically and active operations can continue reporting consumption, processed overage can exceed the configured threshold within the rolling window. Charges can include that additional overage.
 
 The following usage avoids throttling and bills at the overage rate:
 
@@ -80,7 +86,7 @@ The threshold applies to processed overage in a rolling 24‑hour window. As old
 |-------|-------------------|------------------|
 | Normal | Usage stays within the SKU allocation. | No overage charge. |
 | Overage active | Fabric accepts eligible excess usage while processed overage stays below the threshold. | Fabric bills the excess usage at the overage rate. |
-| Threshold reached | Fabric moves toward throttling after the service evaluation interval. | In-flight consumption can push charges above the threshold. |
+| Threshold reached | Fabric stops applying capacity overage to additional usage after the service evaluation interval, and normal capacity throttling resumes. Operations already in progress continue to completion. | Consumption from operations already in progress can result in charges above the threshold. |
 | Recovery | Older processed overage leaves the rolling window. | Overage headroom becomes available again. |
 
 ## Cost considerations for capacity overage
@@ -134,7 +140,7 @@ Consider the following points when you use capacity overage:
 
 - Capacity overage pays off your excess capacity debt for the current time window but doesn't clear your future debt. This behavior ensures capacity overage pays off the minimum viable amount of CU to keep your capacity running. It also means, if you have significant overloads, capacity overage can continue for long periods, eventually reaching your CU hours threshold. When capacity overage activates, review your capacity and take appropriate action.
 
-- Capacity overage prevents throttling and allows new jobs to run. This behavior prevents downstream impact on users but can also admit new large jobs. To prevent Fabric from accepting new background jobs during background rejection, set a capacity surge protection limit of 100%.
+- Capacity overage prevents throttling and allows new jobs to run. This behavior prevents downstream impact on users but can also admit new large jobs. To prevent Fabric from accepting new background jobs during background rejection, set the capacity surge protection rejection threshold to 100%.
 
 - Use caution when scaling down capacity with capacity overage enabled. Reducing capacity can result in significant overages that capacity overage automatically charges.
 
