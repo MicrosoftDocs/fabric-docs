@@ -48,7 +48,7 @@ Surge protection now includes workspace-level controls that provide more granula
 
 ### Key enhancements
 
-**Per-workspace CU % limits**: You can define a compute unit (CU) consumption threshold for individual workspaces, as a percentage of overall capacity utilization. These thresholds are set over a rolling 24-hour period.
+**Per-workspace CU consumption thresholds**: You can define a compute unit (CU) consumption threshold for individual workspaces, as a percentage of overall capacity utilization. These thresholds are set over a rolling 24-hour period.
 
 **Automatic blocking**: A workspace is placed in a blocked state automatically When the workspace exceeds its threshold. The workspace rejects new operations until its usage drops below the threshold or until you manually remove the block.
 

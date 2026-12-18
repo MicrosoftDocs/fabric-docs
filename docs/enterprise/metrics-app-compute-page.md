@@ -110,7 +110,7 @@ The throttling chart displays the following elements:
 * **Background rejection** - Background operations get rejected when *24 hours Background %* smoothing crosses the *Background rejection* threshold.
 
 > [!NOTE]
-> When capacity overage is enabled for the capacity, the capacity doesn't enter the throttling state until the capacity overage limit is exceeded. This state is represented as **No interactive delay (capacity overage billed)**, **No interactive rejection (capacity overage billed)** and **No background rejection (capacity overage billed)** in the throttling charts. For more information, see [Capacity overage overview](capacity-overage-overview.md).
+> When capacity overage is enabled, Fabric continues processing eligible overage until an evaluation shows that the configured rolling 24-hour overage threshold has been reached. Fabric then stops applying capacity overage to additional usage, and normal capacity throttling resumes. This state is represented as **No interactive delay (capacity overage billed)**, **No interactive rejection (capacity overage billed)** and **No background rejection (capacity overage billed)** in the throttling charts. For more information, see [Capacity overage overview](capacity-overage-overview.md).
 
 Filters applied to the page in the [Multimetric ribbon chart](#multimetric-ribbon-chart) affect this chart's display as follows:
 
@@ -141,7 +141,7 @@ This view displays the following visuals:
 
 - **Table** - shows details of billed overages for the capacity at a point in time.
   - **Rolling cumulative 24 hour billed overage CU (hr)** - Max of rolling cumulative 24 hours billed overage in capacity unit hours.
-  - **Overage billing limit CU (hr)** - Max of overage billing limit in capacity units hours.
+  - **Overage billing limit CU (hr)** - Max of the configured overage threshold in capacity unit hours. The visual uses the label **Overage billing limit CU (hr)**.
   - **Overage (Billed) CUs (s)** - Sum of billed overages in capacity units seconds.
 
 - **Timepoint visual** - shows billed overage capacity unit seconds over time.
@@ -149,7 +149,7 @@ This view displays the following visuals:
 
 - **Cumulative visual** - shows the cumulative overages billed over the past 24 hours for each window.
   - **Rolling cumulative 24 hour billed overage CU (hr)** - Amount of overage capacity unit hours billed for the past 24 hours from the current window.
-  - **Overage billing limit CU (hr)** - 24-hour limit for billed overage set at the capacity level in capacity unit hours.
+  - **Overage billing limit CU (hr)** - Configured rolling 24-hour threshold for billed overage, in capacity unit hours. The visual uses the label **Overage billing limit CU (hr)**.
   
 After you select a column in the chart, you can use the *Explore* buttons to drill through to the [timepoint summary](metrics-app-timepoint-summary-page.md) or [timepoint detail](metrics-app-timepoint-page.md) pages.
 

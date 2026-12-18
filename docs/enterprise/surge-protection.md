@@ -14,7 +14,7 @@ ms.date: 11/16/2026
 Surge protection helps capacity admins keep resources available for interactive workloads by proactively limiting the compute that background operations consume. You can apply surge protection at two levels:
 
 - **Capacity-level surge protection** rejects new background operations as a capacity approaches its configured usage threshold, before the capacity enters deep throttling.
-- **Workspace-level surge protection** caps how much compute a single workspace can consume, so no one workspace monopolizes the capacity. Admins can also manage workspace availability, automatically or manually block excessive consumers, and unblock and forgive workspaces to restore operations and reset recorded consumption.
+- **Workspace-level surge protection** uses a rolling usage threshold to determine when to block applicable new operations from a workspace, so no one workspace monopolizes the capacity. Admins can also manage workspace availability, automatically or manually block excessive consumers, and unblock and forgive workspaces to restore operations and reset recorded consumption.
 
 This article explains how to enable both levels, set thresholds, monitor surge events, and recover blocked workspaces.
 
@@ -36,6 +36,8 @@ Capacity-level surge protection lets admins trigger background rejection earlier
 - The **Background operations rejection threshold** determines when surge protection becomes active. Surge protection compares the threshold to the capacity's 24-hour background percentage, which represents the smoothed average committed utilization projected over the next 24 hours. When the 24-hour background percentage reaches or exceeds the threshold, surge protection becomes active and the capacity rejects new background operations. When you don't enable surge protection, the capacity allows the _24-hour background percentage_ to reach 100% before it rejects new background operations.
 - The **Background operations recovery threshold** determines when surge protection stops being active. Surge protection stops being active when the _24-hour background percentage_ drops below the _background recovery threshold_ you set. At this point, the capacity starts to accept new background operations.
 
+Fabric evaluates the 24-hour background percentage periodically. When an evaluation shows that the rejection threshold has been reached, Fabric rejects applicable new background operations. Operations already in progress continue to completion. Their additional usage can cause the reported 24-hour background percentage to rise above the rejection threshold. Fabric starts accepting applicable new background operations again after usage falls below the recovery threshold.
+
 > [!NOTE]
 > Capacity admins can see the 24-hour background percentage on the Microsoft Fabric Capacity Metrics app **Compute** page under _Throttling_ on the **Background rejection** chart. It's also available in [Real-Time hub capacity events](../real-time-hub/explore-fabric-capacity-overview-events.md).
 
@@ -47,7 +49,7 @@ Consider these example scenarios:
 
 - The **Background rejection** chart shows an average background percentage of 50%. The chart has several peaks at 60% and 75%. The lowest point on the chart is 40%. The **Interactive rejection** chart shows it exceeded 100% at the same time as the **Background rejection** chart peaked at 75%. To protect interactive users, set a rejection threshold above 60% and below 75% as a starting point. Set a recovery threshold above 40% and below 60% as a starting point.
 - The **Background rejection** chart shows an average background percentage of 35%, and it usually varies by no more than 5%. The **Interactive rejection** chart shows a peak value of 80%, which means that interactive rejections aren't occurring. Set a rejection threshold slightly above 40% and below 60% as a starting point. A lower value reduces the risk to interactive users from a surge in background operations. Setting the recovery threshold to 35% or even 40% is acceptable, because this value reflects the typical background usage, and the capacity operates well with this level of usage.
-- The **Utilization** chart shows 80% or 90% of usage is from background operations; enabling surge protection background operation limits might not be helpful.
+- The **Utilization** chart shows 80% or 90% of usage is from background operations; enabling surge protection background operation thresholds might not be helpful.
 
 To enable surge protection, follow these steps:
 
@@ -129,8 +131,6 @@ To configure capacity surge protection notifications, follow the steps for the t
 - When capacity-level surge protection is active, it rejects background jobs. This rejection means broad impact remains across your capacity even when surge protection is enabled. By using surge protection, you tune your capacity to stay within a specific range of usage. However, while surge protection is enabled, background operations might be rejected, which can impact performance. To fully protect critical solutions, isolate them in a designated capacity.
 - Capacity-level surge protection doesn't guarantee that interactive requests aren't delayed or rejected. As a capacity admin, you need to use the Microsoft Fabric Capacity Metrics app to review data in the throttling charts and then adjust the surge protection background rejection threshold as needed.
 - Some requests initiated from the Fabric UI are billed as background operations or depend on background operations to complete. Surge protection rejects these requests when it's active.
-- Capacity-level surge protection doesn't stop in-progress jobs.
-- _Background rejection threshold_ isn't an upper limit on _24-hour background percentage_, because in-progress jobs continue to run and report additional usage.
 - If you pause a capacity when it's overloaded, the **System events** table in the Microsoft Fabric Capacity Metrics app might show an **Active NotOverloaded** event after the **Suspended** event. The capacity is still paused. A timing issue during the pause action generates the NotOverloaded event.
 - Capacity-level surge protection doesn't block operations billed with autoscale.
 - Certain operations, including OneLake activities, remain unaffected by capacity-level surge protection.
@@ -139,17 +139,17 @@ To configure capacity surge protection notifications, follow the steps for the t
 
 ## Workspace-level surge protection
 
-At the workspace level, you cap the compute that individual workspaces consume so that no single workspace exhausts the capacity. The following sections explain how it works and how to enable it, manage workspaces, configure notifications, and recover blocked workspaces.
+At the workspace level, you set rolling usage thresholds that determine when Fabric blocks applicable new operations from individual workspaces so that no single workspace exhausts the capacity. The following sections explain how it works and how to enable it, manage workspaces, configure notifications, and recover blocked workspaces.
 
 ### How workspace-level surge protection works
 
-Workspace-level surge protection lets you set compute consumption limits for individual workspaces within your capacity. This protection ensures no single workspace monopolizes resources and leaves room for higher-priority workloads.
+Workspace-level surge protection lets you set rolling 24-hour compute consumption thresholds for individual workspaces within your capacity. This protection ensures no single workspace monopolizes resources and leaves room for higher-priority workloads.
 
 You can set automatic detection rules to limit capacity unit (CU) usage per workspace. You can also manually block problematic workspaces or exempt mission-critical workspaces from workspace-level surge protection.
 
 Here are the key capabilities of workspace-level surge protection:
 
-- **CU consumption limits per workspace:** Define maximum CU consumption limits per workspace within a capacity for a rolling 24-hour window. Set the workspace CU limit as a percentage threshold that applies to all workspaces in the capacity unless you mark a workspace as **Mission critical** or **Blocked**.
+- **CU consumption threshold per workspace:** Define the rolling 24-hour CU consumption threshold that applies to all workspaces in the capacity unless you mark a workspace as **Mission critical** or **Blocked**.
 - **Per workspace configuration:** Set each workspace to one of three states: **Available**, **Mission critical**, or **Blocked**.
 
 The following table summarizes each workspace state:
@@ -158,16 +158,16 @@ The following table summarizes each workspace state:
 |-----------------|-------------|---------------------------------------------|-----------------------|-------------------|
 | **Available** | Default state; workspace follows capacity-level surge protection rules. | Yes | Yes | Standard workspaces that follow normal load-management rules. |
 | **Mission critical** | High-priority workspace exempt from capacity-level surge protection rules. *Note: Overall capacity-level throttling still applies once the capacity reaches its CU limits.* | No | No | Important workloads that must continue running even during spikes. |
-| **Blocked** | An admin or detection rule blocks the workspace manually or automatically; the workspace rejects all interactive and background operations. | N/A | N/A | Workspaces that exceeded CU limits or that an admin manually paused. |
+| **Blocked** | An admin or detection rule blocks the workspace manually or automatically; the workspace rejects all interactive and background operations. | N/A | N/A | Workspaces that reached their CU consumption threshold or that an admin manually paused. |
 
 ### Enable workspace-level surge protection
 
 Use the following steps to enable workspace-level surge protection:
 
 1. Go to **OneLake catalog** > **Govern** > **Capacities**, and select the **Fabric Capacity**.
-1. Under **Surge protection**, set automatic detection to monitor all workspaces in a capacity and block those that exceed CU limits.
+1. Under **Surge protection**, set automatic detection to monitor all workspaces in a capacity and block those that reach the configured CU consumption threshold.
 1. **Workspace consumption:** Toggle it **On** or **Off**. When set to **On**, the following two properties appear:
-   - **Rejection Threshold**: CU limit that a single workspace can consume. It represents a percentage of the total CU available to the capacity. For example, an F2 SKU provides 2 CU seconds per second, meaning 48 CU hours per day. A 5% rejection limit equals 2.4 CU hours per day.
+   - **Rejection Threshold**: The percentage of the capacity's total CU consumption that a single workspace can use during the rolling 24-hour evaluation window before Fabric blocks applicable new operations for that workspace. For example, an F2 SKU provides 2 CU seconds per second, meaning 48 CU hours per day. A 5% rejection threshold represents 2.4 CU hours per day.
    - **Block**: When CU consumption by a single workspace reaches the rejection threshold, that workspace enters a **Blocked** state and rejects new operation requests. You can block the workspace indefinitely or for a specified period (in hours).
 
    :::image type="content" source="media/surge-protection/surge-protection-settings.png" alt-text="Screenshot of the Surge protection settings panel with the Workspace consumption toggle, Rejection threshold, and Block duration options." lightbox="media/surge-protection/surge-protection-settings.png":::
@@ -251,11 +251,11 @@ Unblocking lets supported new operations start. It doesn't cancel, restart, or c
   - Activator (you can't create new Activators, but existing ones might continue to work)
   - Dataflow Gen2 editing (refreshes are blocked)
 
-- Workspace limit calculations exclude autoscale compute.
+- Workspace threshold calculations exclude autoscale compute.
   
-- Fabric checks usage against the limit every five minutes, so treat workspace limits as soft limits.
+- Fabric evaluates workspace usage against the configured threshold every five minutes. Usage recorded between evaluations and usage from operations already in progress can cause the rolling total to rise above the threshold before the workspace is blocked.
 
-- If your workspace limit rules block a workspace, increasing the detection limits or deleting the rule doesn't unblock it. Change the limit first, and then unblock the workspace. For the available options, see [Recover or unblock a workspace](#recover-or-unblock-a-workspace).
+- If your workspace threshold rules block a workspace, increasing the detection thresholds or deleting the rule doesn't unblock it. Change the threshold first, and then unblock the workspace. For the available options, see [Recover or unblock a workspace](#recover-or-unblock-a-workspace).
 
 - Mission-critical status doesn't override capacity-level surge protection.
 

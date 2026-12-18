@@ -95,7 +95,7 @@ On a capacity's details page, select **Actions** to manage the capacity. The fol
 - **Resize** changes the capacity SKU. To resize a capacity, you need Azure subscription owner permissions.
 - **Reassign workspaces** moves workspaces to another capacity.
 - **Configure surge protection** sets the background rejection and recovery thresholds.
-- **Set capacity overage limit** limits how much overage the capacity can accrue.
+- **Set capacity overage limit** configures the rolling 24-hour overage threshold. The action is currently labeled **Set capacity overage limit** in the Monitor hub.
 - **Delete** deletes the capacity.
 
 :::image type="content" source="media/monitoring-hub-capacity/manage-capacities-capacity-details-action-menu.png" alt-text="Screenshot of the Actions menu on a capacity details page listing six capacity management actions, including Pause, Resize, and Delete." lightbox="media/monitoring-hub-capacity/manage-capacities-capacity-details-action-menu.png":::
