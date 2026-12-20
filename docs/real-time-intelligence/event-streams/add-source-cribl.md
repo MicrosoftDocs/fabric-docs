@@ -1,9 +1,11 @@
 ---
 title: Add Cribl source to an eventstream
 description: Learn how to add a Cribl source to an eventstream.
-ms.reviewer: xujiang1
+ms.reviewer: xujiang2
+author: xujxu
+ms.author: xujiang2
 ms.topic: how-to
-ms.date: 09/16/2026
+ms.date: 12/18/2026
 ms.search.form: Source and Destination
 ms.custom: reference_regions
 ---
