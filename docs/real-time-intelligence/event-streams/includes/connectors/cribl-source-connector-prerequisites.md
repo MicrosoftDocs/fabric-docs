@@ -1,11 +1,11 @@
 ---
 title: Cribl connector - prerequisites
 description: This file has the prerequisites for configuring a Cribl connector for Fabric event streams and Real-Time hub. 
-ms.reviewer: zhenxilin
+ms.reviewer: xujiang2
 ms.topic: include
-ms.date: 04/02/2026
-author: skommajo
-ms.author: skommajosula
+ms.date: 12/18/2026
+author: xujxu
+ms.author: xujiang2
 ms.service: fabric
 ms.subservice: rti-eventstream
 ---
