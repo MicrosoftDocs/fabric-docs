@@ -1,9 +1,11 @@
 ---
 title: Azure Blob Storage connector - prerequisites
 description: This file contains prerequisites for configuring Azure Blob Storage connector for Fabric event streams and Real-Time
-ms.reviewer: xujiang1
+ms.reviewer: xujiang2
 ms.topic: include
-ms.date: 03/31/2026
+ms.date: 12/20/2026
+author: xujxu
+ms.author: xujiang2
 ---
 
 [!INCLUDE [consume-fabric-events-regions](consume-fabric-events-regions.md)]
@@ -46,3 +48,4 @@ Azure Blob Storage events are discrete events with clear start and end points. F
 
 - Access to a workspace in the Fabric capacity license mode (or) the Trial license mode with Contributor or higher permissions. 
 - Access to an Azure Blob Storage **StorageV2 (general purpose v2)**, **BlockBlobStorage**, or **BlobStorage** account. The **Storage (general purpose v1)** storage type doesn't support integration with Fabric event streams.
+- The **EventGrid Contributor** role on the storage account's resource group or subscription. Fabric needs this role to create an Azure Event Grid system topic and event subscription for the storage account. For more information, see [Subscribe permissions for Azure and Fabric events](../../../../real-time-hub/fabric-events-subscribe-permission.md).

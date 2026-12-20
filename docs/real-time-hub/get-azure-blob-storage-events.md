@@ -1,9 +1,11 @@
 ---
 title: Get Azure Blob Storage events in Real-Time hub
 description: This article describes how to get Azure Blob Storage events as an eventstream in Fabric Real-Time hub.
-ms.reviewer: anboisve
+ms.reviewer: xujiang2
 ms.topic: how-to
-ms.date: 03/31/2026
+ms.date: 12/20/2026
+author: xujxu
+ms.author: xujiang2
 ---
 
 # Get Azure Blob Storage events into Real-Time hub
@@ -42,6 +44,7 @@ For more information about available event types, see [Azure Blob Storage as Eve
 
 - Access to a workspace in the Fabric capacity license mode (or) the Trial license mode with Contributor or higher permissions. 
 - An Azure Blob Storage account of kind **StorageV2** (general purpose v2), Block Blob Storage, or Blob Storage. General purpose v1 storage accounts aren't supported.
+- The **EventGrid Contributor** role on the storage account's resource group or subscription. Fabric needs this role to create an Azure Event Grid system topic and event subscription for the storage account. For more information, see [Subscribe permissions for Azure and Fabric events](fabric-events-subscribe-permission.md).
 
 ## Create streams for Azure Blob Storage events
 
