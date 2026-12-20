@@ -1,9 +1,11 @@
 ---
 title: Add an SAP Datasphere source to an eventstream
 description: Learn how to add the dedicated SAP Datasphere source to a Fabric eventstream and configure an SAP Replication Flow to send data.
-ms.reviewer: xujiang1
+ms.reviewer: xujiang2
+author: xujxu
+ms.author: xujiang2
 ms.topic: how-to
-ms.date: 09/18/2026
+ms.date: 12/20/2026
 ms.search.form: Source and Destination
 ai-usage: ai-assisted
 ---
@@ -32,7 +34,7 @@ Before you begin, make sure you have:
 
    :::image type="content" source="./media/add-source-sap-datasphere/select-sap-datasphere-source.png" alt-text="Screenshot of the Real-Time hub Add data page showing the Connect option for the SAP Datasphere source." lightbox="./media/add-source-sap-datasphere/select-sap-datasphere-source.png":::
 
-1. On the **Configure connection settings** page, enter a name for the source.
+1. On the **Configure connection settings** page, enter a **Source Name** for the SAP Datasphere source.
 1. Under **Stream details**, select the workspace and enter a name for the eventstream. Then select **Next**.
 
    :::image type="content" source="./media/add-source-sap-datasphere/configure-sap-datasphere-source.png" alt-text="Screenshot of the SAP Datasphere Configure connection settings page showing the source name, workspace, eventstream name, and stream name." lightbox="./media/add-source-sap-datasphere/configure-sap-datasphere-source.png":::
@@ -52,7 +54,7 @@ The SAP Datasphere source provides a Kafka endpoint for SAP Datasphere Replicati
    - **Topic name**
    - **Kafka SASL password-primary** or **Kafka SASL password-secondary**
 
-1. Note the displayed **Security protocol** and SASL mechanism. The connection uses `SASL_SSL` with the `PLAIN` mechanism.
+1. Note that **Security protocol** is `SASL_SSL`. The endpoint uses the `PLAIN` SASL mechanism, which corresponds to the **User Name And Password** authentication type in SAP Datasphere.
 
    :::image type="content" source="./media/add-source-sap-datasphere/kafka-connection-properties.png" alt-text="Screenshot of an SAP Datasphere source in an eventstream showing the Kafka broker, topic name, security protocol, and SASL password properties." lightbox="./media/add-source-sap-datasphere/kafka-connection-properties.png":::
 
@@ -72,8 +74,9 @@ Keep these values available when you create the Apache Kafka connection in SAP D
    | **Kafka Brokers** | Enter the **Kafka broker** value from the SAP Datasphere source in Eventstream. |
    | **Authentication Type** | Select **User Name And Password**. |
    | **Kafka SASL User Name** | Enter `$ConnectionString`. |
-   | **Kafka SASL Password** | Enter the primary or secondary Kafka SASL password from the SAP Datasphere source. |
-   | **Replication Flows** | Select **Enable**. |
+   | **Kafka SASL Password** | Enter the **Kafka SASL password-primary** or **Kafka SASL password-secondary** value from the SAP Datasphere source. |
+   | **Use TLS** | Keep `true`. The Eventstream endpoint requires TLS (`SASL_SSL`). |
+   | **Replication Flows** | Shows **Enabled**. No action is needed. |
 
 1. Select **Save**.
 
