@@ -8,7 +8,7 @@ author: xujxu
 ms.author: xujiang2
 ---
 
-1. On the **Connect** screen, first select  **Event type(s)** of interest that you want to capture in the eventstream. By default, all supported events are captured. To see the schema of each selected event type, select **View selected event type schemas**.
+1. On the **Connect** screen, select the **Event type(s)** that you want to capture in the eventstream. By default, the connector captures all supported events. To see the schema of each selected event type, select **View selected event type schemas**.
 
     :::image type="content" source="./media/fabric-workspace-source-connector/select-event-types.png" alt-text="Screenshot that shows the Connect page for Fabric Workspace item events.":::
 1. For **Event scope**, select one of these options:

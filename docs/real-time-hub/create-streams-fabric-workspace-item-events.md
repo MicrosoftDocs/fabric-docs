@@ -56,7 +56,7 @@ You can create streams for Fabric workspace item events in Real-Time hub using o
 
 [!INCLUDE [launch-get-events-experience](./includes/launch-get-events-experience.md)]
 
-4. On the **Data sources** page, select **Fabric events** category at the top, and then select **Connect** on the **Fabric workspace item events** tile. 
+4. On the **Data sources** page, select the **Fabric events** category at the top, and then select **Connect** on the **Fabric workspace item events** tile. 
 
     :::image type="content" source="./media/create-streams-fabric-workspace-item-events/select-fabric-workspace-item-events.png" alt-text="Screenshot that shows the selection of Fabric workspace item events as the source type in the Data sources page." lightbox="./media/create-streams-fabric-workspace-item-events/select-fabric-workspace-item-events.png":::
 

@@ -17,7 +17,7 @@ This article shows you how to add Fabric workspace item event source to an event
 [!INCLUDE [fabric-workspace-source-connector-prerequisites](./includes/connectors/fabric-workspace-source-connector-prerequisites.md)]
 - If you don't have an eventstream, [create an eventstream](create-manage-an-eventstream.md). 
 
-## Add Fabric workspace item events as source
+## Add Fabric workspace item events as a source
 
 [!INCLUDE [launch-connect-external-source](./includes/launch-connect-external-source.md)]
 
