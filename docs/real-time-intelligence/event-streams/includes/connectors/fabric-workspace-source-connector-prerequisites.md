@@ -1,9 +1,11 @@
 ---
 title: Fabric Workspace Item events - prerequisites
 description: The include file has the prerequisites for using Fabric Workspace Item events connector for Fabric event streams
-ms.reviewer: xujiang1
+ms.reviewer: xujiang2
 ms.topic: include
-ms.date: 09/01/2026
+ms.date: 12/20/2026
+author: xujxu
+ms.author: xujiang2
 ai-usage: ai-assisted
 ---
 
