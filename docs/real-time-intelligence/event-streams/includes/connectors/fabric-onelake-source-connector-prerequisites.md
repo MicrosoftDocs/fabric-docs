@@ -1,10 +1,12 @@
 ---
 title: Fabric OneLake events connector - prerequisites
 description: The include file has the prerequisites for using Fabric OneLake events connector for Fabric event streams
-ms.reviewer: robece
+ms.reviewer: xujiang2
 ms.topic: include
 ai-usage: ai-assisted
-ms.date: 04/02/2026
+ms.date: 12/20/2026
+author: xujxu
+ms.author: xujiang2
 ---
 
 [!INCLUDE [consume-fabric-events-regions](consume-fabric-events-regions.md)]
@@ -17,15 +19,15 @@ Here are the supported OneLake events:
 | Event type name | Description |
 | --------------- | ----------- |
 | Microsoft.Fabric.OneLake.FileCreated | Raised when a file is created or replaced in OneLake. |
-| Microsoft. Fabric.OneLake.FileDeleted | Raised when a file is deleted in OneLake. |
-| Microsoft. Fabric.OneLake.FileRenamed | Raised when a file is renamed in OneLake. | 
-| Microsoft.Fabric.OneLake.FolderCreated | Raised created when a folder is created in OneLake. | 
-| Microsoft. Fabric.OneLake.FolderDeleted | Raised when a folder is deleted in OneLake. | 
-| Microsoft. Fabric.OneLake.FolderRenamed | Raised when a folder is renamed in OneLake. | 
+| Microsoft.Fabric.OneLake.FileDeleted | Raised when a file is deleted in OneLake. |
+| Microsoft.Fabric.OneLake.FileRenamed | Raised when a file is renamed in OneLake. | 
+| Microsoft.Fabric.OneLake.FolderCreated | Raised when a folder is created in OneLake. | 
+| Microsoft.Fabric.OneLake.FolderDeleted | Raised when a folder is deleted in OneLake. | 
+| Microsoft.Fabric.OneLake.FolderRenamed | Raised when a folder is renamed in OneLake. | 
 
 ## Prerequisites
 
 [!INCLUDE [event-consumer-region-note](../../../../real-time-hub/includes/event-consumer-region-note.md)]
 
 - Get access to a workspace in the Fabric capacity license mode (or) the Trial license mode with Contributor or higher permissions.
-- SusbcribeOneLakeEvent permission on the data sources.
+- **SubscribeOneLakeEvents** permission on the source item. The Admin, Member, and Contributor workspace roles have this permission by default. You can grant it to a user with the Viewer role.
