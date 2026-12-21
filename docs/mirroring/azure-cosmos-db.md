@@ -69,7 +69,7 @@ You can create a Power BI Semantic Model on the database to allow business metri
 
 When you enable mirroring on your Azure Cosmos DB database, inserts, update, and delete operations on your online transaction processing (OLTP) data continuously replicates into Fabric OneLake for analytics consumption.
 
-The [continuous backup](/azure/cosmos-db/continuous-backup-restore-introduction) feature is a prerequisite for mirroring. You can enable either 7-day or 30-day continuous backup on your Azure Cosmos DB account. If you are enabling continuous backup specifically for mirroring, 7-day continuous backup is recommended, as it is free of cost.
+The [continuous backup](/azure/cosmos-db/continuous-backup-restore-introduction) feature is a prerequisite for mirroring. You can enable either 7-day or 30-day continuous backup on your Azure Cosmos DB account. If you're enabling continuous backup specifically for mirroring, 7-day continuous backup is recommended, as it's free of cost.
 
 > [!NOTE]
 > Mirroring does not use Azure Cosmos DB's change feed as a change data capture source. You can continue to use this capability independently, along with mirroring.
