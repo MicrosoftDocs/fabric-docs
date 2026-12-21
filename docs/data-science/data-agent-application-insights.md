@@ -144,11 +144,11 @@ To see your data agent's telemetry in Foundry, register the data agent in your F
 1. In the [Foundry portal](https://ai.azure.com), open your project, and then select **Build** > **Agents** > **New agent**.
 1. Select **Link external agent**.
 
-    :::image type="content" source="media/data-agent-application-insights/foundry-link-external-agent.png" alt-text="Screenshot of the New agent menu in Microsoft Foundry showing the Link external agent option." lightbox="media/data-agent-application-insights/foundry-link-external-agent.png":::
+    :::image type="content" source="media/data-agent-application-insights/foundry-link-external-agent-menu.png" alt-text="Screenshot of the New agent menu in Microsoft Foundry showing the Link external agent option." lightbox="media/data-agent-application-insights/foundry-link-external-agent-menu.png":::
 
 1. Enter a name and a description for the registration. For the OpenTelemetry ID, paste your data agent ID, and then select **Register**.
 
-    :::image type="content" source="media/data-agent-application-insights/foundry-register-external-agent.png" alt-text="Screenshot of the Register external agent dialog in Microsoft Foundry showing the OTel agent ID field and Register button." lightbox="media/data-agent-application-insights/foundry-register-external-agent.png":::
+    :::image type="content" source="media/data-agent-application-insights/foundry-register-external-agent-dialog.png" alt-text="Screenshot of the Register external agent dialog in Microsoft Foundry showing the OTel agent ID field and Register button." lightbox="media/data-agent-application-insights/foundry-register-external-agent-dialog.png":::
 
 To see the telemetry, go to **Build** > **Agents**, select your registered data agent, and then select the **Traces** tab.
 
