@@ -76,7 +76,7 @@ This article details the current limitations for Azure Cosmos DB accounts mirror
 
 ## Replication limitations
 
-- Fabric OneLake mirrors from the Azure write region (hub). If you fail over the account to a recovery region, mirroring continues to use the current write region. If that region is not available, replication will not occur until the region has recovered and failed over as primary write region again.
+- Fabric OneLake mirrors from the Azure write region (hub). If you fail over the account to a recovery region, mirroring continues to use the current write region. If that region isn't available, replication stops until the region recovers and fails over as primary write region again.
 
 - Delete operations in the source container are immediately reflected in Fabric OneLake using mirroring. Soft-delete operations using time-to-live (TTL) values isn't supported.
 
