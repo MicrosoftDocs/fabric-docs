@@ -3,7 +3,7 @@ title: Real-time Weather Source in Fabric Eventstream
 description: Real-time weather data streaming made easy. Learn how to add a real-time weather source to an eventstream, configure it, and publish live weather data. Get started now.
 ms.reviewer: xujiang2
 ms.topic: how-to
-ms.date: 12/07/2026
+ms.date: 12/21/2026
 author: xujxu
 ms.author: xujiang2
 ms.search.form: Source and Destination
@@ -13,11 +13,11 @@ ms.search.form: Source and Destination
 
 [!INCLUDE [real-time-weather-connector-prerequisites](./includes/connectors/real-time-weather-connector-prerequisites.md)] 
 
-## Add a real-time weather as a source
+## Add real-time weather as a source
 
 [!INCLUDE [launch-connect-external-source](./includes/launch-connect-external-source.md)]
 
-On the **Select a data source** page, search for and select **Connect** on the **real-time weather** tile.
+On the **Select a data source** page, search for and select **Connect** on the **Real-time weather** tile.
 
 :::image type="content" source="./media/add-source-real-time-weather/select-real-time-weather.png" alt-text="Screenshot that shows the selection of real-time weather as the source type in the Select a data source wizard." lightbox="./media/add-source-real-time-weather/select-real-time-weather.png":::
 
@@ -33,6 +33,6 @@ On the **Select a data source** page, search for and select **Connect** on the *
 
 1. After you complete these steps, the source is available for visualization in the **Live view**. Select the **real-time weather** tile in the diagram to see the page similar to the following one.
 
-    :::image type="content" source="media/add-source-real-time-weather/live-view.png" alt-text="A screenshot of the published eventstream with real-time weather source in Live View." lightbox="./media/add-source-real-time-weather/live-view.png":::
+    :::image type="content" source="media/add-source-real-time-weather/live-view.png" alt-text="A screenshot of the published eventstream with real-time weather source in Live view." lightbox="./media/add-source-real-time-weather/live-view.png":::
 
 [!INCLUDE [real-time-weather-connector-fields](./includes/connectors/real-time-weather-connector-fields.md)] 
