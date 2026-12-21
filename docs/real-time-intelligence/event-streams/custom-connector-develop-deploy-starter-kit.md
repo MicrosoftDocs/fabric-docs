@@ -2,7 +2,7 @@
 title: Develop and deploy a custom stream connector with the starter kit
 description: Learn how to use the custom stream connector starter kit and an AI coding agent to develop, test, package, upload, and run a Kafka Connect source connector in Fabric Eventstream.
 ms.topic: how-to
-ms.date: 12/14/2026
+ms.date: 12/21/2026
 author: xujxu
 ms.author: xujiang2
 ms.reviewer: xujiang2
@@ -39,6 +39,8 @@ pwsh scripts/local-e2e.ps1    # Windows PowerShell
 ```
 
 The end-to-end script builds the package, starts Kafka and Kafka Connect in Docker, creates the connector, reads records from the eventstream topic, and restarts the connector. It ends with `PASSED`.
+
+For a complete connector built from the starter kit, see the [USGS earthquake example](https://github.com/microsoft/fabric-event-streams/tree/main/Custom%20Stream%20Connector/examples/usgs-earthquakes) in the same repository.
 
 The following table lists the parts of the kit you work with most.
 

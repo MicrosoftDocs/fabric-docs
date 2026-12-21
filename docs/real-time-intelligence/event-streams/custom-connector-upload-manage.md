@@ -2,7 +2,7 @@
 title: Upload and manage a custom stream connector
 description: Learn how to upload a Kafka Connect source connector package as a custom stream connector item in Fabric, design its connector settings, and manage package versions.
 ms.topic: how-to
-ms.date: 12/10/2026
+ms.date: 12/21/2026
 author: xujxu
 ms.author: xujiang2
 ms.reviewer: xujiang2
@@ -18,7 +18,7 @@ A custom stream connector item stores your Kafka Connect source connector packag
 
 - Access to a workspace assigned to a Fabric capacity or a trial capacity. Power BI Premium Per User (PPU) workspaces aren't supported.
 - Contributor or higher permissions in the workspace.
-- A connector package ZIP file that meets the [connector package requirements](custom-connector-develop-deploy-starter-kit.md#connector-package-requirements). Test the connector locally before you upload it.
+- A connector package ZIP file that meets the [connector package requirements](custom-connector-develop-deploy-starter-kit.md#connector-package-requirements). Test the connector locally before you upload it. To try the steps without your own connector, download `usgs-earthquake-source-connector-<version>.zip` from the [USGS earthquake example releases](https://github.com/microsoft/fabric-event-streams/releases?q=usgs-earthquakes&expanded=true). When you design the settings for this package, set **Data converter component** to **JSON** and apply the other values in the example's [Fabric settings](https://github.com/microsoft/fabric-event-streams/tree/main/Custom%20Stream%20Connector/examples/usgs-earthquakes#fabric-settings).
 
 ## Upload the connector package
 
@@ -27,14 +27,15 @@ Upload the package from Real-Time hub, or create a custom stream connector item 
 ### Upload from Real-Time hub
 
 1. In Fabric, open **Real-Time hub**.
-1. Select **Upload custom connector**. Find this option in the upper-right corner or on an empty search results page.
+1. Select **Add data**.
+1. Under **All data sources**, select the **Upload custom connector** tile.
 
-   :::image type="content" source="./media/custom-connector-upload-manage/upload-custom-connector.png" alt-text="Screenshot of the Real-Time hub Add data page with the Upload custom connector button highlighted." lightbox="./media/custom-connector-upload-manage/upload-custom-connector.png":::
+   :::image type="content" source="./media/custom-connector-upload-manage/upload-custom-connector.png" alt-text="Screenshot of the Real-Time hub Add data page with the Upload custom connector tile highlighted under All data sources." lightbox="./media/custom-connector-upload-manage/upload-custom-connector.png":::
 
 1. In the upload dialog, select the connector package and icon.
 1. Enter the connector name and description.
 1. Select the workspace where you want to create the custom stream connector item.
-1. Select **Finish + upload**.
+1. Select **Finish upload**.
 
    :::image type="content" source="./media/custom-connector-upload-manage/configure-custom-connector-upload.png" alt-text="Screenshot of the Upload custom connector dialog showing the package, workspace, item name, icon, and description fields." lightbox="./media/custom-connector-upload-manage/configure-custom-connector-upload.png":::
 
@@ -88,13 +89,13 @@ After you upload the connector package, the connector settings designer opens. I
   To edit the settings definition as JSON instead, switch to the code view.
 - **Preview**: Shows how the settings appear to users when they add the connector to an eventstream.
 
-:::image type="content" source="./media/custom-connector-upload-manage/connector-settings-designer.png" alt-text="Screenshot that shows the connector settings designer with system settings, a user-facing Auth Type setting configured as a required single select, and the preview pane." lightbox="./media/custom-connector-upload-manage/connector-settings-designer.png":::
+:::image type="content" source="./media/custom-connector-upload-manage/connector-settings-designer.png" alt-text="Screenshot that shows the connector settings designer with system settings, a required user-facing Eventstream topic setting whose default value is the es_topic system variable, and the preview pane." lightbox="./media/custom-connector-upload-manage/connector-settings-designer.png":::
 
 Select **Save** to save the settings for the package version. For guidance on designing a good configuration experience, see [Custom stream connector design guidance and limitations](custom-connector-design-guide-limitations.md#configuration-and-ui).
 
 After you save the settings, return to Real-Time hub and search for the connector name to find its source tile. On the tile, select **More options** (**...**) to perform one of these actions:
 
-- **Connect**: Open the **Get events** wizard and add the source to an eventstream. For more information, see [Add a custom stream connector to an eventstream](add-custom-stream-connector.md).
+- **Connect**: Open the **Add data** wizard and add the source to an eventstream. For more information, see [Add a custom stream connector to an eventstream](add-custom-stream-connector.md).
 - **Manage connector**: Open the custom stream connector item to manage its details and package versions.
 
 ## Manage the custom stream connector

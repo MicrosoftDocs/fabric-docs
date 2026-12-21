@@ -2,7 +2,7 @@
 title: Custom stream connector overview
 description: Learn what the Fabric Eventstream custom stream connector is, when to use it, and how you build, upload, and use your own Kafka Connect source connector plugins in Fabric.
 ms.topic: overview
-ms.date: 12/14/2026
+ms.date: 12/21/2026
 author: xujxu
 ms.author: xujiang2
 ms.reviewer: xujiang2
@@ -34,6 +34,8 @@ Before you build or upload a connector, check whether Eventstream already has a 
 ## How it works
 
 A connector author gets a Kafka Connect source connector by building one or reusing an open-source one. The author packages and tests the connector, uploads it to a custom stream connector item, and designs the settings that users see. Eventstream users then add the connector as a source in an eventstream, like a built-in connector, and Eventstream runs it on a managed Kafka Connect cluster.
+
+:::image type="content" source="./media/custom-connector-overview/custom-stream-connector-flow.png" alt-text="Diagram that shows three stages: a connector author uploads a connector package to a custom stream connector item, the connector appears as a data source in Real-Time hub next to the built-in connector sources, and Eventstream runs a separate connector instance for each eventstream that uses it." lightbox="./media/custom-connector-overview/custom-stream-connector-flow.png":::
 
 For the step-by-step flow, see [Custom stream connector end-to-end workflow](custom-connector-end-to-end-workflow.md).
 
@@ -79,6 +81,8 @@ To share a connector with colleagues in your organization, give them a role in t
 For the full list, see [Custom stream connector design guidance and limitations](custom-connector-design-guide-limitations.md).
 
 ## Get started
+
+To try a custom stream connector without building one, use the USGS earthquake example. It streams live earthquake data from a public feed that doesn't need credentials. Its [releases](https://github.com/microsoft/fabric-event-streams/releases?q=usgs-earthquakes&expanded=true) include a connector package that you can upload in Fabric, and a deploy bundle that creates the item, connection, and eventstream with one PowerShell command. For details, see the [example's README](https://github.com/microsoft/fabric-event-streams/blob/main/Custom%20Stream%20Connector/examples/usgs-earthquakes/README.md).
 
 Use these articles to build and use a custom stream connector:
 

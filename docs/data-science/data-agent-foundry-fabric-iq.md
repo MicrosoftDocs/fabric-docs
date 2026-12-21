@@ -22,13 +22,11 @@ This article shows you how to add a Fabric data agent to a Foundry agent by usin
 
 [Fabric IQ](/fabric/iq/overview) is the part of Microsoft Fabric that makes your data available to agents and applications. A published Fabric data agent is one of the items that Fabric IQ exposes, and you add it to a Foundry agent through the OneLake Catalog.
 
-This method differs from the earlier one in three ways:
+With the Fabric IQ (OneLake Catalog) tool:
 
-- **You pick data agents from a list.** In the Foundry portal, the OneLake Catalog shows the published data agents that you have access to, by name. You don't need to look up a workspace ID or an artifact ID first.
-- **You can add more than one data agent.** A single Foundry agent can call several data agents, so it can draw on more than one area of your business data. The earlier method allowed only one.
+- **You pick data agents from a list.** In the Foundry portal, the OneLake Catalog shows the published data agents that you have access to, by name.
+- **You can add more than one data agent.** A single Foundry agent can call several data agents, so it can draw on more than one area of your business data.
 - **Each data agent is exposed as a Model Context Protocol endpoint.** Model Context Protocol is an open standard for how an agent calls a tool. Your Fabric data agents appear to the Foundry agent as tools it can call, in the same way it calls any other tool.
-
-For the earlier method, which connects a single data agent by workspace ID and artifact ID, see [Consume a data agent in Microsoft Foundry](./data-agent-foundry.md).
 
 ## Prerequisites
 
@@ -202,6 +200,5 @@ For code samples in each language, see [Connect agents to Microsoft Fabric with 
 - [What is a Fabric data agent?](./concept-data-agent.md)
 - [Create a Fabric data agent](./how-to-create-data-agent.md)
 - [Share a Fabric data agent](./data-agent-sharing.md)
-- [Consume a data agent in Microsoft Foundry](./data-agent-foundry.md)
 - [Observability for Fabric data agents in Microsoft Foundry](./fabric-data-agent-foundry-observability.md)
 - [Connect agents to Microsoft Fabric with Fabric IQ](/azure/foundry/agents/how-to/tools/fabric-iq)
