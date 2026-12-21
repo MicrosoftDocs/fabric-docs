@@ -12,7 +12,7 @@ ai-usage: ai-assisted
 
 # Mirroring Azure Cosmos DB
 
-[Mirroring in Microsoft Fabric](../mirroring/overview.md) continuously replicates data from a supported Azure Cosmos DB database into OneLake. You can analyze the mirrored data alongside other data in Fabric using SQL, Spark, or Power BI, without building a separate ingestion pipeline. This provides a seamless no-ETL experience for true Hybrid Transactional/Analytical Processing (HTAP) and complete workload isolation between transactional and analytical systems and without consuming Request Units (RUs).
+[Mirroring in Microsoft Fabric](../mirroring/overview.md) continuously replicates data from a supported Azure Cosmos DB database into OneLake. You can analyze the mirrored data alongside other data in Fabric by using SQL, Spark, or Power BI, without building a separate ingestion pipeline. This approach provides a seamless no-ETL experience for true Hybrid Transactional/Analytical Processing (HTAP) and complete workload isolation between transactional and analytical systems, without consuming Request Units (RUs).
 
 Data in OneLake is stored in the open-source delta format and automatically made available to all analytical engines on Fabric. 
 
