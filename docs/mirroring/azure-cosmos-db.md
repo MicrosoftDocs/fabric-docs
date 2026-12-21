@@ -72,7 +72,7 @@ When you enable mirroring on your Azure Cosmos DB database, inserts, update, and
 The [continuous backup](/azure/cosmos-db/continuous-backup-restore-introduction) feature is a prerequisite for mirroring. You can enable either 7-day or 30-day continuous backup on your Azure Cosmos DB account. If you're enabling continuous backup specifically for mirroring, 7-day continuous backup is recommended, as it's free of cost.
 
 > [!NOTE]
-> Mirroring does not use Azure Cosmos DB's change feed as a change data capture source. You can continue to use this capability independently, along with mirroring.
+> Mirroring doesn't use Azure Cosmos DB's change feed as a change data capture source. You can continue to use this capability independently, along with mirroring.
 
 It could take a few minutes to replicate your Azure Cosmos DB Data into Fabric OneLake. Depending on your data's initial snapshot or the frequency of updates/deletes, replication could also take longer in some cases. Replication doesn't affect the request units (RUs) you allocated for your transactional workloads.
 
