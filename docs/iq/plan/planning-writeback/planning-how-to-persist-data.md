@@ -121,7 +121,6 @@ Initiate a writeback to save your planning data including budgets, forecasts, an
 
 When you write back to OneLake, you can analyze your table in a lakehouse by [creating a OneLake shortcut](../../../onelake/shortcuts/create-onelake-shortcut.md#create-a-shortcut) directly to the destination table. In the **Select a data source type** window, choose the plan item that contains the planning sheet with your writeback destination, and select **Next** to browse its tables.
 
-
 :::image type="content" source="../media/planning-writeback/planning-how-to-persist-data/select-plan-onelake-catalog.png" alt-text="Screenshot of selecting the plan with the writeback destination as the data source for a OneLake shortcut." lightbox="../media/planning-writeback/planning-how-to-persist-data/select-plan-onelake-catalog.png":::
 
 Select the table to analyze and select **Next**. Verify the details and select **Create**.
@@ -131,6 +130,10 @@ Select the table to analyze and select **Next**. Verify the details and select *
 Review the data written back to OneLake.
 
 :::image type="content" source="../media/planning-writeback/planning-how-to-persist-data/view-writeback-data-destination-table.png" alt-text="Screenshot of the writeback data in the WB_FORECAST destination table in OneLake." lightbox="../media/planning-writeback/planning-how-to-persist-data/view-writeback-data-destination-table.png":::
+
+Writeback captures changes to data input fields and stores the user and timestamp for the most recent update. By using the **Long** writeback type, you can also write back associated comments and notes alongside the planning data.
+
+:::image type="content" source="../media/planning-writeback/planning-how-to-persist-data/last-updated-by-comments-notes-fields.png" alt-text="Screenshot of the last updated, comments and notes fields in the writeback table." lightbox="../media/planning-writeback/planning-how-to-persist-data/last-updated-by-comments-notes-fields.png":::
 
 ## View writeback logs
 

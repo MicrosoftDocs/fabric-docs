@@ -61,9 +61,9 @@ First, grant users access to the plan artifact that contains the PowerTable shee
 1. Enter the names or the email addresses of the persons to share the plan with.
 1. Select **Send**.
 
-    :::image type="content" source="media/powertable-how-to-share-with-users-outside-workspace/create-send-link.png" alt-text="Screenshot of the Create and send link dialog for Plan_108 with Specific people can Read selected, Lisa Taylor added, and the Send button highlighted." lightbox="media/powertable-how-to-share-with-users-outside-workspace/create-send-link.png":::
+    You shared the plan item with the selected users and granted them **Read** permission.
 
-You shared the plan item with the selected users and granted them **Read** permission.
+    :::image type="content" source="media/powertable-how-to-share-with-users-outside-workspace/create-send-link.png" alt-text="Screenshot of the Create and send link dialog for Plan_108 with Specific people can Read selected, Lisa Taylor added, and the Send button highlighted." lightbox="media/powertable-how-to-share-with-users-outside-workspace/create-send-link.png":::
 
 ### Step 2: Share the Fabric SQL database
 
@@ -75,15 +75,13 @@ Next, grant users access to the Fabric SQL database that hosts PowerTable data.
     :::image type="content" source="media/powertable-how-to-share-with-users-outside-workspace/share-database.png" alt-text="Screenshot of the Planning-Test Fabric workspace with the Share icon highlighted next to the sql_db_powertable SQL database." lightbox="media/powertable-how-to-share-with-users-outside-workspace/share-database.png":::
 
 1. In the **Grant people access** dialog, enter the user's name or email address.
-1. Under **Additional permissions**, enable the following options:
-    * **Read all data using SQL database**.
-    * **Read all data using SQL analytics endpoint**.
+1. Under **Additional permissions**, enable the option: **Read all data using SQL database**.
 1. Optionally, add a message and enable email notification options.
 1. Select **Grant**.
 
-    :::image type="content" source="media/powertable-how-to-share-with-users-outside-workspace/grant-people-access.png" alt-text="Screenshot of the Grant people access dialog for sql_db_powertable with Lisa Taylor added, SQL database and SQL analytics endpoint read options selected, and Grant highlighted." lightbox="media/powertable-how-to-share-with-users-outside-workspace/grant-people-access.png":::
+    :::image type="content" source="media/powertable-how-to-share-with-users-outside-workspace/grant-people-access.png" alt-text="Screenshot of the Grant people access dialog for sql_db_powertable with Lisa Taylor added, Read all data using SQL database option selected, and Grant highlighted." lightbox="media/powertable-how-to-share-with-users-outside-workspace/grant-people-access.png":::
 
-These permissions provide data access through the SQL database. Next, grant the SQL-level permissions required to view or modify PowerTable database records.
+These permissions provide data access through the SQL database to all tables. Next, configure the granular SQL-level permissions required to view or modify PowerTable database records.
 
 ### Step 3: Grant SQL-level permissions
 

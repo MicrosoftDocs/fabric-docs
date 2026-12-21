@@ -8,13 +8,11 @@ ms.date: 08/23/2026
 ai-usage: ai-assisted
 ---
 
-# Time series analysis in Real-Time Dashboard (preview)
+# Time series analysis in Real-Time Dashboard
 
 Time series analysis helps you understand how data behaves over time. Whether you're tracking sensor readings, monitoring system performance, or analyzing business trends, visualizing and exploring time-based data leads to better decisions. Real-Time Dashboards in Microsoft Fabric provide tools for both visual exploration and code-based analysis of time series data.
 
 This article introduces the Time Series visualization for Real-Time Dashboards and provides an overview of Kusto Query Language (KQL) capabilities for advanced time series analysis.
-
-[!INCLUDE [feature-preview-note](../includes/feature-preview-note.md)]
 
 ## When to use time series analysis
 
