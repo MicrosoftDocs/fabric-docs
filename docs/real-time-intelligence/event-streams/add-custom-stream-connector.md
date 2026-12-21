@@ -2,7 +2,7 @@
 title: Add a custom stream connector to an eventstream
 description: Learn how to add a custom stream connector as a source to an eventstream, configure its connection and settings, and verify that it works.
 ms.topic: how-to
-ms.date: 12/11/2026
+ms.date: 12/21/2026
 author: xujxu
 ms.author: xujiang2
 ms.reviewer: xujiang2
@@ -30,16 +30,16 @@ Before you begin, ensure you have:
 
 After you upload the custom stream connector and design its settings, use it as an eventstream source to ingest data into Fabric. Follow these steps to create a new eventstream from Real-Time hub.
 
-1. In Real-Time hub, find the custom stream connector source tile. In the tile's upper-right corner, select **More options** (**...**), and then select **Connect**.
+1. In Real-Time hub, select **Add data**. Under **All data sources**, select **Custom**, and then select your custom stream connector's tile.
 
-   :::image type="content" source="./media/add-custom-stream-connector/select-custom-connector-connect.png" alt-text="Screenshot of Real-Time hub showing a custom stream connector source tile with the Connect menu option highlighted." lightbox="./media/add-custom-stream-connector/select-custom-connector-connect.png":::
+   :::image type="content" source="./media/add-custom-stream-connector/select-custom-connector-connect.png" alt-text="Screenshot of the Add data page in Real-Time hub with the Custom filter selected and the USGS Earthquakes custom stream connector tile highlighted." lightbox="./media/add-custom-stream-connector/select-custom-connector-connect.png":::
 
-1. In the **Get events** wizard, create or select a connection to the source. The custom stream connector supports username and password authentication or API key authentication. Connections don't have an anonymous option. If the source doesn't need authentication, use username and password authentication with placeholder values, and don't map `${username}` or `${password}` to connector settings. If the source is in a virtual network or an on-premises network, select a streaming virtual network data gateway for the connection. For more information, see [Create and manage streaming virtual network data gateway](create-manage-streaming-virtual-network-data-gateways.md).
+1. On the **Source configuration** step of the **Add data** wizard, create or select a connection to the source. The custom stream connector supports username and password authentication or API key authentication. Connections don't have an anonymous option. If the source doesn't need authentication, use username and password authentication with placeholder values, and don't map `${username}` or `${password}` to connector settings. If the source is in a virtual network or an on-premises network, select a streaming virtual network data gateway for the connection. For more information, see [Create and manage streaming virtual network data gateway](create-manage-streaming-virtual-network-data-gateways.md).
 1. If you have Contributor or higher permissions for the connector's workspace, select the package version under **Connect to version**. This setting isn't available with Viewer permissions.
 1. Under **ClassName**, check the fully qualified Kafka connector class name, for example `com.example.plugin.connector.MySourceConnector`. Eventstream fills it in automatically from the package.
-1. Under **Configurations**, enter values for the connector properties and then complete the wizard. The fields follow the user-facing settings that the connector author designed in the connector settings designer. For more information, see [Design the connector settings](custom-connector-upload-manage.md#design-the-connector-settings).
+1. Enter values for the connector settings, select **Connect**, and then complete the wizard. The fields follow the user-facing settings that the connector author designed in the connector settings designer. For more information, see [Design the connector settings](custom-connector-upload-manage.md#design-the-connector-settings).
 
-:::image type="content" source="./media/add-custom-stream-connector/configure-connection-settings.png" alt-text="Screenshot of the Configure connection settings page showing the connection, system variables, package version, class name, and optional configurations." lightbox="./media/add-custom-stream-connector/configure-connection-settings.png":::
+:::image type="content" source="./media/add-custom-stream-connector/configure-connection-settings.png" alt-text="Screenshot of the Source configuration step of the Add data wizard showing the connection, system variables, package version, class name, USGS Earthquakes connector settings, and optional configurations." lightbox="./media/add-custom-stream-connector/configure-connection-settings.png":::
 
 You can use these system variables as connector property values:
 
@@ -62,7 +62,7 @@ Eventstream resolves the system variables with these rules:
 
 ### Optional service settings
 
-Add these settings in **Configurations** to override the Eventstream defaults:
+Add these settings in **Optional configurations** to override the Eventstream defaults:
 
 | Key | Default | Description |
 | --- | --- | --- |
@@ -74,9 +74,9 @@ Don't add `transforms` keys or set `value.converter` to a custom converter class
 
 ### Start from the custom stream connector item or an eventstream
 
-You can also start this setup from the custom stream connector item. Select **Connect** on the ribbon or on a package version's menu, and then complete the **Get events** wizard.
+You can also start this setup from the custom stream connector item. Select **Connect** on the ribbon or on a package version's menu, and then complete the **Add data** wizard.
 
-:::image type="content" source="./media/add-custom-stream-connector/connect-custom-connector.png" alt-text="Screenshot of the connector configuration page showing the Connect button." lightbox="./media/add-custom-stream-connector/connect-custom-connector.png":::
+:::image type="content" source="./media/add-custom-stream-connector/connect-custom-connector.png" alt-text="Screenshot of the USGS Earthquakes custom stream connector item with Connect highlighted on the ribbon." lightbox="./media/add-custom-stream-connector/connect-custom-connector.png":::
 
 To add a custom stream connector to an existing eventstream, start from the eventstream editor:
 
@@ -84,11 +84,11 @@ To add a custom stream connector to an existing eventstream, start from the even
 
    :::image type="content" source="./media/add-custom-stream-connector/add-source-menu.png" alt-text="Screenshot of the eventstream editor with the Add source menu open and Connect data sources highlighted." lightbox="./media/add-custom-stream-connector/add-source-menu.png":::
 
-1. In the **Choose a source** dialog, select **All**, and then select your custom stream connector's tile.
+1. In the **Add data** wizard, under **All data sources**, select **Custom**, and then select your custom stream connector's tile.
 
-   :::image type="content" source="./media/add-custom-stream-connector/select-custom-connector-from-all-sources.png" alt-text="Screenshot of the Choose a source dialog with All selected and a custom stream connector source tile highlighted." lightbox="./media/add-custom-stream-connector/select-custom-connector-from-all-sources.png":::
+   :::image type="content" source="./media/add-custom-stream-connector/select-custom-connector-from-all-sources.png" alt-text="Screenshot of the Add data wizard opened from the eventstream editor with the Custom filter selected and the USGS Earthquakes custom stream connector tile highlighted." lightbox="./media/add-custom-stream-connector/select-custom-connector-from-all-sources.png":::
 
-1. Complete the **Get events** wizard to configure the connector and add the source to your eventstream.
+1. Complete the **Add data** wizard to configure the connector and add the source to your eventstream.
 
 ## Verify the connector
 
@@ -100,7 +100,7 @@ Use one of these methods to verify that the connector works:
 - Check the source state and metrics.
 - Open the source's runtime logs and check for connection, configuration, or processing errors.
 
-:::image type="content" source="./media/add-custom-stream-connector/preview-custom-connector-data.png" alt-text="Screenshot of an eventstream with an active SFTP custom stream connector source and JSON file records in the Data preview pane." lightbox="./media/add-custom-stream-connector/preview-custom-connector-data.png":::
+:::image type="content" source="./media/add-custom-stream-connector/preview-custom-connector-data.png" alt-text="Screenshot of an eventstream with an active USGS Earthquakes custom stream connector source and earthquake records in the Data preview pane." lightbox="./media/add-custom-stream-connector/preview-custom-connector-data.png":::
 
 ## Limitations
 
