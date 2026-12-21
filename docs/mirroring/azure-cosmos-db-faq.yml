@@ -2,9 +2,9 @@
 metadata:
   title: Frequently asked questions for Microsoft Fabric mirrored databases from Azure Cosmos DB
   description: This article answers frequently asked questions (FAQ) about mirrored Azure Cosmos DB databases in Microsoft Fabric.
-  author: MichaelaIsaacs
-  ms.author: misaacs
-  ms.reviewer: jmaldonado
+  author: markjbrown
+  ms.author: mjbrown
+  ms.reviewer: mjbrown
   ms.subservice: data-warehouse
   ms.topic: faq
   ms.date: 11/30/2026
@@ -44,10 +44,10 @@ sections:
           What costs are associated with mirroring Azure Cosmos DB?
         answer: |
           Fabric compute used to replicate your Cosmos DB data into Fabric OneLake is free. The Mirroring storage cost is free up to a limit based on capacity. For more information, see [Cost of mirroring](overview.md#cost-of-mirroring) and [Microsoft Fabric Pricing](https://azure.microsoft.com/pricing/details/microsoft-fabric/). The compute for querying data using SQL, Power BI, or Spark is charged at regular rates. 
+
+          Extended mirroring may incur additional costs depending on the capacity and retention settings. For more details, refer to [Extended capabilities in mirroring for Fabric](extended-capabilities.md).
           
           For Azure Cosmos DB, continuous backup is a prerequisite to mirroring. If you enabled any continuous backup tier before mirroring, you don't accrue any extra cost. If you enable continuous backup specifically for mirroring, 7-day backup mode is free of cost; if you enable 30-day backup, you're billed the price associated with that feature. For more information, see [Azure Cosmos DB pricing](https://azure.microsoft.com/pricing/details/cosmos-db).
-          
-          If you use data explorer to view the source data from Azure Cosmos DB, you will accrue costs based on Request Units (RU) usage.
       - question: |
           How are egress fees handled for mirroring Azure Cosmos DB?
         answer: |
@@ -98,7 +98,7 @@ sections:
       - question: |
           What authentication methods are allowed to Azure Cosmos DB accounts?
         answer: |
-          Only read-write account keys and Microsoft Entra ID are supported.
+          Read-write account keys, Microsoft Entra ID and Workspace identity are supported.
       - question: |
           Can I use single sign-on and role-based access control as authentication for mirroring Azure Cosmos DB?
         answer: |
@@ -106,7 +106,7 @@ sections:
       - question: |
           Can I use managed identities as authentication for mirroring Azure Cosmos DB?
         answer: |
-          No, only read-write account keys and Microsoft Entra ID are supported at this time.
+          Yes, you can use Workspace identity for authentication.
       - question: |
           What happens if I rotate my Azure Cosmos DB account keys?
         answer: |
@@ -125,14 +125,6 @@ sections:
           Can I create shortcuts to my replica of Azure Cosmos DB data that I created using mirroring?
         answer: |
           No, mirroring doesn't support the creation of shortcuts to external sources like Azure Data Lake Storage (ADLS) Gen2 or Amazon Web Services (AWS) Simple Storage Service (S3).
-  - name: Azure Cosmos DB data explorer
-    questions:
-      - question: |
-          In Fabric, when I select "View" and "Source database" am I seeing data in OneLake or in Azure Cosmos DB?
-        answer: |
-          The option in Fabric to view the source database provides a read-only view of the live data in Azure Cosmos DB using the data explorer. This perspective is a real-time view of the containers that are the source of the replicated data.
-
-          This view of the live data directly in the Fabric portal is a useful tool to determine if the data in OneLake is recent or represented correctly when compared to the source Azure Cosmos DB database. Operations using the data explorer on the live Azure Cosmos DB data can accrue request unit consumption. 
   - name: Analytics on Azure Cosmos DB data
     questions:
       - question: |
@@ -210,7 +202,7 @@ sections:
       - question: |
           What happens if I delete the source Azure Cosmos DB database in Azure, while it is being mirrored?
         answer: |
-          Data Explorer and replication begin to fail in Fabric. OneLake data remain as-is, until you delete the existing mirrored data.
+          Replication will begin to fail in Fabric. OneLake data remain as-is, until you delete the existing mirrored data.
       - question: |
           After Azure Cosmos DB is mirrored, how do I connect the SQL analysis endpoint to client tools or applications?
         answer: |
@@ -280,7 +272,7 @@ sections:
       - question: |
           Does Azure Cosmos DB mirroring support private endpoints?
         answer: |
-          Yes, mirroring supports Azure Cosmos DB accounts with private endpoints configured. However, ongoing mirroring traffic uses an internal Microsoft network, not your private endpoint or virtual network data gateway. For setup instructions, see [Configure mirroring for Azure Cosmos DB accounts with network restrictions](azure-cosmos-db-private-network.md).
+          Yes, mirroring supports Azure Cosmos DB accounts with private endpoints configured. For setup instructions, see [Configure mirroring for Azure Cosmos DB accounts with network restrictions](azure-cosmos-db-private-network.md).
       - question: |
           Does mirrored data from Azure Cosmos DB ever leave my Fabric tenant?
         answer: |

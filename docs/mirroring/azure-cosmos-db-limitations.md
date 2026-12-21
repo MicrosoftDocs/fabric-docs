@@ -1,8 +1,10 @@
 ---
 title: "Limits and Quotas in Microsoft Fabric Mirrored Databases From Azure Cosmos DB"
 description: This article includes a list of limitations and quotas for Microsoft Fabric mirrored databases from Azure Cosmos DB.
+author: markjbrown
+ms.author: mjbrown
 ms.reviewer: mjbrown
-ms.date: 12/08/2026
+ms.date: 12/20/2026
 ms.topic: limits-and-quotas
 ai-usage: ai-assisted
 ms.custom:
@@ -48,14 +50,13 @@ This article details the current limitations for Azure Cosmos DB accounts mirror
 
 - Mirroring doesn't support customer managed keys (CMK) on OneLake.
 
-- Mirroring isn't supported for Azure Cosmos DB accounts that have data mapping enabled.
+- Mirroring isn't supported by default for Azure Cosmos DB accounts that have [Dynamic Data Masking](/azure/cosmos-db/dynamic-data-masking) enabled. To enable these capabilities, contact Microsoft Support.
 
-- Azure Cosmos DB read-write account keys and Microsoft Entra ID authentication with role-based access control are the only supported mechanisms to connect to the source account. Read-only account keys and managed identities aren't supported.
+- Azure Cosmos DB read-write account keys, Microsoft Entra ID and Fabric Workspace identity authentication with role-based access control are the only supported mechanisms to connect to the source account. Read-only account keys aren't supported.
 
-  - For Microsoft Entra ID authentication, the following role-based access control permissions are required:
+  - For Microsoft Entra ID and Workspace identity authentication, the following role-based access control permissions are required:
 
     - `Microsoft.DocumentDB/databaseAccounts/readMetadata`
-
     - `Microsoft.DocumentDB/databaseAccounts/readAnalytics`  
 
   > [!NOTE]
@@ -67,33 +68,15 @@ This article details the current limitations for Azure Cosmos DB accounts mirror
 
 - Fabric users with access to the workspace automatically inherit access to the mirror database. However, you can granularly control workspace and tenant level access to manage access for users in your organization.
 
-- You can directly share the mirrored database in Fabric.
-
-- Azure Cosmos DB accounts with virtual networks or private endpoints are supported. You can set up access either by allowing Fabric through the account firewall or by using a virtual network data gateway connection. Both approaches use a trusted-workspace network ACL bypass and OAuth authentication. The virtual network data gateway setup also uses REST-based mirrored database creation. In that setup, the Azure Cosmos DB connector runs in the Fabric Replicator service, not on the gateway. Ongoing mirroring data travels over an internal Microsoft network and doesn't traverse the public internet. This traffic doesn't traverse your virtual network data gateway or your private endpoint. For more information, see [Configure mirroring for Azure Cosmos DB accounts with network restrictions](azure-cosmos-db-private-network.md).
-
 - Data in OneLake doesn't support private endpoints, customer managed keys, or double encryption.
 
 ## Permissions limitations
 
 - If you only have viewer permissions in Fabric, you can't preview or query data in the SQL analytics endpoint.
 
-- If you intend to use the data explorer, the Azure Cosmos DB data explorer doesn't use the same permissions as Fabric. Requests to view and query data using the data explorer are routed to Azure instead of Fabric.
-
-## Data explorer limitations
-
-- Fabric Data Explorer queries are read-only. You can view existing containers, view items, and query items.
-
-- You can't create or delete containers using the data explorer in Fabric.
-
-- You can't insert, modify, or delete items using the data explorer in Fabric.
-
-- You can avoid sharing the source database by only sharing the SQL analytics endpoint with other users for analytics.
-
-- You can't turn off the data explorer in a mirrored database.
-
 ## Replication limitations
 
-- Fabric OneLake mirrors from the Azure write region (hub). If you fail over the account to a recovery region, mirroring continues to use the current write region.
+- Fabric OneLake mirrors from the Azure write region (hub). If you fail over the account to a recovery region, mirroring continues to use the current write region. If that region isn't available, replication stops until the region recovers and fails over as primary write region again.
 
 - Delete operations in the source container are immediately reflected in Fabric OneLake using mirroring. Soft-delete operations using time-to-live (TTL) values isn't supported.
 
