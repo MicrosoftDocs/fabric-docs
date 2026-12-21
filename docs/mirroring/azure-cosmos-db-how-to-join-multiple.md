@@ -3,8 +3,8 @@ title: "How to: Join mirrored Azure Cosmos DB data with other mirrored databases
 description: Join multiple Azure Cosmos DB databases together using mirrored databases in Microsoft Fabric.
 author: MichaelaIsaacs
 ms.author: misaacs
-ms.reviewer: jmaldonado
-ms.date: 11/19/2024
+ms.reviewer: mjbrown
+ms.date: 12/20/2026
 ms.topic: how-to
 ---
 
@@ -20,7 +20,7 @@ You can join data from Cosmos DB with any other mirrored databases, warehouses, 
   - If you don't have an Azure subscription, [Try Azure Cosmos DB for NoSQL free](https://cosmos.azure.com/try/).
   - If you have an existing Azure subscription, [create a new Azure Cosmos DB for NoSQL account](/azure/cosmos-db/nosql/quickstart-portal).
 - An existing Fabric capacity. If you don't have an existing capacity, [start a Fabric trial](../fundamentals/fabric-trial.md).
-- The Azure Cosmos DB for NoSQL account must be configured for Fabric mirroring. For more information, see [account requirements](azure-cosmos-db-limitations.md#account-and-database-limitations).
+- The Azure Cosmos DB for NoSQL account must be configured for Fabric mirroring. For more information, see [Configure your Azure Cosmos DB account](azure-cosmos-db-tutorial.md#configure-your-azure-cosmos-db-account).
 
 > [!TIP]
 > It's recommended to use a test or development copy of your existing Azure Cosmos DB data that can be recovered quickly from a backup.

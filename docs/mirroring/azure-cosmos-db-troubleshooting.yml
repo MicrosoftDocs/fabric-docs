@@ -2,12 +2,12 @@
 metadata:
   title: Troubleshoot Microsoft Fabric mirrored databases from Azure Cosmos DB
   description: Learn how to troubleshoot prompts related to mirroring for Azure Cosmos DB databases in Microsoft Fabric.
-  author: MichaelaIsaacs
-  ms.author: misaacs
-  ms.reviewer: jmaldonado
+  author: markjbrown
+  ms.author: mjbrown
+  ms.reviewer: mjbrown
   ms.subservice: data-warehouse
   ms.topic: faq
-  ms.date: 10/21/2026
+  ms.date: 12/20/2026
 title: |
   Troubleshoot Microsoft Fabric mirrored databases from Azure Cosmos DB
 summary: |
@@ -40,7 +40,7 @@ sections:
       - question: |
           Why is replication not working and I'm getting "internal server error" when I select "monitor replication"?
         answer: |
-          If using Entra ID for authentication, please verify the required role-based access control permissions have been added. For more information, see [Azure Cosmos DB mirroring security limitations](azure-cosmos-db-limitations.md#security-limitations).
+          If using Entra ID or Workspace identity for authentication, please verify the required role-based access control permissions have been added. For more information, see [Azure Cosmos DB mirroring security limitations](azure-cosmos-db-limitations.md#security-limitations).
 
           Otherwise, replication could be working and you're observing a transient error if Azure Cosmos DB is throttling requests from Fabric. Additionally, there might be a limitation of mirroring with Azure Cosmos DB causing this issue. For more information, see [Azure Cosmos DB mirroring limitations](azure-cosmos-db-limitations.md).
           
