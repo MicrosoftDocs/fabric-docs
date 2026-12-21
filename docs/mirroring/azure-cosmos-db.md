@@ -87,7 +87,7 @@ There are a few considerations and supported scenarios you should consider befor
 
 To mirror a database, the database must already be provisioned in Azure. You must enable continuous backup on the account as a prerequisite. If you use Entra ID to connect between the database and Fabric, you must also apply specific RBAC policies. For more information, see [Configure your Azure Cosmos DB account](azure-cosmos-db-tutorial.md#configure-your-azure-cosmos-db-account).
 
-- You can only create one database mirror at a time. You can choose which database to mirror.
+- You can create only one database mirror at a time. You can choose which database to mirror.
 - You can mirror the same database multiple times within the same workspace. As a best practice, a single copy of database can be reused across lakehouses, warehouses, or other mirrored databases. You don't need to set up multiple mirrors to the same database.
 - You can also mirror the same database across different Fabric workspaces or tenants.
 - You can select which containers to mirror within your database.
