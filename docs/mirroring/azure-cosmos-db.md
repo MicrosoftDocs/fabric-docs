@@ -125,7 +125,7 @@ For more details, explore the documentation on [Vector Search and Indexing for C
 
 You can connect to a source account using Microsoft Entra ID and role-based access control or account-level keys.
 
-If you use keys and rotate or regenerate the keys, you need to update the connections to ensure replication works. For more information, see [connections](../data-factory/connector-azure-cosmosdb-for-nosql.md). Account keys aren't directly visible to other Fabric users once the connection is set up. You can limit who has access to the connections created in Fabric. Mirroring doesn't currently support authentication using read-only account keys.
+If you use keys and rotate or regenerate the keys, you need to update the connections to ensure replication works. For more information, see [connections](../data-factory/connector-azure-cosmosdb-for-nosql.md). Account keys aren't directly visible to other Fabric users once the connection is set up. You can limit who has access to the connections created in Fabric. Mirroring doesn't currently support authentication by using read-only account keys.
 
 For Microsoft Entra ID authentication, the following RBAC permissions are required: `Microsoft.DocumentDB/databaseAccounts/readMetadata` and `Microsoft.DocumentDB/databaseAccounts/readAnalytics`. For more information, see [data plane role-based access control documentation](/azure/cosmos-db/nosql/how-to-grant-data-plane-access).
 
