@@ -1,8 +1,9 @@
 ---
 title: "Microsoft Fabric Mirrored Databases From Azure Cosmos DB"
 description: Learn about the mirrored databases from Azure Cosmos DB in Microsoft Fabric.
-ms.reviewer: mjbrown, jmaldonado
-ms.date: 10/21/2026
+author: markjbrown
+ms.reviewer: mjbrown
+ms.date: 12/20/2026
 ms.topic: overview
 ms.search.form: Fabric Mirroring
 no-loc: [Copilot]
@@ -11,13 +12,11 @@ ai-usage: ai-assisted
 
 # Mirroring Azure Cosmos DB
 
-[Mirroring in Microsoft Fabric](../mirroring/overview.md) provides a seamless no-ETL experience to integrate your existing Azure Cosmos DB data with the rest of your data in Microsoft Fabric for true Hybrid Transactional/Analytical Processing (HTAP) with complete workload isolation between transactional and analytical systems.
-Your Azure Cosmos DB data is continuously replicated directly into Fabric OneLake in near real-time, without any performance impact on your transactional workloads or consuming Request Units (RUs). 
+[Mirroring in Microsoft Fabric](../mirroring/overview.md) continuously replicates data from a supported Azure Cosmos DB database into OneLake. You can analyze the mirrored data alongside other data in Fabric by using SQL, Spark, or Power BI, without building a separate ingestion pipeline. This approach provides a seamless no-ETL experience for true Hybrid Transactional/Analytical Processing (HTAP) and complete workload isolation between transactional and analytical systems, without consuming Request Units (RUs).
 
 Data in OneLake is stored in the open-source delta format and automatically made available to all analytical engines on Fabric. 
 
-You can use built-in Power BI capabilities to access data in OneLake in DirectLake mode. With Copilot enhancements in Fabric, you can use the power of generative AI to get key insights on your business data. 
-In addition to Power BI, you can use T-SQL to run complex aggregate queries or use Spark for data exploration. You can seamlessly access the data in notebooks and use data science to build machine learning models.
+By using Copilot enhancements in Fabric, you can use the power of generative AI to get key insights on your business data, access the data in notebooks, and use data science to build machine learning models.
 
 > [!IMPORTANT]
 > Currently, only Azure Cosmos DB for NoSQL accounts are supported. Mirroring isn't available in sovereign clouds (Azure Government and Azure China).
@@ -26,20 +25,18 @@ In addition to Power BI, you can use T-SQL to run complex aggregate queries or u
 
 With Mirroring in Fabric, you don't need to piece together different services from multiple vendors. Instead, you can enjoy a highly integrated, end-to-end, and easy-to-use product that is designed to simplify your analytics needs and built for openness.
 
-If you're looking for BI reporting or analytics on your operational data in Azure Cosmos DB, mirroring provides:
+By using mirroring, you can:
 
-- No-ETL, cost-effective near real-time access to your Azure Cosmos DB data without effecting your request unit consumption
-- Ease of bringing data across various sources into Fabric OneLake
-- Delta table optimizations with v-order for lightning-fast reads
-- One-click integration with Power BI with Direct Lake and Copilot
-- Rich business insights by joining data across various sources
-- Richer app integration to access queries and views
+- Get near real-time access to your Azure Cosmos DB data in OneLake without building or maintaining an ETL pipeline.
+- Keep analytics separate from transactional workloads. Fabric queries run against the OneLake copy, and mirroring doesn't consume Azure Cosmos DB request units (RUs).
+- Query V-Order-optimized Delta tables and join your mirrored data with other data in Fabric.
+- Build Power BI reports with Direct Lake and Copilot, or give apps access to mirrored data through the SQL analytics endpoint.
 
 OneLake data is stored in the open-source Delta Lake format, allowing you to use it with various solutions within and outside of Microsoft. This data format helps make it easier to build a single data estate for your analytical needs.
 
 ## What analytics experiences are built in?
 
-Mirrored databases are an item in **Fabric Data Warehousing** distinct from the **Warehouse** and **SQL analytics endpoint**.
+Mirrored databases are items within **Microsoft Fabric** distinct from the **Warehouse** and **SQL analytics endpoint**.
 
 :::image type="content" source="media/azure-cosmos-db/fabric-mirroring-cosmos-db.svg" alt-text="Diagram of Fabric Mirroring for Azure Cosmos DB.":::
 
@@ -50,17 +47,17 @@ Every Mirrored Azure Cosmos DB item creates these items you can interact with in
 
 ### Mirrored database
 
-The mirrored database shows the replication status and the controls to stop or start replication in Fabric OneLake. You can also view your source database, in read-only mode, using the Azure Cosmos DB data explorer. Using data explorer, you can view your containers in your source Azure Cosmos DB database and query them. These operations consume request units (RUs) from your Azure Cosmos DB account. Any changes to the source database are reflected immediately in Fabric's source database view. Writing to the source database isn't allowed from Fabric, as you can only view the data.  
+The mirrored database shows the replication status with the current number of rows replicated and timestamp on the last completed replication. In the Explorer pane you can view the replicated data from the SQL analytics endpoint. There are controls to stop or start replication in Fabric OneLake, configure replication to add or remove data to be replicated, and Settings to change the sensitivity label, view the SQL analytics endpoint or configure delta table management.
 
 ### SQL analytics endpoint
-Each mirrored database has an autogenerated SQL analytics endpoint that provides a rich analytical experience on top of the OneLake's Delta tables created by the mirroring process. You have access to familiar T-SQL commands that can define and query data objects but not manipulate the data from the SQL analytics endpoint, as it's a read-only copy.  
+Each mirrored database has an autogenerated SQL analytics endpoint that provides a rich analytical experience on top of the OneLake's Delta tables created by the mirroring process. You have access to familiar T-SQL commands that can define and query data objects but not edit the data from the SQL analytics endpoint, as it's a read-only copy.  
 
 You can perform the following actions in the SQL analytics endpoint:
 
 - Explore Delta Lake tables using T-SQL. Each table is mapped to a container from your Azure Cosmos DB database.
 - Create no-code queries and views and explore them visually without writing a line of code.
 - Join and query data in other mirrored databases, Warehouses, and Lakehouses in the same workspace.
-- You can easily visualize and build BI reports based on SQL queries or views. 
+- Visualize and build BI reports based on SQL queries or views. 
 
 In addition to the [SQL query editor](../data-warehouse/sql-query-editor.md), there's a broad ecosystem of tooling. These tools include [the MSSQL extension for Visual Studio Code](/sql/tools/visual-studio-code/mssql-extensions?view=fabric&preserve-view=true), [SQL Server Management Studio (SSMS)](/sql/ssms/download-sql-server-management-studio-ssms), and even GitHub Copilot. You can supercharge analysis and insights generation from the tool of your choice.
 
@@ -72,11 +69,10 @@ You can create a Power BI Semantic Model on the database to allow business metri
 
 When you enable mirroring on your Azure Cosmos DB database, inserts, update, and delete operations on your online transaction processing (OLTP) data continuously replicates into Fabric OneLake for analytics consumption.
 
-The [continuous backup](/azure/cosmos-db/continuous-backup-restore-introduction) feature is a prerequisite for mirroring. You can enable either 7-day or 30-day continuous backup on your Azure Cosmos DB account.
-If you are enabling continuous backup specifically for mirroring, 7-day continuous backup is recommended, as it is free of cost.
+The [continuous backup](/azure/cosmos-db/continuous-backup-restore-introduction) feature is a prerequisite for mirroring. You can enable either 7-day or 30-day continuous backup on your Azure Cosmos DB account. If you're enabling continuous backup specifically for mirroring, 7-day continuous backup is recommended, as it's free of cost.
 
 > [!NOTE]
-> Mirroring does not use Azure Cosmos DB's analytical store or change feed as a change data capture source. You can continue to use these capabilities independently, along with mirroring.
+> Mirroring doesn't use Azure Cosmos DB's change feed as a change data capture source. You can continue to use this capability independently, along with mirroring.
 
 It could take a few minutes to replicate your Azure Cosmos DB Data into Fabric OneLake. Depending on your data's initial snapshot or the frequency of updates/deletes, replication could also take longer in some cases. Replication doesn't affect the request units (RUs) you allocated for your transactional workloads.
 
@@ -89,9 +85,9 @@ There are a few considerations and supported scenarios you should consider befor
 
 ### Setup considerations
 
-To mirror a database, it should already be provisioned in Azure. You must enable continuous backup on the account as a prerequisite.
+To mirror a database, the database must already be provisioned in Azure. You must enable continuous backup on the account as a prerequisite. If you use Entra ID to connect between the database and Fabric, you must also apply specific RBAC policies. For more information, see [Configure your Azure Cosmos DB account](azure-cosmos-db-tutorial.md#configure-your-azure-cosmos-db-account).
 
-- You can only mirror each database individually at a time. You can choose which database to mirror.
+- You can create only one database mirror at a time. You can choose which database to mirror.
 - You can mirror the same database multiple times within the same workspace. As a best practice, a single copy of database can be reused across lakehouses, warehouses, or other mirrored databases. You don't need to set up multiple mirrors to the same database.
 - You can also mirror the same database across different Fabric workspaces or tenants.
 - You can select which containers to mirror within your database.
@@ -121,7 +117,7 @@ For example, if the Azure Cosmos DB item has `addressName` and `AddressName` as 
 
 ### Support for AI Workloads
 
-Azure Cosmos DB Mirroring supports accounts that use vector search and indexing, allowing AI and machine learning workloads to take full advantage of Microsoft Fabric's powerful analytics—while continuing to leverage Azure Cosmos DB's high-performance vector capabilities.
+You can mirror data from an Azure Cosmos DB account that uses vector search. Continue running vector searches in Azure Cosmos DB, and use Fabric to analyze the mirrored data in OneLake.
 
 For more details, explore the documentation on [Vector Search and Indexing for Cosmos DB](/azure/cosmos-db/nosql/vector-search) and [Fabric Data Science and AI Experiences](../data-science/index.yml).
 
@@ -129,9 +125,9 @@ For more details, explore the documentation on [Vector Search and Indexing for C
 
 You can connect to a source account using Microsoft Entra ID and role-based access control or account-level keys.
 
-If you use keys and rotate or regenerate the keys, you need to update the connections to ensure replication works. For more information, see [connections](../data-factory/connector-azure-cosmosdb-for-nosql.md). Account keys aren't directly visible to other Fabric users once the connection is set up. You can limit who has access to the connections created in Fabric. Writes aren't permitted to Azure Cosmos DB database either from the data explorer or analytics endpoint in your mirrored database. Mirroring doesn't currently support authentication using read-only account keys.
+If you use keys and rotate or regenerate the keys, you need to update the connections to ensure replication works. For more information, see [connections](../data-factory/connector-azure-cosmosdb-for-nosql.md). Account keys aren't directly visible to other Fabric users once the connection is set up. You can limit who has access to the connections created in Fabric. Mirroring doesn't currently support authentication by using read-only account keys.
 
-For Microsoft Entra ID authentication, the following RBAC permissions are required: `Microsoft.DocumentDB/databaseAccounts/readMetadata` &amp; `Microsoft.DocumentDB/databaseAccounts/readAnalytics`. For more information, see [data plane role-based access control documentation](/azure/cosmos-db/nosql/how-to-grant-data-plane-access).
+For Microsoft Entra ID authentication, the following RBAC permissions are required: `Microsoft.DocumentDB/databaseAccounts/readMetadata` and `Microsoft.DocumentDB/databaseAccounts/readAnalytics`. For more information, see [data plane role-based access control documentation](/azure/cosmos-db/nosql/how-to-grant-data-plane-access).
 
 > [!TIP]
 > Once data is replicated into Fabric OneLake, you should also secure access to this data.
@@ -157,7 +153,7 @@ You can also mask sensitive data from non admin users using dynamic data masking
 
 Fabric mirroring supports Azure Cosmos DB accounts with virtual networks or private endpoints. You can set up access either by allowing Fabric through the account firewall or by using a virtual network data gateway connection. Both approaches use a trusted-workspace network ACL bypass. With the virtual network data gateway, accounts with private endpoints keep public network access disabled throughout setup and mirroring.
 
-With the virtual network data gateway setup, the Azure Cosmos DB connector runs in the Fabric Replicator service, not on the gateway. Ongoing mirroring data travels over an internal Microsoft network and doesn't traverse the public internet. This traffic doesn't traverse your virtual network data gateway or your private endpoint. Support for an account with a private endpoint doesn't mean that ongoing mirroring uses that endpoint. For detailed configuration instructions for both approaches, see [Configure mirroring for Azure Cosmos DB accounts with network restrictions](azure-cosmos-db-private-network.md). For REST-based mirrored database creation, see the [virtual network data gateway path](azure-cosmos-db-private-network.md?pivots=gateway-path).
+By using a virtual network data gateway, the Azure Cosmos DB connector runs in the Fabric Replicator service, not on the gateway. Ongoing mirroring traffic travels over Microsoft's internal network – not the public internet, gateway, or private endpoint. Although accounts with private endpoints are supported, mirroring doesn't use the private endpoint for ongoing data transfer. For setup instructions, see [Configure mirroring for Azure Cosmos DB accounts with network restrictions](azure-cosmos-db-private-network.md). For REST-based mirrored database creation, see the [virtual network data gateway path](azure-cosmos-db-private-network.md?pivots=gateway-path).
 
 ## Disaster recovery and replication latency
 
@@ -166,6 +162,8 @@ In Fabric, you can deploy content to data centers in regions other than the home
 For an Azure Cosmos DB account with a primary write region and multiple read regions, mirroring chooses the Azure Cosmos DB write region (hub).
 
 When you switch your Azure Cosmos DB account to a recovery region, mirroring continues to use the Azure Cosmos DB write region.
+
+When using Virtual Networking or Private Endpoints on your Cosmos DB account, your primary write region must be in the same region as the Fabric Capacity for your workspace.
 
 > [!NOTE]
 > Mirroring does not support accounts with multiple write regions.
@@ -192,7 +190,7 @@ You can also build medallion architecture solutions, cleaning and transforming t
 
 Fabric compute used to replicate your Cosmos DB data into Fabric OneLake is free. Storage in OneLake is free of cost based the capacity size. For more information, see [OneLake pricing for mirroring](https://azure.microsoft.com/pricing/details/microsoft-fabric/). The compute usage for querying data via SQL, Power BI, or Spark is still charged based on the Fabric Capacity. 
 
-If you're using the data explorer in Fabric mirroring, you accrue typical costs based on request unit (RU) usage to explore the containers and query the items in the source Azure Cosmos DB database. The Azure Cosmos DB continuous backup feature is a prerequisite to mirroring: Standard charges for continuous backup apply. There are no additional charges for mirroring on continuous backup billing. For more information, see [Azure Cosmos DB pricing](https://azure.microsoft.com/pricing/details/cosmos-db).
+The Azure Cosmos DB continuous backup feature is a prerequisite for mirroring. Standard charges for 30-day continuous backup apply. There are no additional charges for mirroring on continuous backup billing. For more information, see [Azure Cosmos DB pricing](https://azure.microsoft.com/pricing/details/cosmos-db).
 
 ## Next step
 
