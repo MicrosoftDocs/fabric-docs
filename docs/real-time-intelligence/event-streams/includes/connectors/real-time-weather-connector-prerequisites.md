@@ -1,14 +1,16 @@
 ---
-title: Description and prerequisites for Real-Time weather source
-description: The include file provides description, a note, and prerequisites for using a Real-Time weather source.
-ms.reviewer: zhenxilin
+title: Description and prerequisites for Real-time weather source
+description: The include file provides description, a note, and prerequisites for using a Real-time weather source.
+ms.reviewer: xujiang2
 ms.topic: include
-ms.date: 04/01/2026
+ms.date: 12/21/2026
+author: xujxu
+ms.author: xujiang2
 ---
 
 The real-time weather connector allows you to ingest live weather data from a selected location into Eventstream. It provides real-time weather conditions such as precipitation, temperature, and wind for a specified set of coordinates. This data is updated **every minute** to ensure timely insights.
 
-Weather data is powered by the Azure Maps Weather service. The cost of using Azure Maps is included in the connector's capacity consumption, so there's no need to set up a separate Azure Maps account or service within your Azure subscription. To learn more about Azure Maps, refer to [What is Azure Maps?](/azure/azure-maps/about-azure-maps).
+Azure Maps Weather service powers the weather data. The cost of using Azure Maps is included in the connector's capacity consumption, so you don't need to set up a separate Azure Maps account or service within your Azure subscription. To learn more about Azure Maps, see [What is Azure Maps?](/azure/azure-maps/about-azure-maps).
 
 ## Prerequisites
 

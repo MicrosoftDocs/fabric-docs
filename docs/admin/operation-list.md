@@ -594,6 +594,7 @@ To audit OneLake data access and storage operations, use [OneLake diagnostics](.
 | Schedule Artifact | :::no-loc text="ScheduleArtifact"::: |   |
 | Sent a scan request in Power BI tenant | :::no-loc text="GetWorkspacesInfoAPI"::: |   |
 | Sent a message in a Digital Operations Ontology Agent conversation | :::no-loc text="DigitalOperationsOntologyAgentMessageSent"::: | A user sent a message in a Digital Operations Ontology Agent conversation |
+| Sent a MIQFactory message | :::no-loc text="MIQFactoryMessageSent"::: | Sent a message in a MIQFactory conversation. |
 | Set Capacity Tenant Key | :::no-loc text="SetCapacityTenantKey"::: |   |
 | Set D Q Refresh Schedule Of Dataset | :::no-loc text="SetDQRefreshScheduleOfDataset"::: |   |
 | Set DirectQuery Refresh   Schedule Of Dateset | :::no-loc text="SetDQRefreshScheduleOfDateset"::: |  |
