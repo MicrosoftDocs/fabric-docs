@@ -24,9 +24,7 @@ If you start with a CSV or Excel file, you must first import the data into a Fab
 
 ## Why do I see two items with the same name in the workspace after creating the Fabric SQL database?
 
-Creating a Fabric SQL database also creates a companion SQL analytics endpoint with the same name. This behavior is expected.
-
-PowerTable connects *directly* to the Fabric SQL database.
+Creating a Fabric SQL database also creates a companion SQL analytics endpoint with the same name. This behavior is expected. PowerTable connects *directly* to the Fabric SQL database.
 
 ## Do the names I choose for the Fabric SQL database and the plan item matter?
 
