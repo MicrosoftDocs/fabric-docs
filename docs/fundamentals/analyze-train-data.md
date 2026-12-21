@@ -28,7 +28,7 @@ AI agents in Microsoft Fabric help teams move from passive reporting to active d
 
 [Fabric Data Agents](../data-science/concept-data-agent.md) allow conversational Q&A over enterprise data using generative AI. You can ask plain-English questions and get structured, secure, read-only answers without needing SQL, DAX, or KQL. Data Agents use Azure OpenAI Assistant APIs to identify relevant OneLake data sources, including lakehouses, warehouses, Power BI semantic models, KQL databases, and ontologies. You can [configure agents](../data-science/data-agent-context.md) with custom instructions, examples, and domain-specific guidance to improve response relevance.
 
-Data Agents integrate with [Microsoft Foundry](../data-science/data-agent-foundry.md), [Copilot Studio](../data-science/data-agent-microsoft-copilot-studio.md), and [Microsoft 365 Copilot](../data-science/data-agent-microsoft-365-copilot.md) to extend capabilities from conversational analytics to AI workflows:
+Data Agents integrate with [Microsoft Foundry](../data-science/data-agent-foundry-fabric-iq.md), [Copilot Studio](../data-science/data-agent-microsoft-copilot-studio.md), and [Microsoft 365 Copilot](../data-science/data-agent-microsoft-365-copilot.md) to extend capabilities from conversational analytics to AI workflows:
 
 - Foundry IQ provides a shared context layer where Data Agents contribute structured business insights alongside other agents, enabling multistep reasoning and orchestration across enterprise systems.
 
