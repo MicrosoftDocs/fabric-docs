@@ -1,10 +1,10 @@
 ---
 title: "How to: Access mirrored Azure Cosmos DB data in Lakehouse and notebooks from Microsoft Fabric"
 description: Access mirrored Azure Cosmos DB data in Lakehouse and notebooks from Microsoft Fabric.
-author: MichaelaIsaacs
-ms.author: misaacs
-ms.reviewer: jmaldonado
-ms.date: 11/19/2024
+author: markjbrown
+ms.author: mjbrown
+ms.reviewer: mjbrown
+ms.date: 12/20/2026
 ms.topic: how-to
 ms.custom: sfi-image-nochange
 ---
@@ -19,7 +19,7 @@ In this guide, you learn how to Access mirrored Azure Cosmos DB data in Lakehous
   - If you don't have an Azure subscription, [Try Azure Cosmos DB for NoSQL free](https://cosmos.azure.com/try/).
   - If you have an existing Azure subscription, [create a new Azure Cosmos DB for NoSQL account](/azure/cosmos-db/nosql/quickstart-portal).
 - An existing Fabric capacity. If you don't have an existing capacity, [start a Fabric trial](../fundamentals/fabric-trial.md).
-- The Azure Cosmos DB for NoSQL account must be configured for Fabric mirroring. For more information, see [account requirements](azure-cosmos-db-limitations.md#account-and-database-limitations).
+- The Azure Cosmos DB for NoSQL account must be configured for Fabric mirroring. For more information, see [Configure your Azure Cosmos DB account](azure-cosmos-db-tutorial.md#configure-your-azure-cosmos-db-account).
 
 > [!TIP]
 > It's recommended to use a test or development copy of your existing Azure Cosmos DB data that can be recovered quickly from a backup.
@@ -68,7 +68,7 @@ Use Lakehouse to further extend the number of tools you can use to analyze your 
 
 ## Write back using Spark
 
-Finally, you can use Spark and Python code to write data back to your source Azure Cosmos DB account from notebooks in Fabric. You might want to do this to write back analytical results to Cosmos DB, which can then be using as serving plane for OLTP applications.  
+Finally, you can use the [Azure Cosmos DB Spark connector](/azure/cosmos-db/tutorial-spark-connector) to write data back to your source Azure Cosmos DB account from notebooks in Fabric. You might want to do this to write back analytical results to Cosmos DB, which can then be using as serving plane for OLTP applications.
 
 1. Create four code cells within your notebook.
 
@@ -111,6 +111,7 @@ Finally, you can use Spark and Python code to write data back to your source Azu
 
 ## Related content
 
+- [Azure Cosmos DB Spark connector](/azure/cosmos-db/tutorial-spark-connector)
 - [FAQ: Microsoft Fabric mirrored databases from Azure Cosmos DB](../mirroring/azure-cosmos-db-faq.yml)
 - [Troubleshooting: Microsoft Fabric mirrored databases from Azure Cosmos DB](../mirroring/azure-cosmos-db-troubleshooting.yml)
 - [Limitations in Microsoft Fabric mirrored databases from Azure Cosmos DB](../mirroring/azure-cosmos-db-limitations.md)
