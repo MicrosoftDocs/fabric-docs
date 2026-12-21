@@ -25,7 +25,7 @@ By using Copilot enhancements in Fabric, you can use the power of generative AI 
 
 With Mirroring in Fabric, you don't need to piece together different services from multiple vendors. Instead, you can enjoy a highly integrated, end-to-end, and easy-to-use product that is designed to simplify your analytics needs and built for openness.
 
-With mirroring, you can:
+By using mirroring, you can:
 
 - Get near real-time access to your Azure Cosmos DB data in OneLake without building or maintaining an ETL pipeline.
 - Keep analytics separate from transactional workloads. Fabric queries run against the OneLake copy, and mirroring doesn't consume Azure Cosmos DB request units (RUs).
