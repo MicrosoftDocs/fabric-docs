@@ -190,7 +190,7 @@ You can also build medallion architecture solutions, cleaning and transforming t
 
 Fabric compute used to replicate your Cosmos DB data into Fabric OneLake is free. Storage in OneLake is free of cost based the capacity size. For more information, see [OneLake pricing for mirroring](https://azure.microsoft.com/pricing/details/microsoft-fabric/). The compute usage for querying data via SQL, Power BI, or Spark is still charged based on the Fabric Capacity. 
 
-The Azure Cosmos DB continuous backup feature is a prerequisite to mirroring: Standard charges for 30-day continuous backup apply. There are no additional charges for mirroring on continuous backup billing. For more information, see [Azure Cosmos DB pricing](https://azure.microsoft.com/pricing/details/cosmos-db).
+The Azure Cosmos DB continuous backup feature is a prerequisite for mirroring. Standard charges for 30-day continuous backup apply. There are no additional charges for mirroring on continuous backup billing. For more information, see [Azure Cosmos DB pricing](https://azure.microsoft.com/pricing/details/cosmos-db).
 
 ## Next step
 
