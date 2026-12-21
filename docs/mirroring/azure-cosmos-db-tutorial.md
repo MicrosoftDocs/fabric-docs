@@ -31,7 +31,7 @@ First, ensure that the source Azure Cosmos DB account is correctly configured to
 
 1. Navigate to your Azure Cosmos DB account in the [Azure portal](https://portal.azure.com).
 1. Ensure that continuous backup is enabled. If not enabled, follow the guide at [migrate an existing Azure Cosmos DB account to continuous backup](/azure/cosmos-db/migrate-continuous-backup) to enable continuous backup. This feature might not be available in some scenarios. For more information, see [database and account limitations](azure-cosmos-db-limitations.md#account-and-database-limitations).
-1. If you use Microsoft Entra ID authentication, the following RBAC permissions are required: `Microsoft.DocumentDB/databaseAccounts/readMetadata` and `Microsoft.DocumentDB/databaseAccounts/readAnalytics`. For more information, see [data plane role-based access control documentation](/azure/cosmos-db/nosql/how-to-grant-data-plane-access).
+1. If you use Microsoft Entra ID authentication, you need the following RBAC permissions: `Microsoft.DocumentDB/databaseAccounts/readMetadata` and `Microsoft.DocumentDB/databaseAccounts/readAnalytics`. For more information, see [data plane role-based access control documentation](/azure/cosmos-db/nosql/how-to-grant-data-plane-access).
 1. If your Azure Cosmos DB account uses virtual networks or private endpoints, you need to configure Network ACL Bypass to allow your Fabric workspace to access the account. For more information, see [Configure mirroring for Azure Cosmos DB accounts with network restrictions](azure-cosmos-db-private-network.md). If your account is configured for public network access for all networks, you can skip to the next section.
 
 ## Create a mirrored database
@@ -60,7 +60,7 @@ Next, connect the source database to the mirrored database.
     | --- | --- |
     | **Azure Cosmos DB endpoint** | URL endpoint for the source account. |
     | **Connection name** | Unique name for the connection. |
-    | **Authentication kind** | Select *Account key*, *Organizational account* or *Workspace Identity*. |
+    | **Authentication kind** | Select *Account key*, *Organizational account*, or *Workspace Identity*. |
     | **Account Key** | Read-write key for the source account. |
     | **Organizational account** | Access token from Microsoft Entra ID. |
 
