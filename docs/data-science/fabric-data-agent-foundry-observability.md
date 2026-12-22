@@ -35,6 +35,8 @@ The operational metadata setting must be on for the data agent to send telemetry
 > [!IMPORTANT]
 > The Application Insights resource might be located outside your Fabric tenant's geographic region, compliance boundary, or national cloud instance. Review your organization's data residency and compliance requirements before sending telemetry, especially user-level usage data.
 
+:::image type="content" source="media/data-agent-application-insights/fabric-admin-observability-tenant-settings.png" alt-text="Screenshot of the Fabric admin portal showing operational metadata enabled and user-level usage data disabled." lightbox="media/data-agent-application-insights/fabric-admin-observability-tenant-settings.png":::
+
 ## Set up tracing in Foundry
 
 1. In your Foundry project, open **Agents**, select **Traces**, and select **Connect**. Create an Azure Monitor Application Insights resource or connect an existing one. Foundry turns on server-side tracing for the project when you connect the resource. For details, see [Connect Application Insights to your Foundry project](/azure/foundry/observability/how-to/trace-agent-setup#connect-application-insights-to-your-foundry-project).
@@ -46,6 +48,8 @@ The Foundry portal shows traces from the last 90 days.
 ## Read the traces
 
 Foundry Observability records each request as a trace. A trace consists of spans, and each span represents one unit of work with its own start time, duration, and status. Spans are nested, so reading a trace from top to bottom shows the path a request took and where the time was spent.
+
+With only operational metadata enabled, you can see which data sources the Fabric data agent queried and the duration and status of each step. If your Fabric administrator also turns on [user-level usage data](#tenant-settings), the data agent can send prompts, responses, generated queries, and underlying data to the Foundry project's Application Insights resource.
 
 The following example shows a Foundry agent that calls a Fabric data agent, which queries two data sources to answer the question:
 
