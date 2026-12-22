@@ -3,7 +3,7 @@ title: Dataflow Gen2 refresh
 description: Explanation of what a dataflow refresh is, including on-demand and scheduled refresh.
 ms.reviewer: jeluitwi
 ms.topic: concept-article #Required; leave this attribute/value as-is.
-ms.date: 10/23/2026
+ms.date: 11/02/2026
 ms.custom: dataflows
 ai-usage: ai-assisted
 ---
@@ -50,6 +50,9 @@ To automatically refresh a dataflow on a schedule, select **Scheduled Refresh** 
 The refresh section is where you can define the frequency and time slots to refresh a dataflow, up to 48 times per day. The following screenshot shows a daily refresh schedule on a 12 hour interval.
 
 :::image type="content" source="media/concept-dataflow-refresh/configure-dataflow-refresh-schedule.png" alt-text="Screenshot showing example of a 12 hour daily schedule refresh setting.":::
+
+> [!IMPORTANT]
+> For schedules managed by the Fabric job scheduler, taking over a Dataflow Gen2 doesn't update the authentication context of existing schedules. If scheduled refresh fails after takeover while on-demand refresh succeeds, see [Scheduled refresh fails after takeover](#scheduled-refresh-fails-after-takeover).
 
 ## Cancel refresh
 
@@ -110,6 +113,25 @@ An API response of `202 Accepted` doesn't confirm that the refresh succeeded or 
 ### Insufficient permissions for staging artifacts
 
 If a refresh fails with the error "The dataflow refresh failed due to insufficient permissions for accessing staging artifacts," it means the user who created the first dataflow in the workspace hasn't signed in to Fabric for more than 90 days or has left the organization. To resolve the issue, the user mentioned in the error message should sign in to Fabric. If the user has left the organization, [open a support ticket](/power-bi/support/service-support-options).
+
+### Scheduled refresh fails after takeover
+
+After you take over a Dataflow Gen2, an on-demand refresh might succeed while an existing scheduled refresh fails with an error indicating that data source credentials are missing or invalid.
+
+For schedules managed by the Fabric job scheduler, dataflow ownership, schedule ownership, and connection access are separate. Taking over the dataflow doesn't transfer ownership of existing schedules or update their authentication context. A schedule can continue to submit runs as the previous user. The credential error alone doesn't explain this difference, and a successful on-demand refresh doesn't confirm that the schedule can run successfully.
+
+To troubleshoot this scenario:
+
+1. Sign in as the current dataflow owner. Confirm that you can refresh the dataflow on demand and have access to the workspace and the connections used by the dataflow.
+1. Open the failed scheduled run in the **Monitoring hub** and note **Submitted by** and the run's identifiers.
+1. Identify the schedule that triggered the failed run before changing it. If the dataflow has multiple schedules, use the failed run's job instance ID (`id` in [List Item Job Instances](/rest/api/fabric/core/job-scheduler/list-item-job-instances)) to find its `JobInstanceId` record in [item job event logs](../fundamentals/item-job-event-logs.md). Match that record's `JobDefinitionObjectId` to the schedule `id` returned by [List Item Schedules](/rest/api/fabric/core/job-scheduler/list-item-schedules). This process requires workspace monitoring logs collected for that run. If you can't identify the schedule unambiguously, contact support before deleting any schedule. Don't identify a schedule from the submitter or timing alone.
+1. Determine who should own the identified schedule and compare that identity with **Submitted by** on the failed run. The intended schedule owner can differ from the current dataflow owner, and might still be the previous dataflow owner. If the submitter already matches the intended schedule owner, investigate the run's error details and connection permissions instead of recreating the schedule.
+1. Only if the submitter differs from the intended schedule owner, record the affected schedule's configuration, including its frequency, time zone, start and end times, and any parameter values. Sign in as the intended schedule owner and confirm that this user has the required workspace permissions and access to all connections used by the dataflow. Remove only the identified schedule and create its replacement with the recorded configuration. Record the replacement's schedule ID.
+1. After recreating the schedule, verify a run triggered by that replacement. If multiple schedules exist, match the verification run's `JobDefinitionObjectId` to the replacement's schedule ID using the same log correlation. Confirm that the run succeeds and that **Submitted by** shows the intended user. An on-demand refresh or a run from another schedule doesn't verify the replacement. If you can't establish which schedule triggered the run, don't treat it as confirmation that the issue is resolved.
+
+If the schedule already submits runs as the intended user, or the failure continues after you recreate it, review the run's error details and connection permissions. If you need help, [contact support](/power-bi/support/service-support-options) with the failed run's timestamp, Activity ID, and Request ID.
+
+For more information, see [Schedule ownership and item takeover](../fundamentals/job-scheduler.md#schedule-ownership-and-item-takeover).
 
 ## Related content
 
