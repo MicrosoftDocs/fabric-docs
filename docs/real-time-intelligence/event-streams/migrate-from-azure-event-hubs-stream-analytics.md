@@ -1,9 +1,11 @@
 ---
 title: Eventstream for Azure Event Hubs and Stream Analytics users
 description: Learn how Microsoft Fabric Eventstream maps to Azure Event Hubs and Stream Analytics capabilities, and when to consolidate real-time streaming into Fabric.
+author: AliciaLiMicrosoft
+ms.author: ali
 ms.reviewer: kevinlam1
 ms.topic: upgrade-and-migration-article
-ms.date: 08/12/2026
+ms.date: 12/22/2026
 ms.search.form: Eventstream Overview
 ai-usage: ai-assisted
 ---
@@ -32,7 +34,7 @@ The ingestion capabilities you relied on in Event Hubs carry over directly:
 - **Existing Event Hubs as a source**: If you have Event Hubs namespaces you aren't ready to migrate, Eventstream can connect to them directly as a source. You keep upstream producers intact and bring data into Fabric without disruption.
 - **Schema Registry**: Eventstream integrates with the Fabric Schema Registry for centralized schema management and versioning, the same concept as the Event Hubs Schema Registry.
 - **Data retention**: Up to 90 days, matching the Event Hubs Premium and Dedicated tiers.
-- **Private connectivity**: Workspace Private Link (preview) for inbound connections, equivalent to Event Hubs private endpoints.
+- **Private connectivity**: Workspace Private Link (preview) for inbound connections, equivalent to Event Hubs private endpoints. To connect to an existing event hub that isn't publicly reachable, use [managed private endpoints](set-up-private-endpoint.md) or a [streaming virtual network data gateway](create-manage-streaming-virtual-network-data-gateways.md). To pick the right option, see [Choose the right network security feature](choose-the-right-network-security-feature.md).
 
 Eventstream also goes well beyond Event Hubs in source coverage. Instead of only Kafka, AMQP, and HTTPS, you get more than 30 built-in connectors including Azure IoT Hub, Service Bus, Event Grid, MQTT brokers, change data capture from SQL Server, PostgreSQL, MySQL, MongoDB, Oracle, and Azure Cosmos DB, and external sources like Amazon Kinesis, Google Cloud Pub/Sub, and Confluent Kafka. Sources that previously required separate ingestion pipelines can feed into a single eventstream. When a source lives in a private network, a Streaming Virtual Network Gateway provides a secure bridge between Fabric and your private infrastructure.
 
@@ -42,7 +44,7 @@ The transformation logic you wrote in Stream Analytics maps to Eventstream's eve
 
 - **No-code editor**: The drag-and-drop canvas replaces the Stream Analytics no-code editor. You add transformation nodes visually without writing SQL.
 - **SQL operator**: For code-first teams, Eventstream includes a SQL operator where you write SQL expressions directly, including windowing, aggregations, and joins, using the same mental model as Stream Analytics queries. It also enables content-based routing, sending different event types to different destinations from a single query.
-- **Windowing and aggregations**: The **Group by** transformation supports time-windowed aggregations grouped by one or more fields, covering the tumbling, hopping, and sliding window patterns common in Stream Analytics jobs.
+- **Windowing and aggregations**: The **Group by** transformation supports time-windowed aggregations grouped by one or more fields, covering the tumbling, hopping, sliding, session, and snapshot window patterns common in Stream Analytics jobs.
 - **Stream joins**: The **Join** transformation combines two input streams on a matching condition, equivalent to Stream Analytics stream-to-stream joins.
 - **Filter, projection, and expansion**: The **Filter**, **Manage fields**, and **Expand** transformations cover row filtering, column selection and renaming, and array flattening.
 
@@ -64,16 +66,16 @@ Beyond parity with Event Hubs and Stream Analytics, Eventstream adds capabilitie
 
 Fabric Eventstream is designed for scenarios where you want a unified streaming experience within Fabric. Consider keeping or continuing to use the dedicated Azure services when:
 
-- **You need platform-level control**: Event Hubs and Stream Analytics are PaaS services that offer granular configuration, including partition counts, throughput unit sizing, streaming unit tuning, and CI/CD deployment through ARM templates, Bicep, or Terraform. Eventstream is a SaaS experience that abstracts this infrastructure. If your team needs to own and tune the underlying platform, the Azure services offer more control.
-- You need dedicated or reserved throughput at very high scale with predictable capacity (Event Hubs Dedicated tier).
+- **You need platform-level control**: Event Hubs and Stream Analytics are PaaS services that offer granular configuration, including partition counts, throughput unit sizing, streaming unit tuning, and CI/CD deployment through ARM templates, Bicep, or Terraform. Eventstream is a SaaS experience that abstracts this infrastructure. If your team needs to own and tune the underlying platform, the Azure services offer more control. In Eventstream, you choose an [event throughput level](configure-settings.md#event-throughput-setting) instead of throughput units or streaming units, and usage is billed to your Fabric capacity. For details, see [Capacity consumption for eventstreams](monitor-capacity-consumption.md).
+- **You need dedicated or reserved throughput**: Event Hubs Dedicated tier provides reserved throughput at very high scale with predictable capacity.
 - **You depend on Stream Analytics user-defined functions (UDFs)**: If your queries rely on JavaScript UDFs, you need to stay within Stream Analytics for now, as Eventstream doesn't yet support custom UDFs in its SQL processing.
-- Your downstream systems are outside Fabric and require outputs to Azure services that Eventstream doesn't yet support as destinations (for example, Azure Cosmos DB, Azure SQL Database, or Azure Functions as direct outputs).
-
 For most analytics-focused real-time workloads within Fabric, Eventstream consolidates the role of both services.
 
 ## Related content
 
 - [Microsoft Fabric Eventstream overview](overview.md)
-- [What is Azure Event Hubs?](/azure/event-hubs/event-hubs-about)
 - [Introduction to Azure Stream Analytics](/azure/stream-analytics/stream-analytics-introduction)
 - [Real-Time Intelligence in Microsoft Fabric](../overview.md)
+- [Add an Azure Event Hubs source](add-source-azure-event-hubs.md)
+- [Configure eventstream settings](configure-settings.md)
+- [Capacity consumption for eventstreams](monitor-capacity-consumption.md)
