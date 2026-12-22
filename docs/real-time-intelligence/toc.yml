@@ -55,147 +55,143 @@ items:
         href: user-flow-6.md
   - name: Eventstream
     items:
-      - name: Eventstream Overview
+      - name: Eventstream overview
         href: event-streams/overview.md
-      - name: Schema-aware Eventstreams (Preview)
-        items:
-          - name: Schema-aware Eventstreams overview
-            href: event-streams/schema-aware-eventstreams-overview.md
-          - name: Create a schema-aware Eventstream
-            href: event-streams/create-schema-aware-eventstream.md
-          - name: Preview data
-            href: event-streams/preview-data-schema-aware.md
-          - name: Classify unschematized events
-            href: event-streams/process-events-with-classifier.md
-      - name: Eventstream for Azure Event Hubs and Stream Analytics users
-        href: event-streams/migrate-from-azure-event-hubs-stream-analytics.md
-      - name: Eventstreams capacity consumption
-        href: event-streams/monitor-capacity-consumption.md
-      - name: Supported data formats
-        href: event-streams/data-formats.md
-      - name: DeltaFlow output transformation (Preview)
-        href: event-streams/delta-flow-output-transformation.md
-      - name: Create eventstreams
+      - name: Get started
         items:
           - name: Create an eventstream
             href: event-streams/create-manage-an-eventstream.md
+          - name: Edit and publish eventstreams
+            href: event-streams/edit-publish.md
           - name: Create default and derived streams
             href: event-streams/create-default-derived-streams.md
           - name: Create eventstreams for discrete events
             href: event-streams/create-eventstreams-discrete-events.md
-          - name: Edit and publish eventstreams
-            href: event-streams/edit-publish.md
-          - name: Route events based on content
-            href: event-streams/route-events-based-on-content.md
-      - name: Azure Event Hubs shortcuts (preview)
-        items:
-          - name: Overview
-            href: event-streams/event-hubs-shortcuts-overview.md
-          - name: Create a shortcut
-            href: event-streams/create-event-hubs-shortcut.md
-          - name: Approve and manage shortcuts
-            href: event-streams/manage-event-hubs-shortcuts.md
-          - name: Troubleshoot shortcuts
-            href: event-streams/troubleshoot-event-hubs-shortcuts.md
-      - name: Custom stream connector (preview)
-        items:
-          - name: Overview
-            href: event-streams/custom-connector-overview.md
-          - name: End-to-end workflow
-            href: event-streams/custom-connector-end-to-end-workflow.md
-          - name: Kafka Connect architecture
-            href: event-streams/custom-connector-kafka-connect-overview.md
-          - name: Design guidance and limitations
-            href: event-streams/custom-connector-design-guide-limitations.md
-          - name: Develop and deploy with the starter kit
-            href: event-streams/custom-connector-develop-deploy-starter-kit.md
-          - name: Upload and manage
-            href: event-streams/custom-connector-upload-manage.md
-          - name: Add to an eventstream
-            href: event-streams/add-custom-stream-connector.md
-      - name: Add source connectors to eventstreams
+          - name: Eventstream for Azure Event Hubs and Stream Analytics users
+            href: event-streams/migrate-from-azure-event-hubs-stream-analytics.md
+      - name: Bring events into Fabric
         items:
           - name: Add and manage an event source
             href: event-streams/add-manage-eventstream-sources.md
-          - name: Amazon Kinesis Data Streams
-            href: event-streams/add-source-amazon-kinesis-data-streams.md
-          - name: Amazon Managed Streaming for Apache Kafka
-            href: event-streams/add-source-amazon-managed-streaming-for-apache-kafka.md
-          - name: Anomaly Detection events
-            href: event-streams/add-source-anomaly-events.md
-          - name: Apache Kafka
-            href: event-streams/add-source-apache-kafka.md
-          - name: Azure Blob Storage events
-            href: event-streams/add-source-azure-blob-storage.md
-          - name: Azure Cosmos DB Change Data Capture (CDC)
-            href: event-streams/add-source-azure-cosmos-db-change-data-capture.md
-          - name: Azure Data Explorer Database
-            href: event-streams/add-source-azure-data-explorer-database.md
-          - name: Azure Event Grid
-            href: event-streams/add-source-azure-event-grid.md
-          - name: Azure Event Hubs
-            href: event-streams/add-source-azure-event-hubs.md
-          - name: Azure IoT Hub
-            href: event-streams/add-source-azure-iot-hub.md
-          - name: Azure Service Bus
-            href: event-streams/add-source-azure-service-bus.md
-          - name: Azure SQL Database CDC
-            href: event-streams/add-source-azure-sql-database-change-data-capture.md
-          - name: Azure SQL Managed Instance CDC
-            href: event-streams/add-source-azure-sql-managed-instance-change-data-capture.md
-          - name: Mirrored Database Change Feed
-            href: event-streams/add-source-mirrored-database-change-feed.md
-          - name: DeltaFlow output transformation (Preview)
-            href: event-streams/delta-flow-output-transformation.md
-          - name: Amazon Kinesis Data Streams
-            href: event-streams/add-source-amazon-kinesis-data-streams.md
-          - name: Confluent Cloud for Apache Kafka
-            href: event-streams/add-source-confluent-kafka.md
-          - name: Cribl
-            href: event-streams/add-source-cribl.md
-          - name: Custom endpoint
-            href: event-streams/add-source-custom-app.md
-          - name: Fabric capacity overview events
-            href: event-streams/add-source-fabric-capacity-overview-events.md
-          - name: Fabric capacity operation events
-            href: event-streams/add-source-fabric-capacity-operation-events.md
-          - name: Fabric job events
-            href: event-streams/add-source-fabric-job.md
-          - name: Fabric OneLake events
-            href: event-streams/add-source-fabric-onelake.md
-          - name: Fabric workspace item events
-            href: event-streams/add-source-fabric-workspace.md
-          - name: Google Cloud Pub/Sub
-            href: event-streams/add-source-google-cloud-pub-sub.md
-          - name: HTTP
-            href: event-streams/add-source-http.md
-          - name: Message Queuing Telemetry Transport (MQTT)
-            href: event-streams/add-source-mqtt.md
-          - name: MongoDB CDC
-            href: event-streams/add-source-mongodb-change-data-capture.md
-          - name: MySQL Database CDC
-            href: event-streams/add-source-mysql-database-change-data-capture.md
-          - name: Oracle Database CDC
-            href: event-streams/add-source-oracle-database-change-data-capture.md
-          - name: PostgreSQL Database CDC
-            href: event-streams/add-source-postgresql-database-change-data-capture.md
-          - name: Real-time weather
-            href: event-streams/add-source-real-time-weather.md
-          - name: SAP Datasphere
-            href: event-streams/add-source-sap-datasphere.md
-          - name: Sample data
-            href: event-streams/add-source-sample-data.md
-          - name: Solace PubSub+
-            href: event-streams/add-source-solace-pub-sub.md
-          - name: SQL Server on virtual machine database CDC
-            href: event-streams/add-source-sql-server-change-data-capture.md
-      - name: Add destination connectors to eventstreams
+          - name: Supported data formats
+            href: event-streams/data-formats.md
+          - name: Send events by using the Apache Kafka protocol
+            href: event-streams/stream-consume-events-use-kafka-endpoint.md
+          - name: Source connectors
+            items:
+              - name: Amazon Kinesis Data Streams
+                href: event-streams/add-source-amazon-kinesis-data-streams.md
+              - name: Amazon Managed Streaming for Apache Kafka
+                href: event-streams/add-source-amazon-managed-streaming-for-apache-kafka.md
+              - name: Apache Kafka
+                href: event-streams/add-source-apache-kafka.md
+              - name: Azure Blob Storage events
+                href: event-streams/add-source-azure-blob-storage.md
+              - name: Azure Cosmos DB Change Data Capture (CDC)
+                href: event-streams/add-source-azure-cosmos-db-change-data-capture.md
+              - name: Azure Data Explorer Database
+                href: event-streams/add-source-azure-data-explorer-database.md
+              - name: Azure Event Grid
+                href: event-streams/add-source-azure-event-grid.md
+              - name: Azure Event Hubs
+                href: event-streams/add-source-azure-event-hubs.md
+              - name: Azure IoT Hub
+                href: event-streams/add-source-azure-iot-hub.md
+              - name: Azure Service Bus
+                href: event-streams/add-source-azure-service-bus.md
+              - name: Azure SQL Database CDC
+                href: event-streams/add-source-azure-sql-database-change-data-capture.md
+              - name: Azure SQL Managed Instance CDC
+                href: event-streams/add-source-azure-sql-managed-instance-change-data-capture.md
+              - name: Confluent Cloud for Apache Kafka
+                href: event-streams/add-source-confluent-kafka.md
+              - name: Cribl
+                href: event-streams/add-source-cribl.md
+              - name: Custom endpoint
+                href: event-streams/add-source-custom-app.md
+              - name: Fabric capacity operation events
+                href: event-streams/add-source-fabric-capacity-operation-events.md
+              - name: Fabric capacity overview events
+                href: event-streams/add-source-fabric-capacity-overview-events.md
+              - name: Fabric job events
+                href: event-streams/add-source-fabric-job.md
+              - name: Fabric OneLake events
+                href: event-streams/add-source-fabric-onelake.md
+              - name: Fabric workspace item events
+                href: event-streams/add-source-fabric-workspace.md
+              - name: Google Cloud Pub/Sub
+                href: event-streams/add-source-google-cloud-pub-sub.md
+              - name: HTTP
+                href: event-streams/add-source-http.md
+              - name: Message Queuing Telemetry Transport (MQTT)
+                href: event-streams/add-source-mqtt.md
+              - name: Mirrored Database Change Feed
+                href: event-streams/add-source-mirrored-database-change-feed.md
+              - name: MongoDB CDC
+                href: event-streams/add-source-mongodb-change-data-capture.md
+              - name: MySQL Database CDC
+                href: event-streams/add-source-mysql-database-change-data-capture.md
+              - name: Oracle Database CDC
+                href: event-streams/add-source-oracle-database-change-data-capture.md
+              - name: PostgreSQL Database CDC
+                href: event-streams/add-source-postgresql-database-change-data-capture.md
+              - name: Real-time weather
+                href: event-streams/add-source-real-time-weather.md
+              - name: Sample data
+                href: event-streams/add-source-sample-data.md
+              - name: SAP Datasphere
+                href: event-streams/add-source-sap-datasphere.md
+              - name: Solace PubSub+
+                href: event-streams/add-source-solace-pub-sub.md
+              - name: SQL Server on virtual machine database CDC
+                href: event-streams/add-source-sql-server-change-data-capture.md
+          - name: Custom stream connector (preview)
+            items:
+              - name: Overview
+                href: event-streams/custom-connector-overview.md
+              - name: End-to-end workflow
+                href: event-streams/custom-connector-end-to-end-workflow.md
+              - name: Kafka Connect architecture
+                href: event-streams/custom-connector-kafka-connect-overview.md
+              - name: Design guidance and limitations
+                href: event-streams/custom-connector-design-guide-limitations.md
+              - name: Develop and deploy with the starter kit
+                href: event-streams/custom-connector-develop-deploy-starter-kit.md
+              - name: Upload and manage
+                href: event-streams/custom-connector-upload-manage.md
+              - name: Add to an eventstream
+                href: event-streams/add-custom-stream-connector.md
+          - name: Azure Event Hubs shortcuts (preview)
+            items:
+              - name: Overview
+                href: event-streams/event-hubs-shortcuts-overview.md
+              - name: Create a shortcut
+                href: event-streams/create-event-hubs-shortcut.md
+              - name: Approve and manage shortcuts
+                href: event-streams/manage-event-hubs-shortcuts.md
+              - name: Troubleshoot shortcuts
+                href: event-streams/troubleshoot-event-hubs-shortcuts.md
+      - name: Process events
+        items:
+          - name: Process events using event processor
+            href: event-streams/process-events-using-event-processor-editor.md
+          - name: Process events using SQL code editor
+            href: event-streams/process-events-using-sql-code-editor.md
+          - name: Enrich events with reference data
+            href: event-streams/enrich-events-with-reference-data.md
+          - name: Extract event metadata with eventstream
+            href: event-streams/extract-event-metadata-with-eventstream.md
+          - name: Route events based on content
+            href: event-streams/route-events-based-on-content.md
+          - name: Preview data
+            href: event-streams/preview-data.md
+      - name: Route events to destinations
         items:
           - name: Add and manage a destination
             href: event-streams/add-manage-eventstream-destinations.md
           - name: Activator
             href: event-streams/add-destination-activator.md
-          - name: Business Events
+          - name: Business events
             href: event-streams/add-destination-business-events.md
           - name: Custom endpoint
             href: event-streams/add-destination-custom-app.md
@@ -207,22 +203,44 @@ items:
             href: event-streams/add-destination-lakehouse.md
           - name: Spark Notebook
             href: event-streams/add-destination-spark-notebook.md
-      - name: Process events
+          - name: Integrate with other Fabric items
+            href: event-streams/get-data-from-eventstream-in-multiple-fabric-items.md
+      - name: Work with schemas
         items:
-          - name: Process events using event processor
-            href: event-streams/process-events-using-event-processor-editor.md
-          - name: Multiple-schema inferencing
-            href: event-streams/process-events-with-multiple-schemas.md
-          - name: Process events using SQL code editor
-            href: event-streams/process-events-using-sql-code-editor.md
-          - name: Enrich events with reference data
-            href: event-streams/enrich-events-with-reference-data.md
-          - name: Extract event metadata with eventstream
-            href: event-streams/extract-event-metadata-with-eventstream.md
-      - name: Preview data
-        href: event-streams/preview-data.md
-      - name: Manage eventstreams
+          - name: Schema-aware eventstreams (preview)
+            items:
+              - name: Schema-aware Eventstreams overview
+                href: event-streams/schema-aware-eventstreams-overview.md
+              - name: Create a schema-aware Eventstream
+                href: event-streams/create-schema-aware-eventstream.md
+              - name: Preview data
+                href: event-streams/preview-data-schema-aware.md
+              - name: Classify unschematized events
+                href: event-streams/process-events-with-classifier.md
+          - name: DeltaFlow output transformation (preview)
+            href: event-streams/delta-flow-output-transformation.md
+      - name: Operations and security
         items:
+          - name: Security
+            items:
+              - name: Choose the right network security feature
+                href: event-streams/choose-the-right-network-security-feature.md
+              - name: Secure outbound via streaming connector virtual network injection
+                items:
+                  - name: Streaming connector private network support overview
+                    href: event-streams/streaming-connector-private-network-support-overview.md
+                  - name: Streaming connector private network support guide
+                    href: event-streams/streaming-connector-private-network-support-guide.md
+                  - name: Create and manage streaming virtual network data gateway
+                    href: event-streams/create-manage-streaming-virtual-network-data-gateways.md
+              - name: Secure outbound via managed private endpoints
+                href: event-streams/set-up-private-endpoint.md
+              - name: Secure inbound via tenant and workspace private links
+                href: event-streams/set-up-tenant-workspace-private-links.md
+              - name: Authenticate an application using Entra ID
+                href: event-streams/custom-endpoint-entra-id-auth.md
+              - name: Authenticate with a managed identity
+                href: event-streams/connect-using-managed-identity.md
           - name: Manage an eventstream
             href: event-streams/manage-eventstream.md
           - name: Configure settings
@@ -231,8 +249,6 @@ items:
             href: event-streams/pause-resume-data-streams.md
           - name: Set alerts on eventstreams
             href: event-streams/set-alerts-event-stream.md
-      - name: Monitor eventstreams
-        items:
           - name: Fabric workspace monitoring
             items:
               - name: Monitor eventstreams with workspace monitoring
@@ -245,8 +261,8 @@ items:
                 href: event-streams/fabric-workspace-monitoring-known-limitations.md
           - name: Monitor status and performance of eventstreams
             href: event-streams/monitor.md
-      - name: Integrate with other Fabric items
-        href: event-streams/get-data-from-eventstream-in-multiple-fabric-items.md
+          - name: Eventstream capacity consumption
+            href: event-streams/monitor-capacity-consumption.md
       - name: Develop
         items:
           - name: Variable library support
@@ -265,41 +281,19 @@ items:
                 href: event-streams/api-update-eventstream-definition.md
               - name: Create an Eventstream with Eventhouse DirectIngestion by using APIs
                 href: event-streams/api-kusto-pull-destination.md
-      - name: Security
-        items:
-          - name: Choose the right network security feature
-            href: event-streams/choose-the-right-network-security-feature.md
-          - name: Secure outbound via streaming connector virtual network injection
-            items:
-              - name: Streaming connector private network support overview
-                href: event-streams/streaming-connector-private-network-support-overview.md
-              - name: Streaming connector private network support guide
-                href: event-streams/streaming-connector-private-network-support-guide.md
-              - name: Create and manage streaming virtual network data gateway
-                href: event-streams/create-manage-streaming-virtual-network-data-gateways.md
-          - name: Secure outbound via managed private endpoints
-            href: event-streams/set-up-private-endpoint.md
-          - name: Secure inbound via tenant and workspace private links
-            href: event-streams/set-up-tenant-workspace-private-links.md
-          - name: Authenticate an application using Entra ID
-            href: event-streams/custom-endpoint-entra-id-auth.md
-          - name: Authenticate with a managed identity
-            href: event-streams/connect-using-managed-identity.md
       - name: Tutorials
         items:
           - name: Generate building operations sample events
             href: event-streams/generate-building-operations-sample-events.md
           - name: Explore and classify events with different schemas
             href: event-streams/tutorial-explore-classify-schema-aware-events.md
-          - name: Stream and consume events using the Apache Kafka endpoint in Eventstream
-            href: event-streams/stream-consume-events-use-kafka-endpoint.md
-          - name: Stream SQL Change Events to Eventstream for Real-Time Processing
+          - name: Stream SQL change events to Eventstream for real-time processing
             href: event-streams/stream-sql-change-events-to-eventstream.md
-          - name: Replicate SAP Datasphere Data to Eventstream Kafka Endpoint with SAP Replication Flow
+          - name: Replicate SAP Datasphere data to Eventstream Kafka endpoint with SAP Replication Flow
             href: event-streams/replicate-data-with-replication-flow.md
           - name: Stream Oracle CDC data to Eventstream Kafka endpoint with GoldenGate
             href: event-streams/stream-oracle-data-to-eventstream.md
-          - name: Transform and stream real-time events to Microsoft Fabric Lakehouse
+          - name: Transform and stream real-time events to a Fabric lakehouse
             href: event-streams/transform-and-stream-real-time-events-to-lakehouse.md
           - name: Stream real-time events from custom application to Microsoft Fabric KQL Database
             href: event-streams/stream-real-time-events-from-custom-app-to-kusto.md
@@ -307,7 +301,7 @@ items:
             href: event-streams/stream-events-from-power-automate.md
           - name: Build a Power BI report by streaming data from Azure IoT Hub
             href: event-streams/build-report-from-iot-hub.md
-          - name: Explore Sample streaming Stock Market data using Eventstream and Spark Structured Streaming
+          - name: Explore sample streaming stock market data using Eventstream and Spark Structured Streaming
             href: event-streams/explore-sample-stock-market-data-with-spark.md
           - name: Explore and transform bike-sharing data for KQL database integration
             href: event-streams/transform-sample-data-and-route-to-kql.md
