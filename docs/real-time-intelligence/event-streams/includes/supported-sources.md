@@ -13,8 +13,7 @@ ms.date: 12/13/2026
 | [Azure Event Grid](../add-source-azure-event-grid.md) | If you have an Azure Event Grid namespace, you can ingest Message Queuing Telemetry Transport (MQTT) or non-MQTT event data into Fabric by using eventstreams. |
 | [Azure Service Bus](../add-source-azure-service-bus.md) | You can ingest data from an Azure Service Bus queue or a topic's subscription into Fabric by using eventstreams.  |
 | [Azure IoT Hub](../add-source-azure-iot-hub.md) | If you have an Azure IoT hub, you can ingest IoT data into Fabric by using eventstreams.  |
-| [Anomaly Detection events (preview)](../add-source-anomaly-events.md) | You can ingest data from an Anomaly detector into Fabric by using eventstreams. |
-| [Custom endpoint (that is, custom app in standard capability)](../add-source-custom-app.md) | The custom endpoint feature allows your applications or Kafka clients to connect to eventstreams by using a connection string. This connection enables the smooth ingestion of streaming data into eventstreams. |
+| [Custom endpoint](../add-source-custom-app.md) | The custom endpoint feature allows your applications or Kafka clients to connect to eventstreams by using a connection string. This connection enables the smooth ingestion of streaming data into eventstreams. |
 | [Azure IoT Operations](/azure/iot-operations/connect-to-cloud/howto-configure-fabric-real-time-intelligence) | Configure Azure IoT Operations to send real-time data directly to Fabric Real-Time Intelligence by using an eventstream custom endpoint. This capability supports Microsoft Entra ID or Simple Authentication and Security Layer (SASL) authentication.  |
 | [Custom stream connector (preview)](../custom-connector-overview.md) | You can upload your own Kafka Connect source connector to Fabric and add it to an eventstream, to ingest data from sources that don't have a built-in connector. |
 | [Sample data](../add-source-sample-data.md) | You can choose **Bicycles**, **Yellow Taxi**, **Stock Market**, **Buses**, **S&P 500 companies stocks**, or **Semantic Model Logs** as a sample data source to test the data ingestion while setting up an eventstream. |
@@ -44,4 +43,5 @@ ms.date: 12/13/2026
 | [Cribl](../add-source-cribl.md) | You can connect Cribl to an eventstream and route data to various destinations within Fabric. |
 | [SAP Datasphere](../add-source-sap-datasphere.md) | You can use an SAP Datasphere Replication Flow to send data to a dedicated SAP Datasphere source in an eventstream. |
 | [Solace PubSub+](../add-source-solace-pub-sub.md) | You can use Fabric eventstreams to connect to Solace PubSub+. Messages from Solace PubSub+ can be ingested into Fabric eventstreams and routed to various destinations within Fabric. |
+| [Copy job (preview)](../../../data-factory/copy-job-eventstream.md) | Use Copy job to publish new and changed data from sources that support incremental reads, such as Snowflake, Oracle, or SQL Server, as events into an eventstream. |
 

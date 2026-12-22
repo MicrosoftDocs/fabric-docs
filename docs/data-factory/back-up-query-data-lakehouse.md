@@ -6,7 +6,7 @@ ms.author: mihirwagle
 ms.service: fabric
 ms.subservice: data-factory
 ms.topic: how-to
-ms.date: 09/23/2026
+ms.date: 12/15/2026
 ai-usage: ai-assisted
 
 #customer intent: As a Dataflow Gen2 author, I want to save query results after each refresh so that I can retain point-in-time copies in a Lakehouse.
@@ -17,9 +17,7 @@ ai-usage: ai-assisted
 > [!IMPORTANT]
 > Backup is a preview feature. The preview supports Fabric Lakehouse table destinations.
 
-In this article, we provide the steps to create a backup action for a query in Dataflow Gen2. The action saves query results to a new table in a Fabric Lakehouse when the dataflow refreshes.
-
-Use a backup when you need point-in-time copies of query results.
+Use a Backup action in Dataflow Gen2 to save point-in-time copies of query results in a Fabric lakehouse. Each successful refresh creates a new snapshot table for the query. It doesn't overwrite earlier snapshots.
 
 > [!NOTE]
 > A Lakehouse backup doesn't compare snapshots or identify changes between refreshes.
@@ -32,11 +30,32 @@ Before you begin, make sure you have:
 - A Dataflow Gen2 item that you can edit.
 - A query that returns a table.
 - Explicit, supported data types for the columns that you want to retain.
-- A Fabric Lakehouse and permission to write to it.
-- Access to every connection used by the dataflow.
+- A Fabric lakehouse and the [permissions required for Backup](#required-permissions).
 
 > [!NOTE]
 > For supported column types, see [Supported data source types per destination](dataflow-gen2-data-destinations-and-managed-settings.md#supported-data-source-types-per-destination). **Any** isn't supported for Lakehouse output. Assign a concrete type, such as **Whole number**, before you run a backup.
+
+## Plan for snapshot storage and cleanup
+
+Backup runs with the dataflow, whether you refresh it on demand or on a schedule. You don't need a separate backup schedule. For example, if you back up one query four times a day for 30 days and all refreshes succeed, you create 120 snapshot tables.
+
+More frequent refreshes, more rows per snapshot, and longer retention increase the amount of data you store and can increase [OneLake storage costs](../onelake/onelake-consumption.md#storage).
+
+Backup doesn't set a retention period or automatically delete old tables. Before you enable Backup, decide how long to keep snapshots and who will remove them. When you review older tables for deletion, check your organization's retention requirements and whether any reports or queries still use those tables.
+
+## Required permissions
+
+Check the dataflow workspace, the connections, and the destination lakehouse separately. The identity that runs the refresh can differ from the identity that the lakehouse connection uses to write data.
+
+| To | Required access |
+| --- | --- |
+| Add or edit a Backup action | You need permission to edit the dataflow (**Contributor** or higher in its workspace) and at least the **User** role on the connections you use. |
+| Select the lakehouse and create snapshot tables | Use a connection whose identity can access the target schema and write to the lakehouse (**Contributor** or higher in the lakehouse workspace). [Sharing a lakehouse](../data-engineering/lakehouse-sharing.md#sharing-and-permissions) grants read access, not write access. |
+| Run the dataflow, including **Save & run** | The user or service principal that [runs the refresh](dataflow-gen2-refresh.md#prerequisites) needs **Member** or **Admin** in the dataflow workspace and at least the **User** role on every source and destination connection. Workspace access alone doesn't grant connection access. |
+| Inspect a snapshot | Without OneLake security, use **ReadAll** to read the table in Lakehouse explorer. With OneLake security, a reader with **Read** on the lakehouse can use a [OneLake security role](../onelake/security/data-access-control-model.md#onelake-security-and-workspace-permissions) that grants **Read** on the snapshot table. Alternatively, query the table through the SQL analytics endpoint if you have SQL read access. |
+| Delete a snapshot table | In Lakehouse explorer, you need **Contributor** or higher in the lakehouse workspace. With OneLake security, you can also delete the table through a Spark notebook or the OneLake APIs with **Read** on the lakehouse and [**ReadWrite** on the table](../onelake/security/data-access-control-model.md#readwrite-permission). |
+
+For details, see [Roles in workspaces](../fundamentals/roles-workspaces.md) and [Workspace roles and permissions in a lakehouse](../data-engineering/workspace-roles-lakehouse.md).
 
 ## Sample walkthrough
 
@@ -53,13 +72,15 @@ You don't need to configure a normal data destination for the source query to fo
 
 ## What a backup creates
 
-When you configure a backup, Dataflow Gen2 adds a generated backup query to the **Queries** pane. The generated query contains the selected Lakehouse destination settings. A backup runs with the existing dataflow refresh. You don't need to configure a separate schedule for the backup action.
+When you configure a backup, Dataflow Gen2 adds a generated backup query to the **Queries** pane. The generated query contains the selected lakehouse destination settings.
 
 Each of the three successful runs in this example created a separate table in the selected schema. The observed names combined the dataflow name, source query name, and a timestamp, for example: `Backup_Lakehouse_Docs_SampleSales_20260913_234410`.
 
 The output included `DataflowRefreshId` and `DataflowRefreshTS`. The latter contained a Coordinated Universal Time (UTC) timestamp, such as `2026-09-13T23:44:10.457Z`. Treat the example table names as an observed name, not a guaranteed naming convention.
 
 ## Create a backup action
+
+Before you start, review [snapshot storage and cleanup](#plan-for-snapshot-storage-and-cleanup) and [required permissions](#required-permissions).
 
 1. Open your Dataflow Gen2 item in the Power Query editor.
 
@@ -154,6 +175,16 @@ Confirm that:
 - The connection is valid.
 - The connection identity can write to the Lakehouse.
 - The selected destination is a Lakehouse schema.
+
+### Access is denied or a connection stops working
+
+If you don't have the required permissions or lose access after setup, check which operation failed:
+
+- **You can't edit the dataflow.** Ask the dataflow workspace admin to check your workspace role.
+- **The lakehouse or schema doesn't appear.** Check which connection you selected. Ask the lakehouse workspace admin to verify that the account used by the connection can access the schema and create tables.
+- **Refresh fails with a credentials or authorization error.** Check the failed activity in [refresh history](dataflows-gen2-monitor.md#refresh-history). Ask the connection owner to [restore access](data-source-management.md#add-users-to-a-data-source) for the identity that runs the refresh. If the stored credentials expired, ask the owner to update them. Confirm that the destination connection can still create tables, then retry the refresh.
+- **You can't read a snapshot.** With OneLake security, **ReadAll** grants access through the `DefaultReader` role. If an admin removed that role or excluded the snapshot table, ask the admin to grant **Read** on the table through another OneLake security role.
+- **You can't delete a snapshot.** Check the [permissions for your deletion method](#required-permissions). If you have **ReadWrite** only on the snapshot table, use a Spark notebook or the OneLake APIs instead of Lakehouse explorer.
 
 ### The dataflow refresh for the backup fails
 

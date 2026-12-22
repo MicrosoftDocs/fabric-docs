@@ -4,7 +4,7 @@ description: Learn how to use the event processing editor to define event proces
 ms.reviewer: xujiang1
 ms.topic: how-to
 ms.custom: sfi-image-nochange
-ms.date: 03/19/2026
+ms.date: 12/21/2026
 ms.search.form: Event Processor
 ---
 
@@ -82,6 +82,12 @@ The event processing editor consists of three sections numbered in the following
 2. On the right editing pane, you configure the selected node or view the stream name.
 
 3. On the lower pane, you preview the test result in a selected node by using the **Test result** tab. The **Authoring errors** tab lists any incomplete or incorrect configuration in the operation nodes.
+
+### Supported operators
+
+The event processing editor supports the following operators:
+
+[!INCLUDE [supported-transformations](./includes/supported-transformations.md)]
 
 ### Supported node types and examples
 
