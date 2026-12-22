@@ -21,7 +21,7 @@ and deletes appear in the output.
 
 To enable DeltaFlow, select **Analytics-ready events & auto-updated schema** during
 the **Schema handling** step for a
-[supported CDC source](./overview.md#deltaflow-analytics-ready-cdc-streams-preview).
+[supported CDC source](./overview.md#analytics-ready-cdc-streams-with-deltaflow-preview).
 For a setup example, see
 [Azure SQL Database CDC schema handling](./add-source-azure-sql-database-change-data-capture.md#schema-handling-page).
 The **Raw CDC events** option doesn't apply the DeltaFlow transformation.
@@ -166,7 +166,7 @@ documentation for source and destination setup.
 
 ## Related content
 
-- [DeltaFlow in the Eventstreams overview](./overview.md#deltaflow-analytics-ready-cdc-streams-preview)
+- [DeltaFlow in the Eventstreams overview](./overview.md#analytics-ready-cdc-streams-with-deltaflow-preview)
 - [Add Azure SQL Database CDC source](./add-source-azure-sql-database-change-data-capture.md)
 - [Add Azure SQL Managed Instance CDC source](./add-source-azure-sql-managed-instance-change-data-capture.md)
 - [Add SQL Server on VM CDC source](./add-source-sql-server-change-data-capture.md)
