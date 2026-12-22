@@ -1,7 +1,7 @@
 ---
 title: Use SparkR
 description: How to use SparkR, a light-weight frontend to use Apache Spark from R.
-ms.author: lagayhar
+ms.author: deevij
 ms.reviewer: scottpolly
 ms.topic: how-to
 ms.date: 08/31/2026

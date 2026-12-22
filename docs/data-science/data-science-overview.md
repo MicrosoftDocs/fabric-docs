@@ -2,8 +2,8 @@
 title: Explore Data Science in Microsoft Fabric
 description: Learn how to build end-to-end data science workflows in Microsoft Fabric, from data cleaning to predictive insights. Explore tutorials and resources now.
 #customer intent: As a data scientist, I want to understand the data science capabilities in Microsoft Fabric so that I can build end-to-end workflows.
-ms.author: scottpolly
-author: s-polly
+ms.author: deevij
+author: der5
 ms.reviewer: negust
 ms.topic: overview
 ms.date: 12/03/2025

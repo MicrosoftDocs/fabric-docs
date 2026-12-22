@@ -9,6 +9,8 @@ ms.search.form: Anomaly Detection Explore Anomaly Detection Events
 
 # Explore anomaly detection events in Fabric Real-Time hub (Preview)
 
+[!INCLUDE [anomaly-detector-deprecation-note](../includes/anomaly-detector-deprecation-note.md)]
+
 Anomaly detection in Real-Time hub helps you automatically identify unusual patterns or outliers in your Eventhouse tables by applying recommended models based on the structure of your data. It allows you to visualize anomalies, adjust detection sensitivity, and set up continuous monitoring with automated alerts or actions.
 
 [!INCLUDE [preview-note](../includes/feature-preview-note.md)]

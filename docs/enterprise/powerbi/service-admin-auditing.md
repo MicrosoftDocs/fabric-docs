@@ -1,8 +1,8 @@
 ﻿---
 title: Track user activities in Power BI
 description: Learn how to use Power BI activity logs to monitor and track user activities in Power BI.
-author: dknappettmsft
-ms.author: daknappe
+author: Petebro-MSFT
+ms.author: petebro
 ms.service: powerbi
 ms.subservice: powerbi-admin
 ms.topic: how-to

@@ -1,8 +1,8 @@
 ---
 title: Follow along in notebook
 description: Steps to upload notebooks to use with get started tutorials.
-author: sdgilley
-ms.author: sgilley
+author: diberry
+ms.author: diberry
 ms.topic: include
 ms.date: 10/11/2023
 ---

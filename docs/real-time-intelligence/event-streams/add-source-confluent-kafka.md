@@ -1,11 +1,11 @@
 ---
 title: Confluent Cloud for Apache Kafka Source in Fabric Eventstream
 description: Provides information on adding a Confluent Cloud for Apache Kafka source to an eventstream in Microsoft Fabric along with limitations.
-ms.reviewer: xujiang1
+ms.reviewer: xujiang2
 ms.topic: how-to
-ms.date: 06/29/2026
-author: spelluru
-ms.author: spelluru
+ms.date: 12/18/2026
+author: xujxu
+ms.author: xujiang2
 ms.search.form: Source and Destination
 #Customer intent: I want to learn how to bring events from a Confluent Cloud for Apache Kafka source into Microsoft Fabric.
 ---

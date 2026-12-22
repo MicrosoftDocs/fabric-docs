@@ -3,13 +3,13 @@ title: Native execution engine for Fabric Data Engineering
 description: How to enable and use the native execution engine to execute Apache Spark jobs for faster and cheaper data processing in Microsoft Fabric.
 ms.topic: how-to
 ms.custom: sfi-image-nochange
-ms.date: 10/01/2025
+ms.date: 12/04/2026
 ai-usage: ai-assisted
 ---
 
 # Native execution engine for Fabric Data Engineering
 
-The native execution engine is a groundbreaking enhancement for Apache Spark job executions in Microsoft Fabric. This vectorized engine optimizes the performance and efficiency of your Spark queries by running them directly on your lakehouse infrastructure. The engine's seamless integration means it requires no code modifications and avoids vendor lock-in. It supports Apache Spark APIs and is compatible with **[Runtime 1.3 (Apache Spark 3.5)](./runtime-1-3.md)** and **[Runtime 2.0 (Apache Spark 4.1)](./runtime-2-0.md)**, and works with Parquet, Delta, and CSV formats. Regardless of your data's location within OneLake, or if you access data via shortcuts, the native execution engine maximizes efficiency and performance.
+The native execution engine is a groundbreaking enhancement for Apache Spark job executions in Microsoft Fabric. This vectorized engine optimizes the performance and efficiency of your Spark queries by running them directly on your lakehouse infrastructure. The engine's seamless integration means it requires no code modifications and avoids vendor lock-in. It supports Apache Spark APIs and is compatible with **[Runtime 2.0 (Apache Spark 4.1)](./runtime-2-0.md)** and **[Runtime 1.3 (Apache Spark 3.5)](./runtime-1-3.md)**, and works with Parquet, Delta, CSV, and JSON formats. Regardless of your data's location within OneLake, or if you access data via shortcuts, the native execution engine maximizes efficiency and performance.
 
 The native execution engine significantly elevates query performance while minimizing operational costs. Actual results vary by workload characteristics and configuration. The engine is adept at managing a wide array of data processing scenarios, ranging from routine data ingestion, batch jobs, and ETL (extract, transform, load) tasks, to complex data science analytics and responsive interactive queries. Users benefit from accelerated processing times, heightened throughput, and optimized resource utilization.
 
@@ -32,10 +32,16 @@ For information on the operators and functions supported by the native execution
 
 ## Enable the native execution engine
 
-To use the full capabilities of the native execution engine during the preview phase, specific configurations are necessary. The following procedures show how to activate this feature for notebooks, Spark job definitions, and entire environments.
+The native execution engine is generally available. The following procedures show how to
+enable it for notebooks, Spark job definitions, and entire environments.
 
 > [!IMPORTANT]
-> The native execution engine supports [Runtime 1.3 (Apache Spark 3.5, Delta Lake 3.2)](./runtime-1-3.md) and [Runtime 2.0 (Apache Spark 4.1, Delta Lake 4.1)](./runtime-2-0.md).
+> Use [Runtime 2.0 (Apache Spark 4.1, Delta Lake 4.2)](./runtime-2-0.md) with the native execution engine
+> for supported workloads to benefit from the latest enhancements, performance improvements,
+> and a longer support window. The engine also supports
+> [Runtime 1.3 (Apache Spark 3.5, Delta Lake 3.2)](./runtime-1-3.md), which is in the end of support announced (EOSA) stage.
+> If you're using Runtime 1.3, validate workload compatibility and
+> [plan your migration to Runtime 2.0](./runtime-2-0-migration-guide.md).
 
 ### Enable at the environment level
 
@@ -56,24 +62,40 @@ When enabled at the environment level, all subsequent jobs and notebooks inherit
 > [!IMPORTANT]
 > Previously, the native execution engine was enabled through Spark settings within the environment configuration. The native execution engine can now be enabled more easily using a toggle in the **Acceleration** tab of the environment settings. To continue using it, go to the **Acceleration** tab and turn on the toggle. You can also enable it via Spark properties if preferred.
 
-#### Enable for a notebook or Spark job definition
+### Enable for a notebook or Spark job definition
 
-You can also enable the native execution engine for a single notebook or Spark job definition, you must incorporate the necessary configurations at the beginning of your execution script:
+You can enable the native execution engine for a single notebook or Spark job definition
+without changing the environment-level setting.
 
-```json
-%%configure 
-{ 
-   "conf": {
-       "spark.native.enabled": "true", 
-   } 
-} 
+#### Notebook
+
+Run the following command in the first code cell, before starting the Spark session:
+
+```text
+%%configure
+{
+    "conf": {
+        "spark.native.enabled": "true"
+    }
+}
 ```
 
-For notebooks, insert the required configuration commands in the first cell. For Spark job definitions, include the configurations in the frontline of your Spark job definition. The Native Execution Engine is integrated with live pools, so once you enable the feature, it takes effect immediately without requiring you to initiate a new session.
+If the session is already running, restart it to apply the session configuration.
+For details, see [Spark session configuration magic command](author-execute-notebook.md#spark-session-configuration-magic-command).
+
+#### Spark job definition
+
+In the Spark job definition, open **Spark Compute** and select **Add** to add the Spark
+configuration `spark.native.enabled` with the value `true`. Save the change before running
+the job. Don't include `%%configure` in the job's execution script; it's a notebook magic
+command. For details, see [Options to customize Spark job definitions](create-spark-job-definition.md#options-to-customize-spark-job-definitions).
 
 ### Control on the query level
 
-The mechanisms to enable the Native Execution Engine at the tenant, workspace, and environment levels, seamlessly integrated with the UI, are under active development. In the meantime, you can disable the native execution engine for specific queries, particularly if they involve operators that aren't currently supported (see [limitations](#limitations)). To disable, set the Spark configuration spark.native.enabled to false for the specific cell containing your query.
+You can disable the native execution engine for specific queries, for example, when
+troubleshooting a failure or using operators that aren't supported (see [limitations](#limitations)).
+Before running the query, set `spark.native.enabled` to `false` as shown in the following
+examples. The setting remains in effect until you change it back.
 
 # [Spark SQL](#tab/sparksql)
 
@@ -108,7 +130,8 @@ sparkR.conf("spark.native.enabled", "false")
 
 :::image type="content" source="media\native\disable.jpg" alt-text="Screenshot showing how to disable the native execution engine inside a notebook." lightbox="media\native\disable.jpg":::
 
-After executing the query in which the native execution engine is disabled, you must re-enable it for subsequent cells by setting spark.native.enabled to true. This step is necessary because Spark executes code cells sequentially.
+After running the query, set `spark.native.enabled` back to `true` to re-enable native
+execution for subsequent queries:
 
 # [Spark SQL](#tab/sparksql)
 
@@ -195,16 +218,28 @@ While the native execution engine (NEE) in Fabric significantly boosts performan
 
 ### Existing limitations
 
-- **Incompatible Spark features** (all runtimes): The native execution engine doesn't currently support structured streaming. If you use unsupported features either directly or through imported libraries, Spark reverts to its default engine. The native execution engine now supports Python UDFs, Scala UDFs, and complex data types (arrays, maps, structs). For more information, see [Python UDFs, Scala UDFs, and complex data types in native execution engine](native-execution-engine-udf-complex-types.md).
+- **Structured Streaming** (all runtimes): The native execution engine doesn't currently
+  support Structured Streaming. Use the standard Spark JVM engine for streaming workloads.
 
-- **Unsupported file formats** (all runtimes): The native execution engine doesn't accelerate queries against `JSON` and `XML` formats. These formats default back to the regular Spark JVM engine for execution. The vectorized CSV parser now supports CSV.
+- **XML** (all runtimes): The native execution engine doesn't accelerate queries against
+  XML files. These queries fall back to the standard Spark JVM engine.
 
-- **ANSI mode** (Runtime 1.3 only): On Runtime 1.3 (Apache Spark 3.5), the native execution engine doesn't support ANSI SQL mode. If you enable ANSI SQL mode, execution falls back to the vanilla Spark engine. On Runtime 2.0 (Apache Spark 4.1), ANSI SQL mode is supported: operators offload to the native engine and ANSI error semantics (for example, division by zero and invalid casts) are enforced consistently with JVM Spark.
+- **ANSI mode** (all runtimes): The native execution engine doesn't currently support ANSI
+  SQL mode. Use the standard Spark JVM engine for workloads that require ANSI SQL mode.
+
+- **Storage access through managed private endpoints** (all runtimes): The native execution
+  engine doesn't currently support storage access through managed private endpoints. Use the
+  standard Spark JVM engine for workloads that require this access.
+
+- **Python libraries and nested complex types**: Libraries that require arbitrary Python
+  object serialization and certain operations on deeply nested complex types (for example,
+  arrays of maps of structs) might fall back to the Spark JVM engine. For supported
+  capabilities, see [Python UDFs, Scala UDFs, and complex data types in native execution engine](native-execution-engine-udf-complex-types.md).
 
 - **Date filter type mismatches** (all runtimes): To benefit from the native execution engine's acceleration, ensure that both sides of a date comparison match in data type. For example, instead of comparing a `DATETIME` column with a string literal, cast it explicitly as shown:
   
   ```sql
-  CAST(order_date AS DATE) = '2024-05-20'
+  CAST(order_date AS DATE) = DATE '2024-05-20'
   ```
 
 ### Other considerations and limitations
@@ -216,7 +251,9 @@ While the native execution engine (NEE) in Fabric significantly boosts performan
 
 - **Timezone configuration errors** (Runtime 1.3; resolved in Runtime 2.0): On Runtime 1.3, setting an unrecognized timezone in Spark causes the job to fail under NEE, whereas Spark JVM handles it gracefully. For example:
   ```json
-  "spark.sql.session.timeZone": "-08:00"  // May cause failure under NEE on Runtime 1.3
+  {
+    "spark.sql.session.timeZone": "-08:00"
+  }
   ```
 
 - **Inconsistent rounding behavior** (Runtime 1.3; resolved in Runtime 2.0): On Runtime 1.3, the `round()` function behaves differently in NEE due to reliance on `std::round`, which doesn't replicate Spark’s rounding logic. This difference can lead to numeric inconsistencies in rounding results.
@@ -231,11 +268,6 @@ While the native execution engine (NEE) in Fabric significantly boosts performan
 
 - **Intermediate type mismatch for `collect_list()` / `collect_set()`** (Runtime 1.3; resolved in Runtime 2.0): On Runtime 1.3, Spark uses `BINARY` as the intermediate type for these aggregations, whereas NEE uses `ARRAY`. This mismatch might lead to compatibility issues during query planning or execution.
 
-- **Managed private endpoints required for storage access** (all runtimes): When Native Execution Engine (NEE) is enabled, and if spark jobs are trying to access a storage account by using a managed private endpoint, you must configure separate managed private endpoints for both the Blob (blob.core.windows.net) and DFS / File System (dfs.core.windows.net) endpoints, even if they point to the same storage account. You can't reuse a single endpoint for both. This limitation might require additional network configuration when enabling native execution engine in a workspace that has managed private endpoints to storage accounts.
-
-> [!div class="nextstepaction"]
-> [Watch this Fabric espresso video on native execution engine](https://youtu.be/8GJj4QlFlsw?si=r7M5VUI7NdyoR66v)
-
 ## Related content
 
 - [Delta Lake in Fabric overview](../fundamentals/delta-lake-overview.md)
@@ -243,4 +275,3 @@ While the native execution engine (NEE) in Fabric significantly boosts performan
 - [Efficient scaledown and remote shuffle manager](efficient-scaledown-remote-shuffle-manager.md)
 - [Apache Spark Runtimes in Fabric](./runtime.md)
 - [What is autotune for Apache Spark configurations in Fabric?](./autotune.md)
-

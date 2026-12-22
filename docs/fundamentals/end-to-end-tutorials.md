@@ -1,8 +1,8 @@
 ---
 title: End-to-end tutorials in Microsoft Fabric
 description: This article lists the end-to-end tutorials in Microsoft Fabric. They walk you through a scenario, starting from data acquisition to data consumption and help you with a foundational understanding of Fabric.
-author: SnehaGunda
-ms.author: sngun
+author: anoopachuta-docs
+ms.author: anoopachuta
 ms.topic: overview
 ms.search.form: product-trident
 ms.date: 02/09/2026

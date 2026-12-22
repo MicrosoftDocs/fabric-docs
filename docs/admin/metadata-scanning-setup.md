@@ -1,8 +1,8 @@
 ﻿---
 title: Set up metadata scanning in an organization
 description: Learn how to set up and enable metadata scanning in your organization through the administrator settings.
-author: msmimart
-ms.author: mimart
+author: naamatsafrir
+ms.author: naamatsafrir
 ms.topic: how-to
 ms.date: 11/02/2023
 ---

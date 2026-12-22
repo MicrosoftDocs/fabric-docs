@@ -1,0 +1,10 @@
+# YamlMime:ZonePivotGroups
+groups:
+  - id: mirroring-network-path
+    title: Network path
+    prompt: Choose how Fabric reaches your Azure Cosmos DB account
+    pivots:
+      - id: firewall-path
+        title: "Allow Fabric through the account firewall"
+      - id: gateway-path
+        title: "Use a virtual network data gateway"

@@ -1,11 +1,11 @@
 ---
 title: Fabric Job Events Source in Eventstream
 description: Fabric job events let you capture and route job activity in real time. Learn how to add a Fabric job event source to an eventstream and start streaming.
-ms.reviewer: xujiang1
+ms.reviewer: xujiang2
 ms.topic: how-to
-ms.date: 04/02/2026
-author: spelluru
-ms.author: spelluru
+ms.date: 12/20/2026
+author: xujxu
+ms.author: xujiang2
 ms.search.form: Source and Destination
 ---
 
@@ -16,7 +16,7 @@ This article shows you how to add Fabric job event source to an eventstream.
 [!INCLUDE [fabric-job-source-connector-prerequisites](includes/connectors/fabric-job-source-connector-prerequisites.md)]
 
 
-## Add Fabric Job events as source
+## Add Fabric job events as a source
 
 [!INCLUDE [launch-connect-external-source](./includes/launch-connect-external-source.md)]
 
@@ -34,14 +34,14 @@ On the **Select a data source** page, search for and select **Connect** on the *
 
 1. Once the connection is created, you can see the Fabric job events source added to your eventstream in **Edit mode**. Select **Publish** to publish the eventstream and capture the job events.
 
-    ![A screenshot of the Fabric job events source added to the eventstream.](media/add-source-fabric-job/fabric-job-events-edit.png)
+    :::image type="content" source="media/add-source-fabric-job/fabric-job-events-edit.png" alt-text="Screenshot of the Fabric job events source added to the eventstream." lightbox="media/add-source-fabric-job/fabric-job-events-edit.png":::
 
     > [!NOTE]
     > Before proceeding with event transformation or routing, ensure that job events are triggered and successfully sent to the eventstream.
 
-1. If you want to transform the Fabric job events, open your eventstream and select **Edit** to enter **Edit mode**. Then you can add operations to transform the Fabric job events or route them to a destination such as Lakehouse.
+1. If you want to transform the Fabric job events, open your eventstream and select **Edit** to enter **Edit mode**. Then you can add operations to transform the Fabric job events or route them to a destination such as a lakehouse.
 
-    ![A screenshot of the Fabric job events in Live view, where you can select Edit.](media/add-source-fabric-job/fabric-job-events-live.png)
+    :::image type="content" source="media/add-source-fabric-job/fabric-job-events-live.png" alt-text="Screenshot of the Fabric job events in Live view, where you can select Edit." lightbox="media/add-source-fabric-job/fabric-job-events-live.png":::
 
 [!INCLUDE [known-issues-discrete-events](./includes/known-issues-discrete-events.md)]
 

@@ -1,6 +1,6 @@
 ---
-author: spelluru
-ms.author: spelluru
+author: diberry
+ms.author: diberry
 ms.topic: include
 ms.date: 08/31/2026
 ---

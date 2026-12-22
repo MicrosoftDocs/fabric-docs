@@ -1,8 +1,8 @@
 ---
 title: Fabric Copilot Capacity for Usage Billing
 description: Learn how to set up a Fabric Copilot capacity to bill all Copilot and data agent usage from Power BI Desktop, Pro, and PPU workspaces to a single Fabric capacity.
-author: dknappettmsft
-ms.author: daknappe
+author: harieswar7
+ms.author: harieswar
 ms.topic: concept-article
 ms.date: 10/20/2026
 ms.collection: ce-skilling-ai-copilot

@@ -3,14 +3,14 @@ title: Configure Fabric SSO authentication for your Fabric app
 description: Configure Fabric SSO authentication for your Fabric app by using Microsoft Entra ID and the Fabric portal handoff flow.
 ms.reviewer: mksuni
 ms.topic: how-to
-ms.date: 06/02/2026
+ms.date: 11/14/2026
 ai-usage: ai-assisted
 ms.search.form: Enabling Fabric authentication
 ---
 
 # Configure Fabric SSO authentication for your Fabric app
 
-Set up Fabric single sign-on (SSO) for a Fabric app so users can sign in with Microsoft Entra ID through the Fabric portal. This article explains the handoff flow and shows how to enable the required configuration and SDK integration for deployed apps.
+Set up Microsoft Entra sign-in for a Fabric app through the Fabric portal, a direct delegated token exchange, or a trusted external parent portal. These authentication paths use Microsoft Entra, and they don't support arbitrary identity providers.
 
 ## Prerequisites
 
@@ -52,10 +52,10 @@ For deployed apps, `npx rayfin up` adds your deployed app origin to `allowedRedi
 
 ## Install the Fabric auth provider (optional)
 
-Projects scaffolded with `npm create @microsoft/rayfin@latest` already include `@microsoft/rayfin-auth-provider-fabric`. Install it manually only if you're adding Fabric authentication to a project that doesn't already have the package:
+Projects scaffolded with Fabric authentication already include `@microsoft/rayfin-auth-provider-fabric`. Install it manually only if the package is missing. Replace `<sdk-version>` with the exact version used by your app's SDK packages:
 
 ```bash
-npm install @microsoft/rayfin-auth-provider-fabric
+npm install "@microsoft/rayfin-auth-provider-fabric@<sdk-version>"
 ```
 
 ## Add sign-in and sign-up to your app
@@ -70,11 +70,13 @@ Call `ensureSignedInWithFabric()` from a user-gesture handler (for example, a bu
 
 ```typescript
 import { RayfinClient } from '@microsoft/rayfin-client';
+import { browserSession } from '@microsoft/rayfin-auth';
 import { ensureSignedInWithFabric } from '@microsoft/rayfin-auth-provider-fabric';
 
-const client = new RayfinClient({
+const client = RayfinClient.create({
   baseUrl: import.meta.env.VITE_RAYFIN_API_URL,
   publishableKey: import.meta.env.VITE_RAYFIN_PUBLISHABLE_KEY,
+  auth: browserSession({ storage: true }),
 });
 
 const fabricOptions = {
@@ -92,6 +94,8 @@ async function handleSignIn() {
   }
 }
 ```
+
+This example configures authentication only. Add data and other services to the same client so they share its session. In the Universal App, use `await getRayfinClient()` at startup to get the configured client, then complete sign-in before displaying protected content.
 
 The function must be called from a synchronous user-gesture handler to avoid popup blockers. Calling it on page load or inside an asynchronous chain before user interaction triggers browser popup protection.
 
@@ -222,6 +226,125 @@ function App() {
 }
 ```
 
+## Sign in with an existing Microsoft Entra token
+
+Use `signInWithEntraToken()` when your browser or Node.js application already obtains a delegated Microsoft Entra access token. It establishes a Rayfin session on your existing `client.auth` without a popup, iframe, redirect, or handoff code.
+
+### Enable external Entra exchange
+
+Set the following options in the target app's `rayfin/rayfin.yml` file, and redeploy with `npx rayfin up`:
+
+```yaml
+services:
+  auth:
+    enabled: true
+    fabric:
+      enabled: true
+      externalEntraExchange: true
+```
+
+The target Fabric environment must support external exchange. The supplied token must:
+
+- Be a delegated user access token, not an app-only service principal token.
+- Target the Fabric or Power BI resource accepted by the deployment.
+- Include the delegated `Item.Execute.All` scope.
+- Be issued in the target item's owning tenant.
+
+The user must also have **Execute** permission on the app item. For production Power BI, request `https://analysis.windows.net/powerbi/api/Item.Execute.All` through your identity library. The SDK doesn't acquire the Entra token or handle consent.
+
+### Browser usage
+
+Use the same trusted HTTPS backend URL and publishable key as your data client:
+
+```typescript
+import { signInWithEntraToken } from '@microsoft/rayfin-auth-provider-fabric';
+import { client } from './lib/rayfin';
+
+async function signInWithDelegatedToken(entraToken: string) {
+  const session = await signInWithEntraToken(client.auth, { entraToken });
+  return session;
+}
+```
+
+Pass the raw access token without a `Bearer` prefix. The helper uses the client's backend base URL, preserving its deployment path, and appends `/api/auth/v1/brokered/token`. The base URL must be absolute HTTPS with no credentials, query, or fragment. Don't use the static-hosting URL, a relative proxy URL, or an endpoint supplied by an untrusted caller.
+
+The same client's data and function calls use the exchanged Rayfin session automatically. Browser exchange also requires the service's CORS policy to permit your origin and the authorization header.
+
+Handle rejected sign-ins in your UI and display the error before permitting actions for the requested account. A failed exchange can leave an older unexpired session in memory; don't treat it as successful authentication of the newly selected user.
+
+### Node.js usage and session isolation
+
+You can import and use the helper without `window`, `document`, or `localStorage`. For a standalone SDK integration, construct `Auth` and attach it to the API client:
+
+```typescript
+import { Auth } from '@microsoft/rayfin-auth';
+import { ApiClient } from '@microsoft/rayfin-lib';
+import { signInWithEntraToken } from '@microsoft/rayfin-auth-provider-fabric';
+
+async function authenticateUser(
+  rayfinEndpoint: string,
+  publishableKey: string,
+  entraToken: string,
+) {
+  const apiClient = new ApiClient({ baseUrl: rayfinEndpoint, publishableKey });
+  const auth = new Auth(apiClient, { storage: false });
+  auth.attachToClient(apiClient);
+
+  try {
+    const session = await signInWithEntraToken(auth, { entraToken });
+    // Perform this user's SDK operations with apiClient inside this scope.
+    return session.isAuthenticated;
+  } finally {
+    auth.destroy();
+  }
+}
+```
+
+Use a trusted configured `rayfinEndpoint`, not a caller-controlled URL. Create separate instances per user or request, keep sessions in memory, and destroy them when no longer needed. Never share a mutable signed-in client between users. With `RayfinClient.create`, use `auth: browserSession({ storage: false, multiTabSync: false })` for a memory-only session and call `client.dispose()` when its scope ends.
+
+Don't use `suppliedToken` for this helper: it doesn't expose `client.auth` or manage a session. Use it only when your application supplies a Rayfin access token for requests and owns acquisition and refresh.
+
+The SDK doesn't persist the supplied Entra token. Normal session refresh uses the Rayfin refresh token; if refresh is no longer possible, acquire a new Entra token and exchange it explicitly.
+
+## Embed in an external parent portal
+
+Use `@microsoft/rayfin-embed-host` when a portal outside Fabric embeds your app and already has a delegated Entra identity. The parent brokers authentication; the iframe receives only a single-use handoff code, not the parent's Entra token.
+
+Enable `externalEntraExchange` and satisfy the delegated token, tenant, scope, and item **Execute** prerequisites described earlier. Granting access to a parent page doesn't grant access to the Fabric app.
+
+Install the host package in the parent portal. Replace `<sdk-version>` with the exact SDK version used by the embedded app:
+
+```bash
+npm install "@microsoft/rayfin-embed-host@<sdk-version>"
+```
+
+Register the host **before** mounting the iframe because the iframe sends its readiness signal only once:
+
+```typescript
+import { createEmbedHost } from '@microsoft/rayfin-embed-host';
+
+function mountFabricApp(getAccessToken: () => Promise<string>) {
+  const appUrl = 'https://my-fabric-app.example.com';
+  const host = createEmbedHost({
+    allowedOrigins: [new URL(appUrl).origin],
+    getAccessToken,
+  });
+
+  const iframe = document.createElement('iframe');
+  iframe.src = appUrl;
+  document.body.append(iframe);
+
+  return () => {
+    iframe.remove();
+    host.dispose();
+  };
+}
+```
+
+Supply a token acquisition function for the current parent user. In the embedded app, call and await `initEmbeddedAuth()` before restoring a stored session or rendering authenticated content, even when `getSession()` already reports a user. The stored user might differ from the parent's current user. The host acknowledgement detects external embedding; no `fabricEmbedded` query flag is required for this path.
+
+Use exact trusted origins, including scheme, host, and port, in `allowedOrigins`. The host validates both the browser-attested iframe message origin and the requested return origin before making the authorization call. Don't accept an arbitrary caller-supplied allow list. Keep the Entra token in the parent authorization path, never send it through `postMessage`, and call `host.dispose()` when removing the embed.
+
 ## API reference
 
 ### ensureSignedInWithFabric
@@ -235,12 +358,14 @@ function ensureSignedInWithFabric(
 
 Implements a four-step authentication waterfall:
 
-1. Returns the existing session if already authenticated.
-1. Attempts a silent refresh through the refresh token.
+1. Returns the existing session if already authenticated and safe to resume for the current host.
+1. Attempts a silent refresh through the refresh token when session resume is permitted.
 1. Embedded mode—if running inside a Fabric iframe, acquires the session through `postMessage` to the parent frame.
 1. Opens the Fabric portal in a popup (popup flow) and waits for the `postMessage` handoff.
 
 Steps 1 through 3 are safe to call on page load. Step 4 opens a popup and must run inside a user-gesture handler.
+
+External parent hosts require a fresh handoff before resuming a stored session. Fabric embedded hosts without a verified user hint also skip stored-session resume until the first handoff completes. Await `initEmbeddedAuth()` at startup and gate protected content on its result rather than relying only on a previously stored session.
 
 ### FabricAuthOptions
 
@@ -256,13 +381,13 @@ Steps 1 through 3 are safe to call on page load. Step 4 opens a popup and must r
 
 | Function | Description |
 | ---------- | ------------- |
-| `initEmbeddedAuth(auth, options)` | Page-load-safe embedded auth. Returns the session if running inside a Fabric iframe, or `null` otherwise. |
+| `initEmbeddedAuth(auth, options)` | Page-load-safe auth for Fabric or an acknowledged external parent host. Returns the session on success, or `null` when embedded auth isn't available. |
 | `initiateFabricLogin(auth, options)` | Low-level popup flow. Opens the Fabric portal in a popup with PKCE parameters and listens for the `postMessage` handoff. |
-| `isEmbeddedMode(options)` | Returns `true` if the app is running in embedded mode (Fabric iframe). |
+| `signInWithEntraToken(auth, { entraToken })` | Exchanges a delegated Entra token and establishes a session in a browser or Node.js. Doesn't require `FabricAuthOptions`. |
 
 ## Security features
 
-- **PKCE S256** – Every flow generates a cryptographic code verifier and challenge to prevent authorization code interception.
+- **PKCE S256** – Handoff flows generate a cryptographic code verifier and challenge to prevent authorization code interception. Direct Entra token exchange doesn't use PKCE.
 - **State nonce** – A random nonce ties the handoff response to the originating tab, preventing cross-site request forgery.
 - **`postMessage` origin validation** – The SDK validates `event.origin` on incoming messages and rejects messages from unexpected origins.
 - **Automatic cleanup** – PKCE state expires after 5 minutes and is garbage-collected on the next flow.
@@ -276,7 +401,7 @@ The browser blocked the Fabric portal window. Ensure `ensureSignedInWithFabric()
 
 ### Session not persisting
 
-Confirm the `RayfinClient` is configured with the correct `baseUrl` and `publishableKey`. The callback tab and the original tab must share the same origin for `BroadcastChannel` and `localStorage` to work.
+Confirm the `RayfinClient` is configured with the correct `baseUrl` and `publishableKey`, and that `browserSession` permits storage and persistence. Cross-tab synchronization depends on browser support for `BroadcastChannel` and access to storage on the app's origin. Fabric SSO uses the handoff flow, not a callback page.
 
 ### Authentication fails after a long delay
 
@@ -288,3 +413,4 @@ The sign-in flow expires after 5 minutes. If you start the sign-in process but d
 - [Configure authentication redirect URIs](configure-authentication-redirect-uris.md)
 - [Deploy to Fabric](deploy-app.md)
 - [Define data models](data-models.md)
+- [Migrate from SDK 1.x to 2.x](migrate-sdk-2.md)

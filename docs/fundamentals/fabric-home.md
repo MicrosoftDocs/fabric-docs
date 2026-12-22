@@ -1,8 +1,8 @@
 ---
 title: Use Fabric Home to Find, Personalize, and Manage Content
 description: Learn how to quickly find content, search, filter, multitask with tabs, personalize settings, and get help in Fabric—boost productivity and get started now.
-author: SnehaGunda
-ms.author: sngun
+author: anoopachuta-docs
+ms.author: anoopachuta
 ms.topic: overview
 ms.date: 09/11/2026
 ai-usage: ai-assisted
@@ -145,13 +145,37 @@ Horizontal tabs let you switch between multiple open items. Use the following sh
 
 The previous limit of 10 open items has been increased to 20. You can now keep up to 20 resources active at once. This is especially useful for complex workflows that require multiple pipelines, notebooks, or reports.
 
-### Multitasking across browser tabs 
+### Multitasking across browser tabs
 
-Fabric now helps you multitask by carrying your current work into additional browser tabs. When you open Fabric in another tab using the same browser profile, your open items, tab order, pinned items, and tab groups are available there. 
-Any items inherited into the new browser tab count toward the 20 concurrent open item limit. If you use multiple browser tabs for separate tasks, we recommend closing items that you no longer need to avoid hitting this limit. Your multitasking context is retained in the same browser profile. It isn't carried over when you use a different browser, browser profile, or device. 
+Choose whether opening Fabric in a new browser tab restores your open items and workspaces or starts fresh.
 
-> [!NOTE]
-> Context carryover is currently applied automatically. Based on customer feedback we’ve received since launching this feature, we're working on rolling out a setting that will let you choose whether opening Fabric in another browser tab carries over your existing context or starts with a clean context. 
+By default, **Restore open items and workspaces** is selected. New browser tabs carry over your existing multitasking context, including open items, tab order, pinned items, and tab groups.
+
+Select **Start fresh** to use separate working sets in different browser tabs. For example, you can keep several items open in one browser tab and open a single notebook in another without bringing the other items with it.
+
+#### Choose how new browser tabs open
+
+1. Select **Settings** (the gear icon).
+1. Select **General** > **Tabs and workspaces**.
+1. Under **When you open Power BI or Fabric in a new browser tab**, select **Start fresh** or **Restore open items and workspaces**.
+
+The setting takes effect only if Power BI or Fabric is already open in another browser tab. It applies the next time you open either product in a new browser tab.
+
+:::image type="content" source="media/fabric-home/start-fresh-settings.png" alt-text="Screenshot of Tabs and workspaces settings showing the Start fresh and Restore open items and workspaces options.":::
+
+With **Start fresh** selected:
+
+- Opening an item in a new browser tab opens that item and its workspace without carrying over other open items or workspaces.
+- Refreshing an existing browser tab retains that tab's working set.
+- Each browser tab can contain up to 20 open items. Start fresh doesn't increase this limit.
+
+To return to the default behavior, select **Restore open items and workspaces**.
+
+#### Considerations
+
+- Saved multitasking context stays in the same browser profile. It doesn't transfer to a different browser, profile, or device.
+- Duplicating a browser tab or copying its full URL into another tab can reuse the same saved context rather than create a separate working set.
+- Signing out or switching tenants clears saved tab sessions.
 
 ## Maximize editing space with focus mode
 

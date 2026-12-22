@@ -1,8 +1,8 @@
 ---
 title: Data agent consumption
 description: Information on how Fabric Data agent usage affects your CU consumption.
-author: SnehaGunda
-ms.author: sngun
+author: anoopachuta-docs
+ms.author: anoopachuta
 ms.reviewer: midesa
 ms.topic: how-to
 ms.date: 03/20/2025

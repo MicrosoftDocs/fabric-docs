@@ -1,16 +1,21 @@
 ---
 title: Add a real-time weather source to an eventstream
 description: Include file that provides the common content for configuring a real-time weather for Fabric event streams and real-time hub.
-ms.reviewer: zhenxilin
+ms.reviewer: xujiang2
 ms.topic: include
-ms.date: 12/11/2025
+ms.date: 12/21/2026
+author: xujxu
+ms.author: xujiang2
 ---
 
-1. Select a location on the map or search for a location to retrieve real-time weather data.
+1. In the **Select a location to ingest real-time weather data** section, set the **Location**. Either select a point on the map or use **Search for a location**. The latitude and longitude of the selected location fill in automatically.
+
+    > [!NOTE]
+    > Weather data is available only for supported regions. Some areas, like oceans or remote zones, might not be covered. For more information, see [Azure Maps Weather service coverage](/azure/azure-maps/weather-coverage).
 
     :::image type="content" source="./media/real-time-weather-connector/select-location.png" alt-text="Screenshot that shows selecting location in the Connection setting page." lightbox="./media/real-time-weather-connector/select-location.png":::
 
-1. **(Optional)** Enter a **Location name** to identify this location’s weather data in your stream. This name appears in the data payload.
+1. Optionally, for **Location name**, enter a name that identifies this location's weather data in your stream. This name appears in the data payload.
 
     :::image type="content" source="./media/real-time-weather-connector/enter-location-name.png" alt-text="Screenshot that shows entering an optional location name." lightbox="./media/real-time-weather-connector/enter-location-name.png":::
 

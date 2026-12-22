@@ -142,6 +142,8 @@ items:
         href: notebookutils/notebookutils-variable-library.md
       - name: Business event utilities
         href: notebookutils/notebookutils-business-events.md
+      - name: Power Query utilities (preview)
+        href: notebookutils/notebookutils-power-query.md
     - name: Operations and engineering
       items:
       - name: Run notebooks in high concurrency mode
@@ -280,6 +282,8 @@ items:
           href: ./materialized-lake-views/refresh-materialized-lake-view.md
         - name: Enable optimal refresh for deletes and updates
           href: ./materialized-lake-views/optimal-refresh-handling-deletes-updates.md
+        - name: Best practices for incremental refresh
+          href: ./materialized-lake-views/incremental-refresh-best-practices.md
       - name: View lineage
         href: ./materialized-lake-views/view-lineage.md
       - name: Schedule materialized lake views
@@ -882,6 +886,8 @@ items:
      items:
       - name: Connect to data sources
         href: ./user-data-functions/connect-to-data-sources.md
+      - name: Integrate with Fabric Data Warehouse
+        href: ../data-warehouse/fabric-user-data-functions.md
       - name: Generate invocation code
         href: ./user-data-functions/generate-invocation-code.md
       - name: Integration with Fabric pipelines

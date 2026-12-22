@@ -1,8 +1,8 @@
 ---
 title: Auditing data agent interactions in Microsoft Purview (preview)
 description: Learn how to use DSPM to govern AI interactions in Data Agent.
-ms.author: scottpolly
-author: s-polly
+ms.author: deevij
+author: der5
 ms.reviewer: mayurjain
 ms.topic: how-to
 ms.date: 04/28/2026

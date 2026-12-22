@@ -1,8 +1,8 @@
 ---
 title: Use AI in Data Wrangler
 description: Learn how to use AI Functions and other AI-powered features in Data Wrangler to further accelerate data preparation
-author: s-polly
-ms.author: scottpolly
+author: der5
+ms.author: deevij
 ms.reviewer: scottpolly
 reviewer: s-polly
 ms.topic: how-to

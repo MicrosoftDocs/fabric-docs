@@ -1,8 +1,8 @@
 ﻿---
 title: Data protection in Power BI
 description: Learn about data protection in Power BI
-author: dknappettmsft
-ms.author: daknappe
+author: Petebro-MSFT
+ms.author: petebro
 manager: rkarlin
 ms.service: powerbi
 ms.subservice: powerbi-eim

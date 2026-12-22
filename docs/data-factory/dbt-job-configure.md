@@ -9,7 +9,7 @@ ms.search.form: dbt-job-tutorials
 
 # Configure a dbt job in Microsoft Fabric
 
-When you create or edit a dbt job, select the dbt configurations button to open the profile setup page. Here, you define how your dbt job connects to your data warehouse. You can also [change the adapter](#change-adapter) if needed and configure [advanced settings](#advanced-settings) to fine-tune execution behavior.
+When you create or edit a dbt Job, use **Adapter settings** to configure the adapter and connection details. You can also [change the adapter](#change-adapter) if needed. Use [dbt configurations](#advanced-settings) to select the dbt version and customize execution and run settings.
 
 ## Project structure and job settings
 
@@ -39,15 +39,15 @@ my-dbt_project/
 
 ## Configure profile settings
 
-Use dbt configurations to set or review your dbt profile:
+Use **Adapter settings** to set or review your dbt profile:
 
 - **Adapter**: DataWarehouse (default in Fabric)
 - **Connection name**: For example, dbtsampledemowarehouse
 - **Schema (required)**: For example, jaffle_shop_demo
 - **Seed data**: Optionally enable loading CSVs from /seeds as managed tables
 
-1. Open your dbt job and select **dbt configurations**.
-1. Confirm the Adapter (default is DataWarehouse).
+1. Open your dbt Job and select **Adapter settings**.
+1. Confirm the Adapter.
 1. Verify Connection name.
 1. Enter Schema (for example, jaffle_shop_demo).
 1. (Optional) Check **Seed data** if you want to load CSVs on dbt seed or dbt build.
@@ -56,8 +56,7 @@ Use dbt configurations to set or review your dbt profile:
     :::image type="content" source="media/dbt-job/profile-adapter.png" alt-text="Screenshot of the Fabric UI with the dbt job profile adapter settings." lightbox="media/dbt-job/profile-adapter.png":::
 
 ## Change adapter
-
-The **change adapter** control at the top-left of the dbt configurations page lets you change the dbt adapter used by the job's profile.
+The **Change adapter** control in **Adapter settings** lets you change the adapter and connection used by the dbt Job.
 
 ### When to use it
 
@@ -87,25 +86,29 @@ For adapter versions and runtime details, see [Supported adapters and runtime](d
 
 ## Advanced settings
 
-After you configure your dbt job's profile, select **Advanced Settings** to fine-tune execution and run behavior. The Advanced Settings panel is split into two tabs:
+Select **dbt configurations** to choose the dbt version and fine-tune execution and run behavior. The settings are organized into two tabs:
 
 - [General settings](#general-settings)
 - [Run settings](#run-settings)
 
 ### General settings
 
-Here you can adjust project-level execution options:
+Here you can select the dbt version and adjust project-level execution options:
 
+- **Version**: Select **Compatible** to use the supported dbt Core runtime, or select **Latest Fusion (preview)** to use dbt Fusion 2.0.0 (Preview).
 - **Threads**: Set the number of parallel threads for dbt execution (for example, 4 for medium workloads).
 - **Fail fast**: If enabled, dbt stops immediately if any resource fails to build.
 - **Full refresh**: Forces dbt to rebuild all models from scratch, ignoring incremental logic.
 
-1. Select **Advanced Settings** > **General**.
+1. Select **dbt configurations** > **General**.
+1. Select the desired option under **Version**.
 1. Set the desired number of threads.
-1. (Optional) Enable **Fail fast** or **Full refresh** as needed.
-1. Select **Apply** to save.
+1. Optionally enable **Fail fast** or **Full refresh**.
+1. Select **Apply**.
 
-    :::image type="content" source="media/dbt-job/advanced-settings.png" alt-text="Screenshot of the Fabric UI with the dbt job general settings." lightbox="media/dbt-job/advanced-settings.png":::
+For version requirements, supported adapters, and verification instructions, see [Configure dbt v2 in dbt Job (Preview)](dbt-v2-public-preview.md).
+
+   :::image type="content" source="media/dbt-v2-version-selection.png" alt-text="Screenshot showing the version setting in the General advanced settings for a Fabric dbt Job, with Latest Fusion (preview) selected and outlined in red." lightbox="media/dbt-v2-version-selection.png":::
 
 ### Run settings
 
@@ -125,7 +128,7 @@ The run settings tab lets you control which models run and how to select them. T
 
 Selectors let you target parts of your pipeline for faster iteration during development or testing.
 
-1. Select **Advanced Settings** > **Run settings**.
+1. Select **dbt configurations** > **Run settings**.
 1. Choose your run mode:
     - For simple runs, select models from the tree.
     - For advanced runs, configure selectors for targeted execution.
@@ -155,3 +158,4 @@ Build custom selectors by specifying:
 * [Step-by-step dbt job tutorial](dbt-job-how-to.md)
 * [How to create a new dbt job](dbt-job-how-to.md)
 * [Configure CI/CD for dbt jobs using Variable Library](simplify-cicd-for-dbt-jobs.md)
+* [Configure dbt Fusion 2.0.0 in dbt Job (Preview)](dbt-v2-public-preview.md)

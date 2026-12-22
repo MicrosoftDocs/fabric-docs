@@ -4,8 +4,8 @@ description: Build a custom search engine and question-answering system with Syn
 ms.topic: tutorial
 ms.custom: dev-focus
 ai-usage: ai-assisted
-ms.author: scottpolly
-author: s-polly
+ms.author: deevij
+author: der5
 ms.reviewer: scottpolly
 reviewer: s-polly
 ms.date: 03/02/2026

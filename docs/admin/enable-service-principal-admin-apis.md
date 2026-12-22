@@ -1,8 +1,8 @@
 ---
 title: Enable service principal authentication for admin APIs
 description: Learn how to enable service principal authentication to permit use of read-only and update admin APIs.
-author: msmimart
-ms.author: mimart
+author: naamatsafrir
+ms.author: naamatsafrir
 ms.topic: how-to
 ms.date: 06/26/2026
 

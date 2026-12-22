@@ -1,8 +1,8 @@
 ---
 title: Tenant settings for scale-out
 description: Learn how to configure scale-out tenant settings as the Fabric administrator.
-author: msmimart
-ms.author: mimart
+author: naamatsafrir
+ms.author: naamatsafrir
 ms.custom:
   - tenant-setting
 ms.topic: concept-article

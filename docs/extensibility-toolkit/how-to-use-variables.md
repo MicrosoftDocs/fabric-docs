@@ -2,7 +2,7 @@
 title: HowTo - Use Variables in Custom Workloads
 description: Learn how to use the Variables Library in your custom workload to manage environment-specific values in item definitions.
 
-ms.author: billmath
+ms.author: anoopachuta
 ms.topic: how-to
 ms.custom:
 ms.date: 02/12/2026

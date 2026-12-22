@@ -1,6 +1,6 @@
 ---
-author: seesharprun
-ms.author: sidandrews
+author: MichaelaIsaacs
+ms.author: misaacs
 ms.topic: include
 ms.date: 10/22/2025
 ---

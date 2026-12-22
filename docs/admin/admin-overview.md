@@ -1,8 +1,8 @@
 ---
 title: What is Microsoft Fabric administration?
 description: Learn how Fabric administration provides an operating model to govern, secure, operate, and optimize your organization's Microsoft Fabric data estate.
-author: msmimart
-ms.author: mimart
+author: naamatsafrir
+ms.author: naamatsafrir
 ms.topic: overview
 ms.date: 09/01/2026
 ai-usage: ai-assisted

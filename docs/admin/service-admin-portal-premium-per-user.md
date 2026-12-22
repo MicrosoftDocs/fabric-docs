@@ -1,8 +1,8 @@
 ---
 title: Manage Power BI Premium Per-User (PPU)
 description: Learn how to manage and understand how to use Power BI Premium Per-User settings in the admin portal.
-author: msmimart
-ms.author: mimart
+author: naamatsafrir
+ms.author: naamatsafrir
 ms.custom:
   - admin-portal
 ms.topic: how-to

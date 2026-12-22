@@ -1,8 +1,8 @@
 ---
 title: Copilot for Real-Time Intelligence
 description: Learn about Copilot features in Real-Time Intelligence, including KQL query generation in querysets and dashboards, dashboard creation, and data exploration.
-author: spelluru
-ms.author: spelluru
+author: oronkaiser-msft-nonemu
+ms.author: oronkaiser
 ms.reviewer: anshul
 ms.service: fabric
 ms.topic: overview

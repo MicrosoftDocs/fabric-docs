@@ -5,7 +5,7 @@ author: amjafari
 ms.author: amjafari
 ms.reviewer: amjafari
 ms.topic: how-to
-ms.date: 08/25/2026
+ms.date: 11/30/2026
 ms.custom: fabric-data-agent, copilot-studio
 ---
 
@@ -79,6 +79,9 @@ If you already have an agent, open it and go to [Step 2](#step-2-add-the-fabric-
 1. If you already have a connection, move to next step. Otherwise, create a new connection.
 
     :::image type="content" source="./media/data-agent-microsoft-copilot-studio-tool/connect-fabric-iq.png" alt-text="Screenshot of the Connect Microsoft Fabric IQ dialog where you select an existing connection or create one." lightbox="./media/data-agent-microsoft-copilot-studio-tool/connect-fabric-iq.png":::
+
+    > [!NOTE]
+    > The connection in this step uses the **Microsoft Fabric IQ** connector. This connector is built only for the Fabric integration in Copilot Studio. You can't use it on its own or in other solutions, such as Power Automate flows, Power Apps, or Azure Logic Apps.
 
 ## Step 3: Select a Fabric data agent
 

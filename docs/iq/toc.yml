@@ -113,6 +113,8 @@ items:
       href: plan/overview.md
     - name: Planning sheets overview
       href: plan/planning-overview.md
+    - name: Microsoft Entra B2B
+      href: plan/microsoft-entra-b2b.md
     - name: PowerTable sheets overview
       href: plan/powertable-overview.md
     - name: Intelligence sheets overview
@@ -161,6 +163,10 @@ items:
       href: plan/intelligence-how-to-get-started-reporting.md
     - name: Share a plan item with users outside the workspace
       href: plan/sharing-plan-artifact.md
+    - name: Share a PowerTable sheet with users outside the workspace
+      href: plan/powertable-how-to-share-with-users-outside-workspace.md
+    - name: Migration to OneLake - Native planning engine
+      href: plan/onelake-enablement-tenant-setting.md
   - name: Planning sheets
     items:
     - name: Concepts
@@ -169,6 +175,8 @@ items:
           href: plan/planning-concept-measure-model.md
         - name: Measure and row-based planning - Row model
           href: plan/planning-row-model/planning-concept-row-model.md
+        - name: Measure and row-based planning - Driver-based planning
+          href: plan/planning-concept-driver-based-planning.md
         - name: Measure and row-based planning - Cubes
           href: plan/planning-concept-cube.md
         - name: Planning tools - Allocation rules and data input controls
@@ -248,7 +256,11 @@ items:
               - name: Row model - Create templates
                 href: plan/planning-row-model/how-to-create-templates.md
               - name: Row model - Configure row properties
-                href: plan/planning-row-model/planning-how-to-configure-model-row-properties.md         
+                href: plan/planning-row-model/planning-how-to-configure-model-row-properties.md
+              - name: Row model - Configure rollup aggregation
+                href: plan/planning-row-model/how-to-rollup-aggregation.md
+              - name: Row model - Configure driver-based planning
+                href: plan/planning-how-to-configure-driver-based-planning.md
         - name: Forecasting
           items: 
               - name: Create forecasts
@@ -269,8 +281,10 @@ items:
                 items:
                   - name: Overview of allocation rules and controls
                     href: plan/planning-allocation-rules-controls/overview-allocation-rules-controls.md
-                  - name: Locking rule
+                  - name: Configure a locking rule
                     href: plan/planning-allocation-rules-controls/how-to-use-locking-rules.md
+                  - name: Configure a min-max rule
+                    href: plan/planning-allocation-rules-controls/how-to-use-min-max-rule.md
               - name: Set up scenarios
                 href: plan/planning-how-to-set-up-scenarios.md
               - name: Optimize inputs - Fundamentals
@@ -314,13 +328,7 @@ items:
               - name: Writeback - Enable writeback in reading mode
                 href: plan/planning-writeback/planning-how-to-enable-writeback-reading-mode.md
               - name: Writeback FAQ
-                href: plan/planning-writeback/writeback-faq.md
-        - name: Security and governance
-          items:    
-              - name: Configure security settings
-                href: plan/planning-how-to-manage-security.md
-              - name: Configure role-based home layouts
-                href: plan/planning-how-to-create-manage-home-layouts.md 
+                href: plan/planning-writeback/writeback-faq.md 
         - name: Format and display
           items:
               - name: Change layouts
@@ -467,6 +475,44 @@ items:
                   href: plan/planning-reference-formulas/lookup-functions/xlookup.md
             - name: Other operators
               href: plan/planning-reference-formulas/planning-reference-other-operators.md
+        - name: Scripting functions
+          items:
+            - name: Overview
+              href: plan/scripting-functions/overview.md
+            - name: SHOW_VISUAL
+              href: plan/scripting-functions/show-visual.md
+            - name: REFRESH_REPORT
+              href: plan/scripting-functions/refresh-report.md
+            - name: REFRESH_VISUAL
+              href: plan/scripting-functions/refresh-visual.md
+            - name: SETLAYOUT
+              href: plan/scripting-functions/setlayout.md
+            - name: SETVISIBILITY
+              href: plan/scripting-functions/setvisibility.md
+            - name: OPEN_SHEET
+              href: plan/scripting-functions/open-sheet.md
+            - name: OPEN_LINK
+              href: plan/scripting-functions/open-link.md
+            - name: HIDE_VISUAL
+              href: plan/scripting-functions/hide-visual.md
+            - name: SETSCALING
+              href: plan/scripting-functions/setscaling.md
+            - name: SETFILTER
+              href: plan/scripting-functions/setfilter.md
+            - name: SETTOPN
+              href: plan/scripting-functions/settopn.md
+            - name: SETBOTTOMN
+              href: plan/scripting-functions/setbottomn.md
+            - name: SETTOPBOTTOMN
+              href: plan/scripting-functions/settopbottomn.md
+            - name: SETNUMBERFORMATTING
+              href: plan/scripting-functions/setnumberformatting.md
+            - name: SHOW_MESSAGE
+              href: plan/scripting-functions/show-message.md
+            - name: SHOWCLOSEDFORECAST
+              href: plan/scripting-functions/showclosedforecast.md
+            - name: SHOWMEASURES
+              href: plan/scripting-functions/showmeasures.md
   - name: PowerTable sheets
     items:
     - name: Concepts
@@ -537,11 +583,15 @@ items:
               href: plan/powertable-how-to-filter-data.md
         - name: Secure and govern
           items:
-            - name: Set up access control
-              href: plan/powertable-how-to-set-up-access-control.md
-            - name: Configure data security settings
-              href: plan/powertable-how-to-configure-security-settings.md
-            - name: Approval workflow - Configure approval workflow
+            - name: Configure security settings - overview
+              href: plan/powertable-security/how-to-configure-security-overview.md
+            - name: Configure row-level security (RLS)
+              href: plan/powertable-security/how-to-configure-row-level-security.md
+            - name: Configure column-level security (CLS)
+              href: plan/powertable-security/how-to-configure-column-level-security.md
+            - name: Manage access (Legacy)
+              href: plan/powertable-security/how-to-manage-access.md
+            - name: Configure approval workflow
               href: plan/powertable-how-to-configure-approval-workflow.md
             - name: Approval workflow - Review changes
               href: plan/powertable-how-to-review-approval-workflow.md
@@ -583,6 +633,8 @@ items:
           items:
             - name: Configure automation workflows
               href: plan/powertable-how-to-create-automation/how-to-configure-automation-workflows.md
+            - name: Manage automation workflows
+              href: plan/powertable-how-to-create-automation/how-to-manage-automation.md
             - name: Integrations in automation
               href: plan/powertable-how-to-create-automation/how-to-configure-integrations.md            
             - name: Create a sample automation
@@ -633,32 +685,74 @@ items:
           href: plan/intelligence-how-to-create-paginated-reports.md
         - name: Export data and visuals
           href: plan/intelligence-how-to-export-data-visuals.md
-        - name: Use Super Filter
-          href: plan/intelligence-how-to-start-with-super-filters.md
+        - name: Create filters and slicers
+          items: 
+          - name: Super Filter overview
+            href: plan/intelligence-how-to-start-with-super-filters.md
+          - name: Add a date slider
+            href: plan/intelligence-super-filter/how-to-add-date-slider-filter.md
+          - name: Add a calendar filter
+            href: plan/intelligence-super-filter/how-to-add-calendar-filter.md
+          - name: Add a calendar heatmap filter
+            href: plan/intelligence-super-filter/how-to-add-calendar-heatmap.md            
+          - name: Add a hierarchy filter
+            href: plan/intelligence-super-filter/how-to-add-hierarchy-filter.md
+          - name: Add a measure filter
+            href: plan/intelligence-super-filter/how-to-add-measure-filter.md
+          - name: Add a custom multifilter
+            href: plan/intelligence-super-filter/how-to-add-multifilter.md
+          - name: Add a play axis
+            href: plan/intelligence-super-filter/how-to-add-play-axis.md
+          - name: Add a treemap filter
+            href: plan/intelligence-super-filter/how-to-add-treemap-filter.md
         - name: Set up context awareness
           href: plan/intelligence-how-to-configure-filter-context.md
         - name: Reading and editing modes
           href: plan/intelligence-how-to-switch-reading-editing-mode.md
         - name: Plan projects with Gantt charts
-          href: plan/intelligence-how-to-create-gantt-chart.md        
+          href: plan/intelligence-how-to-create-gantt-chart.md
+  - name: Core capabilities
+    items:    
+    - name: Security - Configure security settings
+      href: plan/planning-how-to-manage-security.md
+    - name: Security - Configure OneLake security settings
+      href: plan/planning-how-to-manage-onelake-security.md
+    - name: Security - Configure row level security (RLS)
+      href: plan/core-capabilities/how-to-configure-row-level-security.md
+    - name: Save analysis with bookmarks
+      href: plan/planning-how-to-add-bookmark.md
+    - name: Parameters - Create interactive controls
+      href: plan/resources/best-practices/parameters/how-to-configure-parameters.md
+    - name: Parameters - Create numeric input parameters
+      href: plan/resources/best-practices/parameters/how-to-create-number-parameters.md
+    - name: Parameters - Create text parameters
+      href: plan/resources/best-practices/parameters/how-to-create-text-parameters.md
+    - name: Parameters - Create list parameters
+      href: plan/resources/best-practices/parameters/how-to-create-list-parameters.md
+    - name: Parameters - Create action parameters
+      href: plan/resources/best-practices/parameters/how-to-create-action-parameters.md      
+    - name: Parameters - Create date parameters
+      href: plan/resources/best-practices/parameters/how-to-create-date-parameters.md
+    - name: Configure role-based home layouts
+      href: plan/planning-how-to-create-manage-home-layouts.md
+    - name: Dimension ID mapping
+      href: plan/resources/best-practices/how-to-create-dimension-id-mapping.md
+  - name: Fabric platform integrations and capabilities
+    items:
+    - name: Create org apps
+      href: plan/resources/how-to-create-org-apps.md
+    - name: CI/CD for Fabric Planning
+      href: plan/resources/cicd-planning.md
   - name: Resources
     items:
-    - name: Roles
-      href: plan/overview-roles.md
+    - name: User sessions
+      href: plan/resources/user-sessions-planning.md
     - name: Billing and capacity usage
       href: plan/resources/billing-fabric-plan.md
     - name: Capacity throttling
       href: plan/capacity-throttling.md
-    - name: Add bookmarks
-      href: plan/planning-how-to-add-bookmark.md
     - name: General - Fiscal year setup
       href: plan/planning-concept-fiscal-year-setup.md
-    - name: General - Row-level security (RLS)
-      href: plan/planning-concept-row-level-security.md
-    - name: General - Create org apps
-      href: plan/resources/how-to-create-org-apps.md
-    - name: CI/CD for Fabric Planning
-      href: plan/resources/cicd-planning.md
     - name: FAQ
       items:
       - name: Plan general FAQ
@@ -681,16 +775,26 @@ items:
         href: plan/resources/best-practices/semantic-modeling.md
       - name: ALM – Variable Library
         href: plan/alm-variable-library.md
-      - name: Dimension ID mapping
-        href: plan/resources/best-practices/how-to-create-dimension-id-mapping.md
     - name: Troubleshoot
       items:
-          - name: Troubleshoot semantic model issues
+          - name: Troubleshoot common issues
             href: plan/planning-troubleshoot-semantic-model.md
           - name: Error codes and resolutions
             href: plan/resources/error-codes-and-resolutions.md
     - name: Known limitations
       href: plan/overview-limitations.md
+- name: Share
+  items:
+  - name: IQ Sharing overview
+    href: ../onelake/iq-share/onelake-share-overview.md?toc=/fabric/iq/toc.json
+  - name: Create a Share with IQ Sharing
+    href: ../onelake/iq-share/create-share.md?toc=/fabric/iq/toc.json
+  - name: Accept an IQ Sharing invitation
+    href: ../onelake/iq-share/accept-share.md?toc=/fabric/iq/toc.json
+  - name: Manage a Share with IQ Sharing
+    href: ../onelake/iq-share/manage-share.md?toc=/fabric/iq/toc.json
+  - name: Manage a Share Subscription in IQ Sharing
+    href: ../onelake/iq-share/manage-share-subscription.md?toc=/fabric/iq/toc.json
 - name: Graph
   href: ../graph/toc.yml
 - name: Data agent
@@ -698,16 +802,82 @@ items:
 - name: Operations agent
   href: ../real-time-intelligence/operations-agent-tocs/toc.yml
 - name: Power BI semantic model
-  href: ../data-warehouse/semantic-model-toc/toc.yml
+  items:
+  - name: Semantic models
+    href: ../data-warehouse/semantic-models.md?toc=/fabric/iq/toc.json
+  - name: Create and configure
+    items:
+    - name: Create a semantic model
+      href: ../data-warehouse/create-semantic-model.md?toc=/fabric/iq/toc.json
+    - name: Configure AI Context
+      items:
+      - name: Context for AI agents
+        href: semantic-models/context-for-ai-agents.md
+      - name: Topics for semantic models
+        href: semantic-models/topics.md
+  - name: Manage a semantic model
+    href: ../data-warehouse/manage-semantic-model.md?toc=/fabric/iq/toc.json
+  - name: Create reports in the Power BI service
+    href: ../data-warehouse/reports-power-bi-service.md?toc=/fabric/iq/toc.json
+- name: Semantic views (preview)
+  items:
+  - name: Overview
+    href: ../fundamentals/semantic-views-overview.md?toc=/fabric/iq/toc.json
+  - name: Create a semantic view
+    href: ../fundamentals/semantic-views-create.md?toc=/fabric/iq/toc.json
+  - name: YAML syntax reference
+    href: ../fundamentals/semantic-views-yaml-reference.md?toc=/fabric/iq/toc.json
+  - name: Publish a semantic view
+    href: ../fundamentals/semantic-views-publish.md?toc=/fabric/iq/toc.json
+  - name: Consume semantic views
+    href: ../fundamentals/semantic-views-consume.md?toc=/fabric/iq/toc.json
+  - name: Tutorial - Build a semantic view
+    href: ../fundamentals/semantic-views-tutorial.md?toc=/fabric/iq/toc.json
 - name: Integrations
   items:
-  - name: Fabric IQ MCP
-    href: connectors/fabric-iq-mcp.md
-  - name: Agent Builder
-    href: connectors/agent-builder-overview.md
-  - name: Copilot Chat
-    href: connectors/microsoft-365-copilot-overview.md
-  - name: Cowork
-    href: connectors/cowork-overview.md
-  - name: Microsoft Copilot in PowerBI and Fabric
-    href: connectors/copilot-power-bi-fabric.md
+  - name: Overview
+    href: connectors/overview.md
+  - name: Concepts
+    items:
+    - name: Find content with item search
+      href: connectors/item-search.md
+    - name: Governance and security
+      href: connectors/governance.md
+    - name: Evaluations
+      items:
+      - name: Create and run evaluations with GitHub Copilot CLI
+        href: evaluations/github-copilot-cli.md
+  - name: In Microsoft Copilot
+    items:
+    - name: Copilot Chat
+      href: connectors/microsoft-365-copilot-overview.md
+    - name: Cowork
+      href: connectors/cowork-overview.md
+    - name: Excel agent (preview)
+      href: connectors/excel-agent.md
+    - name: Microsoft Copilot in Power BI and Fabric (preview)
+      href: connectors/copilot-power-bi-fabric.md
+    - name: Fabric data agents in Microsoft Copilot
+      href: ../data-science/data-agent-microsoft-365-copilot.md?toc=/fabric/iq/toc.json
+  - name: Build agents
+    items:
+    - name: Agent Builder
+      href: connectors/agent-builder-overview.md
+    - name: Declarative agent
+      href: connectors/declarative-agent.md
+    - name: Copilot Studio
+      href: /microsoft-copilot-studio/agents-experience/fabric-iq-connect
+    - name: Microsoft Foundry (preview)
+      href: connectors/foundry-fabric-iq.md
+  - name: Connect MCP clients and developer tools
+    items:
+    - name: Fabric IQ MCP server
+      href: connectors/fabric-iq-mcp.md
+    - name: Set up GitHub Copilot CLI for Fabric IQ
+      href: connectors/github-copilot-cli.md
+    - name: Third-party AI assistants
+      items:
+      - name: ChatGPT
+        href: connectors/openai-chatgpt.md
+    - name: Skills for Fabric
+      href: ../fundamentals/skills-for-fabric-overview.md?toc=/fabric/iq/toc.json

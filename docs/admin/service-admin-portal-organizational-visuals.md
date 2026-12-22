@@ -1,8 +1,8 @@
 ---
 title: Manage organizational visuals
 description: Learn how to manage Power BI organizational visuals by using the admin settings and learn where to find more information.
-author: msmimart
-ms.author: mimart
+author: naamatsafrir
+ms.author: naamatsafrir
 ms.custom:
   - admin-portal
 ms.topic: how-to

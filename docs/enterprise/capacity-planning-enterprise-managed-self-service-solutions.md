@@ -1,8 +1,8 @@
 ---
 title: 'Microsoft Fabric Capacity Planning Guide: Scale for Centralized Analytics'
 description: Learn how to plan and manage Microsoft Fabric capacity for centrally managed enterprise and managed self-service solutions. Get strategies for tiered capacity planning, workload criticality, and governance.
-author: dknappettmsft
-ms.author: daknappe
+author: harieswar7
+ms.author: harieswar
 ms.reviewer: cnovak
 ms.topic: troubleshooting
 ms.custom:

@@ -16,8 +16,6 @@ A mirrored Dremio catalog in Fabric integrates your data managed by Dremio with 
 
 For a tutorial on configuring your Dremio environment for Dremio catalog mirroring into Fabric, see [Tutorial: Configure mirrored Dremio catalog](dremio-tutorial.md).
 
-[!INCLUDE [feature-preview-note](../../includes/feature-preview-note.md)]
-
 When you mirror a Dremio catalog, there is no data movement or data replication. Only the Dremio catalog structure is mirrored to Fabric, and the underlying catalog data is accessed through shortcuts. Changes to the underlying data may not appear in Fabric immediately. Propagation can take anywhere from a few seconds to several minutes, as described in the [SQL analytics endpoint performance documentation](../../data-engineering/sql-analytics-endpoint-performance.md).
 
 ## What analytics experiences are built in

@@ -1,8 +1,8 @@
 ---
 title: Troubleshooting guide - Determine source of report slowness
 description: Diagnose and resolve Microsoft Fabric report slowness caused by capacity throttling. Follow step-by-step troubleshooting to identify and fix performance issues.
-author: dknappettmsft
-ms.author: daknappe
+author: harieswar7
+ms.author: harieswar
 ms.reviewer: cnovak
 ms.topic: troubleshooting
 ms.date: 07/10/2025

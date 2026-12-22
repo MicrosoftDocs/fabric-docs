@@ -1,8 +1,8 @@
 ---
 title: Export and sharing tenant settings
 description: Learn how to configure export and sharing settings in Fabric.
-author: msmimart
-ms.author: mimart
+author: naamatsafrir
+ms.author: naamatsafrir
 ms.custom:
   - tenant-setting
 ms.topic: concept-article

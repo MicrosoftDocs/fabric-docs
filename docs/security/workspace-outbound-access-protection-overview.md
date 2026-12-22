@@ -1,13 +1,14 @@
 ---
 title: Workspace outbound access protection overview
 description: "This article describes workspace outbound access protection in Microsoft Fabric."
-author: msmimart
-ms.author: mimart
+author: teddyberco
+ms.author: tebercov
 ms.topic: overview
-ms.date: 02/09/2026
+ms.date: 12/07/2026
 
 #customer intent: As a Fabric administrator, I want to control and secure outbound connections from workspace artifacts so that I can protect organizational data and ensure compliance with security policies.
 
+ai-usage: ai-assisted
 ---
 
 # Workspace outbound access protection
@@ -25,7 +26,7 @@ When outbound access protection is enabled for a workspace, all outbound connect
 
 * **Managed private endpoints**, which are network connections that let you securely link workspace items to supported external data sources over private virtual networks. You can also connect to other workspaces within the same tenant by using managed private endpoints in conjunction with the Private Link service. Managed private endpoints are supported for Data Engineering and OneLake workloads.
 
-* **Data connection rules**, which are policies that permit workspace items to access external services through specific cloud connections or gateway connections. Admins control outbound connectivity by explicitly allowing or blocking connectors. Data connection rules are supported for Data Factory workloads and mirrored databases.
+* **Data connection rules**, which are policies that permit workspace items to access external services through specific cloud connections or gateway connections. Admins control outbound connectivity by explicitly allowing or blocking connectors. Data connection rules are supported for Data Factory workloads, mirrored databases, mirrored catalogs, and Snowflake database items.
 
 The following sections explain these options in more detail.
 
@@ -58,15 +59,16 @@ The following table summarizes the supported workloads and item types that can b
 | Workload | Exception (allow list) mechanism | Supported items | More information |
 |--|--|--|--|
 | Data Engineering | Managed private endpoints | <ul><li>Lakehouses</li><li>Notebooks</li><li>Spark Job Definitions</li><li>Environments</li></ul> | [Workspace outbound access protection for data engineering workloads](workspace-outbound-access-protection-data-engineering.md) |
-| Data Factory | Data connection rules | <ul><li>Data Flows Gen2 (with CICD)</li><li>Pipelines</li><li>Copy Jobs</li></ul> | [Workspace outbound access protection for Data Factory](workspace-outbound-access-protection-data-factory.md) |
+| Data Factory | Data connection rules | <ul><li>Data Flows Gen2 (with CICD)</li><li>Pipelines</li><li>Copy Jobs</li><li>dbt Job (preview)</li></ul> | [Workspace outbound access protection for Data Factory](workspace-outbound-access-protection-data-factory.md) |
 | Data Science | Not applicable | <ul><li>Machine Learning Experiments</li><li>Machine Learning Models</li></ul> | [Workspace outbound access protection for Data Science](workspace-outbound-access-protection-data-science.md) |
 | Data Warehouse | Not applicable | <ul><li>Warehouses</li><li>SQL analytics endpoints</li></ul> | [Workspace outbound access protection for data warehouse workloads](workspace-outbound-access-protection-data-warehouse.md) |
 | Fabric IQ | Data connection rules | <ul><li>Graph</li><li>Operations agent</li><li>Data agent</li></ul> | Workspace outbound access protection for Fabric IQ: [Graph](workspace-outbound-access-protection-graph.md), [Operations agent](workspace-outbound-access-protection-operations-agent.md), and [Data agent](workspace-outbound-access-protection-data-agent.md) |
 | Real-Time Intelligence | Data connection rules | <ul><li>Activator</li><li>Eventstream</li><li>Eventhouse</li><li>Fabric Maps</li></ul> | Workspace outbound access protection for Real-Time Intelligence: [Activator](workspace-outbound-access-protection-activator.md), [Eventstream](workspace-outbound-access-protection-eventstream.md), [Eventhouse](workspace-outbound-access-protection-eventhouse.md), and [Fabric Maps](workspace-outbound-access-protection-fabric-maps.md) |
 | Mirrored databases | Data connection rules | <ul><li>Mirrored databases</li></ul> | [Workspace outbound access protection for mirrored databases](workspace-outbound-access-protection-mirrored-databases.md) |
+| Mirrored catalogs and Snowflake database | Data connection rules | <ul><li>Mirrored catalogs</li><li>Snowflake database</li></ul> | [Workspace outbound access protection for mirrored catalogs and Snowflake database](workspace-outbound-access-protection-mirrored-catalogs-snowflake-database.md) |
 | OneLake | Managed private endpoints | <ul><li>OneLake shortcuts</li></ul> | [Workspace outbound access protection for OneLake](workspace-outbound-access-protection-onelake.md) |
 | Real-Time Events (preview) | Data connection rules | <ul><li>Azure, Fabric, and Business events</li></ul> | [Workspace outbound access protection for Real-Time Events](workspace-outbound-access-protection-real-time-events.md) |
-| Power BI | Data connection rules | <ul><li>Semantic models</li></ul> | [Workspace outbound access protection for semantic models](workspace-outbound-access-protection-semantic-models.md) |
+| Power BI | Data connection rules for semantic models, interactive report-to-model connections, and paginated reports | <ul><li>Semantic models</li><li>Interactive reports</li><li>Paginated reports</li></ul> | Workspace outbound access protection for Power BI: [Semantic models](workspace-outbound-access-protection-semantic-models.md), [Interactive reports](workspace-outbound-access-protection-power-bi-reports.md), and [Paginated reports](workspace-outbound-access-protection-paginated-reports.md) |
 
 ## Considerations and limitations
 
@@ -96,7 +98,7 @@ This section outlines important considerations and limitations when using worksp
 
 * Workspace outbound access protection isn't currently compatible with [Fabric external data sharing](/fabric/governance/external-data-sharing-overview). Cross-tenant allow lists aren't supported with workspace outbound access protection. 
 
-* Power BI items other than semantic models don't yet support outbound access protection. You can't create these items in workspaces with outbound access protection enabled. If these items already exist in a workspace, you can't enable outbound access protection on that workspace.
+* Power BI items other than semantic models, interactive reports, and paginated reports don't yet support outbound access protection. You can't create unsupported items in workspaces with outbound access protection enabled. If unsupported items already exist in a workspace, you can't enable outbound access protection on that workspace.
 
 ### Data connection rules
 
@@ -120,6 +122,7 @@ Workspace admins can specify which workspaces are allowed as destinations for ce
 * Warehouse
 * Notebook
 * Spark Job Definition
+* Power BI Semantic Model
 
 Other Fabric connection types, such as Datamarts, KQL Database, Fabric Data Pipelines, and CopyJob, don't support workspace-level granularity. For these connection types, admins can't specify individual workspaces in the allow list.
 
@@ -158,6 +161,7 @@ The following table summarizes the level of granularity supported by different c
 | Fabric SQL Database             | Workspace  |
 | Notebook                        | Workspace  |
 | Spark Job Definition            | Workspace  |
+| Power BI Semantic Model          | Workspace  |
 
 ## Tenant admin API for workspace network policies
 

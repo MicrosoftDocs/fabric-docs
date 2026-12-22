@@ -1,8 +1,8 @@
 ---
 title: Configure CI/CD for dbt Jobs Using Variable Library
 description: Learn how to deploy a dbt job across development, test, and production workspaces by using Variable Library in Microsoft Fabric.
-author: whhender
-ms.author: whhender
+author: conxu-ms
+ms.author: conxu
 ms.reviewer: meghasony
 ms.service: fabric
 ms.subservice: data-factory

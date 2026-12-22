@@ -13,6 +13,9 @@ Capacity overage is a feature that pays for eligible excess capacity usage, up t
 
 This article shows you how to configure capacity overage while you create a capacity, how to configure it later through the OneLake catalog, and how to set up capacity overage notifications. For more information about how capacity overage works, what it costs, and how the threshold behaves, see [Capacity overage in Microsoft Fabric](capacity-overage-overview.md).
 
+> [!NOTE]
+> Capacity overage works only with provisioned capacity. It doesn't apply to F0 capacities.
+
 ## Prerequisites
 
 Before you enable capacity overage, ensure you meet the following requirements:
@@ -43,7 +46,7 @@ When you create a new Fabric capacity, capacity overage is on by default. You ca
 1. Create the capacity.
 
 > [!IMPORTANT]
-> Your actual charges can exceed the rolling 24-hour overage threshold. Fabric evaluates overage periodically, and operations already in progress continue to run, so charges can accrue beyond the threshold before throttling begins.
+> Fabric evaluates processed overage at regular intervals. When an evaluation shows that the rolling 24-hour threshold has been reached, Fabric stops applying capacity overage to additional usage and normal capacity throttling resumes. Operations already in progress continue to completion. Because active operations can continue reporting consumption, processed overage can exceed the configured threshold and charges can include that additional overage.
 
 ## Enable and configure capacity overage after capacity creation
 

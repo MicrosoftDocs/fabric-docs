@@ -1,11 +1,13 @@
 ---
 title: Add Azure Blob Storage event source to an eventstream
-description: Learn how to add Azure Blob Storage event source to an eventstream. This feature is currently in preview.
-ms.reviewer: xujiang1
+description: Learn how to add Azure Blob Storage event source to an eventstream.
+ms.reviewer: xujiang2
 ms.topic: how-to
 ms.custom: sfi-image-nochange
-ms.date: 03/31/2026
+ms.date: 12/20/2026
 ms.search.form: Source and Destination
+author: xujxu
+ms.author: xujiang2
 ---
 
 # Add Azure Blob Storage event source to an eventstream
@@ -37,7 +39,7 @@ On the **Select a data source** page, search for and select **Connect** on the *
 
     > [!NOTE]
     > The Eventstream node in the editor doesn't have a default stream created. It's because the Blob Storage events are still in the form of discrete events and aren't yet converted to a stream or connected to the eventstream.
-1. If you want to transform the Fabric workspace events, open your eventstream and select **Edit** to enter **Edit mode**. Then you can add operations to transform the Fabric workspace events or route them to a destination such as Lakehouse.
+1. If you want to transform the Azure Blob Storage events, open your eventstream and select **Edit** to enter **Edit mode**. Then you can add operations to transform the Azure Blob Storage events or route them to a destination such as a lakehouse.
 
     :::image type="content" source="media/add-source-azure-blob-storage/live.png" alt-text="A screenshot that shows the eventstream in live mode." lightbox="media/add-source-azure-blob-storage/live.png":::
 

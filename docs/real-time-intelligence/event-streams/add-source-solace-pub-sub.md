@@ -1,11 +1,13 @@
 ---
 title: Add Solace PubSub+ as source to an eventstream
 description: Learn how to add a Solace PubSub+ source to an eventstream.
-ms.reviewer: xujiang1
+ms.reviewer: xujiang2
 ms.topic: how-to
-ms.date: 09/18/2026
+ms.date: 12/07/2026
 ms.search.form: Source and Destination
 ms.custom: reference_regions
+author: xujxu
+ms.author: xujiang2
 ---
 
 # Add Solace PubSub+ source to an eventstream

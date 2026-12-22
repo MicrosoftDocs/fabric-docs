@@ -1,8 +1,8 @@
 ---
 title: Delegate tenant settings
 description: Learn how you can delegate settings in Microsoft Fabric, from the tenant to the capacity, and from the capacity to workspaces.
-author: msmimart
-ms.author: mimart
+author: naamatsafrir
+ms.author: naamatsafrir
 ms.topic: how-to
 ms.date: 11/16/2023
 #customer intent: Learn how to delegate settings in Microsoft Fabric.

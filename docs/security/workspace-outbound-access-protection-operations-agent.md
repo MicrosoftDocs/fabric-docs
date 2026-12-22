@@ -1,8 +1,8 @@
 ---
 title: Outbound Access Protection for Operations Agent (Preview)
 description: Learn how workspace outbound access protection governs the outbound actions an operations agent can take, and what's supported during outbound access protection for operations agent preview.
-author: baanders
-ms.author: baanders
+author: sarabdua
+ms.author: sdua
 ms.reviewer: bisiadele
 ms.topic: concept-article
 ms.date: 06/17/2026

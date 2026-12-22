@@ -1,8 +1,8 @@
 ---
 title: Compute Page in Fabric Capacity Metrics app preview
 description: Learn how to use the Compute page in the Fabric Capacity Metrics app preview report to investigate capacity utilization, throttling, and workload activity.
-author: dknappettmsft
-ms.author: daknappe
+author: harieswar7
+ms.author: harieswar
 ms.reviewer: atishghosh
 ms.topic: concept-article
 ms.date: 08/25/2026
@@ -121,7 +121,7 @@ Use the top-left bookmarks to review high-level capacity activity:
 The top-right section aggregates consumption by item kind and workspace to identify the largest contributors:
 
 - **CU(s) by Item kind**: CU consumption by item kind. Expand an item kind to identify which operations consume the most CUs.
-- **CU(s) by workspace**: CU consumption by workspace. Use this information to identify high-consumption workspaces and help set workspace-level surge protection limits.
+- **CU(s) by workspace**: CU consumption by workspace. Use this information to identify high-consumption workspaces and help set workspace-level surge protection thresholds.
 
 The bottom section shows **CU consumption by item**. Hover over an item to review its consumption by operation.
 

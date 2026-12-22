@@ -159,14 +159,18 @@ To enable the native execution engine, see [Native execution engine for Fabric D
 
 ## Prerequisites
 
-- [Runtime 1.3 (Apache Spark 3.5)](./runtime-1-3.md) or [Runtime 2.0 (Apache Spark 4.1)](./runtime-2-0.md).
+- [Runtime 2.0 (Apache Spark 4.1)](./runtime-2-0.md) (recommended) or [Runtime 1.3 (Apache Spark 3.5)](./runtime-1-3.md) (end of support announced).
 - Native execution engine enabled at the environment, notebook, or Spark job definition level.
+
+Use Runtime 2.0 with the native execution engine for the latest enhancements, performance
+improvements, and a longer support window. Runtime 1.3 is in the end of support announced
+(EOSA) stage. Validate workload compatibility and
+[migrate to Runtime 2.0](./runtime-2-0-migration-guide.md) if you're using Runtime 1.3.
 
 ## Limitations
 
-- Not all Python libraries are supported within the vectorized path. Libraries that require arbitrary Python object serialization might still trigger fallback.
-- Deeply nested complex types (for example, arrays of maps of structs) might fall back to the JVM engine for certain operations.
-- ANSI mode isn't supported with the native execution engine.
+To learn about the engine, supported capabilities, and current limitations, see the
+[Native execution engine overview](native-execution-engine-overview.md).
 
 ## Related content
 

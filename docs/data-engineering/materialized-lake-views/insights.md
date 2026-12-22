@@ -3,8 +3,8 @@ ms.service: fabric
 ms.subservice: data-engineering
 ms.custom: fmlv, materialized-lake-views
 ms.date: 07/01/2026
-author: SnehaGunda
-ms.author: sngun
+author: vsarad
+ms.author: vijaykris
 ms.reviewer: sairamyeturi, bsankaran, nijelsf, hgowrisankar
 title: View insights for materialized lake view runs
 description: Use the Insights tab to get ranked, actionable recommendations that surface consecutive failures, source-schema breakages, and duration regressions for your materialized lake views.

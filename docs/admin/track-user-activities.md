@@ -1,8 +1,8 @@
 ﻿---
 title: Track user activities in Microsoft Fabric
 description: Learn how to track user activities in Microsoft Fabric using the audit log.
-author: msmimart
-ms.author: mimart
+author: naamatsafrir
+ms.author: naamatsafrir
 ms.topic: overview
 ms.date: 02/12/2026
 ---

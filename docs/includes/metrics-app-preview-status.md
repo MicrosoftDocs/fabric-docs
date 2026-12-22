@@ -1,8 +1,8 @@
 ---
 title: Include file for the metrics app preview status column.
 description: Include file for the preview the metrics app preview status column.
-author: JulCsc
-ms.author: juliacawthra
+author: diberry
+ms.author: diberry
 ms.topic: include
 ms.date: 05/23/2023
 ---

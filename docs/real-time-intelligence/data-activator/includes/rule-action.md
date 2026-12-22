@@ -4,8 +4,8 @@ description: Learn how to configure actions for rules in Fabric activators. An a
 #customer intent: As an IT admin, I want to configure email alerts for specific conditions so that I can notify relevant stakeholders automatically.
 ms.topic: include
 ms.date: 05/12/2026
-author: spelluru
-ms.author: spelluru
+author: galir
+ms.author: garezni
 ms.service: fabric
 ms.subservice: rti-eventstream
 ---

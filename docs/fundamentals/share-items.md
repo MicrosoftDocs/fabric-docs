@@ -1,8 +1,8 @@
 ---
 title: Share items in Microsoft Fabric
 description: "Learn how to share an item and manage permission of an item in Microsoft Fabric."
-author: SnehaGunda
-ms.author: sngun
+author: anoopachuta-docs
+ms.author: anoopachuta
 ms.reviewer: yicw, mesrivas
 ms.topic: how-to
 ms.date: 04/06/2025
@@ -16,6 +16,8 @@ Workspaces are the central places where you collaborate with your colleagues in 
 - You want to grant additional item level-permissions for colleagues who already have a role in the workspace.
 
 This document describes how to share an item and manage its permissions.
+
+For Fabric apps, see [Share a Fabric app](../apps/share-app.md). The app-specific sharing flow also considers related items and the app's authentication configuration, so its steps differ from the sharing-link flow described here.
 
 ## Share an item via link
 

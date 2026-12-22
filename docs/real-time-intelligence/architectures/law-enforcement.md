@@ -2,8 +2,8 @@
 title: Real-Time location tracking using Fabric Real-Time Intelligence
 description: Discover Fabric Real-Time Intelligence for processing of Call Data Records (CDR) / Event Data Records (EDR) data, enabling real-time location tracking.
 #customer intent: As a law enforcement officer, I want to use real-time dashboards to locate a mobile device, so that I can respond quickly to emergencies.
-author: spelluru
-ms.author: spelluru
+author: oronkaiser-msft-nonemu
+ms.author: oronkaiser
 ms.reviewer: bisiadele
 ms.topic: example-scenario
 ms.custom: 

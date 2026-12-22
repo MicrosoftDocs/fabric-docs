@@ -1,8 +1,8 @@
 ---
 title: Content sharing report
 description: Learn how to use the Microsoft content sharing report.
-author: msmimart
-ms.author: mimart
+author: naamatsafrir
+ms.author: naamatsafrir
 ms.topic: concept-article
 ms.custom:
   - build-2023

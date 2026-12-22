@@ -3,8 +3,10 @@ title: Rayfin CLI reference
 description: Complete command reference for the Rayfin CLI, including project scaffolding, remote deployment, and configuration management.
 ms.reviewer: mksuni
 ms.topic: reference
-ms.date: 09/25/2026
+ms.date: 11/16/2026
 ai-usage: ai-assisted
+ms.custom: msecd-doc-authoring-1030
+#customer intent: As an app developer, I want to find the Rayfin CLI commands and options so that I can configure and deploy a Fabric app.
 ---
 
 # Rayfin CLI reference
@@ -41,7 +43,7 @@ npm create @microsoft/rayfin@latest my-app --workspace <workspace name>
 
 ## Command reference
 
-The commands and flags in this article were verified from the locally installed CLI help output.
+Use `npx rayfin <command> --help` to check command syntax and available options.
 
 ## Top-level commands
 
@@ -105,6 +107,8 @@ npx rayfin init my-app --project-name my-app --services db,storage --auth-method
 
 The `connector` command group manages external Fabric data sources.
 
+The eventhouse connector (preview) uses the `eventhouse` type and targets a Fabric KQL database. Use a CLI release that supports eventhouse connector creation and matching connector packages. See [Create an app with the eventhouse connector](eventhouse-connector.md).
+
 ### `rayfin connector types`
 
 Lists connector types that you can add to a project.
@@ -133,6 +137,8 @@ Searches Fabric sources that the signed-in identity can add as connectors.
 
 When neither workspace option is supplied, the command searches the workspaces recorded for the current project deployment.
 
+For Eventhouse, use the KQL database item ID, not the parent eventhouse item ID. Confirm the available types with `rayfin connector types` in the installed release.
+
 ### `rayfin connector add --type <type>`
 
 Adds a connector declaration and scaffolds its project files.
@@ -144,9 +150,18 @@ Adds a connector declaration and scaffolds its project files.
 | `--workspace-id <id>` | Fabric workspace ID. |
 | `--item-id <id>` | Fabric item ID. |
 | `--operations <ops>` | Comma-separated subset of allowed operations. |
+| `--auth <type>` | Select `application` or `delegated`, subject to the connector type's allowed modes. |
 | `-v, --verbose` | Enable verbose output. |
 | `-y, --yes` | Automatically accept confirmations. |
 | `--json` | Emit JSON output. |
+
+SQL connector types (`fabric-sqlanalytics`, `fabric-warehouse`, and `fabric-sqldatabase`) default to `auth.type: application`. Use `--auth delegated` for caller-based source access, or set `auth.type: delegated` explicitly in `rayfin/rayfin.yml`. Semantic models support delegated authentication only.
+
+Application mode requires source permissions for the app identity, currently the app item owner; delegated mode requires source permissions for each caller. See [Choose the source identity](connectors.md#choose-the-source-identity).
+
+For the eventhouse connector, run `connector add --type eventhouse` with the KQL database item ID. The command reads the Query URI from Fabric and writes `additionalPayload` with `queryServiceUri`, `database`, and an empty `queries` map in `rayfin/rayfin.yml`. Add the saved queries by hand. If you run the command again with the same name, it keeps the saved queries. See [Create an app with the eventhouse connector](eventhouse-connector.md).
+
+Eventhouse supports application authentication only. Its queries run as the app owner, not the viewer. Delegated authentication and workspace identity aren't supported in this preview.
 
 ### `rayfin connector list`
 
@@ -198,6 +213,8 @@ Invokes an operation on a configured connector.
 | `--max-inline-bytes <bytes>` | Result-size threshold for writing a file; defaults to 1 MiB. |
 | `--json` | Emit JSON output. |
 
+For Eventhouse, the `executeQuery` input identifies a saved `queryId` and supplies its declared parameter values. It doesn't accept arbitrary KQL or a caller-selected cluster or database. `executeCommand` is limited to supported saved metadata commands; it doesn't enable writes. See [Eventhouse capabilities and limitations](connectors.md#eventhouse-capabilities-and-limitations).
+
 ### `rayfin connector remove <name>`
 
 Removes a connector declaration and its generated connector files.
@@ -242,6 +259,21 @@ Starts a local development session against a Rayfin backend.
 | `--encryption-fallback-enabled` | Permit plaintext token storage when no OS keychain is available. |
 | `--no-emit-env` | Don't regenerate the framework `.env.local` file. |
 | `-v, --verbose` | Enable verbose logging. |
+
+### `rayfin dev storage apply`
+
+Applies storage folder configuration to the active development app in Fabric.
+The full `rayfin dev` workflow applies enabled Storage declarations automatically; use this command for a retry or a storage-only change.
+Start a full `rayfin dev` session before using this command.
+
+| Option | Description |
+| --- | --- |
+| `--force` | Permit storage configuration changes that can cause data loss. |
+| `--gen-config-only` | Generate storage configuration without applying it to the server. |
+
+This command uses the active deployment and doesn't accept `--workspace` or `--workspace-id`.
+Storage has no local emulator, and applying it with the Docker provider isn't supported.
+See [Store and manage files](storage.md).
 
 ### `rayfin dev functions apply`
 
@@ -342,6 +374,7 @@ npx rayfin up --exclude-services functions
 | Subcommand | Description |
 | --- | --- |
 | `npx rayfin up db apply` | Generate and apply DAB configuration to the remote Rayfin item workload endpoint. |
+| `npx rayfin up storage apply` | Apply storage folder configuration to the active remote item. |
 | `npx rayfin up functions deploy` | Build, package, and deploy Functions to the active remote item. |
 | `npx rayfin up staticapp deploy` | Build, package, and deploy static content to the remote Rayfin item. |
 | `npx rayfin up connector apply` | Apply database configuration for declared GraphQL connectors. |
@@ -372,6 +405,24 @@ Force regeneration and capture machine-readable output:
 ```bash
 npx rayfin up db apply --force --json
 ```
+
+### `rayfin up storage apply`
+
+Generates and applies storage folder configuration to the active Fabric deployment.
+Requires Data and Storage to be enabled in `rayfin/rayfin.yml`.
+A full `rayfin up` applies registered folders automatically; use this command for a retry or a storage-only change.
+
+| Option | Description |
+| --- | --- |
+| `--force` | Permit storage configuration changes that can cause data loss, including removal of non-empty folders. |
+| `--json` | Emit JSON output. |
+
+```bash
+npx rayfin up storage apply
+```
+
+Removing a folder permanently deletes its files.
+Review the [folder removal behavior](storage.md#change-or-remove-folders) before using `--force`.
 
 ### `rayfin up functions deploy`
 

@@ -1,8 +1,8 @@
 ---
 title: Features by SKU and Capacity
 description: See which Microsoft Fabric features are available by SKU and capacity type, and compare F SKUs and P SKUs to choose the right capacity for your needs.
-author: dknappettmsft
-ms.author: daknappe
+author: harieswar7
+ms.author: harieswar
 ms.topic: concept-article
 ms.date: 06/30/2026
 ai-usage: ai-assisted
@@ -28,7 +28,7 @@ The following table lists Fabric features by SKU type. It includes only the feat
 | [On-demand resizing](scale-capacity.md)                                                               | Yes           | No     |
 | [Pause and resume your capacity](pause-resume.md)                                                     | Yes           | No     |
 | [Power BI autoscale](/power-bi/enterprise/service-premium-auto-scale)                                 | No            | Yes    |
-| [Spark autoscale billing](../data-engineering/autoscale-billing-for-spark-overview.md)                | Yes           | No     |
+| [On-demand Billing for Apache Spark](../data-engineering/autoscale-billing-for-spark-overview.md)    | Yes           | No     |
 | [Trusted workspace access](../security/security-trusted-workspace-access.md)                          | Yes           | No     |
 | View Power BI items with a Microsoft Fabric free license<sup>1</sup>                                  | F64 or higher | Yes    |
 | Workspace-level private links                                                                         | Yes           | No     |

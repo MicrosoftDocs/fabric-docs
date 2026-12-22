@@ -1,8 +1,8 @@
 ---
 title: Understand the metrics app health page
 description: Learn how to read the Microsoft Fabric Capacity metrics app's health page.
-author: dknappettmsft
-ms.author: daknappe
+author: harieswar7
+ms.author: harieswar
 ms.topic: concept-article
 ms.date: 01/26/2026
 ---

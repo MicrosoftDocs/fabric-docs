@@ -1,11 +1,12 @@
 ---
 title: Domains
 description: Learn about domains and how to create and manage them.
-author: msmimart
-ms.author: mimart
+author: sakjai
+ms.author: sakjai
 ms.topic: overview
 ms.custom: sfi-image-nochange
-ms.date: 05/01/2025
+ms.date: 11/30/2026
+ai-usage: ai-assisted
 ---
 
 # Fabric domains
@@ -118,6 +119,9 @@ To create subdomains for a domain, you must be Fabric admin or domain admin.
 
     > [!NOTE]
     > Subdomains don't have their own domain admins. A subdomain's domain admins are the domain admins of its parent domain.
+    >
+    > Each domain can have up to 100 subdomains. For all limits, see
+    > [Considerations and limitations](#considerations-and-limitations).
 
 ### Assign workspaces to domains and subdomains
 
@@ -158,7 +162,8 @@ To unassign a workspace from a domain or subdomain, select the checkbox next to 
 
 ## Configure domain settings
 
-You configure domain and subdomain settings on the domain or subdomain's **Domain settings** side pane.
+You configure domain settings in the **Domain settings** side pane and subdomain settings in the
+**Subdomain settings** side pane.
 
 The domain settings side pane has the following tabs:
 
@@ -170,7 +175,8 @@ The domain settings side pane has the following tabs:
 * [Delegated settings](#delegate-settings-to-the-domain-level): Override tenant-level settings
 
 > [!NOTE]
-> Subdomains currently have general settings only.
+> Subdomains have **General settings**, **Contributors**, and **Default domain** settings.
+> Subdomains don't have separate domain admins; they're managed by their parent domain's admins.
 
 To open the **Domain settings** side pane, open the domain or subdomain and select **Domain settings** (for subdomains, **Subdomain settings**).
 
@@ -218,6 +224,24 @@ Select **Contributors** and then specify who can assign workspaces to the domain
 >[!NOTE]
 > For domain contributors to be able to associate their workspaces with their domains, they must have an admin role in the workspaces they are trying to associate with the domain.
 
+To configure contributors for a subdomain, open the subdomain, select **Subdomain settings**,
+and then select **Contributors**. Specify who can assign workspaces to the subdomain, and then
+select **Apply**.
+
+#### Apply contributor changes to subdomains
+
+You can choose whether to apply changes to a domain's contributor scope to its subdomains.
+
+1. Open the parent domain's **Domain settings** and select **Contributors**.
+1. Change the contributor scope under **Apply to**. The **Apply these settings to subdomains of
+   [domain name]** checkbox becomes available.
+1. Select the checkbox to apply the updated contributor settings to the domain and its subdomains.
+   Leave it cleared to update only the domain and preserve the subdomains' existing contributor
+   settings.
+1. Select **Apply**.
+
+:::image type="content" source="./media/domains/domain-apply-contributors-to-subdomains.png" alt-text="Screenshot of domain contributor settings with the checkbox to apply the settings to subdomains selected.":::
+
 ### Define the domain as a default domain
 
 To define a domain as a default domain, you must be a Fabric admin or a domain admin of the domain.
@@ -228,6 +252,14 @@ Select **Default domain** and specify users and/or security groups. When you add
 
 > [!Note]
 > The users and/or members of the security groups specified in the default domain definition generally automatically become domain contributors of the workspaces that get assigned to the domain via the default domain mechanism.
+
+You can also configure a subdomain as a default domain. Open the subdomain, select
+**Subdomain settings** > **Default domain**, and specify users or security groups. Unassigned
+workspaces they're admins of, and new workspaces they create, are automatically assigned to
+the subdomain. These users also become contributors to the subdomain. Select **Apply** to
+save your changes.
+
+:::image type="content" source="./media/domains/subdomain-default-domain.png" alt-text="Screenshot of the Default domain tab in Subdomain settings, with a user added to the default list.":::
 
 ### Delegate settings to the domain level
 
@@ -264,6 +296,11 @@ Most of the actions available from the UI are available through the Fabric REST 
 ## Track user activity on domains
 
 Whenever a domain is created, edited, or deleted, that activity is recorded in the audit log for Fabric. You can track these activities in the unified audit log or in the Fabric activity log. For information about the information in the Fabric auditing schema that's specific to domains, see [Audit schema for domains](./domains-audit-schema.md).
+
+## Considerations and limitations
+
+* You can create up to 10,000 domains and subdomains combined in a tenant.
+* You can create up to 100 subdomains under each domain.
 
 ## Related content
 

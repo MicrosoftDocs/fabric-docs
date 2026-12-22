@@ -4,7 +4,7 @@ description: Learn how to use the event processing editor to define event proces
 ms.reviewer: xujiang1
 ms.topic: how-to
 ms.custom: sfi-image-nochange
-ms.date: 03/19/2026
+ms.date: 12/21/2026
 ms.search.form: Event Processor
 ---
 
@@ -63,7 +63,7 @@ To perform processing operations on your data streams by using a no-code editor,
 
 You can use the event processing editor (the canvas in **Edit** mode) to transform data into various destinations. Enter **Edit** mode to design stream processing operations for your data streams.
 
-:::image type="content" source="./media/process-events-using-event-processor-editor/event-processor-editor-enhanced.png" alt-text="Screenshot that shows the event processing editor for an eventstream." lightbox="./media/process-events-using-event-processor-editor/event-processor-editor-enhanced.png":::
+:::image type="content" source="./media/process-events-using-event-processor-editor/event-processor-editor.png" alt-text="Screenshot that shows the event processing editor for an eventstream." lightbox="./media/process-events-using-event-processor-editor/event-processor-editor.png":::
 
 **Edit** mode includes a canvas and lower pane where you can:
 
@@ -75,13 +75,19 @@ You can use the event processing editor (the canvas in **Edit** mode) to transfo
 
 The event processing editor consists of three sections numbered in the following image.
 
-:::image type="content" source="./media/process-events-using-event-processor-editor/layout-enhanced.png" alt-text="Screenshot that shows the layout of the event processing editor for an eventstream." lightbox="./media/process-events-using-event-processor-editor/layout-enhanced.png":::
+:::image type="content" source="./media/process-events-using-event-processor-editor/layout.png" alt-text="Screenshot that shows the layout of the event processing editor for an eventstream." lightbox="./media/process-events-using-event-processor-editor/layout.png":::
 
 1. On the pane that contains the ribbon menu and canvas, you design your data transformation logic by selecting an operator from the **Transform events** menu and connecting the stream and the destination nodes through the newly created operator node. You can drag connecting lines or select and delete connections.
 
 2. On the right editing pane, you configure the selected node or view the stream name.
 
 3. On the lower pane, you preview the test result in a selected node by using the **Test result** tab. The **Authoring errors** tab lists any incomplete or incorrect configuration in the operation nodes.
+
+### Supported operators
+
+The event processing editor supports the following operators:
+
+[!INCLUDE [supported-transformations](./includes/supported-transformations.md)]
 
 ### Supported node types and examples
 

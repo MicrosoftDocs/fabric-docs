@@ -1,8 +1,8 @@
 ---
 title: Learn about Microsoft Fabric feedback
 description: Learn about giving feedback about Microsoft Fabric to Microsoft.
-author: SnehaGunda
-ms.author: sngun
+author: anoopachuta-docs
+ms.author: anoopachuta
 ms.topic: overview
 ms.date: 12/12/2025
 ---

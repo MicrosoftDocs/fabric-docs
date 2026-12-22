@@ -5,18 +5,30 @@ items:
   items:
   - name: What is Fabric Apps?
     href: overview.md
+  - name: What is Rayfin?
+    href: rayfin-overview.md
+  - name: Licensing options
+    href: licensing.md
   - name: Pricing
     href: pricing.md
 - name: Get started
   items:
   - name: Create your first app
     href: create-app.md
+  - name: Create an app in Visual Studio Code
+    href: create-app-with-vs-code.md
   - name: Create an app connected to a semantic model
     href: data-apps-template.md
+  - name: Create an app with the eventhouse connector
+    href: eventhouse-connector.md
   - name: Create and deploy your first app with the CLI
     href: create-app-with-cli.md
+  - name: Create Fabric apps with Power BI Desktop for Apps (preview)
+    href: create-app-power-bi-desktop.md
 - name: Build with agents
   items:
+  - name: Develop apps with AI agents
+    href: ai-agent-development-for-apps.md
   - name: Create an app with GitHub Copilot
     href: create-app-with-github-copilot.md
   - name: Create an app with Claude Code
@@ -27,16 +39,28 @@ items:
     href: data-models.md
   - name: Connect to Fabric data
     href: connectors.md
+  - name: Connect to Fabric IQ
+    href: fabric-iq-connector.md
   - name: Schema changes
     href: apply-schema-changes.md
   - name: Data permission model
     href: data-permissions.md
   - name: Read and write data
     href: read-write-data-graphql.md
+- name: Storage
+  items:
+  - name: Store and manage files
+    href: storage.md
+- name: Visuals
+  items:
+  - name: Add charts and tables
+    href: visual-components.md
 - name: Auth
   items:
   - name: Authentication overview
     href: authentication.md
+  - name: Define dynamic authentication claims
+    href: dynamic-claims.md
   - name: Configure Fabric SSO
     href: fabric-authentication.md
   - name: Configure authentication redirect URIs
@@ -55,24 +79,40 @@ items:
   items:
   - name: Configure hosting and access
     href: hosting.md
+  - name: Share a specific app view
+    href: hosting.md#share-a-specific-app-view-with-deep-links
+  - name: Content security policy
+    href: content-security-policy.md
+  - name: Share and distribute
+    items:
+    - name: Share a Fabric app
+      href: share-app.md
 - name: Deploy
   items:
   - name: Deploy to Fabric
     href: deploy-app.md
-  - name: Monitor app metrics
-    href: app-metrics.md
+  - name: Configure Git integration
+    href: source-control.md
   - name: Deploy using GitHub Actions
     href: deploy-github-actions.md
   - name: Manage dev and prod environments
     href: dev-prod-workflow.md
   - name: Author and share app templates
     href: author-templates.md
+  - name: Lifecycle management guide
+    href: fabric-apps-lifecycle-management.md
+- name: Monitoring
+  items:
+  - name: Monitor usage and troubleshoot
+    href: app-metrics.md
 - name: Reference
   items:
   - name: Understand the project structure
     href: project-structure.md
   - name: Programming model (SDK)
     href: programming-model.md
+  - name: Migrate from SDK 1.x to 2.x
+    href: migrate-sdk-2.md
   - name: CLI command reference
     href: cli-reference.md
   - name: JavaScript SDK reference

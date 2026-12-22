@@ -3,7 +3,7 @@ title: "Direct Lake overview"
 description: "Learn about Direct Lake storage mode in Microsoft Fabric and when you should use it."
 author: kgremban
 ms.author: kgremban
-ms.date: 09/02/2026
+ms.date: 11/25/2026
 ms.topic: concept-article
 ms.custom: fabric-cat
 ai-usage: ai-assisted
@@ -104,7 +104,7 @@ The following table compares Direct Lake storage mode to Import and DirectQuery 
 | Composite models | Yes - can combine with Import storage mode tables in Power BI web modeling and DirectQuery tables with XMLA tools. | No <sup>1</sup> | Yes – can combine with DirectQuery, Dual, and Direct Lake storage mode tables | Yes – can combine with import, Dual, and Direct Lake storage mode tables |
 | Single sign-on (SSO) | Yes | Yes | Not applicable | Yes |
 | Calculated tables | Yes (preview) – calculated tables are supported for Direct Lake on OneLake; see [considerations and limitations](#considerations-and-limitations). | No – except [calculation groups](/power-bi/transform-model/calculation-groups), [what-if parameters](/power-bi/transform-model/desktop-what-if), and [field parameters](/power-bi/create-reports/power-bi-field-parameters), which implicitly create calculated tables | Yes | No – calculated tables use Import storage mode even when they refer to other tables in DirectQuery mode |
-| Calculated columns | Yes - User Context only (Preview) | No | Yes | Yes |
+| Calculated columns | Yes - User Context only | No | Yes | Yes |
 | Hybrid tables | No | No | Yes | Yes |
 | Model table partitions | No – however partitioning can be done at the Delta table level | No – however partitioning can be done at the Delta table level | Yes – either automatically created by incremental refresh, or [manually created](/power-bi/connect-data/incremental-refresh-xmla#partitions) by using the XMLA endpoint | No |
 | User-defined aggregations | No | No | Yes – Import aggregation tables on DirectQuery tables are supported | Yes |
@@ -172,7 +172,9 @@ Direct Lake semantic models have some considerations and limitations.
 | When the SQL analytics endpoint enforces row-level security, DAX queries are processed differently depending on the type of Direct Lake mode employed. <br><br>When Direct Lake on OneLake is employed, queries will succeed, and SQL based RLS is not applied. Direct Lake on OneLake requires the user has access to the files in OneLake, which doesn't observe SQL based RLS. | Queries will succeed. | Yes, unless fallback is disabled in which case queries will fail. |
 | If a table in the semantic model is based on a (non-materialized) SQL view, DAX queries are processed differently depending on the type of Direct Lake mode employed.<br><br>Direct Lake on SQL analytics endpoints will fall back to DirectQuery in this case.<br><br>It isn't supported to create a Direct Lake on OneLake table based on a non-materialized SQL view. You can instead use a lakehouse materialized view because Delta tables are created. Alternatively, use a different storage mode such as Import or Direct Lake for tables based on non-materialized SQL views. | Not applicable | Yes, unless fallback is disabled in which case queries will fail. |
 | Composite modeling, which means Direct Lake semantic model tables can be mixed with tables in other storage modes, such as Import, DirectQuery, or Dual (except for special cases, including [calculation groups](/power-bi/transform-model/calculation-groups), [what-if parameters](/power-bi/transform-model/desktop-what-if), and [field parameters](/power-bi/create-reports/power-bi-field-parameters)). | Supported | Not supported |
-| Calculated columns and calculated tables that reference columns or tables in Direct Lake storage mode. [Calculation groups](/power-bi/transform-model/calculation-groups), [what-if parameters](/power-bi/transform-model/desktop-what-if), and [field parameters](/power-bi/create-reports/power-bi-field-parameters), which implicitly create calculated tables, and calculated tables that don't reference Direct Lake columns or tables are supported in all scenarios. | Yes - Calculated Columns are User Context only | Not supported |
+| Calculated columns on Direct Lake tables | Supported with User Context only. | Not supported |
+| Calculated tables that reference Direct Lake columns or tables | Supported (preview) | Not supported |
+| Calculated tables that don't reference Direct Lake columns or tables, including tables created by [calculation groups](/power-bi/transform-model/calculation-groups), [what-if parameters](/power-bi/transform-model/desktop-what-if), and [field parameters](/power-bi/create-reports/power-bi-field-parameters) | Supported | Supported |
 | Direct Lake storage mode tables don't support complex Delta table column types. Binary and GUID semantic types are also unsupported. You must convert these data types into strings or other supported data types. | Not supported | Not supported |
 | Table relationships require the data types of related columns to match. | Yes | Yes |
 | One-side columns of relationships must contain unique values. Queries fail if duplicate values are detected in a one-side column. | Yes | Yes |
@@ -189,7 +191,7 @@ Direct Lake semantic models have some considerations and limitations.
 | Power BI Direct Lake semantic models can be created and queried by Service Principals and Viewer role membership with service principals is supported, but the default Direct Lake semantic models on lakehouse/warehouse don't support this scenario. | Yes | Yes |
 | Shortcuts in a lakehouse can be used as data sources for semantic model tables. | Supported | Supported |
 | Create Direct Lake models in personal workspaces (My Workspace). | Not supported | Not supported |
-| Deployment pipeline rules to rebind data source. | Not supported | Supported |
+| Deployment pipeline rules to rebind data sources. | Data source rules aren't supported. Use [M parameters and parameter rules](direct-lake-develop.md#use-m-parameters-with-deployment-pipelines). | Data source rules are supported. |
 | Adding multiple tables from the same data source table. | Not supported in Power BI Desktop or web modeling. It is possible to add multiple tables from the same data source table using XMLA-based external tools. Using **Edit tables** in Power BI tooling and **refresh** result in an error with multiple tables from the same data source table in the semantic model. | Not supported in Power BI Desktop or web modeling. It is possible to add multiple tables from the same data source table using XMLA-based external tools. Using **Edit tables** in Power BI tooling and **refresh** result in an error with multiple tables from the same data source table in the semantic model. |
 | Direct Lake tables created by using XMLA applications are initially in an unprocessed state until the application sends a refresh command. Be sure to refresh the model to process its tables when you create a new semantic model. | Queries involving unprocessed tables return an error. | Queries involving unprocessed tables fall back to DirectQuery mode, unless fallback is disabled in which case queries fail. |
 | XMLA-compliant tools must support `compatibilityLevel` 1604 or higher to work with Direct Lake semantic models and expose Direct Lake-specific  metadata. | Yes | Yes |

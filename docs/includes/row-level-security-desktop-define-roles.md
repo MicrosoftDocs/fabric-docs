@@ -1,8 +1,8 @@
 ---
 title: Include file for roles and rules in Power BI Desktop
 description: Include file for roles and rules in Power BI Desktop. This include file will be referenced in the content where roles and rules in Power BI Desktop are used.
-author: billmath
-ms.author: billmath
+author: diberry
+ms.author: diberry
 ms.topic: include
 ms.date: 10/22/2025
 ---

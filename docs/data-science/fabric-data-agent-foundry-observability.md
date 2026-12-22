@@ -1,64 +1,55 @@
 ---
 title: Observability for Fabric data agents in Microsoft Foundry (preview)
-description: Learn how a Fabric data agent connected to a Foundry agent sends its logs and traces to the Application Insights resource attached to your Foundry project, how to read them, and how to control the telemetry with a tenant setting.
+description: Learn how a Fabric data agent connected to a Foundry agent sends its logs and traces to the Application Insights resource attached to your Foundry project, how to read them, and how to control the telemetry with tenant settings.
 author: amjafari
 ms.author: amjafari
 ms.reviewer: amjafari
 ms.service: fabric
 ms.subservice: data-science
 ms.topic: concept-article
-ms.date: 07/07/2026
+ms.date: 11/06/2026
 ms.collection: ce-skilling-ai-copilot
 ai-usage: ai-assisted
 ---
 
 # Observability for Fabric data agents in Microsoft Foundry
 
-You can add a Fabric data agent as a tool to an agent you build in Microsoft Foundry. After you connect it, the Foundry agent calls the Fabric data agent to answer questions that are grounded in your enterprise data that lives in Fabric OneLake.
+When a Foundry agent calls a Fabric data agent as a tool, you can see what the data agent did to answer the request. The trace shows which data sources the data agent queried, how long each step took, and where a failure occurred. The Fabric tenant settings control what the data agent sends to the Application Insights resource connected to the Foundry project.
 
 > [!IMPORTANT]
 > This feature is in [preview](../fundamentals/preview.md).
 
-This article is about observability for that setup. When you build an agent in Foundry and connect a Fabric data agent to it, you want to see what the data agent did on each request, not just the final answer. Foundry Observability gives you that visibility. The data agent's logs and traces are sent to the same place your Foundry agent already reports to, so you can follow a request end to end, from the Foundry agent, into the Fabric data agent, and down to the data sources it queried.
+This article covers calls made by a Foundry agent. To configure telemetry on the data agent in Fabric so you can monitor it wherever people use it, see [Monitor a Fabric data agent with Application Insights](data-agent-application-insights.md).
 
-The rest of this article explains where that telemetry is stored, how it gets there, how to read it, who can see it, and how to control it.
+## Tenant settings
 
-For a general overview, see [Observability in generative AI](/azure/foundry/concepts/observability) . To connect a Fabric data agent to Foundry, see [Consume a data agent in Microsoft Foundry](data-agent-foundry.md).
+Two Fabric tenant settings control what the data agent sends when a Foundry agent calls it.
 
-## Foundry projects and Application Insights
+| Tenant setting | Default | What it allows |
+| --- | --- | --- |
+| **Fabric data agents can send operational metadata for observability in Application Insights** | On | Sends operational metadata, such as data agent display names, data source names, reasoning step IDs, and conversation IDs. |
+| **Fabric data agents can also send user-level usage data for observability in Application Insights** | Off | Also sends user prompts and inputs, restated questions, data agent responses and outputs, generated queries, and underlying data. This data can contain customer content and personal data. |
 
-A Foundry project is where you build and run your agents. Foundry stores agent traces in an Azure Monitor Application Insights resource, and each project connects to one such resource.
+The operational metadata setting must be on for the data agent to send telemetry. With the default settings, you can proceed with operational metadata only. To include user-level usage data, ask your Fabric administrator to turn on the second setting. For instructions, see [Check the tenant settings](data-agent-application-insights.md#check-the-tenant-settings).
 
-As the agent builder, set this up once. In your Foundry project, open the **Agents** section, select **Traces**, and select **Connect**. You can create a new Application Insights resource or connect one that already exists. After you connect the resource, Foundry automatically turns on server-side tracing for the project. You don't need to make any code changes, and traces start flowing within minutes.
+> [!IMPORTANT]
+> The Application Insights resource might be located outside your Fabric tenant's geographic region, compliance boundary, or national cloud instance. Review your organization's data residency and compliance requirements before sending telemetry, especially user-level usage data.
 
-The relationship is straightforward: the project points to one Application Insights resource, and every agent in that project sends its traces there. The project defines where telemetry is collected; Application Insights is where it lives and where you query it.
+:::image type="content" source="media/data-agent-application-insights/fabric-admin-observability-tenant-settings.png" alt-text="Screenshot of the Fabric admin portal showing operational metadata enabled and user-level usage data disabled." lightbox="media/data-agent-application-insights/fabric-admin-observability-tenant-settings.png":::
 
-You can view traces in the **Traces** tab of your Foundry agent, or query them directly in the connected Application Insights resource. The Foundry portal shows traces from the last 90 days.
+## Set up tracing in Foundry
 
-For step-by-step setup, see [Set up tracing for AI agents in Microsoft Foundry](/azure/foundry/observability/how-to/trace-agent-setup).
+1. In your Foundry project, open **Agents**, select **Traces**, and select **Connect**. Create an Azure Monitor Application Insights resource or connect an existing one. Foundry turns on server-side tracing for the project when you connect the resource. For details, see [Connect Application Insights to your Foundry project](/azure/foundry/observability/how-to/trace-agent-setup#connect-application-insights-to-your-foundry-project).
+1. In that project, [add a published Fabric data agent to a Foundry agent with Fabric IQ](data-agent-foundry-fabric-iq.md).
+1. Run the Foundry agent with a question that uses the data agent. Open the Foundry agent's **Traces** tab to see the data agent's activity alongside the rest of the request. You can also query the telemetry in the connected Application Insights resource.
 
-## How Fabric data agent logs and traces reach your project
-
-To connect a Fabric data agent to Foundry, work in a Foundry project. If you connect an Application Insights resource to that project, the Fabric data agent sends its logs and traces to that same resource. Your Foundry agent's telemetry and the Fabric data agent's telemetry land in one place, so you can read them together.
-
-The flow works like this:
-
-1. In your Foundry project, connect an Application Insights resource, as described in the previous section.
-1. Add a Fabric data agent as a tool to a Foundry agent in that project.
-1. When the Foundry agent runs, it calls the Fabric data agent to get insights from the enterprise data in Fabric OneLake.
-1. Fabric validates the Application Insights resource connected to the project, then sends the data agent's logs and traces to it.
-1. The data agent's telemetry appears alongside your Foundry agent's traces, both in the connected Application Insights resource and in the agent's **Traces** view.
-
-The result is that the work the Fabric data agent does becomes part of the trace for the request. You see that your Foundry agent called the data agent, and you see what the data agent did to produce its answer, including which data sources it queried, how long each step took, and whether each step succeeded.
+The Foundry portal shows traces from the last 90 days.
 
 ## Read the traces
 
 Foundry Observability records each request as a trace. A trace consists of spans, and each span represents one unit of work with its own start time, duration, and status. Spans are nested, so reading a trace from top to bottom shows the path a request took and where the time was spent.
 
-A Fabric data agent adds two kinds of spans to the trace:
-
-- **Agent span**: the overall run of the Fabric data agent for a single request.
-- **Tool span**: a single data source or tool the data agent calls while answering the request. One request can produce more than one tool span.
+With only operational metadata enabled, you can see which data sources the Fabric data agent queried and the duration and status of each step. If your Fabric administrator also turns on [user-level usage data](#tenant-settings), the data agent can send prompts, responses, generated queries, and underlying data to the Foundry project's Application Insights resource.
 
 The following example shows a Foundry agent that calls a Fabric data agent, which queries two data sources to answer the question:
 
@@ -71,57 +62,35 @@ Request (trace)
          └─ Tool span          Second data source the data agent queried
 ```
 
-The following table describes each level of the trace and the kind of metadata attached to it.
+The following table shows who emits each part of the trace and examples of the metadata you can use to investigate a request.
 
-| Level | Emitted by | Represents | Example metadata |
-|-------|------------|------------|------------------|
-| Foundry agent run | Foundry | The Foundry agent that handles the user request | Conversation ID, status, duration |
-| Fabric data agent (tool call) | Foundry | The point where the Foundry agent calls the Fabric data agent | Agent display name, status, duration |
-| Agent span | Fabric data agent | The overall run of the Fabric data agent for the request | Agent display name, conversation ID, status, duration |
-| Tool span | Fabric data agent | Each data source or tool the data agent calls to answer | Data source name, reasoning step ID, status, duration |
+| Level | Emitted by | Example metadata |
+| --- | --- | --- |
+| Foundry agent run | Foundry | Conversation ID, status, duration. |
+| Fabric data agent (tool call) | Foundry | Data agent display name, status, duration. |
+| Agent span | Fabric data agent | Data agent display name, conversation ID, status, duration. |
+| Tool span | Fabric data agent | Data source name, reasoning step ID, status, duration. |
 
-With this structure, you can answer the questions that matter when something looks off:
-
-- When a response is slow, the duration on each span shows which step took the most time.
-- When an answer is wrong, the tool spans show which data sources were queried and in what order.
-- When a request fails, the status on each span shows where the failure occurred.
+To investigate a slow response, compare span durations. For an unexpected answer, check the order of the data sources in the tool spans. For a failed request, check the span status to find where it failed.
 
 ## Who can see the logs and traces
 
-The Application Insights resource that stores the data agent's logs and traces governs access. Anyone with read access to that resource can see the telemetry. Connecting a resource to a project doesn't grant access to the data it holds.
+Access to the data agent's telemetry depends on your permissions on the Application Insights resource that stores it.
 
 | Where you view the data | Required access |
-|-------------------------|-----------------|
-| Application Insights | A role with read permissions on the connected Application Insights resource, such as Monitoring Reader or Log Analytics Reader |
-| Microsoft Foundry project | Read permissions on the connected Application Insights resource, plus a Foundry project role of Foundry User or higher |
+| --- | --- |
+| Application Insights | A role with read permissions on the connected Application Insights resource, such as Monitoring Reader or Log Analytics Reader. |
+| Microsoft Foundry project | Read permissions on the connected Application Insights resource and the Foundry User role or higher on the project. |
 
-Access to a Foundry project on its own doesn't include access to the telemetry. Read permission on the Application Insights resource is always required.
+Access to a Foundry project alone doesn't grant access to telemetry.
 
-## Operational metadata tenant setting
+If the underlying Log Analytics tables are [protected](/azure/azure-monitor/logs/protected-tables-configure), users also need the [Privileged Monitoring Data Reader](/azure/azure-monitor/logs/manage-access#privileged-monitoring-data-reader) role.
 
-A tenant setting in **OneLake catalog** > **Govern** > **Configurations** > **Tenant settings** controls whether Fabric data agents send operational metadata for observability in Foundry. The setting is on by default.
-
-The setting sends only operational metadata. This metadata includes agent display names, data source names, reasoning step IDs, and conversation IDs. Fabric doesn't send any customer content. User prompts and data agent responses stay within Fabric's compliance boundary and aren't included in this telemetry.
-
-> [!NOTE]
-> A Fabric administrator can turn it off for the tenant. Tenant setting changes can take up to one hour to take effect.
-
-The setting reads as follows.
-
-> **Fabric data agents can send operational metadata for observability in Microsoft Foundry**
->
-> Agent creators can use operational metadata to monitor agent health, detect problems, and understand how their published agents are used across applications and services. These insights help agent creators improve agent reliability and performance.
->
-> When you turn on this setting, Fabric data agents send operational metadata to a configured Application Insights resource for processing and storage. This data includes agent display names, data source names, reasoning step IDs, and conversation IDs. The Application Insights resource that processes and stores this data might be located outside your tenant's geographic region, compliance boundary, or national cloud instance.
->
-> To access the operational metadata, you need a role with read permissions (such as Monitoring Reader or Log Analytics Reader) on the configured Application Insights resource. Users with this access can view the data in Application Insights. Users can also view the data through a Foundry project that connects to the configured Application Insights resource. Access through Foundry requires role-based access to the Foundry project (Foundry User or higher) in addition to read permissions on the Application Insights resource. Access to a Foundry project alone doesn't include access to the telemetry data.
-
-> [!IMPORTANT]
-> The Application Insights resource that stores this metadata might be located outside your tenant's geographic region, compliance boundary, or national cloud instance. Review your data residency and compliance requirements before you leave the setting on.
+Fabric data permissions don't carry over to telemetry stored in Azure. If the data agent sends user-level usage data, people with the required telemetry permissions can see that data even if they can't open the data agent or its data sources in Fabric.
 
 ## Related content
 
-- [Consume a data agent in Microsoft Foundry](data-agent-foundry.md)
+- [Add Fabric data agents to a Foundry agent with Fabric IQ](data-agent-foundry-fabric-iq.md)
 - [Set up tracing for AI agents in Microsoft Foundry](/azure/foundry/observability/how-to/trace-agent-setup)
 - [Observability in generative AI](/azure/foundry/concepts/observability)
 - [Configure Fabric data agent tenant settings](data-agent-tenant-settings.md)

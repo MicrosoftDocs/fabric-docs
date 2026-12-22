@@ -2,7 +2,7 @@
 title: What is graph in Microsoft Fabric?
 description: Learn about the core purpose, architecture, and benefits of graph in Microsoft Fabric, including integration and feature highlights.
 ms.topic: overview
-ms.date: 05/20/2026
+ms.date: 11/18/2026
 ms.reviewer: wangwilliam
 ms.custom: references_regions
 ms.search.form: graph overview
@@ -86,7 +86,7 @@ This integration is suited for scenarios like multi-hop question answering, know
 
 Graph uses the same capacity units (CUs) as other workloads in Microsoft Fabric. You don't need to purchase a separate graph-specific license or SKU. All graph operations, including data ingestion, querying, and running algorithms, consume your organization's reserved or pay-as-you-go Fabric capacity.
 
-Graph operations are billed based on CPU uptime. Each second of uptime incurs 10 CU-seconds in cost. Each session of CPU uptime is rounded up to minutes.
+Fabric Graph compute consumption is measured in Fabric Capacity Units (CUs) based on the compute resources used for graph operations, including data load, data refresh, and queries. Graph compute automatically pauses after approximately 20 minutes of inactivity. You don't incur compute charges when Graph compute is paused. Graph compute resumes when a new query, data load, or data refresh request arrives. Compute charges apply only to billable processing activity.
 
 For graph storage, the system provisions a minimum of 100 GB. Graph storage is billed at the same rate as OneLake Cache.
 

@@ -1,8 +1,8 @@
 ---
 title: Azure Map tenant settings
 description: Toggle tenant settings to permit or restrict organization members from using Map items.
-author: msmimart
-ms.author: mimart
+author: naamatsafrir
+ms.author: naamatsafrir
 ms.reviewer: limingchen
 ms.topic: concept-article
 ms.date: 07/24/2026

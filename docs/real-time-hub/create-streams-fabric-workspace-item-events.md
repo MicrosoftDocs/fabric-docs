@@ -2,11 +2,11 @@
 title: Fabric Workspace Item Events in Real-Time Hub
 description: Fabric workspace item events let you track changes in Real-Time hub. Learn how to create eventstreams from the Data sources or Fabric events page step by step.
 #customer intent: As a Fabric developer, I want to create a stream for Fabric workspace item events in Real-Time hub so that I can track changes happening in my workspace.
-ms.reviewer: anboisve
+ms.reviewer: xujiang2
 ms.topic: how-to
-ms.date: 09/01/2026
-author: spelluru
-ms.author: spelluru
+ms.date: 12/20/2026
+author: xujxu
+ms.author: xujiang2
 ai-usage: ai-assisted
 ---
 
@@ -56,9 +56,9 @@ You can create streams for Fabric workspace item events in Real-Time hub using o
 
 [!INCLUDE [launch-get-events-experience](./includes/launch-get-events-experience.md)]
 
-4. On the **Data sources** page, select **Fabric events** category at the top, and then select **Connect** on the **Fabric Workspace Item events** tile. 
+4. On the **Data sources** page, select the **Fabric events** category at the top, and then select **Connect** on the **Fabric workspace item events** tile. 
 
-    :::image type="content" source="./media/create-streams-fabric-workspace-item-events/select-fabric-workspace-item-events.png" alt-text="Screenshot that shows the selection of Fabric Workspace Item events as the source type in the Data sources page." lightbox="./media/create-streams-fabric-workspace-item-events/select-fabric-workspace-item-events.png":::
+    :::image type="content" source="./media/create-streams-fabric-workspace-item-events/select-fabric-workspace-item-events.png" alt-text="Screenshot that shows the selection of Fabric workspace item events as the source type in the Data sources page." lightbox="./media/create-streams-fabric-workspace-item-events/select-fabric-workspace-item-events.png":::
 
     Now, use instructions from the [Configure and create an eventstream](#configure-and-create-an-eventstream) section.
 

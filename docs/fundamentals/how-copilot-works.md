@@ -1,8 +1,8 @@
 ---
 title: How Copilot in Microsoft Fabric works
 description: Get an in-depth overview of Copilot in Microsoft Fabric including its architecture, functionality, and cost implications.
-author: SnehaGunda
-ms.author: sngun
+author: anoopachuta-docs
+ms.author: anoopachuta
 ms.reviewer: daengli
 ms.topic: concept-article
 ms.collection: ce-skilling-ai-copilot

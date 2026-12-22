@@ -1,11 +1,11 @@
 ---
 title: Fabric OneLake Events Source in Eventstream
 description: Add Fabric OneLake events to an eventstream to capture real-time data changes. Follow this how-to guide to configure the source, publish, and transform your events.
-ms.reviewer: xujiang1
+ms.reviewer: xujiang2
 ms.topic: how-to
-ms.date: 04/02/2026
-author: spelluru
-ms.author: spelluru
+ms.date: 12/20/2026
+author: xujxu
+ms.author: xujiang2
 ms.search.form: Source and Destination
 ---
 
@@ -38,9 +38,9 @@ On the **Select a data source** page, search for and select **Connect** on the *
     > [!NOTE]
     > Before proceeding with event transformation or routing, ensure that OneLake events were triggered and successfully sent to the eventstream.
 
-1. If you want to transform the Fabric OneLake events, open your eventstream and select **Edit** on the toolbar to enter **Edit mode**. Then you can add operations to transform the Fabric OneLake events or route them to a destination such as Lakehouse.
+1. If you want to transform the Fabric OneLake events, open your eventstream and select **Edit** on the toolbar to enter **Edit mode**. Then you can add operations to transform the Fabric OneLake events or route them to a destination such as a lakehouse.
 
-:::image type="content" source="./media/add-source-fabric-onelake/live-view.png" alt-text="Screenshot that shows the newly added Fabric OneLake events source in live view.":::
+    :::image type="content" source="./media/add-source-fabric-onelake/live-view.png" alt-text="Screenshot that shows the newly added Fabric OneLake events source in live view.":::
 
 [!INCLUDE [known-issues-discrete-events](./includes/known-issues-discrete-events.md)]
 

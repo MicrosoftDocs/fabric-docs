@@ -1,8 +1,8 @@
 ---
 title: Consume a data agent from Microsoft Copilot
 description: Learn how to consume a data agent from Microsoft Copilot.
-ms.author: scottpolly
-author: s-polly
+ms.author: deevij
+author: der5
 ms.reviewer: amjafari
 ms.topic: how-to
 ms.date: 10/26/2026

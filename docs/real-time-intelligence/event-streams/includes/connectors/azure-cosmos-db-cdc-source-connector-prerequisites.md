@@ -1,13 +1,15 @@
 ---
 title: Azure Cosmos DB CDC - prerequisites and connection details
 description: This file has the prerequisites for adding an Azure Cosmos DB Change Data Capture (CDC) source and information on getting connection details.
-ms.reviewer: xujiang1
+ms.reviewer: xujiang2
 ms.topic: include
 ms.custom: sfi-image-nochange
-ms.date: 04/03/2026
+ms.date: 12/08/2026
+author: xujxu
+ms.author: xujiang2
 ---
 
-The Azure Cosmos DB Change Data Capture (CDC) source connector for Microsoft Fabric eventstreams lets you capture a snapshot of the current data in an Azure Cosmos DB database. The connector then monitors and records any future row-level changes to this data. Once the changes are captured in the eventstream, you can process this CDC data in real-time and send it to different destinations within Fabric for further processing or analysis.
+The Azure Cosmos DB Change Data Capture (CDC) source connector for Microsoft Fabric eventstreams lets you capture changes to items in an Azure Cosmos DB for NoSQL container. By using the `EARLIEST` offset policy, the connector first reads the current version of each existing item. The connector then monitors and records any future item-level changes. After the changes are captured in the eventstream, you can process this CDC data in real-time and send it to different destinations within Fabric for further processing or analysis.
 
 ## Prerequisites
 
@@ -19,10 +21,10 @@ The Azure Cosmos DB Change Data Capture (CDC) source connector for Microsoft Fab
 
 ## Get connection details from the Azure portal
 
-The labels for the items you need to collect from the Azure portal are shown in the following steps. You always need the endpoint URI, in a format like `https://<account>.<api>.azure.com:<port>/`, the Primary Key, and the Database name and item identifiers (IDs) you want to collect data for.
+The following steps show the labels for the items you need to collect from the Azure portal. You always need the endpoint URI, in a format like `https://<account>.documents.azure.com:443/`, the primary key, and the database name and container ID you want to collect data for.
 
 > [!NOTE]
-> Azure Cosmos DB for NoSQL CDC is using the [**Latest Version Mode**](/azure/cosmos-db/nosql/change-feed-modes?tabs=latest-version#latest-version-change-feed-mode) of [Azure Cosmos DB Change Feed](/azure/cosmos-db/change-feed). It captures the changes to records in the latest version. Deletions are't captured with this mode.  
+> Azure Cosmos DB for NoSQL CDC uses the [latest version mode](/azure/cosmos-db/nosql/change-feed-modes?tabs=latest-version#latest-version-change-feed-mode) of the [Azure Cosmos DB change feed](/azure/cosmos-db/change-feed). It captures creates and updates and returns the latest version of each item. It doesn't capture deletes or intermediate updates between reads.
 
 
 1. On the Azure portal page for your Azure Cosmos DB account, select **Keys** under **Settings** in the left navigation.
@@ -31,7 +33,7 @@ The labels for the items you need to collect from the Azure portal are shown in 
 
    :::image type="content" border="true" source="media/azure-cosmos-db-cdc-source-prerequisites-connection-details/uri.png" alt-text="A screenshot of the URI and Primary key on the Azure Cosmos DB Keys page in the Azure portal.":::
 
-1. On the Azure portal **Overview** page for your Azure Cosmos DB account, note the **Database** and item **ID** you want to collect data for.
+1. On the Azure portal **Overview** page for your Azure Cosmos DB account, note the **Database** name and container **ID** you want to collect data for.
 
    :::image type="content" border="true" source="media/azure-cosmos-db-cdc-source-prerequisites-connection-details/containers.png" alt-text="A screenshot of the Containers listing for an Azure Cosmos DB NoSQL API account.":::
 

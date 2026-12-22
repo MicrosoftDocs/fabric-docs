@@ -3,7 +3,7 @@ title: Mirror OneLake in Cosmos DB Database
 description: Learn how data is automatically mirrored from Cosmos DB database in Microsoft Fabric to OneLake.
 ms.reviewer: mjbrown
 ms.topic: how-to
-ms.date: 11/03/2025
+ms.date: 12/20/2026
 ms.search.form: Databases replication to OneLake,Integrate Cosmos DB with other services
 ---
 
@@ -37,7 +37,7 @@ SELECT
   categoryName,
   COUNT(*) AS quantity
 FROM
-  [<database-name>].[<database-name>].[<container-name>] -- Replace with your database and container name
+  [<database-name>].[<schema-name>].[<container-name>] -- Replace with your database, schema, and container name
 GROUP BY
   categoryName
 ```
@@ -52,7 +52,7 @@ For more complex analytics scenarios, you can run queries that combine multiple 
 -- Product performance analysis by category
 WITH SampleData AS (
   SELECT *
-  FROM [<database-name>].[<database-name>].[<container-name>] -- Replace with your database and container name
+  FROM [<database-name>].[<schema-name>].[<container-name>] -- Replace with your database, schema, and container name
 ),
 TopProducts AS (
   SELECT 
@@ -113,7 +113,7 @@ WITH PriceChanges AS (
     ph.historicalPrice,
     p.currentPrice - ph.historicalPrice AS priceIncrease,
     ROUND(((p.currentPrice - ph.historicalPrice) / ph.historicalPrice) * 100, 1) AS percentIncrease
-  FROM [<database-name>].[<database-name>].[<container-name>] AS p -- Replace with your database and container name
+  FROM [<database-name>].[<schema-name>].[<container-name>] AS p -- Replace with your database, schema, and container name
   CROSS APPLY OPENJSON(p.priceHistory) WITH (
     priceDate datetime2,
     historicalPrice float '$.price'

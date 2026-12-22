@@ -2,8 +2,8 @@
 title: Create and Manage Stored Functions in Real-Time Intelligence
 description: Learn how to use the `.create-or-alter function` command to create, manage, and edit stored functions in Real-Time Intelligence.
 ms.reviewer: guregini
-ms.author: spelluru
-author: spelluru
+ms.author: oronkaiser
+author: oronkaiser-msft-nonemu
 ms.topic: how-to
 ms.date: 06/15/2026
 ms.subservice: rti-eventhouse

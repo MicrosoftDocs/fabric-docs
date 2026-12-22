@@ -1,9 +1,11 @@
 ---
 title: Add Amazon MSK Kafka source to an eventstream
 description: Provides information on adding an Amazon Managed Streaming for Apache Kafka (MSK) source to an eventstream.
-ms.reviewer: xujiang1
+ms.reviewer: xujiang2
 ms.topic: how-to
-ms.date: 06/29/2026
+ms.date: 12/18/2026
+author: xujxu
+ms.author: xujiang2
 ms.search.form: Source and Destination
 ms.custom: references_regions
 #Customer intent: I want to learn how to bring events from an Amazon Managed Streaming for Apache Kafka source into Microsoft Fabric.

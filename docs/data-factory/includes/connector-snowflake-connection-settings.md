@@ -3,8 +3,8 @@ title: Include file for Snowflake connection settings in Manage connections and 
 description: Existing Snowflake connection properties for Manage connections and gateways in Fabric.
 ms.date: 04/21/2026
 ms.topic: include
-author: whhender
-ms.author: whhender
+author: conxu-ms
+ms.author: conxu
 ms.subservice: data-factory
 ms.service: fabric
 ---

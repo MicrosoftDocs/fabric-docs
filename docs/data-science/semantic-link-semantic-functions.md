@@ -1,8 +1,8 @@
 ﻿---
 title: Semantic functions
 description: Learn about semantic functions that you can apply to FabricDataFrames and FabricSeries.
-ms.author: scottpolly
-author: s-polly
+ms.author: deevij
+author: der5
 ms.reviewer: marcozo
 ms.topic: concept-article
 ms.date: 09/02/2026

@@ -1,8 +1,8 @@
 ---
 title: About tenant settings
 description: Learn how to enable and disable Fabric tenant settings.
-author: msmimart
-ms.author: mimart
+author: naamatsafrir
+ms.author: naamatsafrir
 ms.topic: how-to
 ms.date: 09/01/2026
 ---

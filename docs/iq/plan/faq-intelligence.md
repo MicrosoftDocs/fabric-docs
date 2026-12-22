@@ -11,9 +11,8 @@ This FAQ addresses common questions and clarifications that arise while working 
 
 ## What is the difference between an intelligence sheet and a planning sheet?
 
-* An **intelligence sheet** is a reporting layer that sits on top of a semantic model. It's designed for data visualization by using charts, matrices, KPI cards, Gantt charts, and filters. It doesn't support data entry or writeback.
+* An **intelligence sheet** is a reporting layer that sits on top of a semantic model. It's designed for data visualization by using charts, matrices, KPI cards, Gantt charts, and filters.
 * A **planning sheet** is where you store and edit planning data. Use it to enter inputs, create forecasts, and write data back.
-* The **intelligence sheet** reads data from the semantic model connected to the plan item but doesn't write data back to it.
 
 ## Do I need to create a new plan item for every intelligence sheet?
 
@@ -169,3 +168,7 @@ The **Ragged Hierarchy** toggle hides empty or blank child members within a hier
 ## Do measures need to be added in a specific order into Values, or does order not matter?
 
 Order doesn't affect the underlying data. The **Values** data well holds measure columns shown side by side. The order you choose determines the left-to-right column order on the sheet.
+
+## Is data input supported in table and matrix visuals?
+
+Yes. Both table and matrix visuals support inserting hierarchies, individual row categories, calculated rows and columns, layout rows (such as empty and break rows), and data input columns for Person, Number, List, Checkbox, and Date.

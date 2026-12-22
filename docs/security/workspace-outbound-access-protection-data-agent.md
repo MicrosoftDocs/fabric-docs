@@ -5,7 +5,8 @@ ms.reviewer:
 ms.author: mayurjain
 ms.topic: concept-article
 ms.custom:
-ms.date: 02/01/2026
+ms.date: 11/17/2026
+ai-usage: ai-assisted
 #customer intent: As a data admin, I want to learn how to protect my data by limiting outbound requests. As a data engineer, I want to learn how to work with my data, even when outbound access protection is turned on. 
 ---
 
@@ -32,6 +33,7 @@ You can permit your Fabric workspace to make outbound requests to a different Fa
 
 ## Considerations and Limitations
 
+- When outbound access protection is enabled for a workspace, you can't publish a Fabric data agent to Microsoft Copilot or manage its published app package. Data connection rules don't remove this restriction.
 - Outbound access protection does not apply to the Azure OpenAI connection used by the Fabric data agent. Data agent relies on a Microsoft‑managed Azure OpenAI service for natural language understanding and orchestration, and this service dependency is not treated as a configurable external data connection within the workspace outbound access protection model.
 - Outbound access protection is currently not supported for Azure AI Search
 - If a connector for a specific data source is not supported, connection to that data source outside the workspace will be blocked when outbound access protection is enabled.

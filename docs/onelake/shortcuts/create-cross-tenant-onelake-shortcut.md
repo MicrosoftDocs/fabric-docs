@@ -1,19 +1,22 @@
 ---
-title: Create a cross-tenant OneLake shortcut
+title: Create a cross-tenant OneLake shortcut (preview)
 description: Learn how to create a delegated OneLake shortcut to data in another Microsoft Fabric tenant by using an organizational account or service principal.
 ms.reviewer: eloldag # Product team ms alias(es)
 # author: Do not use - assigned by folder in docfx file
 # ms.author: Do not use - assigned by folder in docfx file
 ms.search.form: Shortcuts
 ms.topic: how-to
-ms.date: 07/31/2026
+ms.date: 12/10/2026
 ai-usage: ai-assisted
 #customer intent: As a data consumer, I want to create a delegated OneLake shortcut to data in another Fabric tenant so that I can use shared data without managing access for each downstream user in the producer tenant.
 ---
 
-# Create a cross-tenant OneLake shortcut
+# Create a cross-tenant OneLake shortcut (preview)
 
 Create a cross-tenant OneLake shortcut to access data in another Microsoft Fabric tenant through a delegated identity. Cross-tenant shortcuts always use [delegated authentication](../onelake-shortcut-security.md#delegated-authentication). The shortcut uses an organizational account or service principal in the source tenant instead of passing through each downstream user's identity.
+
+> [!NOTE]
+> Cross-tenant delegated OneLake shortcuts are currently in **public preview**. For more information, see [Microsoft Fabric preview information](../../fundamentals/preview.md).
 
 In this article, we refer to the *data producer* who owns and manages the source data in the *producer's tenant* and the *data consumer* who creates the cross-tenant delegated shortcut and uses the shared data in the *consumer's tenant*.
 
@@ -48,13 +51,9 @@ Use the following steps to create a shortcut to a OneLake item in a different te
 
    :::image type="content" source="media/create-onelake-shortcut/new-shortcut-lake-view.png" alt-text="Screenshot showing where to select New shortcut from the Lake view.":::
 
-1. Under **Internal sources**, select **Microsoft OneLake**.
+1. Under **Internal sources**, select **Microsoft OneLake (Cross-tenant)**.
 
-   :::image type="content" source="media/create-onelake-shortcut/new-shortcut.png" alt-text="Screenshot of the New shortcut window showing available shortcut sources. The option titled OneLake is highlighted.":::
-
-1. On the **Create a shortcut to data in another tenant?** banner, select **Enter connection details**.
-
-   :::image type="content" source="media/create-onelake-shortcut/tenant-enter-connection-details.png" alt-text="Screenshot that shows the button to enter connection details to OneLake in an external tenant.":::
+   :::image type="content" source="media/create-onelake-shortcut/new-shortcut-cross-tenant.png" alt-text="Screenshot of the New shortcut window with Microsoft OneLake (Cross-tenant) highlighted under Internal sources.":::
 
 1. Select **Existing connection** and choose a connection from the list, or select **New connection** to create one.
 

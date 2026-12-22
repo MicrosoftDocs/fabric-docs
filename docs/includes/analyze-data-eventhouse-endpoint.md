@@ -1,8 +1,8 @@
 ---
 title: Include file for Eventhouse Endpoint in Analyze data menu
 description: Include file for Eventhouse endpoint in the Analyze data menu.
-author: spelluru
-ms.author: spelluru
+author: diberry
+ms.author: diberry
 ms.reviewer: tzgitlin, salilkanade, wiassaf
 ms.topic: include
 ms.date: 05/04/2026

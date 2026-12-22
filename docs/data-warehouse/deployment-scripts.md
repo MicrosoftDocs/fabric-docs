@@ -182,6 +182,7 @@ If you migrate a `.sqlproj` from SQL Server Data Tools (SSDT) or Visual Studio t
 
 ## Related content
 
+- [Use deployment configurations](deployment-configurations.md)
 - [Development and deployment workflows](development-deployment.md)
 - [Develop and deploy cross-warehouse dependencies](cross-warehouse-development-database-projects.md)
 - [Get started using Fabric deployment pipelines](../cicd/deployment-pipelines/get-started-with-deployment-pipelines.md)

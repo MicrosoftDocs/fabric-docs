@@ -1,8 +1,8 @@
 ---
 title: What is the admin monitoring workspace?
 description: Understand the Microsoft Fabric monitoring workspace and the reports it holds.
-author: msmimart
-ms.author: mimart
+author: naamatsafrir
+ms.author: naamatsafrir
 ms.topic: overview
 ms.date: 09/17/2024
 ai-usage: ai-assisted

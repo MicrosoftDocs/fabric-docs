@@ -1,11 +1,13 @@
 ---
 title: Add an Azure Service Bus Source to an Eventstream
 description: Learn how to add an Azure Service Bus source to an eventstream. 
-ms.reviewer: xujiang1
+ms.reviewer: xujiang2
 ms.topic: how-to
-ms.date: 06/29/2026
+ms.date: 12/07/2026
 ms.search.form: Source and Destination
 ms.custom: reference_regions
+author: xujxu
+ms.author: xujiang2
 ---
 
 # Add an Azure Service Bus source to an eventstream

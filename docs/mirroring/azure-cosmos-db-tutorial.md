@@ -1,10 +1,10 @@
 ---
 title: "Tutorial: Configure Microsoft Fabric Mirrored Databases From Azure Cosmos DB"
 description: Learn how to configure a mirrored database from Azure Cosmos DB in Microsoft Fabric.
-author: seesharprun
-ms.author: sidandrews
-ms.reviewer: jmaldonado
-ms.date: 10/22/2025
+author: markjbrown
+ms.author: mjbrown
+ms.reviewer: mjbrown
+ms.date: 12/20/2026
 ms.topic: tutorial
 no-loc: [Copilot]
 ---
@@ -13,8 +13,7 @@ no-loc: [Copilot]
 
 In this tutorial, you configure a Fabric mirrored database from an existing Azure Cosmos DB for NoSQL account.
 
-Mirroring incrementally replicates Azure Cosmos DB data into Fabric OneLake in near real-time, without affecting the performance of transactional workloads or consuming Request Units (RUs).
-You can build Power BI reports directly on the data in OneLake, using DirectLake mode. You can run ad hoc queries in SQL or Spark, build data models using notebooks and use built-in Copilot and advanced AI capabilities in Fabric to analyze the data. 
+Mirroring incrementally replicates Azure Cosmos DB data into Fabric OneLake in near real-time, without affecting the performance of transactional workloads or consuming Request Units (RUs). You can build Power BI reports directly on the data in OneLake, using DirectLake mode. You can run ad hoc queries in SQL or Spark, build data models using notebooks and use built-in Copilot and advanced AI capabilities in Fabric to analyze the data. 
 
 ## Prerequisites
 
@@ -31,9 +30,8 @@ You can build Power BI reports directly on the data in OneLake, using DirectLake
 First, ensure that the source Azure Cosmos DB account is correctly configured to use with Fabric mirroring.
 
 1. Navigate to your Azure Cosmos DB account in the [Azure portal](https://portal.azure.com).
-
 1. Ensure that continuous backup is enabled. If not enabled, follow the guide at [migrate an existing Azure Cosmos DB account to continuous backup](/azure/cosmos-db/migrate-continuous-backup) to enable continuous backup. This feature might not be available in some scenarios. For more information, see [database and account limitations](azure-cosmos-db-limitations.md#account-and-database-limitations).
-
+1. If you use Microsoft Entra ID authentication, you need the following RBAC permissions: `Microsoft.DocumentDB/databaseAccounts/readMetadata` and `Microsoft.DocumentDB/databaseAccounts/readAnalytics`. For more information, see [data plane role-based access control documentation](/azure/cosmos-db/nosql/how-to-grant-data-plane-access).
 1. If your Azure Cosmos DB account uses virtual networks or private endpoints, you need to configure Network ACL Bypass to allow your Fabric workspace to access the account. For more information, see [Configure mirroring for Azure Cosmos DB accounts with network restrictions](azure-cosmos-db-private-network.md). If your account is configured for public network access for all networks, you can skip to the next section.
 
 ## Create a mirrored database
@@ -46,7 +44,7 @@ Now, create a mirrored database that is the target of the replicated data. For m
 
 1. In the navigation menu, select **Create**.
 
-1. Select **Create**, locate the **Data Warehouse** section, and then select **Mirrored Azure Cosmos DB**.
+1. Select **Create**, locate the **Mirror data** section, and then select **Mirrored Azure Cosmos DB**.
 
 1. Provide a name for the mirrored database and then select **Create**.
 
@@ -62,7 +60,7 @@ Next, connect the source database to the mirrored database.
     | --- | --- |
     | **Azure Cosmos DB endpoint** | URL endpoint for the source account. |
     | **Connection name** | Unique name for the connection. |
-    | **Authentication kind** | Select *Account key* or *Organizational account*. |
+    | **Authentication kind** | Select *Account key*, *Organizational account*, or *Workspace Identity*. |
     | **Account Key** | Read-write key for the source account. |
     | **Organizational account** | Access token from Microsoft Entra ID. |
 

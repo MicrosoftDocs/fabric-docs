@@ -1,8 +1,8 @@
 ---
 title: Understand the metrics app workspace blocked details page
 description: Learn how to read the Microsoft Fabric Capacity metrics app's workspace blocked details page.
-author: dknappettmsft
-ms.author: daknappe
+author: harieswar7
+ms.author: harieswar
 ms.topic: concept-article
 ms.date: 08/25/2026
 ---

@@ -17,18 +17,20 @@ items:
       - name: Connect to a Foundry Search Index
         href: ../data-agent-ai-search-index.md
       - name: Semantic model sources
-        href: ../semantic-model-best-practices.md
+        href: ../data-agent-semantic-model-sources.md
       - name: Ontology sources
         href: ../data-agent-ontology-sources.md
   - name: Configure your Fabric data agent
     items:
-      - name: Data agent configurations
-        href: ../data-agent-configurations.md
+      - name: Data agent context
+        href: ../data-agent-context.md
       - name: Example queries
         href: ../data-agent-example-queries.md
-      - name: Schema object descriptions (Preview)
+      - name: Validate example queries
+        href: ../data-agent-validate-example-queries.md
+      - name: Schema object descriptions
         href: ../data-agent-schema-object-descriptions.md
-      - name: Topics (Preview)
+      - name: Topics
         href: ../data-agent-topics.md
       - name: Best practices for improving query generation
         href: ../data-agent-configuration-best-practices.md
@@ -36,20 +38,26 @@ items:
         href: ../develop-iterative-process-data-agent.md
       - name: Improve data source routing
         href: ../data-agent-routing.md
-      - name: Add code interpreter
-        href: ../data-agent-code-interpreter.md
-      - name: Configure a data agent with AI
-        href: ../data-agent-creator-agent-overview.md
       - name: Fabric data agent runtime
         href: ../data-agent-runtime.md
+  - name: Set up a data agent with AI tools
+    items:
+      - name: Build with AI mode in a data agent
+        href: ../data-agent-creator-agent-overview.md
+      - name: Context authoring skill for a data agent
+        href: ../data-agent-context-authoring-skill.md
+  - name: Analyze data with data agent
+    items:
+      - name: Add code interpreter
+        href: ../data-agent-code-interpreter.md
+      - name: Get visual responses from a data agent
+        href: ../data-agent-visuals.md
   - name: Evaluate a Fabric data agent
     href: ../evaluate-data-agent.md
   - name: How to consume a Fabric data agent
     items:
-      - name: Get visual responses from a data agent (preview)
-        href: ../data-agent-visuals.md
-      - name: Consume a data agent from Microsoft Foundry (preview)
-        href: ../data-agent-foundry.md
+      - name: Publish and share a Fabric data agent
+        href: ../data-agent-sharing.md
       - name: Consume a data agent from Microsoft Foundry via Fabric IQ (preview)
         href: ../data-agent-foundry-fabric-iq.md
       - name: Consume a data agent from Microsoft Copilot Studio (preview)
@@ -64,8 +72,12 @@ items:
         href: ../data-agent-mcp-server.md
   - name: Observe and Monitor Fabric data agent
     items:
+      - name: Observe with Application Insights (preview)
+        href: ../data-agent-application-insights.md
       - name: Observe with Microsoft Foundry
         href: ../fabric-data-agent-foundry-observability.md
+      - name: Understand activity with Microsoft Agent 365
+        href: ../fabric-data-agent-agent-365-observability.md
       - name: Get user feedback for a Fabric data agent in Microsoft Copilot
         href: ../data-agent-microsoft-copilot-feedback.md
   - name: Source Control, CI/CD, and ALM for Fabric data agent
@@ -74,5 +86,3 @@ items:
     href: ../data-agent-service-principal.md
   - name: Fabric data agent end-to-end tutorial
     href: ../data-agent-end-to-end-tutorial.md
-  - name: Fabric data agent sharing
-    href: ../data-agent-sharing.md

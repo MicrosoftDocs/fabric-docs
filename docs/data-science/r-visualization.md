@@ -1,7 +1,7 @@
 ---
 title: Visualize data in R
 description: How to create R visualizations.
-ms.author: lagayhar
+ms.author: deevij
 ms.reviewer: scottpolly
 ms.topic: how-to
 ms.date: 08/31/2026

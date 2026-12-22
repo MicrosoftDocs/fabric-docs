@@ -2,8 +2,8 @@
 title: Task flows overview
 description: This article gives an overview of task flows and task flow terminology.
 ms.reviewer: liud
-author: SnehaGunda
-ms.author: sngun
+author: anoopachuta-docs
+ms.author: anoopachuta
 ms.topic: concept-article
 ms.date: 05/06/2025
 

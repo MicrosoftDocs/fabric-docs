@@ -16,6 +16,10 @@ Deploy a Fabric app to Fabric by signing in, running the CLI deployment flow, an
 
 - A Fabric Apps project with a `rayfin/rayfin.yml` configuration file. If you don't have a project yet, see [Create your first Fabric Apps project](create-app.md).
 - A Microsoft Entra ID account with access to a Fabric workspace.
+- For a Power BI Pro workspace, if your app uses its built-in PostgreSQL
+  database, ask a Fabric administrator to verify that the
+  **PostgreSQL database (preview)** tenant setting is enabled for the
+  deploying user. This setting is separate from the Fabric Apps tenant setting.
 
 ## Deploy your application
 
@@ -35,6 +39,7 @@ The `rayfin up` command performs these steps in order:
 1. Retrieves the publishable key from the remote service.
 1. Syncs runtime settings from your `rayfin.yml` to the remote service, including auth configuration and service flags.
 1. Applies the database schema generated from your TypeScript data model decorators.
+1. Applies registered storage folders and their permissions if Storage is enabled.
 1. Builds and deploys static content if `staticHosting` is enabled in `rayfin.yml`—runs your build command, packages the output folder into a ZIP, and uploads it.
 1. Persists deployment details to `rayfin.yml` and `.env.fabric-*` files for subsequent deploys.
 
@@ -83,6 +88,20 @@ npx rayfin up db apply --force
 > [!CAUTION]
 > Using `--force` can cause data loss. Review the listed operations carefully and confirm you accept the consequences before proceeding.
 
+## Apply storage changes
+
+When Storage is enabled, a full `npx rayfin up` automatically applies the registered folder declarations.
+Check the deployment output for storage warnings.
+For a retry or a storage-only configuration change to an existing deployment, run:
+
+```bash
+npx rayfin up storage apply
+```
+
+Storage requires the Data service and runs remotely, including during development.
+You don't need a separate storage apply after a successful full deployment.
+For folder declarations, permissions, file operations, and destructive removal behavior, see [Store and manage files](storage.md).
+
 ## Redeploy static content
 
 When you only changed frontend code, redeploy static content independently for a faster iteration cycle:
@@ -121,8 +140,9 @@ For targeted updates, use the subcommands:
 
 | Command | What it updates |
 | --- | --- |
-| `npx rayfin up` | Everything: settings, database, and static content. |
+| `npx rayfin up` | Settings and enabled app services, including database, storage, and static content. |
 | `npx rayfin up db apply` | Database schema only. |
+| `npx rayfin up storage apply` | Storage folder configuration only. |
 | `npx rayfin up staticapp deploy` | Static content only. |
 
 ## Troubleshoot deployment issues
@@ -130,6 +150,14 @@ For targeted updates, use the subcommands:
 ### Deployment fails with 401 or 403 error
 
 Your session might have expired. Run `npx rayfin login` to reauthenticate, then retry `npx rayfin up`.
+
+### Deployment fails with PowerBIFeatureDisabled
+
+If a Fabric app item is created in a Power BI Pro workspace but its
+built-in PostgreSQL database isn't provisioned, check whether the
+**PostgreSQL database (preview)** tenant setting is enabled for the
+deploying user. After changing the setting, allow time for it to take
+effect before retrying the deployment.
 
 ### Database apply reports destructive changes
 
@@ -165,4 +193,5 @@ For any contributors of the Fabric app, in order to deploy a Fabric app, they ne
 
 - [Create your first Fabric Apps project](create-app.md)
 - [Define data models with TypeScript decorators](data-models.md)
+- [Store and manage files](storage.md)
 - [Understand Fabric Apps project structure](project-structure.md)

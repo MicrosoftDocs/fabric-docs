@@ -1,8 +1,8 @@
 ---
 ai-usage: ai-assisted
-author: s-polly
+author: der5
 description: Get a quick introduction to building a machine learning model with SynapseML.
-ms.author: scottpolly
+ms.author: deevij
 ms.collection: ce-skilling-ai-copilot
 ms.date: 05/13/2026
 ms.reviewer: scottpolly

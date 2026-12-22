@@ -1,8 +1,8 @@
 ---
 title: Compare and commit changes in Fabric Git integration
 description: Learn how to compare and commit changes in Fabric Git integration.
-author: billmath
-ms.author: billmath
+author: nimrodshalit
+ms.author: nishalit
 ms.reviewer: Yaron
 ms.service: fabric
 ms.subservice: cicd
@@ -136,8 +136,10 @@ File level commit (Preview) is available only for the following items:
 - Data Factory items:
   - [Pipeline](../../data-factory/pipeline-overview.md)
   - [Dataflow Gen2](../../data-factory/create-first-dataflow-gen2.md)
+  - [dbt Job](../../data-factory/dbt-job-overview.md)
 - CI/CD items:
   - [Variable Library](../variable-library/get-started-variable-libraries.md)
+  - [Deployment Plan](../deployment-plan/deployment-plan-overview.md)
 
 ## System files and platform changes
 

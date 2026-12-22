@@ -1,8 +1,8 @@
 ---
 title: Copilot in Fabric glossary and terms
 description: Learn the definitions of terms and key concepts related to Copilot functionality in Microsoft Fabric.
-author: SnehaGunda
-ms.author: sngun
+author: anoopachuta-docs
+ms.author: anoopachuta
 ms.reviewer: daengli
 ms.topic: concept-article
 ms.collection: ce-skilling-ai-copilot
