@@ -4,7 +4,7 @@ description: Learn about map items in Fabric
 ms.reviewer: smunk
 author: sipa
 ms.author: sipa
-ms.date: 09/13/2026
+ms.date: 12/17/2026
 ms.topic: article
 ms.service: fabric
 ms.subservice: rti-core
@@ -38,7 +38,7 @@ Maps don't store data directly. Instead, they reference spatial data stored in o
 
 - **Lakehouses** for historical or batch spatial data (such as GeoJSON files).
 - **Eventhouses and KQL databases** for streaming or near‑real‑time data.
-- **Ontology** for semantic map layers that bind spatial data to governed business entity types (such as customers, routes, or service areas).
+- **Ontology** for semantic map layers that bind spatial data to governed business entity types (such as customers, routes, or service areas). *(Retires on March 31, 2027—see [Recreate ontology layers from a lakehouse or an eventhouse](add-ontology-layer.md#recreate-ontology-layers-from-a-lakehouse-or-an-eventhouse).)*
 - **External geospatial web services** for spatial data hosted outside Fabric. Use WFS, OGC API - Features, or Esri Feature Service for queryable vector features, and use WMS or WMTS for raster imagery.
 
 - This separation allows you to govern, secure, and reuse your data independently of how it's visualized.
