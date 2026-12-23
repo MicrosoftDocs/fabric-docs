@@ -14,7 +14,7 @@ ai-usage: ai-assisted
 
 # Try Microsoft Fabric for free
 
-The Microsoft Fabric trial capacity gives you **free access for 60 days** to explore almost everything Fabric has to offer-across data engineering, data science, real-time analytics, business intelligence, and more. Whether you're new to Fabric or coming from the product to learn more, this trial is your gateway to understanding how Fabric brings all your data and analytics tools together in one place.
+The Microsoft Fabric trial capacity gives you **free access for 60 days** to explore almost everything Fabric has to offer - across data engineering, data science, real-time analytics, business intelligence, and more. Whether you're new to Fabric or coming from the product to learn more, this trial is your gateway to understanding how Fabric brings all your data and analytics tools together in one place.
 
 > [!div class="nextstepaction"]
 > [Start a Fabric trial for free](https://app.fabric.microsoft.com/?pbi_source=learn-get-started-fabric-trial)
