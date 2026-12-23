@@ -107,7 +107,7 @@ To become the Capacity administrator of that trial, follow these steps:
     :::image type="content" source="media/fabric-trial/me-control.png" lightbox="media/fabric-trial/me-control.png" alt-text="Screenshot of the Microsoft Fabric Account manager.":::
 
     > [!NOTE]
-    > If your organization has reached the maximum number of active Fabric trials, selecting **Start trial** opens the **Choose a workspace to start your Fabric trial** dialog instead of creating a new trial capacity. Select a **Workspace** and a **Trial capacity**, and then select **Assign workspace** to start using Fabric on an existing trial capacity.
+    > If your organization reached the maximum number of active Fabric trials, selecting **Start trial** opens the **Choose a workspace to start your Fabric trial** dialog instead of creating a new trial capacity. Select a **Workspace** and a **Trial capacity**, and then select **Assign workspace** to start using Fabric on an existing trial capacity.
 
 1. If prompted, agree to the terms and then select **Start trial**.
 1. Within the **Activate your 60-day free Fabric trial** capacity prompt, please review the drop down selection of available **Trial capacity regions**. You can either accept the default home region or update it to a new region location that best suits your needs. Once you make your selection, agree to the terms and conditions, then select **Activate**.
