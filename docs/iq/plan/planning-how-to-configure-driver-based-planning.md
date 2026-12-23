@@ -100,7 +100,7 @@ With this configuration, Plan retrieves the values for the two-quarter window en
 
 In addition to multiplication, you can choose other calculation operations, such as **Addition**, **Subtraction**, **Division**, and **Percentage**, to derive target row values.
 
-You can also configure the operand as **Value by period** instead of a constant. This lets you specify different operand values for individual quarters or months across the planning period, rather than applying the same constant to every period. For example, you can apply different growth rates or expense percentages for each quarter.
+You can also configure the operand as **Value by period** instead of a constant. This lets you specify different operand values for individual months across the planning period, rather than applying the same constant to every month. For example, you can apply different growth rates or expense percentages for each month. So, for a year you can input up to 12 different input operands, one for every month.
 
 ## Example 2: Calculate the commercial op-ex budget as 10% of revenue
 
