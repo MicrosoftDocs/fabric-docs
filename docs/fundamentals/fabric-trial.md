@@ -7,14 +7,14 @@ ms.reviewer: alpowers, mibruhje, oaladekomo
 ms.topic: concept-article
 ms.custom: fabric-cat
 ms.collection: ce-skilling-ai-copilot
-ms.date: 11/26/2026
+ms.date: 12/23/2026
 ms.update-cycle: 180-days
 ai-usage: ai-assisted
 ---
 
 # Try Microsoft Fabric for free
 
-The Microsoft Fabric trial capacity gives you **free access for 60 days** to explore almost everything Fabric has to offer—across data engineering, data science, real-time analytics, business intelligence, and more. Whether you're new to Fabric or coming from the product to learn more, this trial is your gateway to understanding how Fabric brings all your data and analytics tools together in one place.
+The Microsoft Fabric trial capacity gives you **free access for 60 days** to explore almost everything Fabric has to offer‚Äîacross data engineering, data science, real-time analytics, business intelligence, and more. Whether you're new to Fabric or coming from the product to learn more, this trial is your gateway to understanding how Fabric brings all your data and analytics tools together in one place.
 
 > [!div class="nextstepaction"]
 > [Start a Fabric trial for free](https://app.fabric.microsoft.com/?pbi_source=learn-get-started-fabric-trial)
@@ -26,7 +26,7 @@ The Microsoft Fabric trial capacity gives you **free access for 60 days** to exp
 >
 > Your honest take on what works and what doesn't will directly shape product improvements. [Sign up to participate](https://microsoft.qualtrics.com/jfe/form/SV_1MTHk3TXzSUfEXA) and help drive Fabric's future.
 
-## What's included—and what's not
+## What's included‚Äîand what's not
 
 Your trial is configured as either an F4 [capacity](../enterprise/licenses.md#capacity) (4 capacity units) or an F64 capacity (64 capacity units) and is complemented with a Power BI Individual Trial if you don't already have a Power BI Premium Per User license. 
 
@@ -53,7 +53,7 @@ Learn more about which [Microsoft Fabric features are supported in a trial capac
 
 ## When your Fabric trial ends
 
-Your Microsoft Fabric trial capacity lasts for 60 days, unless you cancel it earlier. As the trial nears its end, you’ll see notifications in the Fabric portal and in **OneLake catalog** > **Govern** > **Capacities**, helping you track how much time remains.
+Your Microsoft Fabric trial capacity lasts for 60 days, unless you cancel it earlier. As the trial nears its end, you‚Äôll see notifications in the Fabric portal and in **OneLake catalog** > **Govern** > **Capacities**, helping you track how much time remains.
 
 Once the trial expires:
 
@@ -105,6 +105,9 @@ To become the Capacity administrator of that trial, follow these steps:
     > If the Account manager already displays **Trial status**, you might already have a **Power BI trial** or a **Fabric (Free) trial** in progress. To test this out, attempt to use a Fabric feature. For more information, see [Start using Fabric](#other-ways-to-start-a-microsoft-fabric-trial).
 
     :::image type="content" source="media/fabric-trial/me-control.png" lightbox="media/fabric-trial/me-control.png" alt-text="Screenshot of the Microsoft Fabric Account manager.":::
+
+    > [!NOTE]
+    > If your organization has reached the maximum number of active Fabric trials, selecting **Start trial** opens the **Choose a workspace to start your Fabric trial** dialog instead of creating a new trial capacity. Select a **Workspace** and a **Trial capacity**, and then select **Assign workspace** to start using Fabric on an existing trial capacity.
 
 1. If prompted, agree to the terms and then select **Start trial**.
 1. Within the **Activate your 60-day free Fabric trial** capacity prompt, please review the drop down selection of available **Trial capacity regions**. You can either accept the default home region or update it to a new region location that best suits your needs. Once you make your selection, agree to the terms and conditions, then select **Activate**.
@@ -180,6 +183,8 @@ If you're the Capacity administrator, assign the trial capacity to multiple work
 
 For more information, see [Use Workspace settings](workspaces.md#workspace-type).  
 
+If your organization has reached the maximum number of active Fabric trials, you can also assign a workspace to an existing trial capacity from the **Choose a workspace to start your Fabric trial** dialog. For more information, see [Method 1](#method-1).
+
 ## Increase trial capacity
 
 If you're the Capacity administrator or Tenant administrator, you might be eligible to increase the trial capacity by following these steps:
@@ -252,7 +257,7 @@ A Fabric trial capacity is intended for evaluation and testing only. Because tri
 
 #### Is every user eligible to start a Fabric trial?
 
-Trial eligibility depends on factors such as your tenant settings, license state, and the number of trial capacities available in your tenant. Microsoft determines trial availability by region and tenant, and availability can change over time. For troubleshooting guidance, see [Why can't I start a trial](#why-cant-i-start-a-trial)? If you’re still unable to start a trial, you may [contact Microsoft Support](/training/support/).
+Trial eligibility depends on factors such as your tenant settings, license state, and the number of trial capacities available in your tenant. Microsoft determines trial availability by region and tenant, and availability can change over time. For troubleshooting guidance, see [Why can't I start a trial](#why-cant-i-start-a-trial)? If you‚Äôre still unable to start a trial, you may [contact Microsoft Support](/training/support/).
 
 #### Can I start another Fabric trial after my current trial ends?
 
@@ -298,7 +303,7 @@ If you're the Capacity or Fabric administrator, go to **OneLake catalog** > **Go
 
 Microsoft limits the number of trial capacities available per tenant. If your tenant has exhausted its trial capacity limit, you'll encounter one of these scenarios:
 
-- When attempting to start a new trial from the Account manager, the **Start trial** option might not be available or you may receive an error message indicating the trial limit has been reached.
+- When you attempt to start a new trial from the Account manager, the **Choose a workspace to start your Fabric trial** dialog appears. Select a **Workspace** and a **Trial capacity**, and then select **Assign workspace** to start using Fabric on an existing trial capacity. In some cases, the **Start trial** option might not be available.
 - If you try to trigger a trial by creating a Fabric item, the trial activation prompt won't appear.
 
 To resolve this issue:
