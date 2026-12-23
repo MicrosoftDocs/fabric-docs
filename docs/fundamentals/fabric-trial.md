@@ -183,7 +183,7 @@ If you're the Capacity administrator, assign the trial capacity to multiple work
 
 For more information, see [Use Workspace settings](workspaces.md#workspace-type).  
 
-If your organization has reached the maximum number of active Fabric trials, you can also assign a workspace to an existing trial capacity from the **Choose a workspace to start your Fabric trial** dialog. For more information, see [Method 1](#method-1-start-a-new-trial-capacity-from-the-account-manager).
+If your organization reached the maximum number of active Fabric trials, you can also assign a workspace to an existing trial capacity from the **Choose a workspace to start your Fabric trial** dialog. For more information, see [Method 1](#method-1-start-a-new-trial-capacity-from-the-account-manager).
 
 ## Increase trial capacity
 
