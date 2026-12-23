@@ -7,14 +7,14 @@ ms.reviewer: alpowers, mibruhje, oaladekomo
 ms.topic: concept-article
 ms.custom: fabric-cat
 ms.collection: ce-skilling-ai-copilot
-ms.date: 11/26/2026
+ms.date: 12/23/2026
 ms.update-cycle: 180-days
 ai-usage: ai-assisted
 ---
 
 # Try Microsoft Fabric for free
 
-The Microsoft Fabric trial capacity gives you **free access for 60 days** to explore almost everything Fabric has to offer—across data engineering, data science, real-time analytics, business intelligence, and more. Whether you're new to Fabric or coming from the product to learn more, this trial is your gateway to understanding how Fabric brings all your data and analytics tools together in one place.
+The Microsoft Fabric trial capacity gives you **free access for 60 days** to explore almost everything Fabric has to offer - across data engineering, data science, real-time analytics, business intelligence, and more. Whether you're new to Fabric or coming from the product to learn more, this trial is your gateway to understanding how Fabric brings all your data and analytics tools together in one place.
 
 > [!div class="nextstepaction"]
 > [Start a Fabric trial for free](https://app.fabric.microsoft.com/?pbi_source=learn-get-started-fabric-trial)
@@ -26,7 +26,7 @@ The Microsoft Fabric trial capacity gives you **free access for 60 days** to exp
 >
 > Your honest take on what works and what doesn't will directly shape product improvements. [Sign up to participate](https://microsoft.qualtrics.com/jfe/form/SV_1MTHk3TXzSUfEXA) and help drive Fabric's future.
 
-## What's included—and what's not
+## What's included and what's not
 
 Your trial is configured as either an F4 [capacity](../enterprise/licenses.md#capacity) (4 capacity units) or an F64 capacity (64 capacity units) and is complemented with a Power BI Individual Trial if you don't already have a Power BI Premium Per User license. 
 
@@ -106,6 +106,9 @@ To become the Capacity administrator of that trial, follow these steps:
 
     :::image type="content" source="media/fabric-trial/me-control.png" lightbox="media/fabric-trial/me-control.png" alt-text="Screenshot of the Microsoft Fabric Account manager.":::
 
+    > [!NOTE]
+    > If your organization reached the maximum number of active Fabric trials, selecting **Start trial** opens the **Choose a workspace to start your Fabric trial** dialog instead of creating a new trial capacity. Select a **Workspace** and a **Trial capacity**, and then select **Assign workspace** to start using Fabric on an existing trial capacity.
+
 1. If prompted, agree to the terms and then select **Start trial**.
 1. Within the **Activate your 60-day free Fabric trial** capacity prompt, please review the drop down selection of available **Trial capacity regions**. You can either accept the default home region or update it to a new region location that best suits your needs. Once you make your selection, agree to the terms and conditions, then select **Activate**.
 
@@ -180,6 +183,8 @@ If you're the Capacity administrator, assign the trial capacity to multiple work
 
 For more information, see [Use Workspace settings](workspaces.md#workspace-type).  
 
+If your organization reached the maximum number of active Fabric trials, you can also assign a workspace to an existing trial capacity from the **Choose a workspace to start your Fabric trial** dialog. For more information, see [Method 1](#method-1-start-a-new-trial-capacity-from-the-account-manager).
+
 ## Increase trial capacity
 
 If you're the Capacity administrator or Tenant administrator, you might be eligible to increase the trial capacity by following these steps:
@@ -209,7 +214,7 @@ One reason to cancel a trial capacity is when the Capacity administrator of a tr
 If you don't move the workspaces and their contents to a new capacity that supports Fabric:
 
 - The workspace type of any workspaces assigned to that trial capacity changes to Power BI Pro. 
-- All non Power BI Fabric items in the workspaces become unusable and may be deleted after 14 days.ay be deleted after seven days. Your Power BI items are unaffected and still available when the workspace type returns to Power BI Pro.    
+- All non-Power BI Fabric items in the workspaces become unusable and might be deleted after 14 days. Your Power BI items are unaffected and still available when the workspace type returns to Power BI Pro.
 - You can't create workspaces that support Fabric capabilities.
 - You can't share Fabric items, such as machine learning models, warehouses, and notebooks, and collaborate on them with other Fabric users.
 - You can't create any other analytics solutions using these Fabric items.
@@ -298,7 +303,7 @@ If you're the Capacity or Fabric administrator, go to **OneLake catalog** > **Go
 
 Microsoft limits the number of trial capacities available per tenant. If your tenant has exhausted its trial capacity limit, you'll encounter one of these scenarios:
 
-- When attempting to start a new trial from the Account manager, the **Start trial** option might not be available or you may receive an error message indicating the trial limit has been reached.
+- When you attempt to start a new trial from the Account manager, the **Choose a workspace to start your Fabric trial** dialog appears. Select a **Workspace** and a **Trial capacity**, and then select **Assign workspace** to start using Fabric on an existing trial capacity. In some cases, the **Start trial** option might not be available.
 - If you try to trigger a trial by creating a Fabric item, the trial activation prompt won't appear.
 
 To resolve this issue:
