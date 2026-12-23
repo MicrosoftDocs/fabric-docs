@@ -183,7 +183,7 @@ If you're the Capacity administrator, assign the trial capacity to multiple work
 
 For more information, see [Use Workspace settings](workspaces.md#workspace-type).  
 
-If your organization has reached the maximum number of active Fabric trials, you can also assign a workspace to an existing trial capacity from the **Choose a workspace to start your Fabric trial** dialog. For more information, see [Method 1](#method-1).
+If your organization has reached the maximum number of active Fabric trials, you can also assign a workspace to an existing trial capacity from the **Choose a workspace to start your Fabric trial** dialog. For more information, see [Method 1](#method-1-start-a-new-trial-capacity-from-the-account-manager).
 
 ## Increase trial capacity
 
@@ -214,7 +214,7 @@ One reason to cancel a trial capacity is when the Capacity administrator of a tr
 If you don't move the workspaces and their contents to a new capacity that supports Fabric:
 
 - The workspace type of any workspaces assigned to that trial capacity changes to Power BI Pro. 
-- All non Power BI Fabric items in the workspaces become unusable and may be deleted after 14 days.ay be deleted after seven days. Your Power BI items are unaffected and still available when the workspace type returns to Power BI Pro.    
+- All non Power BI Fabric items in the workspaces become unusable and may be deleted after 14 days. Your Power BI items are unaffected and still available when the workspace type returns to Power BI Pro.    
 - You can't create workspaces that support Fabric capabilities.
 - You can't share Fabric items, such as machine learning models, warehouses, and notebooks, and collaborate on them with other Fabric users.
 - You can't create any other analytics solutions using these Fabric items.
