@@ -12,7 +12,7 @@ Driver-based planning is a business planning methodology that uses key business 
 :::image type="content" source="media/planning-concept-driver-based-planning/how-driver-works.png" alt-text="Diagram showing a target row calculated from a driver row, an operation (×), and an operand that's either a constant or a value by period.":::
 
 > [!NOTE]
-> The operand can be a constant value throughout the years or you can introduce values by month. So, for a year, you can enter up to 12 different values.
+> The operand can be a constant value throughout the years or you can introduce values by month. For a year, you can enter up to 12 different values.
 
 Fabric Plan supports driver-based planning through its [Row Model](./planning-row-model/planning-concept-row-model.md), which transforms planning sheet rows into dynamic planning elements called drivers. By setting drivers on a row model, you can define how target rows derive their values from other rows, apply additional calculation logic, and quickly adjust planning assumptions. This extends the row model's capabilities to support flexible budgeting, planning, and forecasting.
 
