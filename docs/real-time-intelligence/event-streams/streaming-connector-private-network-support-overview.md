@@ -55,7 +55,7 @@ To get the detailed step-to-step configuration guide, check out the [Streaming C
     - Configure the private IP address directly when creating your connector. This option doesn't work for connectors that require a fully qualified domain name.
 - **Race condition issue may occur when creating and deleting vNet connector with same virtual network’s subnet configured at same time**  
     If you delete a connector source with a virtual network subnet configured and add a new connector source with the same subnet in Eventstream's edit mode, publishing both changes might cause race condition conflicts. To prevent this issue, follow these steps: delete the connector source with virtual network in Edit mode -> publish the eventstream -> reenter edit mode -> add the new connector source with virtual network -> and publish again.
-- **Workspace identity authentication isn’t supported with a streaming virtual network data gateway**  
+- **Workspace identity authentication isn't supported with a streaming virtual network data gateway**  
     When you create an Azure Event Hubs connection and select a streaming virtual network data gateway for **Data gateway**, only the **Shared Access Key** authentication kind is available. To connect to an event hub through a streaming virtual network data gateway, use **Shared Access Key** authentication.
 
 ## Related content
