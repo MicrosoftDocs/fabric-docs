@@ -7,7 +7,7 @@ ms.author: limingchen
 ms.topic: article
 ms.service: fabric
 ms.subservice: rti-core
-ms.date: 5/7/2026
+ms.date: 12/17/2026
 ms.search.form: Data filtering
 ---
 
@@ -18,6 +18,22 @@ This article shows how to create a new map layer in Fabric Maps by connecting to
 Fabric Maps can connect directly to ontology items in your workspace and render entity instances as spatial features on a map. This allows you to visualize real-world business concepts—such as facilities, assets, vehicles, or service locations—in their geographic context and analyze them alongside other map layers.
 
 [!INCLUDE [Fabric feature-preview-note](../../includes/feature-preview-note.md)]
+
+> [!IMPORTANT]
+> Ontology integration in Fabric Maps (both old and new experiences) retires on **March 31, 2027**.
+>
+> Existing map layers that use old-experience ontologies continue to work until **March 31, 2027**. After that date, ontology layers won't load data, and Fabric Maps won't support adding new ontology data sources or layers. Saved maps remain intact—no ontology layers or data sources are automatically deleted or migrated.
+>
+> To keep your maps working, recreate affected layers directly from a lakehouse or an eventhouse (KQL database). See [Recreate ontology layers from a lakehouse or an eventhouse](#recreate-ontology-layers-from-a-lakehouse-or-an-eventhouse).
+
+## Recreate ontology layers from a lakehouse or an eventhouse
+
+There's no automatic migration from ontology layers to lakehouse or eventhouse layers. To recreate affected layers, you need edit permission on the map (at least the **Contributor** role in the workspace). If you only have view access, contact a map editor.
+
+1. **Identify and prepare the underlying data source.** Open your ontology item to find the Lakehouse managed tables or Eventhouse (KQL database) tables, functions, or materialized views that supply the entity's spatial data. Because Lakehouse vector layers in Fabric Maps are file-backed, if your data lives in a Lakehouse table, first export and maintain it as a **GeoJSON** or **PMTiles** file in OneLake (see [Use lakehouse data in Fabric Maps](about-lakehouse-layers.md)).
+1. **Connect the lakehouse or KQL database to your map.** Open your map in edit mode (or [create a new map](create-map.md)). In **Map Explorer**, select **Add**, and connect directly to the [lakehouse](add-lakehouse-layer.md) or [KQL database](create-layers-using-kusto-data.md).
+1. **Recreate each layer.** For a lakehouse, expand **Files**, select your GeoJSON or PMTiles file, and choose **Show on map**. For a KQL database, select your table, function, or materialized view and configure the spatial columns (latitude and longitude, or a geometry column) by using the layer wizard. Copy the styling, tooltips, data labels, refresh interval, and filters from the existing ontology layer—ideally before **March 31, 2027**, while you can compare both layers side by side. Because GeoJSON and PMTiles layers don't support date/time filters (see [Filter data on a map](about-data-filtering.md)), apply any date/time constraints when you export the file—or use a KQL database layer instead.
+1. **Remove the ontology layer and data source.** Delete the old ontology layer from **Data layers**, remove the ontology data source from **Map Explorer**, and save the map.
 
 ## Prerequisites
 
@@ -98,6 +114,17 @@ Fabric Maps is designed to add geographic context to business data, helping you 
 > Ontology-based layers support up to 100,000 features returned by the selected entity.  
 
 ## Next steps
+
+To build map layers directly from supported data sources, see:
+
+> [!div class="nextstepaction"]
+> [Create layers from lakehouse data in Fabric Maps](add-lakehouse-layer.md)
+
+> [!div class="nextstepaction"]
+> [Create layers using Kusto data](create-layers-using-kusto-data.md)
+
+> [!div class="nextstepaction"]
+> [Create a map](create-map.md)
 
 To learn more about Ontology:
 
