@@ -114,7 +114,7 @@ This setting is available at **Workspace settings** > **Delegated Settings** > *
 * All new plan items start in native planning engine mode. They use OneLake as the default storage for plan artifact metadata.
 * Plan doesn't prompt you to set up a Fabric SQL connection for collaboration.
 * Plan prompts you to configure a Fabric SQL connection and destination only when you select a Fabric SQL database as the writeback destination. You also need a Fabric SQL connection to create a PowerTable sheet.
-* **Migrate to OneLake** option is available for you to turn on under **Manage Connections** menu.
+* **Migrate to OneLake** option is available for you to turn on under **Manage Connections** > **Storage**.
 
 ### What next
 
