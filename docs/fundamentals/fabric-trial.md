@@ -14,7 +14,7 @@ ai-usage: ai-assisted
 
 # Try Microsoft Fabric for free
 
-The Microsoft Fabric trial capacity gives you **free access for 60 days** to explore almost everything Fabric has to offer‚Äîacross data engineering, data science, real-time analytics, business intelligence, and more. Whether you're new to Fabric or coming from the product to learn more, this trial is your gateway to understanding how Fabric brings all your data and analytics tools together in one place.
+The Microsoft Fabric trial capacity gives you **free access for 60 days** to explore almost everything Fabric has to offer-across data engineering, data science, real-time analytics, business intelligence, and more. Whether you're new to Fabric or coming from the product to learn more, this trial is your gateway to understanding how Fabric brings all your data and analytics tools together in one place.
 
 > [!div class="nextstepaction"]
 > [Start a Fabric trial for free](https://app.fabric.microsoft.com/?pbi_source=learn-get-started-fabric-trial)
@@ -26,7 +26,7 @@ The Microsoft Fabric trial capacity gives you **free access for 60 days** to exp
 >
 > Your honest take on what works and what doesn't will directly shape product improvements. [Sign up to participate](https://microsoft.qualtrics.com/jfe/form/SV_1MTHk3TXzSUfEXA) and help drive Fabric's future.
 
-## What's included‚Äîand what's not
+## What's included-and what's not
 
 Your trial is configured as either an F4 [capacity](../enterprise/licenses.md#capacity) (4 capacity units) or an F64 capacity (64 capacity units) and is complemented with a Power BI Individual Trial if you don't already have a Power BI Premium Per User license. 
 
@@ -53,7 +53,7 @@ Learn more about which [Microsoft Fabric features are supported in a trial capac
 
 ## When your Fabric trial ends
 
-Your Microsoft Fabric trial capacity lasts for 60 days, unless you cancel it earlier. As the trial nears its end, you‚Äôll see notifications in the Fabric portal and in **OneLake catalog** > **Govern** > **Capacities**, helping you track how much time remains.
+Your Microsoft Fabric trial capacity lasts for 60 days, unless you cancel it earlier. As the trial nears its end, you’ll see notifications in the Fabric portal and in **OneLake catalog** > **Govern** > **Capacities**, helping you track how much time remains.
 
 Once the trial expires:
 
@@ -257,7 +257,7 @@ A Fabric trial capacity is intended for evaluation and testing only. Because tri
 
 #### Is every user eligible to start a Fabric trial?
 
-Trial eligibility depends on factors such as your tenant settings, license state, and the number of trial capacities available in your tenant. Microsoft determines trial availability by region and tenant, and availability can change over time. For troubleshooting guidance, see [Why can't I start a trial](#why-cant-i-start-a-trial)? If you‚Äôre still unable to start a trial, you may [contact Microsoft Support](/training/support/).
+Trial eligibility depends on factors such as your tenant settings, license state, and the number of trial capacities available in your tenant. Microsoft determines trial availability by region and tenant, and availability can change over time. For troubleshooting guidance, see [Why can't I start a trial](#why-cant-i-start-a-trial)? If you’re still unable to start a trial, you may [contact Microsoft Support](/training/support/).
 
 #### Can I start another Fabric trial after my current trial ends?
 
