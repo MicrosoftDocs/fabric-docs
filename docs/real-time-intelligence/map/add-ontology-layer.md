@@ -20,7 +20,7 @@ Fabric Maps can connect directly to ontology items in your workspace and render 
 [!INCLUDE [Fabric feature-preview-note](../../includes/feature-preview-note.md)]
 
 > [!IMPORTANT]
-> Microsoft will deprecate ontology integration in Fabric Maps (both old and new experiences) on **March 31, 2027**.
+> Ontology integration in Fabric Maps (both old and new experiences) retires on **March 31, 2027**.
 >
 > Existing map layers that use old-experience ontologies continue to work until **March 31, 2027**. After that date, ontology layers won't load data, and Fabric Maps won't support adding new ontology data sources or layers. Saved maps remain intact—no ontology layers or data sources are automatically deleted or migrated.
 >

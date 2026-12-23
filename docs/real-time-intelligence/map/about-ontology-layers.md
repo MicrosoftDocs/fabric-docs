@@ -18,7 +18,7 @@ Fabric Maps uses ontology to add semantic meaning to map layers, so maps visuali
 [!INCLUDE [Fabric feature-preview-note](../../includes/feature-preview-note.md)]
 
 > [!IMPORTANT]
-> Microsoft will deprecate ontology integration in Fabric Maps (both old and new experiences) on **March 31, 2027**. Existing old-experience ontology layers continue to work until that date, after which ontology layers won't load data and Fabric Maps won't support adding new ontology sources or layers.
+> Ontology integration in Fabric Maps (both old and new experiences) retires on **March 31, 2027**. Existing old-experience ontology layers continue to work until that date, after which ontology layers won't load data and Fabric Maps won't support adding new ontology sources or layers.
 >
 > To keep your maps working, recreate affected layers directly from a [lakehouse](add-lakehouse-layer.md) or an [eventhouse (KQL database)](create-layers-using-kusto-data.md). For step-by-step instructions, see [Recreate ontology layers from a lakehouse or an eventhouse](add-ontology-layer.md#recreate-ontology-layers-from-a-lakehouse-or-an-eventhouse).
 
