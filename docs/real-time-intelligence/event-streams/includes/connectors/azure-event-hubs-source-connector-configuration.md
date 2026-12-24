@@ -4,7 +4,7 @@ description: This file has the common content for configuring an Azure Event Hub
 ms.reviewer: xujiang2
 ms.topic: include
 ms.custom: sfi-image-nochange
-ms.date: 12/17/2026
+ms.date: 12/24/2026
 author: xujxu
 ms.author: xujiang2
 ---
@@ -75,6 +75,9 @@ ms.author: xujiang2
 
     Select the appropriate tab below and follow the steps for your required **Authentication kind**.
 
+    > [!NOTE]
+    > Workspace identity authentication isn't supported with a streaming virtual network data gateway. To connect to an event hub in a private network through a streaming virtual network data gateway, use **Shared access key** authentication.
+
     #### [Shared access key](#tab/shared-access-key)
 
     1. For **Connection name**, enter a name for the connection to the event hub.
@@ -113,12 +116,7 @@ ms.author: xujiang2
     After completing these steps, return to the connection configuration page and continue:
 
     1. For **Connection name**, enter a name for the connection to the event hub.
-    1. For **Data gateway**, select the appropriate option based on your Event Hub network configuration:
-        - If your event hub is public, select **none**.
-        - If your event hub is under a private network and you want to connect through a streaming virtual network data gateway, select the streaming vNet data gateway (prefixed with **[Streaming VNET]**). You can select the refresh icon to get the newly created gateway listed.
-
-        > [!NOTE]
-        > If a data gateway is selected, skip the test connection step in this connection creation wizard.
+    1. For **Data gateway**, select **none**. Workspace identity authentication doesn't support a streaming virtual network data gateway. If your event hub is in a private network, use the **Shared access key** tab instead.
     1. For **Authentication kind**, confirm that **workspace identity** is selected.
 
         :::image type="content" source="./media/azure-event-hubs-source-connector/workspace-identity.png" alt-text="Screenshot that shows entered credentials for an Azure Event Hubs connector via workspace identity." lightbox="./media/azure-event-hubs-source-connector/workspace-identity.png":::

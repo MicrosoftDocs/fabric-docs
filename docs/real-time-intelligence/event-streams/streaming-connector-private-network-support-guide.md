@@ -4,7 +4,7 @@ description: Learn how to create and manage Streaming virtual network data gatew
 ms.reviewer: xujiang2
 ms.topic: how-to
 ms.custom: sfi-image-nochange, sfi-ropc-nochange
-ms.date: 12/18/2026
+ms.date: 12/24/2026
 author: xujxu
 ms.author: xujiang2
 ms.search.form: Eventstream connector private network support
@@ -70,10 +70,10 @@ This section shows how to prepare the Azure virtual network with a subnet config
 
 4. When you configure the subnet, select **Messaging Connectors** under **Subnet delegation**, and check that:
 
-   - Your Azure virtual network and your source's private network don't overlap with at least one of the following IP address range sets, which are reserved for the connector system infrastructure. The infrastructure uses the primary set, or the secondary set if your networks overlap the primary set. If both sets overlap, connector injection fails.
+   - Your Azure virtual network and your source's private network don't overlap with at least one of the following IP address range sets that's available in your region. These ranges are reserved for the connector system infrastructure. The infrastructure uses the primary set, or the secondary set if your networks overlap the primary set. If every set available in your region overlaps, connector injection fails.
 
-     - **Primary**: **10.240.0.0/16** and **10.224.0.0/12**
-     - **Secondary**: **172.27.0.0/16** and **172.28.0.0/15**
+     - **Primary** (all regions): **10.240.0.0/16** and **10.224.0.0/12**
+     - **Secondary** (East US 2 and Southeast Asia only): **172.27.0.0/16** and **172.28.0.0/15**
 
    - The subnet has at least **8** IP addresses, which is a **/29** prefix such as `xx.xx.xx.xx/29`. To leave room for more connectors later, use **16** or more IP addresses (**/28** or larger).
 
