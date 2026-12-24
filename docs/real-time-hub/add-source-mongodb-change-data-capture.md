@@ -4,11 +4,13 @@ description: Learn how to add MongoDB CDC source in Fabric Real-Time Hub. Learn 
 ms.reviewer: xujiang1
 ms.topic: how-to
 ms.custom: sfi-image-nochange
-ms.date: 09/22/2025
+ms.date: 12/24/2026
+author: xujxu
+ms.author: xujiang2
 ms.search.form: Source and Destination
 ---
 
-# Add MongoDB CDC source in Fabric Real-Time hub (preview)
+# Add MongoDB CDC source in Fabric Real-Time hub
 
 This article shows you how to add a MongoDB Change Data Capture (CDC) source in Fabric Real-Time hub.
 

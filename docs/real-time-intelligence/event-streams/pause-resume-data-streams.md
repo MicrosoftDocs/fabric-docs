@@ -1,11 +1,11 @@
 ---
 title: Activate and Deactivate Data Streams in Fabric Eventstream
 description: Activate or deactivate eventstream sources and destinations in Microsoft Fabric, and choose where data streaming starts when you activate a node again.
-author: AliciaLiMicrosoft
-ms.author: ali
 ms.reviewer: xujiang1
 ms.topic: how-to
-ms.date: 12/23/2026
+ms.date: 12/24/2026
+author: xujxu
+ms.author: xujiang2
 ms.search.form: Pause and Resume
 ai-usage: ai-assisted
 ---
@@ -108,7 +108,7 @@ The following table lists which sources and destinations support activate and de
 | Fabric Job events | Source | No |  |
 | Fabric capacity overview events (preview) | Source | No |  |
 | Azure Blob storage | Source | No |  |
-| MQTT (preview) | Source | Yes | - When streaming was last stopped |
+| MQTT | Source | Yes | - When streaming was last stopped |
 | Cribl | Source | No |  |
 | Solace PubSub+ | Source | Yes | - When streaming was last stopped |
 | Lakehouse | Destination | Yes | - When streaming was last stopped<br>- Now<br>- Custom time |

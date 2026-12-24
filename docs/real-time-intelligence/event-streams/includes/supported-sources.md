@@ -3,7 +3,9 @@ title: Sources Supported by Fabric Eventstreams
 description: This file has the list of sources supported by Fabric eventstreams.
 ms.reviewer: xujiang1
 ms.topic: include
-ms.date: 12/13/2026
+ms.date: 12/24/2026
+author: xujxu
+ms.author: xujiang2
 ---
 
 | Source          | Description |
@@ -39,7 +41,7 @@ ms.date: 12/13/2026
 | [Confluent Cloud for Apache Kafka](../add-source-confluent-kafka.md) | Confluent Cloud for Apache Kafka is a streaming platform that offers powerful data streaming and processing functionalities by using Apache Kafka. By integrating Confluent Cloud for Apache Kafka as a source within your eventstream, you can seamlessly process real-time data streams before routing them to multiple destinations within Fabric. |
 | [Apache Kafka](../add-source-apache-kafka.md) | Apache Kafka is an open-source, distributed platform for building scalable, real-time data systems. By integrating Apache Kafka as a source within your eventstream, you can seamlessly bring real-time events from Apache Kafka and process them before routing them to multiple destinations within Fabric. |
 | [Amazon Managed Streaming for Apache Kafka (MSK)](../add-source-amazon-managed-streaming-for-apache-kafka.md) | Amazon MSK Kafka is a fully managed Kafka service that simplifies setup, scaling, and management. By integrating Amazon MSK Kafka as a source within your eventstream, you can seamlessly bring the real-time events from MSK Kafka and process them before routing them to multiple destinations within Fabric. |
-| [MQTT (preview)](../add-source-mqtt.md) | You can use Fabric eventstreams to connect to an MQTT broker. Messages in an MQTT broker can be ingested into Fabric eventstreams and routed to various destinations within Fabric. |
+| [MQTT](../add-source-mqtt.md) | You can use Fabric eventstreams to connect to an MQTT broker. Messages in an MQTT broker can be ingested into Fabric eventstreams and routed to various destinations within Fabric. |
 | [Cribl](../add-source-cribl.md) | You can connect Cribl to an eventstream and route data to various destinations within Fabric. |
 | [SAP Datasphere](../add-source-sap-datasphere.md) | You can use an SAP Datasphere Replication Flow to send data to a dedicated SAP Datasphere source in an eventstream. |
 | [Solace PubSub+](../add-source-solace-pub-sub.md) | You can use Fabric eventstreams to connect to Solace PubSub+. Messages from Solace PubSub+ can be ingested into Fabric eventstreams and routed to various destinations within Fabric. |

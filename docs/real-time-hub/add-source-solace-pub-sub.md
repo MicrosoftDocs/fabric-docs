@@ -2,10 +2,12 @@
 title: Add Solace PubSub+ as source in Real-Time hub
 description: This article describes how to add a Solace PubSub+ queue or topic as an event source in Fabric Real-Time hub.
 ms.topic: how-to
-ms.date: 04/03/2026
+ms.date: 12/24/2026
+author: xujxu
+ms.author: xujiang2
 ---
 
-# Add a Solace PubSub+ queue or topic as source in Real-Time hub (Preview)
+# Add a Solace PubSub+ queue or topic as source in Real-Time hub
 This article describes how to add a Solace PubSub+ queue or topic as an event source in Fabric Real-Time hub. 
 
 [!INCLUDE [solace-pub-sub-source-connector-prerequisites](../real-time-intelligence/event-streams//includes/connectors/solace-pub-sub-source-connector-prerequisites.md)]
