@@ -1,12 +1,12 @@
 ---
 title: Eventstream streaming connector virtual network and on-premises support guide
 description: Learn how to create and manage Streaming virtual network data gateways, connect streaming source’s network to the Azure virtual network and then add data source in private network into Eventstream.
-ms.reviewer: spelluru
-ms.author: skommajosula
-author: skommajo
+ms.reviewer: xujiang2
 ms.topic: how-to
 ms.custom: sfi-image-nochange, sfi-ropc-nochange
-ms.date: 01/27/2026
+ms.date: 12/24/2026
+author: xujxu
+ms.author: xujiang2
 ms.search.form: Eventstream connector private network support
 ---
 
@@ -58,7 +58,7 @@ This section shows how to prepare the Azure virtual network with a subnet config
 
     :::image type="content" source="media/streaming-connector-virtual-network-on-premises-support/create-virtual-network.png" alt-text="Screenshot of showing the first step of creating virtual network." lightbox="media/streaming-connector-virtual-network-on-premises-support/create-virtual-network.png":::
 
-    You can reuse the existing Azure virtual network that is this region. But ensure the virtual network has an IP address range that doesn't overlap with the following ranges: **10.240.0.0/16** and **10.224.0.0/12**.  
+    You can reuse an existing Azure virtual network in this region. Ensure that your network doesn't conflict with both the primary and secondary IP address ranges that the connector system infrastructure uses. For details, see step 4.  
 
 2. Navigate to the **Subnets** tab under your virtual network resource to prepare the subnet. 
 3. You can either select an existing subnet to edit or create a new one.
@@ -68,12 +68,22 @@ This section shows how to prepare the Azure virtual network with a subnet config
 
     :::image type="content" source="media/streaming-connector-virtual-network-on-premises-support/select-subnet.png" alt-text="Screenshot of showing selecting or creating subnets." lightbox="media/streaming-connector-virtual-network-on-premises-support/select-subnet.png":::
 
-4. When configuring your subnet, make sure to use an IP address range that doesn't overlap with **10.240.0.0/16** or **10.224.0.0/12** and at least **16 (15+1) IPs** are available (for example, when creating subnet in Azure, make sure you set xx.xx.xx.xx **/27** at least), and select Subnet Delegation to delegate subnet to service: **Messaging Connectors**.
+4. When you configure the subnet, select **Messaging Connectors** under **Subnet delegation**, and check that:
+
+   - Your Azure virtual network and your source's private network don't overlap with at least one of the following IP address range sets that's available in your region. These ranges are reserved for the connector system infrastructure. The infrastructure uses the primary set, or the secondary set if your networks overlap the primary set. If every set available in your region overlaps, connector injection fails.
+
+     - **Primary** (all regions): **10.240.0.0/16** and **10.224.0.0/12**
+     - **Secondary** (East US 2 and Southeast Asia only): **172.27.0.0/16** and **172.28.0.0/15**
+
+   - The subnet has at least **8** IP addresses, which is a **/29** prefix such as `xx.xx.xx.xx/29`. To leave room for more connectors later, use **16** or more IP addresses (**/28** or larger).
 
    > [!NOTE]
-   > When planning the available IP count for a subnet, consider the number of connectors that will run in the subnet and the potential for connector resource auto-scaling. Note that Azure reserves **15** IP addresses per subnet. 
-   > - Each connector uses one IP address. When connector resource auto-scaling occurs, the maximum number of IP addresses a connector can use equals the source's partition count (if the source has partitions).
-   > - **Example**: If you have two Apache Kafka connectors added to eventstreams with a vNet in a new subnet, and each Kafka source has 10 partitions, the maximum IP count needed is 35 (15 Azure-reserved IPs + 10 IPs × 2 connectors).
+   > To plan the number of IP addresses in a subnet, add up the following:
+   >
+   > - Azure reserves **5** IP addresses in each subnet.
+   > - Each connector injected into the subnet uses **1** IP address.
+   >
+   > One connector needs at least 6 IP addresses. The smallest subnet Azure allows is /29, which has 8 addresses, so a /29 subnet holds up to 3 connectors. A /28 subnet has 16 addresses and holds up to 11 connectors. If you plan to add more connectors to this subnet later, size it for them now.
 
     :::image type="content" source="media/streaming-connector-virtual-network-on-premises-support/set-up-subnet.png" alt-text="Screenshot of showing how to set up a subnet." lightbox="media/streaming-connector-virtual-network-on-premises-support/set-up-subnet.png":::
 

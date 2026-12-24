@@ -1,12 +1,12 @@
 ---
 title: Create and manage streaming virtual network data gateway
 description: Learn how to create and manage a streaming virtual network data gateway.
-ms.reviewer: spelluru
-ms.author: skommajosula
-author: skommajo
+ms.reviewer: xujiang2
+ms.author: xujiang2
+author: xujxu
 ms.topic: how-to
 ms.custom: sfi-image-nochange, sfi-ropc-nochange
-ms.date: 01/27/2026
+ms.date: 12/18/2026
 ms.search.form: Eventstream connector private network support
 ---
 
