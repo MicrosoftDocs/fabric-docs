@@ -2,12 +2,12 @@
 title: Explore the Add Data Page in Fabric Real-Time Hub
 description: Explore the Add data page in Fabric Real-Time hub to connect streaming sources, Azure services, diagnostic data, events, and sample scenarios.
 #customer intent: As a Fabric user, I want to understand the Add data page so that I can connect supported data sources to Real-Time hub.
-author: galir
-ms.author: garezni
 ms.reviewer: majia
 ms.topic: concept-article
 ms.custom: doc-kit-assisted
-ms.date: 07/20/2026
+ms.date: 12/24/2026
+author: xujxu
+ms.author: xujiang2
 ai-usage: ai-assisted
 ---
 
@@ -61,7 +61,7 @@ The following sections provide more information about these tabs and the sources
 
 ### Azure tab
 
-The **Azure** tab lists the Azure data sources that you can access. These sources fall into a few groups: real-time ingestion services such as Azure Event Hubs and Azure IoT Hub, event routing through Azure Event Grid, messaging through Azure Service Bus (preview), analytics data from Azure Data Explorer, and change data capture (CDC) sources such as Azure Cosmos DB, Azure SQL Database, Azure SQL Managed Instance, MySQL, PostgreSQL, and SQL Server on a VM.
+The **Azure** tab lists the Azure data sources that you can access. These sources fall into a few groups: real-time ingestion services such as Azure Event Hubs and Azure IoT Hub, event routing through Azure Event Grid, messaging through Azure Service Bus, analytics data from Azure Data Explorer, and change data capture (CDC) sources such as Azure Cosmos DB, Azure SQL Database, Azure SQL Managed Instance, MySQL, PostgreSQL, and SQL Server on a VM.
 
 [!INCLUDE [microsoft-sources](./includes/microsoft-sources.md)]
 
