@@ -24,7 +24,7 @@ Microsoft Fabric eventstreams is a fully managed, real-time event streaming serv
 | Sources | More than 35 native connectors |
 | Processing | No-code transformations and SQL operator |
 | Destinations | Eventhouse, Lakehouse, Activator, Spark Notebook (preview), business events, derived streams, and custom endpoints |
-| Maximum message size | 5 MB by default. To increase it up to 20 MB, select the settings icon in the upper-right corner of the eventstream. |
+| Maximum message size | 5 MB by default. You can raise it to 20 MB on the **Event Size** tab of the eventstream settings. For more information, see [Event size](configure-settings.md#event-size). |
 | CU consumption | Billed to your Fabric capacity. For meters and rates, see [Capacity consumption for eventstreams](monitor-capacity-consumption.md). |
 
 ## Bring events into Fabric
@@ -107,7 +107,7 @@ Eventstreams provide controls for secure connectivity and operational management
   - **Tenant and workspace private links**: Restrict inbound access to your eventstreams, such as custom endpoint traffic, to approved Azure virtual networks. For more information, see [Secure inbound connections with Tenant and Workspace Private Links](set-up-tenant-workspace-private-links.md).
 
   To choose the right option, see [Choose the right network security feature for Eventstream](choose-the-right-network-security-feature.md).
-- **Pause and resume controls**: Many sources and destinations, as well as derived streams, support pause and resume. You can temporarily stop a node without affecting other paths in the eventstream, and then resume from where it stopped or from a time you choose. For the list of supported nodes, see [Pause and resume data streams](pause-resume-data-streams.md).
+- **Activate and deactivate controls**: Many sources and destinations, as well as derived streams, support activate and deactivate. You can temporarily stop a node without affecting other paths in the eventstream, and then activate it again from where it stopped or from a time you choose. For the list of supported nodes, see [Activate and deactivate data streams](pause-resume-data-streams.md).
 
 ## Limitations
 
@@ -119,7 +119,7 @@ Fabric eventstreams have the following general limitations. Before you work with
 | Event delivery guarantees | At least once |
 
 - At-least-once delivery means a destination can receive the same event more than once, for example after a retry. Design downstream processing to handle duplicates.
-- To change how long events are kept, see [Retention setting](configure-settings.md#retention-setting).
+- To change how long events are kept, see [Retention](configure-settings.md#retention).
 
 ## Related content
 
