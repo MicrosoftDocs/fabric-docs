@@ -2,10 +2,12 @@
 title: Add MQTT topic as source in Real-Time hub
 description: This article describes how to add a Message Queuing Telemetry Transport (MQTT) topic as an event source in Fabric Real-Time hub.
 ms.topic: how-to
-ms.date: 07/22/2025
+ms.date: 12/24/2026
+author: xujxu
+ms.author: xujiang2
 ---
 
-# Add an MQTT topic as source in Real-Time hub (Preview)
+# Add an MQTT topic as source in Real-Time hub
 This article describes how to add an MQTT topic as an event source in Fabric Real-Time hub. 
 
 [!INCLUDE [mqtt-source-description-prerequisites](../real-time-intelligence/event-streams/includes/connectors/mqtt-source-description-prerequisites.md)]
