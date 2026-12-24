@@ -3,10 +3,12 @@ title: Get events from Azure Service Bus into Real-Time hub
 description: This article describes how to get events from an Azure Service Bus queue or topic's subscription in Real-Time hub.
 ms.reviewer: anboisve
 ms.topic: how-to
-ms.date: 07/16/2025
+ms.date: 12/24/2026
+author: xujxu
+ms.author: xujiang2
 ---
 
-# Get events from Azure Service Bus into Real-Time hub (preview)
+# Get events from Azure Service Bus into Real-Time hub
 This article describes how to get events from an Azure Service Bus queue or a topic subscription into Real-Time hub.
 
 
