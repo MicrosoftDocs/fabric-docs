@@ -91,7 +91,7 @@ After you complete these steps, the lakehouse destination is available for visua
 >
 > :::image type="content" source="media/add-destination-lakehouse/resume-lakehouse.png" alt-text="A screenshot of resuming Lakehouse destination." lightbox="media/add-destination-lakehouse/resume-lakehouse.png":::
 >
-> For more information, see [Pause and resume data streams](pause-resume-data-streams.md).
+> For more information, see [Activate and deactivate data streams](pause-resume-data-streams.md).
 
 ## Related content
 

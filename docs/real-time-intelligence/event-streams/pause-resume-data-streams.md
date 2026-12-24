@@ -1,102 +1,125 @@
 ---
-title: Pause and resume data streams
-description: Learn how to pause and resume data streams.
+title: Activate and Deactivate Data Streams in Fabric Eventstream
+description: Activate or deactivate eventstream sources and destinations in Microsoft Fabric, and choose where data streaming starts when you activate a node again.
+author: AliciaLiMicrosoft
+ms.author: ali
 ms.reviewer: xujiang1
 ms.topic: how-to
-ms.date: 09/18/2026
+ms.date: 12/23/2026
 ms.search.form: Pause and Resume
+ai-usage: ai-assisted
 ---
 
-# Pause and resume data streams
+# Activate and deactivate data streams
 
 [!INCLUDE [select-view](./includes/select-view.md)]
 
-The **Pause** and **Resume** (that is, **Deactivate** and **Activate**) features in Eventstream give you a full control over your data streams, enabling you to pause data streaming from various sources and destinations within Eventstream. You can then resume data streaming seamlessly from the paused time or a customized time, ensuring no data loss.
+You can deactivate eventstream sources and destinations to stop data from flowing, and activate them again when you're ready. When you activate a node, you choose where data streaming starts: from when streaming was last stopped, from now, or from a custom time.
 
-* **Activate/Deactivate All**: Quickly pause and resume all data traffic flowing in and out of Eventstream using the Activate All and Deactivate All options on the menu bar.
-* **Activate/Deactivate Toggle Switch Button**: Each node has a toggle switch button, allowing you to activate (that is, resume) or deactivate (that is, pause) the data streaming from or to selected sources and destinations.
+You can activate or deactivate data streams in two ways:
 
-The following table outlines the description of different node statuses:
+- **All nodes at once**: Use **Activate all** or **Deactivate all** on the **Home** toolbar.
+- **One node at a time**: Select a source or destination, and then use the **Status** toggle on the right pane.
 
-| Node Status | Description |
-| --- | --- |
-| Active | Data source is currently active and data is flowing in or out of Eventstream. |
-| Inactive | Data source is currently inactive, and no data is flowing in or out of Eventstream. |
-| Loading | Data source is in the process of being turned on or off. |
-| Error | Data source is currently paused due to errors.  |
-| Warning | Data source is operational but experiencing some issues, although data traffic is still occurring. |
+## Node status
 
-## Activating or deactivating a node using the switch toggle
+Each source and destination shows one of the following statuses:
 
-For nodes that support pause and resume features, you can easily manage their data flow using the toggle switch. Find the desired node and toggle the switch on or off to activate (that is, resume) or deactivate (that is, pause) the data traffic. Nodes that don't currently support pause and resume functionality won't have a toggle switch.
+| Status | Description |
+|---|---|
+| Active | The node is active, and data is flowing in or out of the eventstream. |
+| Inactive | The node is inactive, and no data is flowing in or out of the eventstream. |
+| Loading | The node is being activated or deactivated. |
+| Error | The node stopped because of an error. |
+| Warning | The node is running but has issues. Data is still flowing. |
 
-The table below describes the available resume options:
+## Activate or deactivate all nodes
 
-| Resume Option                 | Description                                      |
-|-------------------------------|----------------------------------------------|
-| When streaming was last stopped | Resumes from the point where streaming was last stopped |
-| Now                           | Resumes from the current time                |
-| Custom time                   | Resumes from a customized time |
+To stop data flow for every supported source and destination at once, select **Deactivate all** on the **Home** toolbar. To start it again, select **Activate all**.
 
-:::image type="content" source="./media/pause-resume-data-streams/pause-resume-switch-toggle.png" alt-text="Screenshot showing switch toggle on the node and details." lightbox="./media/pause-resume-data-streams/pause-resume-switch-toggle.png" :::
+:::image type="content" source="./media/pause-resume-data-streams/activate-all-toolbar.png" alt-text="Screenshot that shows the Deactivate all and Activate all buttons on the Home toolbar of an eventstream.":::
 
-> [!NOTE]  
-> When configuring an Eventstream, the source, transformation logic, and destination are typically added together. By default, when publishing the Eventstream, the backend services for both data ingestion and data routing start with **Now** respectively. However, data ingestion may begin faster than data routing, causing some data to be ingested into Eventstream before routing is fully initialized. As a result, this data may not be routed to the destination.  
->  
-> A common example is a database CDC source, where some initial snapshot data could remain in Eventstream without being routed to the destination.  
->  
-> To mitigate this, follow these steps:  
-> 1. When configuring an **Eventhouse (Event processing before ingestion)** or **Lakehouse** destination, uncheck **Activate ingestion** after adding the data source. 
->
->    :::image type="content" source="media/add-destination-kql-database/untick-activate.png" alt-text="A screenshot of the KQL Database without selecting Activate ingesting after adding the data source." lightbox="media/add-destination-kql-database/untick-activate.png":::
-> 1. Manually activate ingestion after the Eventstream is published.  
-> 1. Use the **Custom time** option to select an earlier timestamp, ensuring initial data is properly processed and routed.  
-> 
->    :::image type="content" source="media/add-destination-kql-database/resume-kusto.png" alt-text="A screenshot of resuming the KQL Database." lightbox="media/add-destination-kql-database/resume-kusto.png":::
+Nodes that don't support activate and deactivate keep running. For the list, see [Supported sources and destinations](#supported-sources-and-destinations).
 
-Here's a detailed table of the nodes that support pause and resume functionality along with the available resume options:
+## Activate or deactivate a single node
 
+1. In **Live** view, select the source or destination.
+1. On the right pane, use the **Status** toggle to deactivate or activate the node.
 
+   :::image type="content" source="./media/pause-resume-data-streams/node-status-toggle.png" alt-text="Screenshot that shows a selected source node and the Status toggle set to Active on the right pane." lightbox="./media/pause-resume-data-streams/node-status-toggle.png":::
 
+When you activate a node, choose where data streaming starts:
 
-| Node                                                      | Type          | Supports Pause and Resume | Resume Options                              |
-|-----------------------------------------------------------|---------------|---------------------------|---------------------------------------------|
-| Azure Data Explorer Database (preview)                    | Source        | YES                       | - When streaming was last stopped           |
-| Azure Event Hubs                                          | Source        | YES                       | - When streaming was last stopped<br>- Now<br>- Custom time |
-| Azure Event Grid Namespace                       | Source        | NO                        |                                             |
-| Azure Service Bus                                         | Source        | YES                       | - When streaming was last stopped           |
-| Azure IoT Hub                                             | Source        | YES                       | - When streaming was last stopped<br>- Now<br>- Custom time |
-| Sample Data                                               | Source        | YES                       | - Now                                       |
-| Real-time weather                                | Source        | YES                       | - When streaming was last stopped           |
-| Azure SQL Database CDC                                    | Source        | YES                       | - When streaming was last stopped           |
-| PostgreSQL Database CDC                                   | Source        | YES                       | - When streaming was last stopped           |
-| Oracle Database CDC (preview)                             | Source        | YES                       | - When streaming was last stopped           |
-| MongoDB CDC                                               | Source        | YES                       | - When streaming was last stopped           |
-| HTTP (preview)                                     | Source        | YES                       | - When streaming was last stopped           |
-| MySQL Database CDC                                        | Source        | YES                       | - When streaming was last stopped           |
-| Azure Cosmos DB CDC                                       | Source        | YES                       | - When streaming was last stopped           |
-| SQL Server on VM DB CDC                                   | Source        | YES                       | - When streaming was last stopped           |
-| Azure SQL Managed Instance CDC                            | Source        | YES                       | - When streaming was last stopped           |
-| Google Cloud Pub/Sub                                      | Source        | YES                       | - When streaming was last stopped           |
-| Amazon Kinesis Data Streams                               | Source        | YES                       | - When streaming was last stopped           |
-| Confluent Kafka                                           | Source        | YES                       | - When streaming was last stopped           |
-| Apache Kafka                                              | Source        | YES                       | - When streaming was last stopped           |
-| Amazon MSK Kafka                                          | Source        | YES                       | - When streaming was last stopped           |
-| Custom endpoint | Source        | No                        |                                             |
-| Fabric Workspace events source                            | Source        | NO                        |                                             |
-| Fabric OneLake events                                     | Source        | NO                        |                                             |
-| Fabric Job events                                         | Source        | NO                        |                                             |
-| Fabric capacity overview events (preview)                 | Source        | NO                        |                                             |
-| Azure Blob storage                                        | Source        | NO                        |                                             |
-| MQTT (preview)                                            | Source        | YES                       | - When streaming was last stopped           |
-| Cribl                                                    | Source        | NO                        |                                             |
-| Solace PubSub+                                            | Source        | YES                       | - When streaming was last stopped           |
-| Lakehouse                                                 | Destination   | YES                       | - When streaming was last stopped<br>- Now<br>- Custom time |
-| Eventhouse (Event processing before ingestion)            | Destination   | YES                       | - When streaming was last stopped<br>- Now<br>- Custom time |
-| Custom endpoint | Destination   | NO                        |                                             |
-| Eventhouse (Direct Ingestion)                             | Destination   | NO                        |                                             |
-| Fabric Activator (preview)                                | Destination   | YES                       | - When streaming was last stopped<br>- Now<br>- Custom time                                          |
-| Derived stream                                            | Destination   | YES                       | - When streaming was last stopped<br>- Now<br>- Custom time                                              |
+| Option | Data streaming starts |
+|---|---|
+| When streaming was last stopped | From the point where streaming stopped. |
+| Now | From the current time. Events that arrived while the node was inactive are skipped. |
+| Custom time | From a time that you choose. |
 
+The available options depend on the node. Nodes that don't support activate and deactivate still show **Status**, but the toggle is unavailable. For details, see [Supported sources and destinations](#supported-sources-and-destinations).
 
+## Choose a start time when you first publish
 
+When you publish a new eventstream, data ingestion and data routing both start from **Now**. Ingestion can start before routing is ready, so some early events might reach the eventstream but not the destination. For example, with a database CDC source, part of the initial snapshot might stay in the eventstream without being routed.
+
+To make sure the destination receives these early events:
+
+1. When you add an **Eventhouse (Event processing before ingestion)** or **Lakehouse** destination, clear **Activate ingestion** after you add the data source.
+
+   :::image type="content" source="media/add-destination-kql-database/untick-activate.png" alt-text="Screenshot that shows the Eventhouse destination settings with Activate ingestion cleared." lightbox="media/add-destination-kql-database/untick-activate.png":::
+
+1. Publish the eventstream.
+1. Activate the destination, and select **Custom time** with a time before you published, so the early events are routed.
+
+   :::image type="content" source="media/add-destination-kql-database/resume-kusto.png" alt-text="Screenshot that shows the activation options for an Eventhouse destination with Custom time selected." lightbox="media/add-destination-kql-database/resume-kusto.png":::
+
+<a name="activating-or-deactivating-a-node-using-the-switch-toggle"></a>
+
+## Supported sources and destinations
+
+The following table lists which sources and destinations support activate and deactivate, and the start time options for each.
+
+| Node | Type | Supports activate and deactivate | Start time options |
+|---|---|---|---|
+| Azure Data Explorer Database (preview) | Source | Yes | - When streaming was last stopped |
+| Azure Event Hubs | Source | Yes | - When streaming was last stopped<br>- Now<br>- Custom time |
+| Azure Event Grid Namespace | Source | No |  |
+| Azure Service Bus | Source | Yes | - When streaming was last stopped |
+| Azure IoT Hub | Source | Yes | - When streaming was last stopped<br>- Now<br>- Custom time |
+| Sample Data | Source | Yes | - Now |
+| Real-time weather | Source | Yes | - When streaming was last stopped |
+| Azure SQL Database CDC | Source | Yes | - When streaming was last stopped |
+| PostgreSQL Database CDC | Source | Yes | - When streaming was last stopped |
+| Oracle Database CDC (preview) | Source | Yes | - When streaming was last stopped |
+| MongoDB CDC | Source | Yes | - When streaming was last stopped |
+| HTTP (preview) | Source | Yes | - When streaming was last stopped |
+| MySQL Database CDC | Source | Yes | - When streaming was last stopped |
+| Azure Cosmos DB CDC | Source | Yes | - When streaming was last stopped |
+| SQL Server on VM DB CDC | Source | Yes | - When streaming was last stopped |
+| Azure SQL Managed Instance CDC | Source | Yes | - When streaming was last stopped |
+| Google Cloud Pub/Sub | Source | Yes | - When streaming was last stopped |
+| Amazon Kinesis Data Streams | Source | Yes | - When streaming was last stopped |
+| Confluent Kafka | Source | Yes | - When streaming was last stopped |
+| Apache Kafka | Source | Yes | - When streaming was last stopped |
+| Amazon MSK Kafka | Source | Yes | - When streaming was last stopped |
+| Custom endpoint | Source | No |  |
+| Fabric Workspace events source | Source | No |  |
+| Fabric OneLake events | Source | No |  |
+| Fabric Job events | Source | No |  |
+| Fabric capacity overview events (preview) | Source | No |  |
+| Azure Blob storage | Source | No |  |
+| MQTT (preview) | Source | Yes | - When streaming was last stopped |
+| Cribl | Source | No |  |
+| Solace PubSub+ | Source | Yes | - When streaming was last stopped |
+| Lakehouse | Destination | Yes | - When streaming was last stopped<br>- Now<br>- Custom time |
+| Eventhouse (Event processing before ingestion) | Destination | Yes | - When streaming was last stopped<br>- Now<br>- Custom time |
+| Custom endpoint | Destination | No |  |
+| Eventhouse (Direct Ingestion) | Destination | No |  |
+| Fabric Activator (preview) | Destination | Yes | - When streaming was last stopped<br>- Now<br>- Custom time |
+| Derived stream | Destination | Yes | - When streaming was last stopped<br>- Now<br>- Custom time |
+
+## Related content
+
+- [Manage an eventstream](manage-eventstream.md)
+- [Configure eventstream settings](configure-settings.md)
+- [Capacity consumption for eventstreams](monitor-capacity-consumption.md)

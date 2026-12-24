@@ -107,7 +107,7 @@ Eventstreams provide controls for secure connectivity and operational management
   - **Tenant and workspace private links**: Restrict inbound access to your eventstreams, such as custom endpoint traffic, to approved Azure virtual networks. For more information, see [Secure inbound connections with Tenant and Workspace Private Links](set-up-tenant-workspace-private-links.md).
 
   To choose the right option, see [Choose the right network security feature for Eventstream](choose-the-right-network-security-feature.md).
-- **Pause and resume controls**: Many sources and destinations, as well as derived streams, support pause and resume. You can temporarily stop a node without affecting other paths in the eventstream, and then resume from where it stopped or from a time you choose. For the list of supported nodes, see [Pause and resume data streams](pause-resume-data-streams.md).
+- **Activate and deactivate controls**: Many sources and destinations, as well as derived streams, support activate and deactivate. You can temporarily stop a node without affecting other paths in the eventstream, and then activate it again from where it stopped or from a time you choose. For the list of supported nodes, see [Activate and deactivate data streams](pause-resume-data-streams.md).
 
 ## Limitations
 
