@@ -24,7 +24,7 @@ Microsoft Fabric eventstreams is a fully managed, real-time event streaming serv
 | Sources | More than 35 native connectors |
 | Processing | No-code transformations and SQL operator |
 | Destinations | Eventhouse, Lakehouse, Activator, Spark Notebook (preview), business events, derived streams, and custom endpoints |
-| Maximum message size | 5 MB by default. To increase it up to 20 MB, select the settings icon in the upper-right corner of the eventstream. |
+| Maximum message size | 5 MB by default. You can raise it to 20 MB on the **Event Size** tab of the eventstream settings. For more information, see [Event size](configure-settings.md#event-size). |
 | CU consumption | Billed to your Fabric capacity. For meters and rates, see [Capacity consumption for eventstreams](monitor-capacity-consumption.md). |
 
 ## Bring events into Fabric
@@ -119,7 +119,7 @@ Fabric eventstreams have the following general limitations. Before you work with
 | Event delivery guarantees | At least once |
 
 - At-least-once delivery means a destination can receive the same event more than once, for example after a retry. Design downstream processing to handle duplicates.
-- To change how long events are kept, see [Retention setting](configure-settings.md#retention-setting).
+- To change how long events are kept, see [Retention](configure-settings.md#retention).
 
 ## Related content
 

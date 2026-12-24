@@ -89,7 +89,7 @@ The [Microsoft Fabric Capacity Metrics app](../../enterprise/metrics-app.md) all
 
 ## Reduce capacity consumption
 
-- Choose the lowest [event throughput level](configure-settings.md#event-throughput-setting) that meets your needs. The processor starts at a higher base rate on Medium and High.
+- Choose the lowest [event throughput level](configure-settings.md#event-throughput) that meets your needs. The processor starts at a higher base rate on Medium and High.
 - Connector sources are charged per connector vCore while they run, and the processor is charged per processing vCore while data flows. Deactivate sources and destinations you don't need, or delete unused eventstreams.
 - Reduce event volume early. Filter or aggregate events in the eventstream before you send them to Activator. For more information, see [Reduce cost of Activator rules by applying filters](../data-activator/reduce-cost-rules-apply-filters.md).
 - Use the [Capacity Metrics app](../../enterprise/metrics-app.md) to find which eventstream and which operation uses the most CU.
@@ -108,7 +108,7 @@ The following table describes what happens to an eventstream when you pause or r
 | Inactive | No effect. | No effect. The eventstream has to be resumed or activated manually. |
 
 > [!IMPORTANT]
-> While a capacity is paused, events wait in the eventstream only for the [retention period](configure-settings.md#retention-setting). If the capacity stays paused longer than the retention period, events older than that period are removed and aren't delivered when you resume. Increase retention before a planned pause, or keep the destination capacity running.
+> While a capacity is paused, events wait in the eventstream only for the [retention period](configure-settings.md#retention). If the capacity stays paused longer than the retention period, events older than that period are removed and aren't delivered when you resume. Increase retention before a planned pause, or keep the destination capacity running.
 
 For more information, see the following articles:
 
