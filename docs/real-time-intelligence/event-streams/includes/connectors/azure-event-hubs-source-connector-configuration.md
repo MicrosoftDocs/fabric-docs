@@ -81,6 +81,12 @@ ms.author: xujiang2
     #### [Shared access key](#tab/shared-access-key)
 
     1. For **Connection name**, enter a name for the connection to the event hub.
+    1. For **Data gateway**, select the appropriate option based on your event hub's network configuration:
+        - If your event hub is public, select **none**.
+        - If your event hub is in a private network and you want to connect through a streaming virtual network data gateway, select the streaming virtual network data gateway (prefixed with **[Streaming VNET]**). To list a newly created gateway, select the refresh icon.
+
+        > [!NOTE]
+        > If you select a data gateway, skip the test connection step in the connection creation wizard.
     1. For **Authentication kind**, confirm that **Shared Access Key** is selected.
     1. For **Shared Access Key Name**, enter the name of the shared access key. For instructions on getting an access key, see [Get an Azure Event Hubs connection string](/azure/event-hubs/event-hubs-get-connection-string#azure-portal).
     1. For **Shared Access Key**, enter the value of the shared access key.
