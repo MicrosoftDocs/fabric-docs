@@ -1,11 +1,11 @@
 ---
 title: Choose the right network security feature for Eventstream
 description: Learn how to select the appropriate network security feature for Eventstream, including managed private endpoints, tenant-level private links, and workspace-level private links.
-ms.reviewer: spelluru
-ms.author: skommajosula
-author: skommajo
+ms.reviewer: xujiang2
+ms.author: xujiang2
+author: xujxu
 ms.topic: concept-article
-ms.date: 01/16/2025
+ms.date: 12/18/2026
 ms.search.form: fabric's network security
 ai-usage: ai-assisted
 
