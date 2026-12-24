@@ -5,11 +5,13 @@ ms.reviewer: anboisve
 ms.topic: how-to
 ms.custom:
   - references_regions
-ms.date: 03/31/2026
+ms.date: 12/24/2026
+author: xujxu
+ms.author: xujiang2
 #customer intent: I want to learn how to add an Apache Kafka topic as a source in Fabric Real-Time hub.
 ---
 
-# Add Apache Kafka as source in Fabric Real-Time hub (preview)
+# Add Apache Kafka as source in Fabric Real-Time hub
 This article describes how to add Apache Kafka as an event source in Fabric Real-Time hub. 
 
 [!INCLUDE [apache-kafka-source-connector-prerequisites](../real-time-intelligence/event-streams/includes/connectors/apache-kafka-source-connector-prerequisites.md)]

@@ -1,15 +1,15 @@
 ---
 title: Add Cribl Source in Fabric Real-Time hub
-description: Learn how to add a Cribl source in Fabric Real-Time hub. This feature is currently in preview. At the end, you have a Fabric eventstream that you can customize. 
+description: Learn how to add a Cribl source in Fabric Real-Time hub. At the end, you have a Fabric eventstream that you can customize. 
 ms.reviewer: xujiang1
 ms.topic: how-to
-ms.date: 04/06/2026
-author: galir
-ms.author: garezni
+ms.date: 12/24/2026
+author: xujxu
+ms.author: xujiang2
 ms.search.form: Source and Destination
 ---
 
-# Add Cribl source in Fabric Real-Time hub (preview)
+# Add Cribl source in Fabric Real-Time hub
 
 This article shows you how to add a Cribl source as an event source in Fabric Real-Time hub.
 
