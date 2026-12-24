@@ -721,6 +721,8 @@ items:
       href: plan/core-capabilities/how-to-configure-row-level-security.md
     - name: Save analysis with bookmarks
       href: plan/planning-how-to-add-bookmark.md
+    - name: Use model explorer
+      href: plan/core-capabilities/how-to-use-model-explorer.md
     - name: Parameters - Create interactive controls
       href: plan/resources/best-practices/parameters/how-to-configure-parameters.md
     - name: Parameters - Create numeric input parameters

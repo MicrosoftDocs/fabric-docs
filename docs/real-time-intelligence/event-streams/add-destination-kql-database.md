@@ -138,7 +138,7 @@ With this update, you can now:
 > 1. Use the **Custom time** option to select an earlier timestamp, ensuring initial data is properly processed and routed.  
 > 
 >    :::image type="content" source="media/add-destination-kql-database/resume-kusto.png" alt-text="A screenshot of resuming the KQL Database." lightbox="media/add-destination-kql-database/resume-kusto.png":::
-> For more information, see [Pause, and resume data streams](pause-resume-data-streams.md)
+> For more information, see [Activate and deactivate data streams](pause-resume-data-streams.md).
 
 ## Configure schemas for an eventhouse destination
 [!INCLUDE [configure-eventhouse-destination-schema](./includes/configure-eventhouse-destination-schema.md)]
