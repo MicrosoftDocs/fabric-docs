@@ -1,49 +1,42 @@
 ---
 title: Manage rules for alerts on eventstreams
-description: The include file shows how to manage alert rules for eventstreams, including how to stop or start a rule, edit a rule, delete a rule, open the rule in the Fabric Activator UI, and add more rules.
+description: The include file shows how to manage alert rules for eventstreams, including how to stop or start a rule, edit a rule, delete a rule, open the rule in Fabric Activator, and add more rules.
 ms.topic: include
-ms.date: 03/06/2026
+ms.date: 12/24/2026
+ai-usage: ai-assisted
 ---
 
 
 ## Manage rules
 
-The **Rules** pane provides consolidated visibility for all rules in the linked Activator item for this Eventstream and supports inline start/stop, edit, and add operations without leaving Eventstream, reducing context switching.
+You can view and manage all the rules in the linked Activator item without leaving Eventstream. Select the **Manage alerts** icon on the Activator destination to open the **Rules** pane. In this pane, you can:
 
-Select the **alert** icon on the Activator destination in the eventstream. You see the **Rules** pane that provides consolidated visibility for all rules in the linked Activator item for this Eventstream. In this pane, you can perform the following actions:
-
-- View all the rules in the Activator item.
+- View all rules in the Activator item.
 - Stop or start a rule.
-- Edit a rule.
-- Delete a rule.
-- Open rule in the Fabric Activator UI.
+- Edit or delete a rule.
+- Open a rule in Activator.
 - Add more rules.
 
-### Stop or start an alert rule
+### Stop or start a rule
 
-Select the **alert** icon on the Activator destination in the eventstream.
+In the **Rules** pane, turn off the toggle next to a rule to stop it. Turn it on again to restart the rule.
 
 :::image type="content" source="./media/manage-rules/stop-alert-rule-toggle.png" alt-text="Screenshot of the alert icon on the Activator destination and rule status toggle." lightbox="./media/manage-rules/stop-alert-rule-toggle.png" border="true":::
 
-You can use the same toggle to start the alert rule again after you stop it.
-
 ### Edit or delete a rule
 
-In the **Rules** pane, select the **ellipsis (...)** on the Activator destination in the eventstream.
+In the **Rules** pane, select the **ellipsis (...)** next to the rule, and then select **Edit** or **Delete**.
 
 :::image type="content" source="./media/manage-rules/edit-delete-rule.png" alt-text="Screenshot of the context menu for a rule in the Rules pane." lightbox="./media/manage-rules/edit-delete-rule.png" border="true":::
 
-### Open the rule in the Fabric Activator UI
+### Open a rule in Activator
 
-In the **Rules** pane, select the **ellipsis (...)** on the Activator destination in the eventstream.
+In the **Rules** pane, select the **ellipsis (...)** next to the rule, and then select **Open in Activator**. In Activator, you can review activation history, test the rule, and send a test notification, such as a Teams message, to validate the rule.
 
 :::image type="content" source="./media/manage-rules/open-activator.png" alt-text="Screenshot of the context menu for a rule in the Rules pane with Open in Activator highlighted." lightbox="./media/manage-rules/open-activator.png" border="true":::
 
-After opening the rule in Activator, you can monitor and analyze activation history, test and activate alerts, and send test notifications (for example, a test message to Microsoft Teams) to validate the rule configuration.
+### Add another rule
 
-### Add another alert rule 
+Select **Add rule** at the bottom of the **Rules** pane.
 
-To add more rules to the Activator item, select **Add rule** at the bottom of the **Rules** pane. 
-
-
-:::image type="content" source="./media/manage-rules/rules-pane-add-rule-button.png" alt-text="Screenshot of the context menu for a rule in the Rules pane with Add rule highlighted." lightbox="./media/manage-rules/rules-pane-add-rule-button.png" border="true":::
+:::image type="content" source="./media/manage-rules/rules-pane-add-rule-button.png" alt-text="Screenshot of the Rules pane with the Add rule button highlighted." lightbox="./media/manage-rules/rules-pane-add-rule-button.png" border="true":::
