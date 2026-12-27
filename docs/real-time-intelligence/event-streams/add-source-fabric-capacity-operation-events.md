@@ -3,7 +3,7 @@ title: Fabric Capacity Operation Source in Fabric Eventstream
 description: Fabric capacity operation events can be added as a source to your eventstream in Microsoft Fabric. Follow these steps to configure, connect, and publish your eventstream.
 ms.reviewer: xujiang2
 ms.topic: how-to
-ms.date: 12/22/2026
+ms.date: 12/27/2026
 author: xujxu
 ms.author: xujiang2
 ms.search.form: Source and Destination
@@ -37,10 +37,6 @@ On **Select a data source**, search for and select **Connect** on the **Capacity
 1. To transform the Fabric capacity operation events, open your eventstream and select **Edit** to enter **Edit mode**. Then you can add operations to transform the Fabric capacity operation events or route them to a destination such as a lakehouse.
 
     :::image type="content" source="media/add-source-fabric-capacity-operation-events/edit.png" alt-text="A screenshot of the Fabric capacity operation events in Live view, where you can select Edit." lightbox="media/add-source-fabric-capacity-operation-events/edit.png" :::
-
-
-## Limitations
-- The Fabric capacity operation events source doesn't currently support CI/CD features, including **Git Integration** and **Deployment Pipeline**. If you try to export or import an Eventstream item with this source to a Git repository, you might see errors.
 
 
 ## Related content

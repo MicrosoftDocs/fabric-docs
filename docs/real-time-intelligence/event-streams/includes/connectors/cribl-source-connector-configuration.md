@@ -3,7 +3,7 @@ title: Cribl connector for Fabric event streams
 description: This file has the common content for configuring a Cribl connector for Fabric event streams and Real-Time hub. 
 ms.reviewer: xujiang2
 ms.topic: include
-ms.date: 12/18/2026
+ms.date: 12/27/2026
 author: xujxu
 ms.author: xujiang2
 ms.service: fabric
@@ -92,6 +92,3 @@ ms.subservice: rti-eventstream
 1. After you complete these steps, you can preview the data from Cribl in your eventstream.
 
    :::image type="content" source="media/cribl-source-connector/preview-data.png" alt-text="Screenshot that shows preview data in eventstream live view." lightbox="media/cribl-source-connector/preview-data.png":::
-
-## Limitation
-* The Cribl source currently doesn't support CI/CD features, including **Git Integration** and **Deployment Pipeline**. Attempting to export or import an Eventstream item with this source to a Git repository might result in errors.    

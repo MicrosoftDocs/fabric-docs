@@ -3,7 +3,7 @@ title: Add an Azure Service Bus Source to an Eventstream
 description: Learn how to add an Azure Service Bus source to an eventstream. 
 ms.reviewer: xujiang2
 ms.topic: how-to
-ms.date: 12/07/2026
+ms.date: 12/27/2026
 ms.search.form: Source and Destination
 ms.custom: reference_regions
 author: xujxu
@@ -40,9 +40,6 @@ On the **Select a data source** page, search for **Azure Service Bus**. On the *
 1. You can visualize the Service Bus source in the **Live** view. Select the **Service Bus** tile in the diagram to open a page similar to the following example.
 
     :::image type="content" source="./media/add-source-azure-service-bus/live-view.png" alt-text="Screenshot that shows the editor in the live view.":::
-
-## Limitation
-* The Azure Service Bus source currently doesn't support CI/CD features, including **Git Integration** and **Deployment Pipeline**. Attempting to export or import an Eventstream item with this source to a Git repository might result in errors.
 
 ## Related content
 
