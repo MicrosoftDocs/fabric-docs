@@ -297,6 +297,8 @@ items:
                 href: plan/planning-optimize/planning-how-to-optimize-derived-measures.md
               - name: Bulk edit
                 href: plan/planning-how-to-bulk-edit.md
+              - name: Top n
+                href: plan/planning-how-to-apply-top-n.md
               - name: Pivot data
                 href: plan/planning-how-to-pivot-data.md
               - name: Configure filter context awareness
