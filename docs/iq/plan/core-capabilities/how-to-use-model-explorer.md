@@ -40,6 +40,10 @@ Spend a few minutes getting familiar with the comparison controls, composition p
 
     :::image type="content" source="../media/core-capabilities/how-to-use-model-explorer/enable-filters-select-dimensions.png" alt-text="Screenshot of enabling the filter pane and selecting dimension categories from each panel." lightbox="../media/core-capabilities/how-to-use-model-explorer/enable-filters-select-dimensions.png":::
 
+1. Select **Configure Table** to customize the explorer grid. Choose **Full** view to show every measure, or **Compressed** view to hide variance columns. Turn on **Show Title** to display the assigned dimensions and measures at the top. Turn on **Rotate Column Header** to make column headers vertical.
+
+   :::image type="content" source="../media/core-capabilities/how-to-use-model-explorer/configure-table-options.png" alt-text="Screenshot of configure table options such as full and compressed view and headers rotated vertically." lightbox="../media/core-capabilities/how-to-use-model-explorer/configure-table-options.png":::
+
 ## Compare measures
 
 Comparisons let you evaluate every measure in the grid against a reference without creating separate "vs. prior year" measures or writing manual offset formulas. Select the gear icon on the **Comparison** control in the toolbar to select a comparison type and toggle output columns.
@@ -131,3 +135,48 @@ Composition ("What is this number made of?") shows how the selected cell breaks 
 1. Repeat the steps to drill down further, or select a category under *Drill-down* to roll up to its parent category.
 
     :::image type="content" source="../media/core-capabilities/how-to-use-model-explorer/roll-up-option.png" alt-text="Screenshot of the drill down hierarchy shown in the Pareto and ABC tab." lightbox="../media/core-capabilities/how-to-use-model-explorer/roll-up-option.png":::
+
+## Trace the measure shift
+
+**Attribution** ("Who caused the change?"):  Displays Actual, Reference, and Delta, a waterfall chart of upward and downward drivers, and a Contributors table (controlled by Top K) showing each member's contribution to the change, including new or discontinued members.
+
+1. Add a reference measure to the **Compare Measures** data well and [set up a comparison](#compare-measures). In this example, use **Prior Period**.
+
+    :::image type="content" source="../media/core-capabilities/how-to-use-model-explorer/prior-period-comparison-setup.png" alt-text="Screenshot of setting up a prior-period comparison." lightbox="../media/core-capabilities/how-to-use-model-explorer/prior-period-comparison-setup.png":::
+
+1. Select a cell and select **Attribution**. The breakdown chart shows how each member of the breakdown dimension contributes to the change between the selected value and the reference value. In this example, it shows how each product subcategory contributes to the difference between the *Home Appliances* total in 2026 and 2025 (prior period).
+
+    :::image type="content" source="../media/core-capabilities/how-to-use-model-explorer/attribution-break-down-chart.png" alt-text="Screenshot of selecting the 2026 total for Home Appliances and the attribution side pane." lightbox="../media/core-capabilities/how-to-use-model-explorer/attribution-break-down-chart.png":::
+
+1. Use the up and down arrows in **Top K** to show more or fewer members in the breakdown.
+
+    :::image type="content" source="../media/core-capabilities/how-to-use-model-explorer/change-top-ranking-breakdown.png" alt-text="Screenshot of using the Top K option to show five child categories in the breakdown chart and table." lightbox="../media/core-capabilities/how-to-use-model-explorer/change-top-ranking-breakdown.png":::
+
+1. Change which dimension the breakdown uses from the **Breakdown** control. You can select a dimension from the semantic model even if you don't add it to the explorer grid.
+
+    :::image type="content" source="../media/core-capabilities/how-to-use-model-explorer/change-breakdown-dimension-attribution.png" alt-text="Screenshot of selecting customer type as the breakdown dimension and the attribution graph and table being updated." lightbox="../media/core-capabilities/how-to-use-model-explorer/change-breakdown-dimension-attribution.png":::
+
+## Spot outliers across sibling categories
+
+**Distribution** ("Is any member far from the rest?"): Summarizes spread using median, IQR, MAD, and outlier counts alongside a graph and member table with rank and `z`-score (`z = 0.6745 × (x − median) / MAD`). A single large member doesn't mask the rest of the distribution because it relies on median and rank-based statistics.
+
+Select a cell and select **Distribution** to show the spread and associated metrics.
+
+:::image type="content" source="../media/core-capabilities/how-to-use-model-explorer/distribution-pane-graph-table.png" alt-text="Screenshot of the Distribution side pane showing median, IQR, and MAD metrics with a graph and ranked member table." lightbox="../media/core-capabilities/how-to-use-model-explorer/distribution-pane-graph-table.png":::
+
+### What the numbers mean
+
+* Median (45.83M): The middle value when categories are sorted from lowest to highest. Half of the categories fall below 45.83M, and half fall above it.
+* IQR — Interquartile Range (76.6M): The width of the middle 50% of values (Q3 − Q1). It shows how wide the core spread is without letting the very lowest or highest categories dominate.
+* MAD — Median Absolute Deviation (37.09M): The typical distance of each category from the median (`median(|x − median|)`). It's a safer measure of spread than standard deviation because one giant category doesn't skew the metrics.
+* Outliers (0): How many categories are far enough from the median (using the robust z-score rule in your Distribution panel) to count as unusual.
+
+### How to read the graph
+
+The graph shows how SalesAmount is spread across ProductCategoryName members (7 blue dots, roughly spanning from near 0M to around 160M). None of them are extreme enough to be flagged as outliers.
+
+* Blue dots: Each category's SalesAmount along the horizontal axis.
+* Shaded gray box: The middle 50% range (IQR), spanning from roughly 10M to 90M.
+* Vertical line inside the box: The Median (45.83M).
+* Horizontal line and outer dots: The full range from the smallest category to the largest. Even though the top dot is well above the box, it isn't far enough past the spread threshold to trigger an outlier count.
+

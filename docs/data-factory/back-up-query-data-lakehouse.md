@@ -6,7 +6,7 @@ ms.author: mihirwagle
 ms.service: fabric
 ms.subservice: data-factory
 ms.topic: how-to
-ms.date: 12/15/2026
+ms.date: 12/28/2026
 ai-usage: ai-assisted
 
 #customer intent: As a Dataflow Gen2 author, I want to save query results after each refresh so that I can retain point-in-time copies in a Lakehouse.
@@ -74,9 +74,7 @@ You don't need to configure a normal data destination for the source query to fo
 
 When you configure a backup, Dataflow Gen2 adds a generated backup query to the **Queries** pane. The generated query contains the selected lakehouse destination settings.
 
-Each of the three successful runs in this example created a separate table in the selected schema. The observed names combined the dataflow name, source query name, and a timestamp, for example: `Backup_Lakehouse_Docs_SampleSales_20260913_234410`.
-
-The output included `DataflowRefreshId` and `DataflowRefreshTS`. The latter contained a Coordinated Universal Time (UTC) timestamp, such as `2026-09-13T23:44:10.457Z`. Treat the example table names as an observed name, not a guaranteed naming convention.
+Each successful refresh creates a separate table in the selected schema. Use the timestamp in the table name to tell snapshots apart. For example, `Backup_Lakehouse_Docs_SampleSales_20260913_234410` combines the dataflow name, source query name, and timestamp. The exact naming format isn't guaranteed.
 
 ## Create a backup action
 
@@ -117,13 +115,13 @@ Before you start, review [snapshot storage and cleanup](#plan-for-snapshot-stora
 1. Select **Recent runs** and confirm that the run succeeds. Refresh the history display if it still shows **In progress**.
 1. Open `BackupDocsLakehouse` and refresh its Explorer.
 1. Expand **Tables > dbo**, then open the newly created backup table.
-1. Confirm the row count, source columns, and refresh metadata to ensure that every expected column was retained.
+1. Compare the row count and columns with the results of your source query. For `SampleSales`, check for 100 rows and the `OrderId`, `Product`, `Quantity`, and `Amount` columns.
 
-   :::image type="content" source="./media/back-up-query-data-lakehouse/05-first-backup-table.png" alt-text="Screenshot of the first backup table with 100 rows, four source columns, and two refresh metadata columns.":::
+   :::image type="content" source="./media/back-up-query-data-lakehouse/05-first-backup-table.png" alt-text="Screenshot of the first snapshot showing the four source columns and an Amount of 12 for OrderId 1001.":::
 
 1. To test retained snapshots, change one source value while preserving its data type. Run the dataflow again and open both the old and new backup tables.
 
-In the sample, the first table retained `Amount = 12` for `OrderId = 1001`. After the value was changed to `99` and the column explicitly typed as **Whole number**, the third run created another 100-row table with `Amount = 99`. The first table still contained `12` when reopened. Both tables had the four source columns and two metadata columns.
+In this example, the third snapshot shows `Amount = 99` for `OrderId = 1001`. The first snapshot still shows `Amount = 12` for the same order.
 
    :::image type="content" source="./media/back-up-query-data-lakehouse/11-typed-backup-table.png" alt-text="Screenshot of a later backup table with Amount 99 for OrderId 1001 and the earlier backup tables retained in Explorer.":::
 
