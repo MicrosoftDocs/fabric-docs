@@ -5,7 +5,7 @@ ms.topic: get-started
 ms.date: 10/21/2026
 ms.search.form: MCP, RTI, AI, product-reflex
 ms.reviewer: sharmaanshul; miquelmartin
-ms.subservice: rti-eventhouse
+ms.subservice: rti-activator
 ms.collection: ce-skilling-ai-copilot
 ms.update-cycle: 90-days
 

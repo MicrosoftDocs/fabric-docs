@@ -3,6 +3,7 @@ title: Consume Business Events from Activator
 description: Learn how to consume business events from Activator, a platform that provides real-time insights into customer behavior and preferences.
 ms.date: 03/02/2026
 ms.topic: how-to
+ms.subservice: rti-activator
 ---
 
 # Consume business events from Activator

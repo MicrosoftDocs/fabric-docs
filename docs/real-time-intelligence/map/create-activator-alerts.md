@@ -6,7 +6,7 @@ author: deniseatmicrosoft
 ms.author: limingchen
 ms.topic: how-to
 ms.service: fabric
-ms.subservice: rti-core
+ms.subservice: rti-activator
 ms.date: 10/02/2026
 ms.search.form: Activator alerts in Fabric Maps
 ---

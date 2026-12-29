@@ -6,7 +6,7 @@ ms.date: 05/12/2026
 author: galir
 ms.author: garezni
 ms.service: fabric
-ms.subservice: rti-eventstream
+ms.subservice: rti-activator
 ---
 
 ## Condition section

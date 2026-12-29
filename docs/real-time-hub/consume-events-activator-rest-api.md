@@ -3,6 +3,7 @@ title: Consume events with Activator REST APIs
 description: Learn how to configure Activator definitions that consume Azure, Fabric, and Business events by using Microsoft Fabric REST APIs.
 ms.reviewer: george-guirguis
 ms.topic: how-to
+ms.subservice: rti-activator
 ms.date: 10/05/2026
 ai-usage: ai-assisted
 ---

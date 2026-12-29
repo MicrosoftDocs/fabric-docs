@@ -6,7 +6,7 @@ ms.date: 02/27/2026
 author: galir
 ms.author: garezni
 ms.service: fabric
-ms.subservice: rti-eventstream
+ms.subservice: rti-activator
 ---
 
 ## Save location section

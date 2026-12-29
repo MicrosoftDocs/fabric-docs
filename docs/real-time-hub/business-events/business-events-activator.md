@@ -4,6 +4,7 @@ description: This article describes how to use Activator to publish business eve
 author: george-guirguis
 ms.author: geguirgu
 ms.topic: how-to
+ms.subservice: rti-activator
 ms.date: 05/11/2026
 ai-usage: ai-assisted
 ---
