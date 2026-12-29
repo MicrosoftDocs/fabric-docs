@@ -2,7 +2,7 @@
 title: Include File for Ontology Old Experience
 description: Include file indicating that the old ontology (preview) experience is not recommended.
 ms.topic: include
-ms.date: 09/11/2026
+ms.date: 12/14/2026
 ---
 
 >[!IMPORTANT]
@@ -10,4 +10,4 @@ ms.date: 09/11/2026
 >
 >Use this documentation only if you're maintaining an existing old experience item. Otherwise, see the [ontology (preview) new experience documentation](../../overview.md).
 >
-> The old experience of ontology retires on Jan 31, 2027.
+> The old experience of ontology retires on March 31, 2027.
