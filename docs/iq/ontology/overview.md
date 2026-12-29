@@ -1,9 +1,10 @@
 ---
 title: What Is Ontology (Preview)?
 description: Learn about core concepts and features of the ontology (preview) item.
-ms.date: 10/16/2026
+ms.date: 12/14/2026
 ms.topic: overview
 ms.search.form: Ontology Overview
+ai-usage: ai-assisted
 ---
 
 # What is ontology (preview)?
@@ -16,7 +17,7 @@ The **ontology (preview)** item in Microsoft Fabric IQ provides a shared, machin
 > For ontology known issues, see the [Microsoft Fabric known issues site](https://support.fabric.microsoft.com/known-issues/) and search for *ontology*. For troubleshooting details, see [Troubleshoot ontology (preview)](resources-troubleshooting.md).
 
 >[!IMPORTANT]
-> The old experience of ontology retires on Jan 31, 2027. For more, see [Migrate from old experience](#migrate-from-old-experience).
+> The old experience of ontology retires on March 31, 2027. For more, see [Migrate from old experience](#migrate-from-old-experience).
 
 Ontology helps bridge the gap between how data is physically stored and how your business understands it. Instead of requiring every consumer to interpret tables, columns, measures, and joins independently, an ontology supplies reusable business concepts and source mappings across domains. This shared context can support analytics, real-time operational experiences, and AI agents that need consistent definitions and relationships.
 
@@ -162,11 +163,31 @@ After you create the new experience item, review these elements manually and re-
 - Because the new experience copy is a separate item in Fabric, reconnect downstream consumers to the new item. This might include:
     - Agents
     - Dashboards
-    - Other integrations
+    - Other integrations, such as deployment pipelines
 - Recreate [rules](how-to-use-rules.md#migrate-activator-rules-from-ontology-old-experience) and manually set up Activator alerts if you need them.
 
-Your old ontology stays in your workspace and is available until the old experience retires.
+After you create and set up the ontology item in the new experience, verify that all downstream consumers use it. Then remove the original item.
 
+### Old experience retirement
+
+Plan to complete your migration and remove the old experience Ontology item by **March 31, 2027**, the target retirement date for the old Ontology experience. Check this page for the confirmed date and any changes to the schedule.
+
+#### Before retirement
+
+If a problem prevents you from migrating your ontology item to the new experience, contact Microsoft Support to request an extension for your workspace or tenant **before the announced retirement date**. An approved extension lets you continue to use the original item until the revised date. It doesn't let you create new items in the old experience. Migrate promptly and remove the original item after you complete the migration.
+
+#### What changes at retirement
+
+You can no longer edit a retired item or use it in connected applications. The item might still appear in your workspace. If you open it, you will encounter an error or you could choose an Ontology item in the new experience that you can access in the same workspace. Fabric doesn't automatically redirect you to a replacement.
+
+- **REST APIs**: `Get Item`, `Get Definition`, `Update Definition`, and other operations that modify the item fail with `OntologyGen1Retired`.
+- **Deployment pipelines**: A pipeline fails if it tries to read, update, restore, or redeploy a retired item. Redeploying the old definition doesn't restore access.
+
+#### Recover a retired item
+
+If you need temporary access to a retired ontology item, contact Microsoft Support to request recovery. You have three months to finish migrating and configure downstream consumers to use the new item. When the recovery period ends, you lose access to the original item.
+
+After you complete the migration and verify that your clients and pipelines work with the new Ontology item, consider deleting the original item.
 
 ## Troubleshooting and known issues
 
