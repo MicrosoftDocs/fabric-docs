@@ -67,6 +67,8 @@ items:
         href: ontology/how-to-use-version-history.md
       - name: Import and export
         href: ontology/how-to-import-export.md
+      - name: Use the ontology .NET SDK
+        href: ontology/how-to-use-ontology-sdk.md
       - name: Manage permissions and share
         href: ontology/how-to-share-permissions.md
       - name: Responsible AI FAQ
