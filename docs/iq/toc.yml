@@ -261,6 +261,8 @@ items:
                 href: plan/planning-row-model/planning-how-to-configure-model-row-properties.md
               - name: Row model - Configure rollup aggregation
                 href: plan/planning-row-model/how-to-rollup-aggregation.md
+              - name: Row model - Configure cross-template references
+                href: plan/planning-row-model/how-to-configure-cross-template-references.md
               - name: Row model - Configure bulk edit and formatting
                 href: plan/planning-row-model/how-to-bulk-edit-format-row-models.md
               - name: Row model - Configure driver-based planning
