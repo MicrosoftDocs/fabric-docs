@@ -49,7 +49,7 @@ import fabric.functions as fn
 
 udf = fn.UserDataFunctions()
 
-@udf.function(max_bach_size=900)
+@udf.function(max_batch_size=900)
 def hello_fabric(name: str) -> str:
     # Your function logic here
     return name
@@ -58,7 +58,7 @@ def hello_fabric(name: str) -> str:
 You use the user data function *item name* to bind a T-SQL proxy function to the Python function.
 
 > [!IMPORTANT]
-> The `max_batch_size` parameter is optional, but we recommend setting it when your query invokes a function hundreds of times.
+> The `max_batch_size` parameter is optional, but set it when your query invokes a function hundreds of times.
 > This parameter enables the function to process batches of up to 900 values, potentially improving query performance by several orders of magnitude.
 > To learn more, see the [Configure batch mode execution](#configure-batch-mode-execution) section.
 
