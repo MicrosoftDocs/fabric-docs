@@ -1183,6 +1183,8 @@
           href: common-dbt-job-patterns.md
         - name: Step-by-step dbt job tutorial
           href: dbt-job-sample-tutorial.md
+        - name: Copy and transform incrementally with a watermark
+          href: copy-job-dbt-job-watermark-tutorial.md
         - name: Create a dbt job
           href: dbt-job-how-to.md
         - name: Configure a dbt job
