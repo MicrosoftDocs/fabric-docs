@@ -14,7 +14,7 @@ ai-usage: ai-assisted
 
 In this tutorial, you build a pipeline for Zava, a fictional retailer, that runs a Copy job and a dbt job. The Copy job uses a watermark column, `updated_at`, to copy only new and changed rows into bronze tables. The dbt job then merges only those rows into silver tables and rebuilds a gold table for reports.
 
-A watermark works when every insert and update sets `updated_at`, and when deletes only flag a row instead of removing it (soft deletes). It can't detect rows removed from the source (hard deletes) or rows that arrive late with an older `updated_at`, so this tutorial shows how to reload a table to fix them. If deletes must reach your reports on every run, use [change data capture (CDC) in Copy job](cdc-copy-job.md) together with delete-aware silver transformations. To compare the two approaches, see [Incremental copy in Copy job](incremental-copy-job.md).
+A watermark works when every insert and update sets `updated_at`, and when deletes only flag a row instead of removing it (soft deletes). It can't detect rows removed from the source (hard deletes) or rows that arrive late with an older `updated_at`, so this tutorial shows how to reload a table to fix them. Incremental runs also skip rows where `updated_at` is NULL. If deletes must reach your reports on every run and your source supports [Change Data Capture (CDC) in Copy job](cdc-copy-job.md#supported-connectors), use CDC together with delete-aware silver transformations. To compare the two approaches, see [Incremental copy in Copy job](incremental-copy-job.md).
 
 In this tutorial, you:
 
@@ -40,7 +40,7 @@ You use two warehouses. Zava_Source stands in for your operational database, and
 | Silver | Zava_Analytics, `dbt_silver` | dbt job - Zava_dbt_Transform |
 | Gold | Zava_Analytics, `dbt_gold` | dbt job - Zava_dbt_Transform |
 
-In the [medallion architecture](../onelake/onelake-medallion-lakehouse-architecture.md), bronze keeps rows as they arrive, silver cleans them, and gold shapes them for reports. Because bronze keeps the raw rows, you can rebuild silver and gold without reading the source again.
+In the [medallion architecture](../onelake/onelake-medallion-lakehouse-architecture.md), bronze keeps rows as they arrive, silver cleans them, and gold shapes them for reports. In this tutorial, bronze keeps the latest version of each source row, not its history, so you can rebuild silver and gold without reading the source again.
 
 Each job keeps track of what it already processed. The copy job copies only the source rows whose `updated_at` is newer than its watermark, and adds an [audit column](audit-columns-copy-job.md), `extracted_at`, with the time it extracted each row from the source. Each silver model then reads only the bronze rows whose `extracted_at` is newer than its own newest row, including rows that a reload copies again.
 
@@ -141,9 +141,9 @@ Each job keeps track of what it already processed. The copy job copies only the 
 
 1. On **Choose data destination**, select **Zava_Analytics**.
 
-1. On **Settings**, keep **Incremental copy**, and set **Incremental column** to **updated_at** for each table.
+1. On **Settings**, make sure **Incremental copy** is selected, and set **Incremental column** to **updated_at** for each table.
 
-1. Select **Merge (Preview)** and enable **Overwrite destination on full load**. Select **Edit write method**, and set the key column for each table: **customer_id** for **dbo.customers**, **order_id** for **dbo.orders**, and **product_id** for **dbo.products**. Merge updates rows that have the same key and inserts new ones, so bronze keeps one row per key.
+1. Under **Write method**, make sure **Overwrite destination on full load** is selected. Select **Edit write method**, select **Merge (Preview)**, and set the key column for each table: **customer_id** for **dbo.customers**, **order_id** for **dbo.orders**, and **product_id** for **dbo.products**. Merge, which is in preview, updates rows that have the same key and inserts new ones, so bronze keeps one row per key.
 
    :::image type="content" source="media/copy-job-dbt-job-watermark-tutorial/copy-job-settings.png" alt-text="Screenshot of the Settings page with Merge (Preview), Overwrite destination on full load, and updated_at as the incremental column.":::
 
@@ -159,7 +159,7 @@ The dbt job builds the silver and gold layers. The silver models are incremental
 
 1. Select **+ New item** > **dbt job**, enter **Zava_dbt_Transform**, and select **Create**.
 
-1. Select **Configure adapter settings**. On the **OneLake catalog** tab, select **Zava_Analytics**, set **Schema** to **dbt**, and select **Apply**.
+1. Select **Adapter settings**. On the **OneLake catalog** tab, select **Zava_Analytics**, set **Schema** to **dbt**, and select **Apply**.
 
 1. For each file in the next steps, select **Add files** > **New file**, enter the folder (such as **models/silver**) and the file name, select the file type, and select **Create**. Replace the template text with the code, and then select **Save**. The first file you add also creates the default project, including `dbt_project.yml`.
 
@@ -478,6 +478,8 @@ A watermark can't detect a hard delete, which leaves no new `updated_at`, or a l
 1. Select **Run**, and when prompted, select **Save and run**. Then run the query again. It now returns only order 28: orders 19 and 20 are gone from every layer, and order 28 is in every layer.
 
 1. Clear **Full refresh**, and select **Home** > **Save**. If you leave it selected, every run rebuilds silver and gold from all of bronze.
+
+For late-arriving rows, the reset is enough. The next run gives every row it copies a new `extracted_at`, so the late rows reach silver and gold. For hard deletes, you also need **Full refresh**, because a merge doesn't remove rows. On a large project, a full refresh of every model can exceed the dbt job's [one-hour run limit](dbt-job-overview.md#limitations) and fail. To avoid that, also set **Select**: for example, `orders+` rebuilds only `orders` and the models that depend on it, which here is `daily_sales`. Clear **Select** afterward, or later runs skip the other models.
 
 ## Related content
 
