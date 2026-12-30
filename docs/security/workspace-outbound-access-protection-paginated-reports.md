@@ -5,7 +5,7 @@ author: shivamprasad
 ms.author: shivamprasad
 ms.reviewer: kayu
 ms.topic: concept-article
-ms.date: 12/07/2026
+ms.date: 12/18/2026
 no-loc:
   - Microsoft Fabric
   - Power BI
@@ -61,6 +61,7 @@ For instructions on adding connector rules and endpoint or workspace exceptions,
 
 - **Maps and external images aren't supported**: Workspaces with OAP enabled don't support paginated reports that use maps or external images.
 - **Dynamic dataset binding isn't supported**: Workspaces with OAP enabled don't currently support [dynamic dataset binding](/javascript/api/overview/powerbi/bind-report-datasets) for paginated reports.
+- **Custom code that accesses external resources isn't supported**: Workspaces with OAP enabled don't support paginated reports that include custom code that accesses external resources, such as Visual Basic .NET code in the report's `<Code>` element that calls an external URL. Data connection rules don't apply to custom code, so you can't add an exception for these calls.
 - **Propagation can take up to 30 minutes**: Changes to workspace OAP settings can take up to 30 minutes to take effect for paginated reports. Allow for this delay before validating policy changes.
 
 For limitations that apply across workloads, see [Workspace outbound access protection overview](workspace-outbound-access-protection-overview.md#considerations-and-limitations).
