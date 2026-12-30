@@ -87,7 +87,7 @@ Depending on the selected comparison type, you can enable the following columns.
 
 ## Analyze measure composition
 
-Composition ("What is this number made of?") shows how the selected cell breaks down across a chosen dimension (such as country or product).
+**Composition** ("What is this number made of?") shows how the selected cell breaks down across a chosen dimension (such as country or product).
 
 1. Select a cell to analyze and select **Composition** to open the composition side pane.
 
@@ -138,7 +138,7 @@ Composition ("What is this number made of?") shows how the selected cell breaks 
 
 ## Trace the measure shift
 
-**Attribution** ("Who caused the change?"):  Displays Actual, Reference, and Delta, a waterfall chart of upward and downward drivers, and a Contributors table (controlled by Top K) showing each member's contribution to the change, including new or discontinued members.
+**Attribution** ("Who caused the change?") displays Actual, Reference, and Delta, a waterfall chart of upward and downward drivers, and a Contributors table (controlled by Top K) showing each member's contribution to the change, including new or discontinued members.
 
 1. Add a reference measure to the **Compare Measures** data well and [set up a comparison](#compare-measures). In this example, use **Prior Period**.
 
@@ -158,7 +158,7 @@ Composition ("What is this number made of?") shows how the selected cell breaks 
 
 ## Spot outliers across sibling categories
 
-**Distribution** ("Is any member far from the rest?"): Summarizes spread using median, IQR, MAD, and outlier counts alongside a graph and member table with rank and `z`-score (`z = 0.6745 × (x − median) / MAD`). A single large member doesn't mask the rest of the distribution because it relies on median and rank-based statistics.
+**Distribution** ("Is any member far from the rest?") summarizes spread using median, IQR, MAD, and outlier counts alongside a graph and member table with rank and `z`-score (`z = 0.6745 × (x − median) / MAD`). A single large member doesn't mask the rest of the distribution because it relies on median and rank-based statistics.
 
 Select a cell and select **Distribution** to show the spread and associated metrics.
 
@@ -179,4 +179,91 @@ The graph shows how SalesAmount is spread across ProductCategoryName members (7 
 * Shaded gray box: The middle 50% range (IQR), spanning from roughly 10M to 90M.
 * Vertical line inside the box: The Median (45.83M).
 * Horizontal line and outer dots: The full range from the smallest category to the largest. Even though the top dot is well above the box, it isn't far enough past the spread threshold to trigger an outlier count.
+
+## Break down by level
+
+**Decomposition** ("How does it break down, level by level?") renders an interactive tree view where you choose how each level splits (such as Lowest Member or Highest Member) and pick fields step by step (such as countries, channels, products, or calendar periods). Expand the view full-screen to trace long branches and review findings.
+
+1. Select a cell in the explorer grid, then choose **Decomposition** to analyze its breakdown.
+1. In the **Decomposition** side pane, select the dimension from the dropdown to view the decomposition tree.
+
+    :::image type="content" source="../media/core-capabilities/how-to-use-model-explorer/decomposition-select-dimension.png" alt-text="Screenshot of selecting the ContinentName dimension for decomposition." lightbox="../media/core-capabilities/how-to-use-model-explorer/decomposition-select-dimension.png":::
+
+1. Select the arrow icon and choose another dimension to break the value down further.
+
+    :::image type="content" source="../media/core-capabilities/how-to-use-model-explorer/decomposition-select-additional-dimension.png" alt-text="Screenshot of selecting the promotion category dimension to further breakdown revenue." lightbox="../media/core-capabilities/how-to-use-model-explorer/decomposition-select-additional-dimension.png":::
+
+## Track movement over time
+
+**Trend** ("How did this number move?") displays a time-series chart with an expected range band, highlighting unusual shifts in red, paired with a period table that includes `z`-scores. The year filter is automatically lifted so you can inspect the full history, and the panel notes when it does.
+
+Select a cell in the Model Explorer grid and select **Trend** on the **Explore** ribbon.
+
+### What the chart shows
+
+* Solid blue line (SalesAmount): Actual monthly sales over time.
+* Dashed line (Reference measure): The comparison baseline (here, Prior Period) so you can see whether each month is ahead or behind.
+* Shaded band (Expected range): The normal corridor around the baseline.
+* Red dots (Unusual change): Months where the movement breaks outside what is typical.
+
+:::image type="content" source="../media/core-capabilities/how-to-use-model-explorer/trend-year-month-grain.png" alt-text="Screenshot of a monthly sales trend chart with a prior period line, shaded expected range, and red dots marking unusual changes." lightbox="../media/core-capabilities/how-to-use-model-explorer/trend-year-month-grain.png":::
+
+Change the chart's time grain by selecting another time period.
+
+:::image type="content" source="../media/core-capabilities/how-to-use-model-explorer/trend-year-quarter-grain.png" alt-text="Screenshot of selecting year quarter grain for trend analysis." lightbox="../media/core-capabilities/how-to-use-model-explorer/trend-year-quarter-grain.png":::
+
+> [!TIP]
+> To reproduce the chart in this example, [set up a **Prior period** comparison](#compare-measures).
+
+## Compare two related metrics
+
+**Relationship** ("Do two measures rank members the same way?") compares two measures across members plotted by a chosen dimension using a scatter plot, member table, Spearman ρ, member count, and off-fit count.
+
+* Spearman ρ (rho): Measures how closely two metrics follow the same order (from -1 to +1). Close to +1 means high members on one metric are usually high on the other; close to 0 means little rank match; negative means they move in opposite orders.
+* Member count: The number of dimension members (such as products, regions, or customers) included in the comparison.
+* Off-fit count: The number of members flagged because their observed values deviate unusually far from the fitted trend.
+* Residual z: Standardized residual that shows how far a member's observed relationship deviates from the expected trend (positive values sit above the trend; negative values sit below; `0.00` aligns with the fit).
+* Findings: Auto-generated summary callout beneath the member table that highlights the overall rank relationship (for example, correlation and member count).
+
+Use **Relationship** to see whether subcategories with higher revenue also tend to have higher cost of goods sold (COGS).
+
+1. Select a cell in the Model Explorer grid, then select **Relationship** on the **Explore** ribbon.
+1. In the **Relationship** side pane, select a comparison measure such as *COGS* from **Compare With**.
+1. Select a dimension from **Plot By**.
+
+    :::image type="content" source="../media/core-capabilities/how-to-use-model-explorer/relationship-select-measure-dimension.png" alt-text="Screenshot of the Relationship pane comparing Total Revenue and Total COGS in a scatter plot across Home Appliances subcategories." lightbox="../media/core-capabilities/how-to-use-model-explorer/relationship-select-measure-dimension.png":::
+
+### What the graph denotes
+
+The scatter plot in the Relationship panel shows how closely Total Revenue (x-axis) and Total COGS (y-axis) move together across the eight Home Appliances subcategories. Each blue dot is one subcategory, and the dashed line represents the overall trend or fit across those points.
+
+* Strong positive rank relationship: Subcategories with higher revenue generally also rank higher in COGS, as indicated by the Spearman ρ of +0.95 under **Findings**.
+* Correlation, not causation: The chart shows association, not that revenue causes COGS or vice versa.
+
+## Save your analysis
+
+Bookmark key analysis views so you can reopen them later without rebuilding your filters or selections.
+
+1. Select **My views** > **Save as new view** and enter a name that identifies the analysis.
+
+    :::image type="content" source="../media/core-capabilities/how-to-use-model-explorer/save-analysis-view.png" alt-text="Screenshot of the My views menu with the Save as new view option for saving an analysis." lightbox="../media/core-capabilities/how-to-use-model-explorer/save-analysis-view.png":::
+
+1. After you save the configuration, open **My views** and select a saved view to restore its layout, filters, and data.
+
+    :::image type="content" source="../media/core-capabilities/how-to-use-model-explorer/switch-analysis-view.png" alt-text="Screenshot of the My views menu in Model Explorer with a saved analysis view selected to restore its layout, filters, and data." lightbox="../media/core-capabilities/how-to-use-model-explorer/switch-analysis-view.png":::
+
+1. Select **Add to Intelligence** to export an analysis (like attribution, distribution, or composition) into a new or existing intelligence sheet, then enter a sheet name and select **Add**.
+
+    :::image type="content" source="../media/core-capabilities/how-to-use-model-explorer/add-intelligence-option.png" alt-text="Screenshot of the add to intelligence option to export analysis to an intelligence sheet." lightbox="../media/core-capabilities/how-to-use-model-explorer/add-intelligence-option.png":::
+
+1. Open the intelligence sheet to access the exported data.
+
+    :::image type="content" source="../media/core-capabilities/how-to-use-model-explorer/attribution-export-intelligence-sheet.png" alt-text="Screenshot of the exported attribution analysis data in an intelligence sheet, opened from the side pane." lightbox="../media/core-capabilities/how-to-use-model-explorer/attribution-export-intelligence-sheet.png":::
+
+## Good to know
+
+* Summary measures: Analysis panels work best with summary measures; complex custom DAX formulas aren't reverse-engineered into underlying components.
+* Missing or zero values: A dash (`—`) indicates a blank value or division by zero. The analysis never returns `Infinity` or `NaN`.
+* Signs and color: Positive and negative indicators show both sign (`+` / `-`) and color (blue for increases, red for decreases), so interpret color in context. For example, an increase in cost isn't always favorable.
+* Numeric findings and "no findings": Findings include underlying statistics (such as `z`-scores) so you can verify them against the grid. Zero findings means nothing stands out.
 
