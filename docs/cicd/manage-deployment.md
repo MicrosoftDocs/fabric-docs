@@ -3,7 +3,7 @@ title: CI/CD workflow options in Fabric
 description: Learn about different options for building and using deployment pipelines based on customer experiences. 
 ms.reviewer: NimrodShalit
 ms.topic: concept-article
-ms.date: 10/18/2026
+ms.date: 12/31/2026
 ai-usage: ai-assisted
 #customer intent: As a developer, I want to learn how to use deployment pipelines in Fabric so that I can manage my development process efficiently.
 ---
@@ -67,8 +67,8 @@ A [deployment plan](./deployment-plan/deployment-plan-overview.md) isn't a separ
 workflow option. You can use a plan with supported Git operations in option 1, with
 deployment pipelines in option 3, or by calling the
 [Bulk Import Item Definitions API](./deployment-plan/deployment-plan-automation.md)
-directly in options 1, 2, and 4. The `fabric-cicd` library doesn't support deployment
-plans, including when you use its bulk import mode. The plan controls deployment
+directly in options 1, 2, and 4. In those options, you can also run a deployment plan
+in bulk publish mode with [`fabric-cicd`](https://microsoft.github.io/fabric-cicd/) version 1.6 or later. The plan controls deployment
 order, dependencies, and actions, while the selected workflow continues to define
 the source of truth, what each stage deploys, and stage configuration.
 
