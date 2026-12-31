@@ -66,7 +66,7 @@ Metadata for properties supports descriptions and additional metadata key-value 
     | Entity Type | Property | Metadata |
     | --- | --- | --- |
     | Refrigeration Telemetry | TemperatureC | **Description:** Temperature in Celsius. |
-    | Inventory | InventoryStatus | **Description:** 0 is AT_RISK and 1 is HEALTHY. |
+    | Inventory | InventoryStatus | **Description:** 0 is HEALTHY and 1 is AT_RISK. |
 
 ### Add relationship metadata
 
