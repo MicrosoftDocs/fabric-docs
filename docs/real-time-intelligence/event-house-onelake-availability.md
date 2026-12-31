@@ -6,7 +6,7 @@ ms.author: sharmaanshul
 ms.reviewer: sharmaanshul
 ms.topic: how-to
 ms.subservice: rti-eventhouse
-ms.date: 11/24/2026
+ms.date: 12/31/2026
 ai-usage: ai-assisted
 
 #customer intent: As a Fabric data engineer, I want to turn on OneLake availability for a KQL database or table in an eventhouse so that I can query the data in Delta Lake format from other Fabric engines.
@@ -22,7 +22,7 @@ When **OneLake availability** and schema synchronization are enabled, you can al
 
 ## How OneLake availability works for KQL databases
 
-You can turn on **OneLake availability** at the database or table level. When enabled at the database level, all new tables and their data are made available in OneLake. When turning on the feature, you can also choose to apply this option to existing tables by selecting the *Apply to existing tables* option, to include historic backfill. Turning on at the table level makes only that table and its data available in OneLake. The [Data retention policy](data-policies.md#data-retention-policy) of your KQL database is also applied to the data in OneLake. Data removed from your KQL database at the end of the retention period is also removed from OneLake. If you turn off **OneLake availability**, data is soft deleted from OneLake.
+You can turn on **OneLake availability** at the database or table level. When enabled at the database level, all new tables and their data are made available in OneLake. When turning on the feature, you can also choose to apply this option to existing tables by selecting the *Apply to existing tables* option, to include historic backfill. Turning on at the table level makes only that table and its data available in OneLake. The [Data retention policy](data-policies.md#data-retention-policy) of your KQL database is also applied to the data in OneLake. Data removed from your KQL database at the end of the retention period is also removed from OneLake. If you turn off **OneLake availability**, data might be soft deleted from OneLake. To permanently delete the data, see [Permanently delete data from OneLake](#permanently-delete-data-from-onelake).
 
 Schema synchronization keeps the Delta Lake representation aligned with the KQL database. Newly ingested data is available to query in near real time through the SQL analytics endpoint and notebooks. For details, see [Near real-time latency](#near-real-time-latency).
 
@@ -40,7 +40,7 @@ If you need to do any of these tasks, use the following steps:
 1. Turn on **OneLake availability**.
 
 > [!IMPORTANT]
-> Turning off **OneLake availability** soft deletes your data from OneLake. When you turn availability back on, all data is available in OneLake, including historic backfill.
+> Turning off **OneLake availability** might soft delete your data from OneLake. When you turn availability back on, all data is available in OneLake, including historic backfill. To permanently delete the data, see [Permanently delete data from OneLake](#permanently-delete-data-from-onelake).
 
 > [!NOTE]
 > There's no extra storage cost to turn on **OneLake availability**. For more information, see [resource consumption](kql-database-consumption.md#storage-billing).
@@ -86,7 +86,7 @@ If you turn off **OneLake availability**, the **SQL analytics endpoint** option 
 An eventhouse makes newly ingested data available in OneLake in near real time, even when data arrives in small batches. In the background, the service continuously optimizes the Delta table by compacting small Parquet files into larger ones to keep queries efficient.
 
 > [!NOTE]
-> Some databases or tables where you previously enabled **OneLake availability** might still use delayed batching. To switch to near-real-time updates, turn **OneLake availability** off and then [turn it back on](#turn-on-onelake-availability-for-a-kql-database-or-table). Turning it off soft deletes the OneLake copy. When you turn it back on, the service backfills historical data.
+> Some databases or tables where you previously enabled **OneLake availability** might still use delayed batching. To switch to near-real-time updates, turn **OneLake availability** off and then [turn it back on](#turn-on-onelake-availability-for-a-kql-database-or-table). Turning it off might soft delete the OneLake copy. To permanently delete the data, see [Permanently delete data from OneLake](#permanently-delete-data-from-onelake). When you turn it back on, the service backfills historical data.
 
 ## Monitor OneLake availability
 
@@ -112,7 +112,11 @@ When you [turn on OneLake availability](#turn-on-onelake-availability-for-a-kql-
 By default, when you turn on **OneLake availability** for a KQL database or table, the system enables a [mirroring policy](/azure/data-explorer/kusto/management/mirroring-policy?context=/fabric/context/context-rti&pivots=fabric). You can [monitor mirroring progress](#monitor-onelake-availability) or change the policy to [partition Delta tables](#partition-delta-tables-in-onelake).
 
 > [!NOTE]
-> If you turn off **OneLake availability**, the mirroring policy's `IsEnabled` property is set to *false* (`IsEnabled=false`).
+> If you turn off **OneLake availability**, the mirroring policy's `IsEnabled` property is set to *false* (`IsEnabled=false`), and data might be soft deleted from OneLake. To permanently delete the data, see [Permanently delete data from OneLake](#permanently-delete-data-from-onelake).
+
+### Permanently delete data from OneLake
+
+When you turn off **OneLake availability**, data might be soft deleted from OneLake. To permanently delete the data from OneLake, delete the mirroring policy by using the [`.delete table policy mirroring`](/azure/data-explorer/kusto/management/delete-table-mirroring-policy-command?context=/fabric/context/context-rti&pivots=fabric) command.
 
 ### Partition delta tables in OneLake
 
