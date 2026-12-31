@@ -155,3 +155,5 @@ Then, integrate the required measures from the query into the planning sheet fro
 Because the planning sheet displays data at the year level while the Infobridge source contains data at the quarter level, the quarterly discount values are aggregated for each year in the yearly profitability report.
 
 The integrated query values also respond to the selected *Continent* context filter, so you can view the values for the selected continent.
+
+:::image type="content" source="media/planning-how-to-configure-filter-context/context-filter-connected-plan.gif" alt-text="Screenshot of a planning sheet with integrated query values filtered by the selected Continent context filter." lightbox="media/planning-how-to-configure-filter-context/context-filter-connected-plan.gif":::
