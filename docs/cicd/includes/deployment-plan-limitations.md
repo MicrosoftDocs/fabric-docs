@@ -15,7 +15,7 @@ ai-usage: ai-assisted
 
 - A plan attachment applies only to the current operation. You can't configure a plan as the default for future deployments or schedule the plan itself. If a deployment tool schedules an operation, the operation must attach the plan each time it runs.
 - You can't attach a plan to a single-item import operation.
-- To run a deployment plan with `fabric-cicd`, you need version 1.6 or later and bulk publish mode.
+- [`fabric-cicd`](https://microsoft.github.io/fabric-cicd/) version 1.6 or later supports running deployment plans in bulk publish mode.
 
 ### Limitations during a deployment
 

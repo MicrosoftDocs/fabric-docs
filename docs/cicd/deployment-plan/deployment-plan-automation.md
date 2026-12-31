@@ -163,9 +163,7 @@ The operation stops when validation, an item, or an action fails. Fabric doesn't
 
 ## Considerations and limitations
 
-With `fabric-cicd` version 1.6 or later, you can run a deployment plan only in bulk publish mode. Pass the plan's name to the `deployment_plan` parameter of `publish_all_items`.
-
-If you call the REST APIs directly, use Update From Git, Deploy Stage Content, or Bulk Import Item Definitions.
+With [`fabric-cicd`](https://microsoft.github.io/fabric-cicd/) version 1.6 or later, you can run a deployment plan in bulk publish mode. Pass the plan's name to the `deployment_plan` parameter of `publish_all_items`.
 
 For all deployment plan constraints, see [Deployment plan considerations and limitations](deployment-plan-overview.md#considerations-and-limitations).
 

@@ -67,8 +67,8 @@ A [deployment plan](./deployment-plan/deployment-plan-overview.md) isn't a separ
 workflow option. You can use a plan with supported Git operations in option 1, with
 deployment pipelines in option 3, or by calling the
 [Bulk Import Item Definitions API](./deployment-plan/deployment-plan-automation.md)
-directly in options 1, 2, and 4. In those options, you can also run a plan with
-`fabric-cicd` version 1.6 or later, but only in bulk publish mode. The plan controls deployment
+directly in options 1, 2, and 4. In those options, you can also run a deployment plan
+in bulk publish mode with [`fabric-cicd`](https://microsoft.github.io/fabric-cicd/) version 1.6 or later. The plan controls deployment
 order, dependencies, and actions, while the selected workflow continues to define
 the source of truth, what each stage deploys, and stage configuration.
 
