@@ -3,7 +3,7 @@ title: Automate deployments with a deployment plan
 description: Learn how to add a Microsoft Fabric deployment plan to an automated Git update, deployment pipeline deployment, or bulk import operation.
 ms.reviewer: NimrodShalit
 ms.topic: how-to
-ms.date: 09/24/2026
+ms.date: 12/31/2026
 ms.custom:
   - deployment_plan
 ms.search.form: Deployment plan
@@ -163,7 +163,7 @@ The operation stops when validation, an item, or an action fails. Fabric doesn't
 
 ## Considerations and limitations
 
-The `fabric-cicd` library doesn't support deployment plans. Use Update From Git, Deploy Stage Content, or Bulk Import Item Definitions when you automate a deployment with a plan.
+By using [`fabric-cicd`](https://microsoft.github.io/fabric-cicd/) version 1.6 or later, you can run a deployment plan in bulk publish mode. Pass the plan's name to the `deployment_plan` parameter of `publish_all_items`.
 
 For all deployment plan constraints, see [Deployment plan considerations and limitations](deployment-plan-overview.md#considerations-and-limitations).
 
