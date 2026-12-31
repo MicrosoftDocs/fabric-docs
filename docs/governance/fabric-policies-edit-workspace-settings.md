@@ -6,6 +6,7 @@ author: sakjai
 ms.author: sakjai
 ms.date: 09/16/2026
 ms.topic: concept-article
+ai-usage: ai-assisted
 ---
 
 # Microsoft Fabric policy: Allow workspace settings editing
@@ -152,6 +153,182 @@ Example entity path: `workspace.id`.
 ### Current REST API limitations
 
 - Policy-set activation supports `ScopeType: "Tenant"` for this policy type. The API rejects `ScopeType: "Workspace"`.
+
+## Common scenarios and examples
+
+### Allow only the central admin team to edit CMK settings
+
+This rule allows members of the central admin security group to edit CMK settings in every workspace where they are workspace admins. Omitting `workspace.id` applies the rule across the tenant.
+
+```json
+{
+  "displayName": "Allow central admins to edit CMK settings",
+  "description": "Allows the central admin group to edit CMK settings across the tenant.",
+  "policy": "WorkspaceSettingsEditing",
+  "conditions": [
+    {
+      "type": "Dynamic",
+      "targetProperty": "principal.groups.id",
+      "predicate": {
+        "operator": "AnyOf",
+        "values": ["7b785ad9-1a87-4f31-a336-cbb8f0de28c4"]
+      }
+    },
+    {
+      "type": "Dynamic",
+      "targetProperty": "workspaceSettingsEditing.settingType",
+      "predicate": {
+        "operator": "AnyOf",
+        "values": ["Encryption"]
+      }
+    }
+  ],
+  "effects": [
+    {
+      "type": "Allow"
+    }
+  ]
+}
+```
+
+With only this rule, workspace admins outside the group can't edit CMK settings. Outbound networking edits are also blocked for everyone because the rule doesn't allow them. Add a separate Allow rule if you want to permit those edits.
+
+### Delegate CMK and outbound networking editing to different teams
+
+These rules allow the central admin group to edit CMK settings and the networking team to edit outbound networking settings across the tenant. A workspace admin who belongs to both groups can edit both categories.
+
+Don't combine these rules with an unrestricted outbound networking Allow rule, which would also allow workspace admins outside the networking group to edit that category.
+
+```json
+[
+  {
+    "displayName": "Allow central admins to edit CMK settings",
+    "description": "Allows the central admin group to edit CMK settings.",
+    "policy": "WorkspaceSettingsEditing",
+    "conditions": [
+      {
+        "type": "Dynamic",
+        "targetProperty": "principal.groups.id",
+        "predicate": {
+          "operator": "AnyOf",
+          "values": ["7b785ad9-1a87-4f31-a336-cbb8f0de28c4"]
+        }
+      },
+      {
+        "type": "Dynamic",
+        "targetProperty": "workspaceSettingsEditing.settingType",
+        "predicate": {
+          "operator": "AnyOf",
+          "values": ["Encryption"]
+        }
+      }
+    ],
+    "effects": [
+      {
+        "type": "Allow"
+      }
+    ]
+  },
+  {
+    "displayName": "Allow the networking team to edit outbound networking",
+    "description": "Allows the networking security group to edit outbound networking settings.",
+    "policy": "WorkspaceSettingsEditing",
+    "conditions": [
+      {
+        "type": "Dynamic",
+        "targetProperty": "principal.groups.id",
+        "predicate": {
+          "operator": "AnyOf",
+          "values": ["2f9f8a1e-6b77-4b1a-9af7-9a611f29de18"]
+        }
+      },
+      {
+        "type": "Dynamic",
+        "targetProperty": "workspaceSettingsEditing.settingType",
+        "predicate": {
+          "operator": "AnyOf",
+          "values": ["OutboundNetworking"]
+        }
+      }
+    ],
+    "effects": [
+      {
+        "type": "Allow"
+      }
+    ]
+  }
+]
+```
+
+With only these rules, workspace admins outside both groups can't edit either category.
+
+### Block CMK editing while allowing outbound networking edits
+
+To prevent all workspace admins from editing CMK settings, allow only outbound networking edits and ensure that no other rule allows `Encryption`. Don't author a `Block` effect.
+
+```json
+{
+  "displayName": "Allow only outbound networking edits",
+  "description": "Allows outbound networking edits; CMK edits remain implicitly blocked.",
+  "policy": "WorkspaceSettingsEditing",
+  "conditions": [
+    {
+      "type": "Dynamic",
+      "targetProperty": "workspaceSettingsEditing.settingType",
+      "predicate": {
+        "operator": "AnyOf",
+        "values": ["OutboundNetworking"]
+      }
+    }
+  ],
+  "effects": [
+    {
+      "type": "Allow"
+    }
+  ]
+}
+```
+
+This configuration must not include the central admin CMK Allow rule. With only this rule active, CMK edits are blocked even for central admin group members. Existing CMK values remain unchanged.
+
+### Allow only the networking team to edit outbound networking settings
+
+This rule allows members of the networking security group to edit governed outbound networking settings in every workspace where they are workspace admins. Omitting `workspace.id` applies the rule across the tenant.
+
+```json
+{
+  "displayName": "Allow the networking team to edit outbound networking",
+  "description": "Allows the networking security group to edit governed outbound networking settings across the tenant.",
+  "policy": "WorkspaceSettingsEditing",
+  "conditions": [
+    {
+      "type": "Dynamic",
+      "targetProperty": "principal.groups.id",
+      "predicate": {
+        "operator": "AnyOf",
+        "values": ["2f9f8a1e-6b77-4b1a-9af7-9a611f29de18"]
+      }
+    },
+    {
+      "type": "Dynamic",
+      "targetProperty": "workspaceSettingsEditing.settingType",
+      "predicate": {
+        "operator": "AnyOf",
+        "values": ["OutboundNetworking"]
+      }
+    }
+  ],
+  "effects": [
+    {
+      "type": "Allow"
+    }
+  ]
+}
+```
+
+With only this rule, workspace admins outside the networking group can't edit governed outbound networking settings. Other governed setting categories are also blocked unless a separate Allow rule permits them. Settings outside this policy's coverage remain subject to their existing permissions.
+
+The rule controls editing permissions. It doesn't enable outbound access protection, configure allowed destinations, or change existing network configurations. It doesn't distinguish enabling a governed setting from disabling it.
 
 ## Related content
 
